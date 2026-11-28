@@ -20,7 +20,7 @@
         "label": "わたし",
         "self": true,
         "voice": "Leda",
-        "style": "earnest and polite foreign resident practicing Japanese"
+        "style": "earnest and polite foreign resident practicing Japanese at a steady natural pace"
       }
     ],
     "lines": [
@@ -36,7 +36,7 @@
         "speaker": "you",
         "ja": "はい！ええと、「おはようございます、{今日|きょう}は{寒|さむ}いですね」でいいですか？",
         "zh": "好的！呃……说“早上好，今天真冷啊”可以吗？",
-        "style": "trying carefully and seeking feedback"
+        "style": "polite learner practicing clearly at a steady natural pace"
       },
       {
         "id": "l3",
@@ -50,7 +50,7 @@
         "speaker": "you",
         "ja": "「{燃|も}えるゴミの{日|ひ}は{今日|きょう}で{合|あ}っていますか」……{実|じつ}は、ゴミの{分別|ぶん べつ}がまだちょっと{不安|ふ あん}なんです。",
         "zh": "“今天是可燃垃圾日没错吧”……其实，我对垃圾分类还是有点不太放心。",
-        "style": "practicing the phrase then confiding an honest worry"
+        "style": "practicing the phrase then confiding an honest worry at a steady natural pace, no dragging"
       },
       {
         "id": "l5",
@@ -64,7 +64,7 @@
         "speaker": "you",
         "ja": "ありがとうございます！とても{心強|こころ づよ}いです。よろしくお{願|ねが}いします！",
         "zh": "太感谢了！心里踏实多了，请多指教！",
-        "style": "relieved and grateful"
+        "style": "polite and grateful at a steady natural pace"
       }
     ]
   },
@@ -529,7 +529,7 @@
         "label": "わたし",
         "self": true,
         "voice": "Puck",
-        "style": "polite, relaxed Japanese customer speaking steadily at a natural pace"
+        "style": "polite Japanese customer speaking clearly at a steady normal conversational pace, no dragging"
       }
     ],
     "lines": [
@@ -545,7 +545,7 @@
         "speaker": "you",
         "ja": "{二人|ふたり}です。カウンター{席|せき}でも{大丈夫|だいじょうぶ}ですので、お{願|ねが}いします。",
         "zh": "两位。吧台座位也可以，麻烦您了。",
-        "style": "polite, relaxed customer reply at a natural pace"
+        "style": "polite customer reply at a steady normal conversational pace"
       },
       {
         "id": "l3",
@@ -559,14 +559,14 @@
         "speaker": "you",
         "ja": "では、{生|なま}ビールを{二|ふた}つと、お{店|みせ}の{人気|にん き}メニューを{教|おし}えていただけますか。",
         "zh": "那先来两杯生啤，另外能介绍一下店里的人气菜品吗？",
-        "style": "friendly, polite customer order at a natural pace"
+        "style": "friendly, polite customer order at a steady normal conversational pace, no dragging"
       },
       {
         "id": "l5",
         "speaker": "staff",
         "ja": "{今夜|こん や}は{焼|や}き{鳥|とり}の{盛|も}り{合|あ}わせと、{旬|しゅん}のお{刺身|さし み}がよく{出|で}ています。",
         "zh": "今晚烤鸡肉串拼盘和当季生鱼片点得比较多。",
-        "style": "enthusiastic yet unhurried staff recommendation"
+        "style": "warm, clear staff recommendation at a steady normal conversational pace"
       },
       {
         "id": "l6",
@@ -675,7 +675,7 @@
         "label": "わたし",
         "self": true,
         "voice": "Puck",
-        "style": "polite, natural everyday Japanese customer speaking clearly at a steady pace"
+        "style": "polite everyday Japanese customer speaking clearly at a steady normal conversational pace"
       },
       {
         "id": "clerk",
@@ -690,7 +690,7 @@
         "speaker": "you",
         "ja": "すみません、のど{飴|あめ}の{売|う}り{場|ば}はどちらでしょうか。",
         "zh": "不好意思，请问润喉糖的货架在哪个位置？",
-        "style": "polite, casual customer inquiry at a steady pace"
+        "style": "polite customer inquiry at a steady normal conversational pace"
       },
       {
         "id": "l2",
@@ -704,7 +704,7 @@
         "speaker": "you",
         "ja": "あ、{見|み}つかりました！それと、こちらの{保湿|ほ しつ}クリームは{詰|つ}め{替|か}え{用|よう}もありますか。",
         "zh": "啊，找到了！另外，这款保湿霜有替换装吗？",
-        "style": "pleased and natural follow-up question"
+        "style": "pleased, polite follow-up question at a steady normal conversational pace, no dragging"
       },
       {
         "id": "l4",
@@ -718,7 +718,7 @@
         "speaker": "you",
         "ja": "ありがとうございます、これでまとめてお{願|ねが}いします。レジ{袋|ぶくろ}はいりません、{PayPay|ペイペイ}で{払|はら}えますか。",
         "zh": "谢谢，那就一起结账吧。不需要塑料袋，请问可以用 PayPay 支付吗？",
-        "style": "polite customer checkout request"
+        "style": "polite customer checkout request at a steady normal conversational pace"
       },
       {
         "id": "l6",
@@ -1573,13 +1573,13 @@
         "label": "わたし",
         "self": true,
         "voice": "Puck",
-        "style": "polite, slightly anxious commuter reporting a lost umbrella"
+        "style": "polite, calm commuter reporting a lost umbrella at a steady normal conversational pace"
       },
       {
         "id": "staff",
         "label": "駅員",
         "voice": "Aoede",
-        "style": "calm, reassuring, attentive Japanese station attendant"
+        "style": "calm, courteous, attentive Japanese station attendant at a steady normal conversational pace, no sighing"
       }
     ],
     "lines": [
@@ -1588,14 +1588,14 @@
         "speaker": "you",
         "ja": "すみません、さっき{乗|の}っていた{山手|やまのて}{線|せん}の{網棚|あみ だな}に{傘|かさ}を{忘|わす}れてしまったのですが。",
         "zh": "不好意思，我把伞忘在刚才坐的山手线行李架上了。",
-        "style": "polite, slightly worried inquiry"
+        "style": "polite, clear inquiry at a steady normal conversational pace, no sighing or dragging"
       },
       {
         "id": "l2",
         "speaker": "staff",
         "ja": "それはお{困|こま}りですね。{何時|なん じ}ごろ{降|お}りられた{電車|でん しゃ}で、{何号車|なん ごう しゃ}に{乗|の}られていたか{覚|おぼ}えていらっしゃいますか。",
         "zh": "那真是太让人着急了。您还记得大概几点下车的、坐的是几号车厢吗？",
-        "style": "empathetic, calm information gathering"
+        "style": "calm, courteous information gathering at a steady normal conversational pace, no sighing or gasping"
       },
       {
         "id": "l3",
@@ -1609,7 +1609,7 @@
         "speaker": "staff",
         "ja": "かしこまりました。{忘|わす}れ{物|もの}として{届|とど}いていないか{確認|かく にん}しますので、お{名前|な まえ}と{連絡先|れん らく さき}をこちらにご{記入|き にゅう}ください。",
         "zh": "明白了。我们会确认一下是否有人作为遗失物交上来，请在这里填写您的姓名和联系方式。",
-        "style": "organized, reassuring clerk response"
+        "style": "organized, courteous clerk response at a steady normal conversational pace"
       },
       {
         "id": "l5",
@@ -1623,7 +1623,7 @@
         "speaker": "staff",
         "ja": "はい、{見|み}つかり{次第|し だい}すぐにご{連絡|れん らく}いたします。お{受|う}け{取|と}りの{際|さい}は{本人|ほん にん}{確認|かく にん}{書類|しょ るい}をお{持|も}ちくださいね。",
         "zh": "好的，一找到就立刻联系您。来领取时请记得带上身份证件哦。",
-        "style": "courteous, reassuring closing"
+        "style": "courteous, reassuring closing at a steady normal conversational pace"
       }
     ]
   },
@@ -1986,7 +1986,7 @@
       {
         "id": "l1",
         "speaker": "you",
-        "ja": "お{世話|せ わ}になっております。{３０２号室|さんまるにごうしつ}に{住|す}んでいる{鈴木|すず き}ですが、エアコンの{調子|ちょう し}がおかしいんです。",
+        "ja": "お{世話|せ わ}になっております。{３０２号室|さんびゃくにごうしつ}に{住|す}んでいる{鈴木|すず き}ですが、エアコンの{調子|ちょう し}がおかしいんです。",
         "zh": "平时承蒙关照。我是住在302室的铃木，房间里的空调好像出故障了。",
         "style": "polite phone opening"
       },
@@ -2110,14 +2110,14 @@
         "id": "you",
         "label": "わたし",
         "voice": "Algieba",
-        "style": "friendly, natural diner voice",
+        "style": "friendly, polite diner speaking clearly at a steady normal conversational pace",
         "self": true
       },
       {
         "id": "staff",
         "label": "店員",
         "voice": "Orus",
-        "style": "energetic, cheerful, authentic Japanese ramen shop staff"
+        "style": "warm, clear, polite Japanese ramen shop staff at a steady normal conversational pace"
       }
     ],
     "lines": [
@@ -2126,42 +2126,42 @@
         "speaker": "staff",
         "ja": "いらっしゃいませ！{食券|しょっ けん}をお{預|あず}かりします。{麺|めん}の{硬|かた}さと{味|あじ}の{濃|こ}さはいかがなさいますか。",
         "zh": "欢迎光临！收下您的餐券。请问面条的硬度和汤底的浓淡怎么选？",
-        "style": "lively ramen shop greeting"
+        "style": "warm, welcoming ramen shop greeting at a steady normal conversational pace"
       },
       {
         "id": "l2",
         "speaker": "you",
         "ja": "{麺|めん}は{硬|かた}めで、{味|あじ}は{普通|ふ つう}でお{願|ねが}いします。あと、ねぎは{抜|ぬ}きにできますか。",
         "zh": "面条要偏硬一点，口味正常就行。另外可以不要葱吗？",
-        "style": "natural preference order"
+        "style": "natural preference order at a steady normal conversational pace"
       },
       {
         "id": "l3",
         "speaker": "staff",
         "ja": "はい、{硬|かた}め・{普通|ふ つう}・ねぎ{抜|ぬ}きですね！{追加|つい か}のトッピングはよろしいですか。",
         "zh": "好的，面偏硬、普通口味、免葱！还需要加其他配料吗？",
-        "style": "upbeat confirmation"
+        "style": "clear, polite confirmation at a steady normal conversational pace"
       },
       {
         "id": "l4",
         "speaker": "you",
         "ja": "{味玉|あじ たま}を{一|ひと}つ{追加|つい か}したいです。{現金|げん きん}でここで{払|はら}えますか。",
         "zh": "我想加一颗溏心蛋。可以直接在这里付现金吗？",
-        "style": "casual polite addition"
+        "style": "polite addition question at a steady normal conversational pace"
       },
       {
         "id": "l5",
         "speaker": "staff",
         "ja": "はい、{百五十円|ひゃく ご じゅう えん}でこちらで{承|うけたまわ}ります。{替|か}え{玉|だま}も{途中|と ちゅう}でご{注文|ちゅう もん}いただけますよ。",
         "zh": "可以的，150日元直接在这里为您办理。吃到一半也可以随时加面哦。",
-        "style": "helpful and brisk"
+        "style": "helpful, clear staff reply at a steady normal conversational pace"
       },
       {
         "id": "l6",
         "speaker": "you",
         "ja": "ありがとうございます、じゃあ{百五十円|ひゃく ご じゅう えん}お{願|ねが}いします。{紙|かみ}エプロンも{一枚|いち まい}いただけますか。",
         "zh": "谢谢，那给您150日元。另外可以给我一张纸围裙吗？",
-        "style": "friendly closing request"
+        "style": "friendly, polite closing request at a steady normal conversational pace"
       }
     ]
   },
