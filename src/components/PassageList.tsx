@@ -46,7 +46,10 @@ export function PassageList({ scenario, index, playing, itemRefs, onSelect }: Pr
     <div className="passage-stage">
       <div className="passage-sheet">
         <div className="passage-kicker">
-          <span><span aria-hidden="true">📖</span> 短文</span>
+          <span>
+            <span aria-hidden="true">{scenario.seamless ? '🎵' : '📖'}</span>{' '}
+            {scenario.seamless ? '歌曲' : '短文'}
+          </span>
           <span className="passage-kicker-status">
             {playing ? <i className="passage-live-dot" aria-hidden="true" /> : null}
             {playing ? '朗读中' : '点击段落跳转'} · {index + 1} / {scenario.lines.length} 段

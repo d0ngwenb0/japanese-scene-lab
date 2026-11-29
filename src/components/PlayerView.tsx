@@ -93,6 +93,7 @@ export function PlayerView({
   const { index, playing, lineProgress, sceneTime, sceneDuration, missing, toggle, pause, resume, select, next, prev, replay } = usePlayer({
     sceneId: scenario.id,
     lines: scenario.lines,
+    seamless: scenario.seamless,
     loop: settings.loop,
     rate: settings.rate,
     volume: settings.volume,

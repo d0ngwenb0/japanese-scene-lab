@@ -6,6 +6,7 @@ import { buildStitchedTrack, findCueIndex, type StitchedTrack } from './stitched
 interface Options {
   sceneId: string;
   lines: Line[];
+  seamless?: boolean;
   loop: LoopMode;
   rate: number;
   volume?: number;
@@ -73,7 +74,7 @@ const sharedPreloadAudio =
  * - 跨场景切换复用同一个已解锁的 <audio> 实例，保证随机切场自动续播不被浏览器拦截
  * - 拼接未完成或环境不支持时无缝降级为逐句播放
  */
-export function usePlayer({ sceneId, lines, loop, rate, volume = 1, autoPlay = false, onSceneEnd }: Options) {
+export function usePlayer({ sceneId, lines, seamless = false, loop, rate, volume = 1, autoPlay = false, onSceneEnd }: Options) {
   const audio = useMemo(() => sharedAudio ?? new Audio(), []);
   const preloadAudio = useMemo(() => {
     if (sharedPreloadAudio) return sharedPreloadAudio;
@@ -301,7 +302,7 @@ export function usePlayer({ sceneId, lines, loop, rate, volume = 1, autoPlay = f
     setSceneDuration(0);
     setSceneTime(0);
 
-    buildStitchedTrack(sceneId, lines, INTER_LINE_GAP_MS, controller.signal).then((track) => {
+    buildStitchedTrack(sceneId, lines, seamless ? 0 : INTER_LINE_GAP_MS, controller.signal).then((track) => {
       if (!track || controller.signal.aborted) {
         if (track) track.dispose();
         return;
@@ -330,7 +331,7 @@ export function usePlayer({ sceneId, lines, loop, rate, volume = 1, autoPlay = f
       sourceModeRef.current = { kind: 'fallback' };
       if (activeTrack) activeTrack.dispose();
     };
-  }, [lines, loadSingleLine, loadStitchedAt, sceneId]);
+  }, [lines, loadSingleLine, loadStitchedAt, sceneId, seamless]);
 
   // 首次进入只载入，不自动播放；若由「所有场景随机循环」切入，则自动续播。
   useEffect(() => {
