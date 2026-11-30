@@ -2638,5 +2638,244 @@
         "zh": "明天也一定会没事的，因为温柔的清晨正在等着你。"
       }
     ]
+  },
+  {
+    "id": "meetup-hobby-exchange-line",
+    "category": "social",
+    "title": "{交流会|こう りゅう かい}で{趣味|しゅ み}を{話|はな}してLINEを{交換|こう かん}する",
+    "titleZh": "交流会结识新朋友：聊兴趣与交换 LINE",
+    "emoji": "📷",
+    "accent": "#c05621",
+    "accentDark": "#fbd38d",
+    "speakers": [
+      {
+        "id": "partner",
+        "label": "参加者",
+        "voice": "Laomedeia",
+        "style": "bright, approachable, polite Japanese female participant chatting naturally at a weekend social meetup at steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Achird",
+        "style": "warm, polite, friendly Japanese male participant chatting naturally at a weekend social meetup at steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "partner",
+        "ja": "はじめまして。{今日|きょう}は{初|はじ}めてこの{交流会|こう りゅう かい}に{参加|さん か}されたんですか。",
+        "zh": "初次见面。您今天是第一次参加这个交流会吗？",
+        "style": "warm, friendly icebreaker question at steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "はい、{引|ひ}っ{越|こ}してきたばかりで、{知|し}り{合|あ}いを{増|ふ}やしたくて{来|き}ました。{普段|ふ だん}は{週末|しゅう まつ}にどんなことをして{過|す}ごしていますか。",
+        "zh": "是的，我刚搬过来不久，想多认识些朋友就过来了。您平时周末一般怎么过呢？",
+        "style": "friendly, polite self-introduction and follow-up question at steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "partner",
+        "ja": "{最近|さい きん}はフィルムカメラにはまっていて、{休|やす}みの{日|ひ}に{古|ふる}い{商店街|しょう てん がい}を{歩|ある}きながら{写真|しゃ しん}を{撮|と}るのが{好|す}きです。{何|なに}か{趣味|しゅ み}はありますか。",
+        "zh": "最近迷上了胶片相机，休息日喜欢一边逛老商店街一边拍照。您平时有什么兴趣爱好吗？",
+        "style": "cheerful, engaged sharing of a hobby at steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "わあ、{素敵|すてき}ですね。{私|わたし}も{街歩|まち ある}きや{写真|しゃ しん}を{撮|と}るのが{好|す}きなんです。よく{撮影|さつ えい}に{行|い}かれるおすすめのエリアはありますか。",
+        "zh": "哇，真棒啊。我也很喜欢逛街和拍照。您常去拍照的推荐街区有哪些呢？",
+        "style": "pleasantly surprised, enthusiastic response and polite question at steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "partner",
+        "ja": "{谷中銀座|や なか ぎん ざ}のあたりは{夕方|ゆう がた}の{光|ひかり}がきれいで、{路地裏|ろ じ うら}も{雰囲気|ふん い き}があっておすすめですよ。もしよかったら、{来週|らい しゅう}の{土曜日|ど よう び}に{一緒|いっ しょ}に{散歩|さん ぽ}しながら{撮|と}りませんか。",
+        "zh": "谷中银座一带傍晚的光线特别美，小巷子里也很有氛围，很推荐哦。如果方便的话，下周六要不要一起边散步边拍呢？",
+        "style": "warm recommendation followed by a friendly invitation at steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "ぜひ{行|い}きたいです。{待|ま}ち{合|あ}わせの{時間|じ かん}や{場所|ば しょ}を{決|き}めたいので、よろしければLINEを{交換|こう かん}していただけますか。",
+        "zh": "我非常想去！为了之后约集合的时间和地点，如果方便的话，可以交换一下 LINE 吗？",
+        "style": "happy acceptance and polite request at steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "partner",
+        "ja": "もちろんです、こちらのQRコードを{読|よ}み{取|と}ってください。あっ、{追加|つい か}できましたね。あとで{候補|こう ほ}の{時間|じ かん}を{送|おく}りますので、これからよろしくお{願|ねが}いします。",
+        "zh": "当然可以，请扫一下这边的二维码。啊，已经加上了呢。回头我把备选时间发给您，今后请多关照。",
+        "style": "bright, warm closing with natural pacing and no long pauses"
+      }
+    ]
+  },
+  {
+    "id": "neighbor-moving-greeting",
+    "category": "home",
+    "title": "{引|ひ}っ{越|こ}しの{挨拶|あい さつ}とゴミ{出|だ}しの{確認|かく にん}",
+    "titleZh": "搬家打招呼：向邻居问好与确认扔垃圾规矩",
+    "emoji": "📦",
+    "accent": "#2f855a",
+    "accentDark": "#9ae6b4",
+    "speakers": [
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Schedar",
+        "style": "polite, warm, friendly Japanese male new resident greeting a neighbor at the door at steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "neighbor",
+        "label": "隣の佐藤さん",
+        "voice": "Gacrux",
+        "style": "warm, kind, neighborly Japanese female resident welcoming a new neighbor at steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "{突然|とつ ぜん}すみません。{今日|きょう}{隣|となり}の{302号室|さん まる に ごう しつ}に{引|ひ}っ{越|こ}してきました、{李|り}と{申|もう}します。ほんの{気持|き も}ちですが、どうぞ。",
+        "zh": "不好意思突然打扰了。我是今天刚搬到隔壁 302 室的李。一点小心意，请您收下。",
+        "style": "polite, warm greeting at the doorstep at steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "neighbor",
+        "ja": "あ、わざわざありがとうございます。{私|わたし}、{301号室|さん まる いち ごう しつ}の{佐藤|さ とう}と{申|もう}します。{何|なに}か{分|わ}からないことがあったら、いつでも{聞|き}いてくださいね。",
+        "zh": "哎呀，谢谢您特意跑一趟。我是 301 室的佐藤。有什么不清楚的，随时问我哦。",
+        "style": "warm, welcoming neighborly response at steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "{佐藤|さ とう}さん、ありがとうございます。さっそく{一|ひと}ついいですか。{燃|も}えるゴミって{何曜日|なん よう び}に{出|だ}せばいいですか。あと、ゴミ{置|お}き{場|ば}は{一階|いっ かい}の{入口|いり ぐち}の{横|よこ}ですか。",
+        "zh": "谢谢佐藤女士。那我顺便先请教一件事可以吗？可燃垃圾应该星期几扔呢？还有，垃圾站是在一楼入口旁边吗？",
+        "style": "polite, natural conversational question at steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "neighbor",
+        "ja": "{燃|も}えるゴミは{火曜|か よう}と{金曜|きん よう}の{朝|あさ}{八時|はち じ}までです。ゴミ{置|お}き{場|ば}は{入口|いり ぐち}の{横|よこ}じゃなくて、{建物|たて もの}の{裏側|うら がわ}なんです。カラスよけの{青|あお}いネットがかかっているので、すぐ{分|わ}かりますよ。",
+        "zh": "可燃垃圾是周二和周五早上八点前扔。垃圾站不在入口旁边，是在楼后面哦。上面罩着防乌鸦的蓝色网，一看就能找到。",
+        "style": "helpful, clear explanation at steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "{建物|たて もの}の{裏|うら}なんですね、{聞|き}いてよかったです。ちなみに、{段|だん}ボールは{資源|し げん}ゴミの{日|ひ}に{出|だ}すんですよね。",
+        "zh": "原来在楼后面啊，幸好问了您。顺便问一下，纸箱是在资源垃圾日扔对吧？",
+        "style": "relieved realization followed by a natural follow-up question at steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "neighbor",
+        "ja": "はい、{水曜日|すい よう び}に{紐|ひも}で{縛|しば}って{出|だ}してくださいね。{引|ひ}っ{越|こ}し{業者|ぎょう しゃ}に{頼|たの}めば、{無料|む りょう}で{引|ひ}き{取|と}ってくれることもありますよ。",
+        "zh": "是的，周三用绳子捆好扔出去就行。如果联系搬家公司的话，有时也可以免费回收哦。",
+        "style": "friendly confirmation and practical tip at steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "you",
+        "ja": "{無料|む りょう}で{引|ひ}き{取|と}ってもらえるんですね。あとで{引|ひ}っ{越|こ}し{業者|ぎょう しゃ}に{聞|き}いてみます。{今日|きょう}は{本当|ほん とう}に{助|たす}かりました。これからよろしくお{願|ねが}いします。",
+        "zh": "还可以免费回收啊，那我待会儿问问搬家公司。今天真是帮大忙了，今后请多关照。",
+        "style": "pleasantly surprised, sincerely grateful closing at steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "neighbor",
+        "ja": "いえいえ、こちらこそよろしくお{願|ねが}いします。また{何|なに}かあれば、いつでも{声|こえ}をかけてくださいね。",
+        "zh": "不客气，以后也请您多关照。要是还有什么事，随时叫我哦。",
+        "style": "warm, kind farewell at steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "cafe-counter-order",
+    "category": "food",
+    "title": "カフェのカウンターで{注文|ちゅう もん}して{会計|かい けい}する",
+    "titleZh": "咖啡店点单：沟通冰量、外带与刷卡结账",
+    "emoji": "☕",
+    "accent": "#8b5a2b",
+    "accentDark": "#e6b88a",
+    "speakers": [
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Zubenelgenubi",
+        "style": "calm, polite, natural Japanese male customer ordering at a cafe counter at steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "staff",
+        "label": "店員",
+        "voice": "Vindemiatrix",
+        "style": "bright, warm, courteous Japanese female cafe barista speaking smoothly at steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "アイスラテの{M|エム}サイズを{一|ひと}つ、{氷|こおり}{少|すく}なめでお{願|ねが}いします。",
+        "zh": "请给我一杯中杯冰拿铁，少冰。",
+        "style": "natural, polite cafe order at steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "staff",
+        "ja": "アイスラテの{M|エム}、{氷|こおり}{少|すく}なめですね。{店内|てん ない}でお{召|め}し{上|あ}がりですか。",
+        "zh": "一杯中杯冰拿铁，少冰对吧。请问是在店里享用吗？",
+        "style": "bright, courteous barista confirmation at steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "{持|も}ち{帰|かえ}りで。あ、あと、クロワッサンも{一|ひと}つお{願|ねが}いします。",
+        "zh": "外带。哦对了，再要一个牛角包。",
+        "style": "casual-polite, natural quick addition at steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "staff",
+        "ja": "かしこまりました。クロワッサンはお{温|あたた}めしますか。",
+        "zh": "好的。牛角包需要帮您加热吗？",
+        "style": "polite, friendly barista question at steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "そのままで{大丈夫|だいじょうぶ}です。あと、ストローもいただけますか。",
+        "zh": "不用了，就这样就行。另外可以给我一根吸管吗？",
+        "style": "polite, concise customer response at steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "staff",
+        "ja": "はい、お{付|つ}けしますね。お{会計|かい けい}は{七百八十円|なな ひゃく はち じゅう えん}です。お{支払|し はら}いはいかがなさいますか。",
+        "zh": "好的，一起给您配上。一共 780 日元，请问您怎么支付？",
+        "style": "warm, smooth checkout prompt at steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "you",
+        "ja": "{Suica|スイカ}でお{願|ねが}いします。あ、レシートは{大丈夫|だいじょうぶ}です。",
+        "zh": "用 Suica 付吧。哦，小票不用了。",
+        "style": "natural, concise payment reply at steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "staff",
+        "ja": "かしこまりました。こちらにタッチをお{願|ねが}いします。お{作|つく}りしますので、{少々|しょう しょう}お{待|ま}ちください。",
+        "zh": "好的，请在这里感应刷卡。现在为您制作，请稍等一下。",
+        "style": "bright, courteous closing at steady normal conversational pace"
+      }
+    ]
   }
 ]
