@@ -2959,5 +2959,88 @@
         "style": "grateful, polite phone farewell at steady normal conversational pace"
       }
     ]
+  },
+  {
+    "id": "izakaya-order-and-checkout",
+    "kind": "dialogue",
+    "category": "food",
+    "title": "{居酒屋|い ざか や}での{注文|ちゅう もん}とお{会計|かい けい}",
+    "titleZh": "居酒屋点餐与结账：点生啤、烤串、炸鸡与刷卡开发票",
+    "emoji": "🍻",
+    "accent": "#b45309",
+    "accentDark": "#fbbf24",
+    "speakers": [
+      {
+        "id": "staff",
+        "label": "店員",
+        "voice": "Callirrhoe",
+        "style": "warm, energetic, courteous Japanese female izakaya staff speaking clearly at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Puck",
+        "style": "friendly, polite Japanese male customer ordering and paying at an izakaya at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "staff",
+        "ja": "いらっしゃいませ！{何名様|なん めい さま}ですか？",
+        "zh": "欢迎光临！请问几位？",
+        "style": "bright, welcoming izakaya greeting at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "{二人|ふたり}です。{禁煙席|きん えん せき}ってありますか？とりあえず、{生|なま}ビールを{二|ふた}つとメニューもお{願|ねが}いします。",
+        "zh": "两位。请问有禁烟席吗？先来两杯生啤，另外麻烦给一份菜单。",
+        "style": "polite, relaxed customer request at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "staff",
+        "ja": "はい、{禁煙席|きん えん せき}ございますよ。{生|なま}ビールお{二|ふた}つですね。おすすめは{焼|や}き{鳥|とり}の{盛|も}り{合|あ}わせと、{特製|とく せい}ダレに{漬|つ}け{込|こ}んで{揚|あ}げたジューシーな「{鶏|とり}の{唐揚|から あ}げ」ですよ！",
+        "zh": "有的，有禁烟席哦。两杯生啤对吧。我们推荐烤鸡肉串拼盘，还有用特制酱汁腌制后炸得鲜嫩多汁的「日式炸鸡」哦！",
+        "style": "warm, enthusiastic staff recommendation at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "{美味|おい}しそうですね！じゃあ、{焼|や}き{鳥|とり}の{盛|も}り{合|あ}わせと{鶏|とり}の{唐揚|から あ}げを{一|ひと}つずつお{願|ねが}いします。とりあえず{以上|い じょう}で。ありがとうございます。",
+        "zh": "听起来真好吃！那烤鸡肉串拼盘和日式炸鸡各来一份吧。先点这些就好，谢谢。",
+        "style": "pleased, friendly customer order at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "staff",
+        "ja": "かしこまりました！{少々|しょう しょう}お{待|ま}ちくださいませ。",
+        "zh": "好的明白了！请稍等片刻。",
+        "style": "crisp, cheerful staff confirmation at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "staff",
+        "ja": "お{会計|かい けい}ですね。{全部|ぜん ぶ}で{五千八百円|ご せん はっ ぴゃく えん}になります。お{支払|し はら}いはいかがなさいますか？",
+        "zh": "好的，为您结账。一共是5800日元，请问您怎么支付？",
+        "style": "polite, clear checkout prompt at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "you",
+        "ja": "クレジットカードって{使|つか}えますか？あと、{領収書|りょう しゅう しょ}もお{願|ねが}いできますか？",
+        "zh": "请问可以刷信用卡吗？另外可以开一张发票吗？",
+        "style": "polite, natural payment inquiry at a steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "staff",
+        "ja": "はい、クレジットカードご{利用|り よう}いただけます！{領収書|りょう しゅう しょ}もすぐにお{出|だ}ししますね。{本日|ほん じつ}はありがとうございました！またのお{越|こ}しをお{待|ま}ちしております！",
+        "zh": "可以的，支持刷信用卡！发票也马上为您开好。感谢您今天的光临，期待您再次到来！",
+        "style": "warm, bright, courteous farewell at a steady normal conversational pace"
+      }
+    ]
   }
 ]
