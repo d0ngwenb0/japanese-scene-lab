@@ -2877,5 +2877,87 @@
         "style": "bright, courteous closing at steady normal conversational pace"
       }
     ]
+  },
+  {
+    "id": "izakaya-reservation-change",
+    "category": "food",
+    "title": "{居酒屋|い ざか や}の{予約|よ やく}{変更|へん こう}を{電話|でん わ}で{頼|たの}む",
+    "titleZh": "电话修改居酒屋预约：调整人数、时间与禁烟席",
+    "emoji": "📞",
+    "accent": "#9c4221",
+    "accentDark": "#f6ad55",
+    "speakers": [
+      {
+        "id": "staff",
+        "label": "店員",
+        "voice": "Sadachbia",
+        "style": "polite, warm, courteous Japanese male izakaya staff answering a reservation phone call at steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Erinome",
+        "style": "polite, natural Japanese female customer calling an izakaya to modify a reservation at steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "staff",
+        "ja": "お{電話|でん わ}ありがとうございます。{居酒屋|い ざか や}『さくら』でございます。",
+        "zh": "感谢来电，这里是居酒屋「樱」。",
+        "style": "bright, courteous Japanese restaurant phone greeting at steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "すみません、{今日|きょう}の{夜|よる}{七時|しち じ}に{李|り}で{予約|よ やく}しているんですが、{人数|にん ずう}を{二人|ふたり}から{三人|さん にん}に{変更|へん こう}できますか。",
+        "zh": "不好意思，我预约了今晚七点，姓李，能把人数从两个人改成三个人吗？",
+        "style": "polite, natural phone request at steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "staff",
+        "ja": "{李様|り さま}ですね、ご{予約|よ やく}{確認|かく にん}いたしました。{三名様|さん めい さま}への{変更|へん こう}、お{受|う}けできます。お{時間|じ かん}は{十九時|じゅう く じ}のままでよろしいですか。",
+        "zh": "是李女士对吧，已经查到您的预约了。改成三位可以安排。时间还是十九点不变可以吗？",
+        "style": "calm, courteous confirmation at steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "あ、すみません。{時間|じ かん}も{三十分|さん じゅっ ぷん}ずらして、{七時|しち じ}{半|はん}にしてもらえますか。",
+        "zh": "啊，不好意思。时间也想往后推三十分钟，改成七点半可以吗？",
+        "style": "apologetic, polite follow-up request at steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "staff",
+        "ja": "{十九時|じゅう く じ}{半|はん}からですね、かしこまりました。お{席|せき}は{二時間制|に じ かん せい}で{二十一時|に じゅう いち じ}{半|はん}までとなりますが、よろしいでしょうか。",
+        "zh": "十九点半开始对吧，好的。座位限时两小时，到二十一点半结束，您看可以吗？",
+        "style": "clear, polite explanation at steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "はい、{大丈夫|だいじょうぶ}です。ありがとうございます。あと、もし{空|あ}いていれば{禁煙席|きん えん せき}をお{願|ねが}いできますか。",
+        "zh": "没问题，谢谢。另外如果有空位的话，可以帮我安排禁烟席吗？",
+        "style": "warm, polite confirmation and gentle request at steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "staff",
+        "ja": "はい、ご{用意|よう い}できます。それでは、{本日|ほん じつ}{十九時|じゅう く じ}{半|はん}から{三名様|さん めい さま}、{禁煙席|きん えん せき}でお{待|ま}ちしております。",
+        "zh": "好的，可以为您安排。那今晚十九点半、三位、禁烟席，恭候您光临。",
+        "style": "courteous, reassuring summary and closing at steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "you",
+        "ja": "ありがとうございます。{急|きゅう}にいろいろ{変更|へん こう}してすみません。よろしくお{願|ねが}いします。{失礼|しつ れい}します。",
+        "zh": "谢谢您，不好意思临时改了这么多。今晚麻烦您了，先挂了。",
+        "style": "grateful, polite phone farewell at steady normal conversational pace"
+      }
+    ]
   }
 ]
