@@ -3042,5 +3042,87 @@
         "style": "warm, bright, courteous farewell at a steady normal conversational pace"
       }
     ]
+  },
+  {
+    "id": "restaurant-split-bill-checkout",
+    "category": "food",
+    "title": "レストランで{別々|べつ べつ}に{会計|かい けい}して{領収書|りょう しゅう しょ}をもらう",
+    "titleZh": "餐厅分开结账：核对菜品、插卡支付与索要收据",
+    "emoji": "🧾",
+    "accent": "#2b6cb0",
+    "accentDark": "#90cdf4",
+    "speakers": [
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Alnilam",
+        "style": "polite, natural Japanese male office worker paying separately at a lunch restaurant counter at steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "staff",
+        "label": "店員",
+        "voice": "Autonoe",
+        "style": "bright, warm, courteous Japanese female restaurant cashier speaking smoothly at steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "すみません、お{会計|かい けい}お{願|ねが}いします。{別々|べつ べつ}でもいいですか。",
+        "zh": "不好意思，麻烦结一下账。可以分开付吗？",
+        "style": "polite, natural customer request at steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "staff",
+        "ja": "はい、{別々|べつ べつ}ですね。お{召|め}し{上|あ}がりのものを{教|おし}えていただけますか。",
+        "zh": "好的，分开结对吧。能告诉我您吃的是哪几样吗？",
+        "style": "bright, courteous cashier response at steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "{私|わたし}はハンバーグ{定食|てい しょく}と、セットのアイスコーヒーです。",
+        "zh": "我的是汉堡排套餐，还有套餐里的冰咖啡。",
+        "style": "clear, natural reply at steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "staff",
+        "ja": "ハンバーグ{定食|てい しょく}とセットのアイスコーヒーで、{千二百五十円|せん に ひゃく ご じゅう えん}です。お{支払|し はら}いはいかがなさいますか。",
+        "zh": "汉堡排套餐加套餐冰咖啡，一共 1250 日元。请问您怎么支付？",
+        "style": "warm, smooth checkout prompt at steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "カードでお{願|ねが}いします。あと、{領収書|りょう しゅう しょ}もいただけますか。",
+        "zh": "用信用卡付。另外能给我开一张收据吗？",
+        "style": "polite, natural payment and receipt request at steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "staff",
+        "ja": "かしこまりました。カードはタッチでよろしいですか。",
+        "zh": "好的。信用卡用感应刷可以吗？",
+        "style": "courteous, crisp confirmation question at steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "you",
+        "ja": "あ、すみません。これタッチが{使|つか}えないんですが、{差|さ}し{込|こ}みでも{大丈夫|だいじょうぶ}ですか。",
+        "zh": "啊，不好意思。这张卡用不了感应，插卡可以吗？",
+        "style": "apologetic, natural spoken explanation and question at steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "staff",
+        "ja": "はい、{大丈夫|だいじょうぶ}ですよ。では、こちらに{差|さ}し{込|こ}んで{暗証番号|あん しょう ばん ごう}をお{願|ねが}いします。お{会計|かい けい}が{済|す}みましたら、{控|ひか}えと{領収書|りょう しゅう しょ}をお{渡|わた}ししますね。",
+        "zh": "好的，没问题。那请插在这里，输入一下密码。结完账我把刷卡回单和收据一起给您。",
+        "style": "warm, reassuring cashier guidance and closing at steady normal conversational pace"
+      }
+    ]
   }
 ]
