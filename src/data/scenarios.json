@@ -5687,5 +5687,1165 @@
         "style": "confident, cheerful student closing at a steady normal conversational pace"
       }
     ]
+  },
+  {
+    "id": "new-museum-opening-announcement",
+    "kind": "passage",
+    "category": "service",
+    "title": "{新|あたら}しい{美術館|び じゅつ かん}の{開館|かい かん}ご{案内|あん ない}",
+    "titleZh": "新美术馆开馆与入馆须知公告（短文）",
+    "emoji": "🏛️",
+    "accent": "#475569",
+    "accentDark": "#94a3b8",
+    "speakers": [
+      {
+        "id": "narrator",
+        "label": "朗读",
+        "voice": "Kore",
+        "style": "clear, neutral, steady standard Japanese formal public announcement narration, crisp articulation, no breathiness"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "narrator",
+        "ja": "{本日|ほん じつ}{午前|ご ぜん}{十時|じゅう じ}より、{新|あたら}しい{市民|し みん}{美術館|び じゅつ かん}が{開館|かい かん}いたします。{開館|かい かん}に{先立|さき だ}ち、{一階|いっ かい}ホールにて{記念|き ねん}{式典|しき てん}を{行|おこな}います。",
+        "zh": "今天上午十点起，新的市民美术馆正式开馆。开馆之前，将在一楼大厅举行纪念仪式。",
+        "style": "formal, clear public announcement opening at steady pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "narrator",
+        "ja": "オープンにあたって、{企画展|き かく てん}{及|およ}び{常設展|じょう せつ てん}の{内容|ない よう}を{一新|いっ しん}いたしました。これは、{来館者|らい かん しゃ}の{要望|よう ぼう}に{応|こた}えて{実現|じつ げん}したものです。",
+        "zh": "值此开馆之际，我们对特别展及常设展的内容做了全面更新。这是应广大访客的需求而实现的调整。",
+        "style": "courteous, informative announcement at steady pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "narrator",
+        "ja": "ご{入館|にゅう かん}に{際|さい}して、{大|おお}きな{荷物|に もつ}はロッカーにお{預|あず}けください。{館内|かん ない}{案内|あん ない}の{地図|ち ず}は{受付|うけ つけ}にてお{配|くば}りしております。",
+        "zh": "入馆时，大件行李请存放至储物柜。馆内导览地图可在前台领取。",
+        "style": "helpful, polite guidance narration at steady pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "narrator",
+        "ja": "{展示室|てん じ しつ}は{作品|さく ひん}{管理|かん り}につき、{室温|しつ おん}がやや{低|ひく}めになっております。お{越|こ}しの{際|さい}は{羽織|は お}れるものを{一枚|いち まい}お{持|も}ちください。",
+        "zh": "由于展示厅需要保管展品，室内温度偏低。前来参观时请随身带一件薄外套。",
+        "style": "attentive, polite visitor notice at steady pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "narrator",
+        "ja": "{安全|あん ぜん}のため、{展示|てん じ}ケースに{触|ふ}れてはならない{決|き}まりです。{異変|い へん}に{気|き}づいた{場合|ば あい}は、{直|ただ}ちに{近|ちか}くのスタッフへお{知|し}らせください。",
+        "zh": "出于安全考虑，馆内规定不得触碰展柜。如发现任何异常，请立即告知附近工作人员。",
+        "style": "firm yet polite museum rule notice at steady pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "narrator",
+        "ja": "{皆様|みな さま}が{快適|かい てき}に{鑑賞|かん しょう}できるよう、{館内|かん ない}ではどうかお{静|しず}かに{願|ねが}います。",
+        "zh": "为了让各位都能舒适地欣赏展品，在馆内请务必保持安静。",
+        "style": "warm, courteous formal closing at steady pace"
+      }
+    ]
+  },
+  {
+    "id": "regional-rail-revitalization",
+    "kind": "passage",
+    "category": "transport",
+    "title": "{地方|ち ほう}{鉄道|てつ どう}の{再生|さい せい}ストーリー",
+    "titleZh": "地方铁路线的复兴尝试（短文）",
+    "emoji": "🚋",
+    "accent": "#0f766e",
+    "accentDark": "#2dd4bf",
+    "speakers": [
+      {
+        "id": "narrator",
+        "label": "朗读",
+        "voice": "Fenrir",
+        "style": "clear, warm, steady standard Japanese male documentary narration, crisp articulation, no breathiness"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "narrator",
+        "ja": "この{地域|ち いき}のローカル{線|せん}は、{人口|じん こう}{減少|げん しょう}により{利用者|り よう しゃ}が{減|へ}るばかりでした。{便数|びん すう}が{減|へ}ったばかりか、{廃止|はい し}さえ{検討|けん とう}されていました。",
+        "zh": "这条地方铁路过去由于人口减少，乘客人数一直在下降。不仅车次减少了，甚至一度在讨论是否停运。",
+        "style": "calm, narrative documentary opening at natural pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "narrator",
+        "ja": "しかし、{観光|かん こう}{列車|れっ しゃ}の{導入|どう にゅう}をきっかけに{流|なが}れが{変|か}わりました。{鉄道|てつ どう}ファンはもとより、{子連|こ づ}れの{家族|か ぞく}も{乗|の}りに{来|く}るようになったのです。",
+        "zh": "然而，以引进观光列车为契机，形势发生了转变。不仅铁道迷，连带孩子的家庭也纷纷前来乘车。",
+        "style": "engaging, upbeat documentary narration at natural pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "narrator",
+        "ja": "{住民|じゅう みん}と{自治体|じ ち たい}が{長|なが}い{議論|ぎ ろん}を{重|かさ}ねた{末|すえ}に、{無人駅|む じん えき}にカフェを{開|ひら}く{企画|き かく}が{決|き}まりました。",
+        "zh": "经过居民与地方政府长期反复讨论后，终于敲定了在无人车站开设咖啡馆的企划。",
+        "style": "steady, informative narration at natural pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "narrator",
+        "ja": "その{改装|かい そう}を{契機|けい き}に、{週末|しゅう まつ}のみならず{平日|へい じつ}にも{観光客|かん こう きゃく}が{訪|おとず}れるようになりました。",
+        "zh": "以那次改造为契机，不仅是周末，连工作日也有游客前来光顾。",
+        "style": "warm, informative narration at natural pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "narrator",
+        "ja": "{初|はじ}めはわずかに{増|ふ}えただけの{利用|り よう}{数|すう}も、やがて{過去|か こ}{最高|さい こう}に{迫|せま}り、{沿線|えん せん}の{商店街|しょう てん がい}は{再|ふたた}び{活気|かっ き}を{取|と}り{戻|もど}しました。",
+        "zh": "起初只是略微增长的客流量，不久便逼近历史最高纪录，沿线商店街也重新焕发了活力。",
+        "style": "positive, flowing narration at natural pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "narrator",
+        "ja": "{来月|らい げつ}はいよいよ{新|あたら}しい{展望|てん ぼう}{車両|しゃ りょう}も{走|はし}り{始|はじ}めるそうで、さらなるにぎわいが{期待|き たい}されています。",
+        "zh": "听说下个月终于连新的观景车厢也要投入运营了，外界对沿线进一步的繁荣充满期待。",
+        "style": "bright, hopeful documentary closing at natural pace"
+      }
+    ]
+  },
+  {
+    "id": "ai-and-future-workplace-essay",
+    "kind": "passage",
+    "category": "opinion",
+    "title": "AIとこれからの{働|はたら}き{方|かた}",
+    "titleZh": "AI 与未来的职场工作方式（短文）",
+    "emoji": "🤖",
+    "accent": "#4338ca",
+    "accentDark": "#818cf8",
+    "speakers": [
+      {
+        "id": "narrator",
+        "label": "朗读",
+        "voice": "Aoede",
+        "style": "clear, thoughtful, steady standard Japanese female essay narration, crisp articulation, no breathiness"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "narrator",
+        "ja": "いわゆる{生成|せい せい}AIが{職場|しょく ば}に{広|ひろ}がっていますが、それはあくまで{業務|ぎょう む}を{支|ささ}える{道具|どう ぐ}でしかないのです。",
+        "zh": "所谓的生成式 AI 正在职场中普及，但它终究不过是辅助工作的工具而已。",
+        "style": "composed, analytical essay opening at natural pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "narrator",
+        "ja": "たしかに{人間|にん げん}にはあり{得|え}ない{速度|そく ど}で{文書|ぶん しょ}を{作|つく}りますし、あるいは{大量|たい りょう}のデータ{整理|せい り}でも{大|おお}きな{力|ちから}を{発揮|はっ き}し{得|え}ます。",
+        "zh": "确实，它能以人类不可能达到的速度起草文档，或者在海量数据整理中也能发挥巨大作用。",
+        "style": "objective, measured narration at natural pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "narrator",
+        "ja": "しかし、{便利|べん り}になったからといって、{社員|しゃ いん}の{思考|し こう}や{経験|けい けん}が{不要|ふ よう}になることにはなりません。",
+        "zh": "但是，工具变方便了，并不意味着员工自身的思考和经验就不再需要了。",
+        "style": "firm, clear essay argument at natural pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "narrator",
+        "ja": "{逆|ぎゃく}に、{出力|しゅつ りょく}された{内容|ない よう}の{質|しつ}を{見極|み きわ}める{目|め}が、{今後|こん ご}ますます{求|もと}められると{考|かんが}えられます。",
+        "zh": "相反，今后反而越来越需要能够甄别输出内容质量的眼力。",
+        "style": "insightful, balanced narration at natural pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "narrator",
+        "ja": "{技術|ぎ じゅつ}はあくまできっかけに{過|す}ぎず、{仕事|し ごと}の{成果|せい か}を{決|き}めるのは{人|ひと}と{人|ひと}との{信頼|しん らい}{関係|かん けい}にほかなりません。",
+        "zh": "技术终究只是契机而已，真正决定工作成果的，无非是人与人之间的信任关系。",
+        "style": "earnest, persuasive narration at natural pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "narrator",
+        "ja": "{要|よう}するに、{技術|ぎ じゅつ}に{任|まか}せる{部分|ぶ ぶん}と{人|ひと}が{担|にな}う{部分|ぶ ぶん}を{見分|み わ}けることがこれからの{鍵|かぎ}なのです。",
+        "zh": "简而言之，区分清楚哪些交由技术处理、哪些由人来承担，才是今后的关键。",
+        "style": "crisp, thoughtful essay closing at natural pace"
+      }
+    ]
+  },
+  {
+    "id": "disaster-preparedness-guide",
+    "kind": "passage",
+    "category": "home",
+    "title": "{家庭|か てい}でできる{防災|ぼう さい}の{備|そな}え",
+    "titleZh": "家庭防灾准备与避险指南（短文）",
+    "emoji": "🧯",
+    "accent": "#b91c1c",
+    "accentDark": "#f87171",
+    "speakers": [
+      {
+        "id": "narrator",
+        "label": "朗读",
+        "voice": "Orus",
+        "style": "clear, calm, trustworthy standard Japanese male public safety narration, steady pace, no breathiness"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "narrator",
+        "ja": "{大|おお}きな{地震|じ しん}はいつ{起|お}きるか{分|わ}かりません。{日頃|ひ ごろ}から{家族|か ぞく}の{命|いのち}に{関|かか}わる{備|そな}えを{点検|てん けん}しておかねばなりません。",
+        "zh": "大地震不知何时会发生。平时就必须定期检查关系到家人生命安全的防灾物资。",
+        "style": "serious, clear safety guide opening at steady pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "narrator",
+        "ja": "{水|みず}や{食料|しょく りょう}は、{少|すく}なくとも{三日|みっか}{分|ぶん}を{家|いえ}に{用意|よう い}しておくに{越|こ}したことはありません。",
+        "zh": "饮用水和食物，家里最好至少常备三天以上的分量。",
+        "style": "practical, informative guidance at steady pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "narrator",
+        "ja": "{連絡|れん らく}{方法|ほう ほう}についても、{携帯|けい たい}{電話|でん わ}{以外|い がい}に{避難|ひ なん}{場所|ば しょ}を{事前|じ ぜん}に{共有|きょう ゆう}しておくと{安心|あん しん}です。",
+        "zh": "至于联络方式，除了手机之外，提前约定好避难集合地点也会更安心。",
+        "style": "calm, helpful advice at steady pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "narrator",
+        "ja": "{計算|けい さん}の{上|うえ}では{十分|じゅう ぶん}な{広|ひろ}さがある{廊下|ろう か}でも、{物|もの}を{置|お}いておくと{避難|ひ なん}の{妨|さまた}げになりかねません。",
+        "zh": "即使在设计图纸上算起来够宽敞的走廊，如果平时堆放杂物，也可能会阻碍避难。",
+        "style": "attentive, clear warning at steady pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "narrator",
+        "ja": "いざという{時|とき}は{安全|あん ぜん}{上|じょう}の{確認|かく にん}と{同時|どう じ}に、{慌|あわ}てることなく{落|お}ち{着|つ}いて{行動|こう どう}することが{大切|たい せつ}です。",
+        "zh": "遇到紧急情况时，在确认安全的同时，做到不慌张、沉着行动十分重要。",
+        "style": "steady, reassuring safety guidance at steady pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "narrator",
+        "ja": "{地域|ち いき}の{防災|ぼう さい}{訓練|くん れん}にも{参加|さん か}し、{専門家|せん もん か}の{指導|し どう}の{下|もと}で{正|ただ}しい{知識|ち しき}を{身|み}につけましょう。",
+        "zh": "平时也积极参加社区防灾演练，在专家的指导下掌握正确的避险知识吧。",
+        "style": "encouraging, sincere guide closing at steady pace"
+      }
+    ]
+  },
+  {
+    "id": "public-speech-and-community-action",
+    "kind": "passage",
+    "category": "opinion",
+    "title": "{街|まち}をきれいにする{地域|ち いき}{活動|かつ どう}",
+    "titleZh": "社区环保与美化公益倡议（短文）",
+    "emoji": "🌱",
+    "accent": "#15803d",
+    "accentDark": "#4ade80",
+    "speakers": [
+      {
+        "id": "narrator",
+        "label": "朗读",
+        "voice": "Gacrux",
+        "style": "warm, earnest, inspiring standard Japanese male community speech narration, crisp articulation, no breathiness"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "narrator",
+        "ja": "{町|まち}の{美化|び か}{活動|かつ どう}に{参加|さん か}した{以上|い じょう}は、{最後|さい ご}まで{責任|せき にん}を{持|も}って{取|と}り{組|く}みたいと{思|おも}います。",
+        "zh": "既然参加了社区美化活动，我就希望能负起责任坚持到底。",
+        "style": "sincere, earnest speech opening at natural pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "narrator",
+        "ja": "{一人|ひとり}ひとりのできることは{小|ちい}さくても、{全員|ぜん いん}で{協力|きょう りょく}してこそ{街|まち}はきれいになるのです。",
+        "zh": "虽然每个人能做的事情都很微小，但正因为大家齐心协力，街区才能真正变得整洁漂亮。",
+        "style": "warm, persuasive speech at natural pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "narrator",
+        "ja": "この{地域|ち いき}で{暮|く}らしているからこそ、ごみ{拾|ひろ}いや{花|はな}{植|う}えといった{身近|み じか}な{活動|かつ どう}に{意味|い み}があります。",
+        "zh": "正因为生活在这片社区，捡垃圾、种花这类身边的小行动才格外有意义。",
+        "style": "grounded, heartfelt narration at natural pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "narrator",
+        "ja": "{一日|いち にち}として{同|おな}じ{風景|ふう けい}のない{季節|き せつ}の{並木道|なみ き みち}には、{思|おも}わぬ{発見|はっ けん}があるに{相違|そう い}ありません。",
+        "zh": "在没有一天景色完全相同的四季林荫道上，一定藏着意想不到的美好发现。",
+        "style": "poetic, warm narration at natural pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "narrator",
+        "ja": "{今年|こ とし}のリーダーを{引|ひ}き{受|う}けた{上|うえ}は、{一人|ひとり}で{抱|かか}え{込|こ}むより{仲間|なか ま}に{頼|たよ}るよりほかありません。",
+        "zh": "既然接下了今年的领队工作，比起一个人硬扛，也只能多依靠伙伴们了。",
+        "style": "candid, resolute speech at natural pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "narrator",
+        "ja": "せっかく{始|はじ}めたからには、この{美|うつく}しい{街|まち}を{次|つぎ}の{世代|せ だい}へ{残|のこ}そうではないか。",
+        "zh": "既然好不容易开始行动了，不如就把这座美丽的城镇留给下一代吧！",
+        "style": "uplifting, inspiring speech closing at natural pace"
+      }
+    ]
+  },
+  {
+    "id": "childhood-music-memories-essay",
+    "kind": "passage",
+    "category": "social",
+    "title": "{幼|おさな}いころのピアノの{記憶|き おく}",
+    "titleZh": "童年学琴与音乐回忆（短文）",
+    "emoji": "🎹",
+    "accent": "#7c3aed",
+    "accentDark": "#a78bfa",
+    "speakers": [
+      {
+        "id": "narrator",
+        "label": "朗读",
+        "voice": "Leda",
+        "style": "warm, gentle, nostalgic standard Japanese female essay narration, crisp articulation, no breathiness"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "narrator",
+        "ja": "{子供|こ ども}のころ{弾|ひ}いていたピアノの{曲|きょく}を{耳|みみ}にするにつけ、あのころの{教室|きょう しつ}が{懐|なつ}かしくてなりません。",
+        "zh": "每当听见小时候弹过的钢琴曲，我就对当年的教室怀念不已。",
+        "style": "warm, nostalgic essay opening at natural pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "narrator",
+        "ja": "{発表会|はっ ぴょう かい}の{前|まえ}は{何度|なん ど}も{間違|まち が}えては{弾|ひ}き{直|なお}し、つまずいてはまた{最初|さい しょ}から{練習|れん しゅう}しました。",
+        "zh": "发表会前我总是弹错一遍就重头弹起，卡壳了便又从头开始练习。",
+        "style": "reflective, gentle narration at natural pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "narrator",
+        "ja": "{本番|ほん ばん}の{朝|あさ}、{冷|つめ}たい{雨|あめ}の{中|なか}を{母|はは}と{一緒|いっ しょ}に{会場|かい じょう}へ{急|いそ}いだときの{緊張|きん ちょう}は{今|いま}でも{覚|おぼ}えています。",
+        "zh": "正式演出那天早晨，和妈妈一起冒着冷雨匆匆赶往会场时的紧张心情，我至今依然记得。",
+        "style": "vivid, sincere narration at natural pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "narrator",
+        "ja": "{最初|さい しょ}は{不安|ふ あん}げな{顔|かお}をしていた{私|わたし}ですが、{客席|きゃく せき}の{光|ひかり}に{向|む}かって{深呼吸|しん こ きゅう}をしました。",
+        "zh": "一开始还面带不安的我，面向观众席的灯光深深吸了一口气。",
+        "style": "tender, descriptive narration at natural pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "narrator",
+        "ja": "{驚|おどろ}いたことに、{指|ゆび}が{心|こころ}のままに{動|うご}き、まるで{風|かぜ}が{吹|ふ}き{抜|ぬ}けていくかのように{音|おと}が{響|ひび}きました。",
+        "zh": "令我惊讶的是，手指竟随心意自然动了起来，琴声仿佛清风拂过般在场内回响。",
+        "style": "bright, expressive narration at natural pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "narrator",
+        "ja": "{演奏|えん そう}を{終|お}えて{拍手|はく しゅ}を{浴|あ}びたときはどれほど{嬉|うれ}しかったことか。あの{経験|けい けん}には、{今|いま}も{心|こころ}を{支|ささ}えるものがあります。",
+        "zh": "演奏结束听到掌声的那一刻究竟有多么开心啊！那次经历至今仍留有一份支撑我心灵的力量。",
+        "style": "warm, heartfelt essay closing at natural pace"
+      }
+    ]
+  },
+  {
+    "id": "client-deadline-crisis-office",
+    "kind": "dialogue",
+    "category": "work",
+    "title": "{急|きゅう}な{納期|のう き}{相談|そう だん}への{対応|たい おう}",
+    "titleZh": "职场应对客户加急需求：评估工期、立场分析与折中方案",
+    "emoji": "📊",
+    "accent": "#1e40af",
+    "accentDark": "#60a5fa",
+    "speakers": [
+      {
+        "id": "boss",
+        "label": "部長",
+        "voice": "Callirrhoe",
+        "style": "calm, experienced, supportive Japanese female department manager discussing an urgent client request at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Puck",
+        "style": "earnest, analytical, polite Japanese male team lead explaining project schedule constraints at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "boss",
+        "ja": "さっきの{件|けん}なんだけど、{現場|げん ば}の{状況|じょう きょう}から{言|い}うとやっぱり{厳|きび}しいかな。",
+        "zh": "刚才那件事，从现场的情况来看果然还是有点吃紧吗？",
+        "style": "calm, inquiring manager opener at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "はい。{今回|こん かい}は{最初|さい しょ}の{条件|じょう けん}からして{無理|む り}がありまして、{今週中|こん しゅう じゅう}の{全面|ぜん めん}{対応|たい おう}はいたしかねます。",
+        "zh": "是的。这次从最初的条件来看就有点勉强，本周内恐怕无法全面完成。",
+        "style": "polite, candid team-lead assessment at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "boss",
+        "ja": "そうだよね。{先方|せん ぽう}にしたら{一刻|いっ こく}も{早|はや}く{公開|こう かい}したいんだろうし、{急|いそ}ぐのももっともだよ。",
+        "zh": "确实。站在对方的立场上肯定想越早上线越好，他们着急也是人之常情。",
+        "style": "understanding, balanced manager reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "ええ。ただ、テストの{進|すす}み{方|かた}から{見|み}ると、{安全|あん ぜん}のためにあと{二日|ふつか}は{必要|ひつ よう}です。",
+        "zh": "是啊。不过从目前的测试进度来看，为了确保稳妥，还需要两天时间。",
+        "style": "measured, professional explanation at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "boss",
+        "ja": "これまでの{経緯|けい い}からすると、バグを{残|のこ}したまま{出|だ}すわけにはいかないよね。そうすると、{主要|しゅ よう}{機能|き のう}だけ{先行|せん こう}させるしかないか。",
+        "zh": "从以往的经验来看，肯定不能留着隐患就发布。这么一来，是不是只能先上核心功能了？",
+        "style": "pragmatic, decisive manager suggestion at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "ということは、{二段階|に だん かい}に{分|わ}けて{提案|てい あん}したほうがいいですね。こんなところで{慌|あわ}てるようではプロとして{失格|しっ かく}ですから。",
+        "zh": "也就是说，分成两个阶段向客户提方案比较好呢。这种节骨眼上要是慌了手脚，作为专业人士就不合格了。",
+        "style": "composed, proactive team-lead reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "boss",
+        "ja": "よし、{午後|ご ご}の{打|う}ち{合|あ}わせ{次第|し だい}で{正式|せい しき}に{決定|けっ てい}しよう。{資料|し りょう}の{準備|じゅん び}、よろしくね。",
+        "zh": "好，看下午开会讨论的结果再正式拍板吧。资料准备就交给你了。",
+        "style": "encouraging, crisp manager instruction at a steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "you",
+        "ja": "{承知|しょう ち}しました。すぐ{比較|ひ かく}{表|ひょう}をまとめます。",
+        "zh": "明白，我马上整理一份方案对比表。",
+        "style": "crisp, dependable team-lead closing at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "delayed-flight-travel-chat",
+    "kind": "dialogue",
+    "category": "travel",
+    "title": "{空港|くう こう}でのフライト{遅延|ち えん}と{乗|の}り{継|つ}ぎ",
+    "titleZh": "机场航班延误时的应对：吐槽突发晚点、庆幸赶上接送与调整心态",
+    "emoji": "🛫",
+    "accent": "#0284c7",
+    "accentDark": "#38bdf8",
+    "speakers": [
+      {
+        "id": "friend",
+        "label": "あや",
+        "voice": "Zephyr",
+        "style": "lively, expressive, optimistic Japanese female travel companion talking at an airport gate at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Fenrir",
+        "style": "candid, slightly flustered then relieved Japanese male traveler dealing with a flight delay at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "えっ、{空港|くう こう}に{着|つ}いたか{着|つ}かないかのうちに{遅延|ち えん}のメールが{来|き}たよ！いきなり{一時間|いち じ かん}も{遅|おく}れるなんて。",
+        "zh": "啊？刚一到机场就收到延误邮件了！怎么突然就晚点整整一小时啊。",
+        "style": "surprised, slightly flustered traveler opener at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "friend",
+        "ja": "ほんとだ！でも{欠航|けっ こう}にならないだけましだよ。{一時間|いち じ かん}ならまだしも、{翌日|よく じつ}になったら{予定|よ てい}がぜんぶ{崩|くず}れるところだったね。",
+        "zh": "真的诶！不过没取消就已经算好的了。才晚一小时还好，要是改到第二天，整个行程都差点泡汤呢。",
+        "style": "cheerful, silver-lining companion response at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "たしかに。さっき{搭乗口|とう じょう ぐち}に{向|む}かおうとしたところに{案内|あん ない}が{出|で}たから、{今|いま}から{免税|めん ぜい}{店|てん}でも{見|み}ようか。どうせ{待|ま}つんだし。",
+        "zh": "确实。刚才正要往登机口走的时候就广播通知了，要不咱们先去逛逛免税店？反正也得等着。",
+        "style": "adapting, casual traveler suggestion at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "friend",
+        "ja": "いいね！あ、そういえばお{弁当|べん とう}を{買|か}おうとしていたとき、もう{少|すこ}しで{財布|さい ふ}をベンチに{忘|わす}れるところだったよ。",
+        "zh": "好主意！对了刚才买便当的时候，我差点把钱包忘在长椅上了。",
+        "style": "amused, relieved companion confession at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "それは{危|あぶ}なかったね！おまけに{現地|げん ち}は{午後|ご ご}から{雨|あめ}らしいよ。ただ、{幸|さいわ}いなことにホテルの{送迎|そう げい}はそのまま{使|つか}えるって。",
+        "zh": "那也太悬了！而且听说目的地从下午开始要下雨呢。不过万幸的是酒店的接机服务还能照常坐。",
+        "style": "conversational, helpful traveler update at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "friend",
+        "ja": "それなら{予約|よ やく}をキャンセルせずに{済|す}んでよかったよ！カフェで{飲|の}み{物|もの}でも{買|か}ってこようか。",
+        "zh": "那样的话预约不用取消真是太好了！咱们去咖啡店买点喝的吧？",
+        "style": "relieved, upbeat companion suggestion at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "you",
+        "ja": "そうだね。のんびりケーキでも{食|た}べながら{搭乗|とう じょう}{案内|あん ない}を{待|ま}とう。",
+        "zh": "好呀，咱们慢悠悠吃块蛋糕等着登机广播吧。",
+        "style": "relaxed, pleasant traveler reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "friend",
+        "ja": "うん、そのほうが{気持|き も}ちも{楽|らく}だね！",
+        "zh": "嗯，这样心态也轻松多啦！",
+        "style": "cheerful, bright companion closing at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "startup-mentorship-cafe-chat",
+    "kind": "dialogue",
+    "category": "work",
+    "title": "{先輩|せん ぱい}とのキャリア{相談|そう だん}と{挑戦|ちょう せん}",
+    "titleZh": "和前辈聊职业突破：前辈寄语、坚持尝试与不留遗憾",
+    "emoji": "🚀",
+    "accent": "#4f46e5",
+    "accentDark": "#818cf8",
+    "speakers": [
+      {
+        "id": "senpai",
+        "label": "先輩",
+        "voice": "Gacrux",
+        "style": "wise, warm, encouraging Japanese male mentor giving career advice at a cafe at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Leda",
+        "style": "determined, earnest, thoughtful Japanese female mentee weighing a career challenge at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "{先輩|せん ぱい}、{新規|しん き}チームに{応募|おう ぼ}するか{迷|まよ}っているんですが、{果|は}たしてうまくいくでしょうか。",
+        "zh": "前辈，我正在犹豫要不要报名新团队，不知道到底能不能顺利啊。",
+        "style": "earnest, slightly hesitant mentee opener at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "senpai",
+        "ja": "うまくいくかどうかはともかく、やらない{後悔|こう かい}よりやってみるのが{一番|いち ばん}だよ。すぐ{成果|せい か}が{出|で}るというものではないからね。",
+        "zh": "能不能成先放一边，与其没做后悔，不如先去试试看。因为这种事本来也不是立刻就会出成果的。",
+        "style": "wise, calming mentor advice at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "そうですよね。でも、{家族|か ぞく}の{生活|せい かつ}を{犠牲|ぎ せい}にしてまで{挑戦|ちょう せん}していいのかと{悩|なや}んでしまって。",
+        "zh": "说得也是。可我老纠结自己是不是不该为了挑战而牺牲家人的生活。",
+        "style": "honest, thoughtful mentee concern at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "senpai",
+        "ja": "{挑戦|ちょう せん}するにせよ、{今|いま}の{部署|ぶ しょ}に{残|のこ}るにせよ、{家族|か ぞく}としっかり{話|はな}し{合|あ}えばいいんだよ。",
+        "zh": "不管是去挑战，还是留在现在的部门，只要跟家人好好商量就行啦。",
+        "style": "grounded, reassuring mentor perspective at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "たしかに。{受|う}かるにしろ{落|お}ちるにしろ、{後悔|こう かい}だけはするまいと{思|おも}います。",
+        "zh": "确实。不管最后能不能选上，我都不想再让自己后悔了。",
+        "style": "resolute, candid mentee reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "senpai",
+        "ja": "その{意気|い き}だよ！{昔|むかし}の{上司|じょう し}にも「まず{動|うご}いてみたまえ」とよく{言|い}われたけど、{行動|こう どう}してこそ{見|み}えてくるというものだよ。",
+        "zh": "就该有这股劲！以前的上司也常跟我说“先行动起来试试”，只有真正动起来才能看清前路嘛。",
+        "style": "warm, encouraging mentor story at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "you",
+        "ja": "はい！{賛成|さん せい}にしても{反対|はん たい}にしても、まず{社外|しゃ がい}からやり{直|なお}せるものなら{全力|ぜん りょく}で{挑|いど}みたいです。{時間|じ かん}を{作|つく}ってでも{準備|じゅん び}します。",
+        "zh": "嗯！不管别人支持还是反对，只要有机会从头来过我都想全力去拼一次，哪怕挤出时间也要做好准备。",
+        "style": "passionate, determined mentee reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "senpai",
+        "ja": "{応援|おう えん}しているよ！いつでも{相談|そう だん}に{乗|の}るからね。",
+        "zh": "我会一直支持你的！随时都可以找我商量哦。",
+        "style": "supportive, warm mentor closing at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "busy-week-recovery-dinner",
+    "kind": "dialogue",
+    "category": "food",
+    "title": "{忙|いそが}しい{一週間|いっ しゅう かん}のあとの{食事会|しょく じ かい}",
+    "titleZh": "熬过忙碌一周后的聚餐吐槽：慰劳自己、感慨美味与约定早休",
+    "emoji": "🍲",
+    "accent": "#c2410c",
+    "accentDark": "#fb923c",
+    "speakers": [
+      {
+        "id": "friend",
+        "label": "ゆみ",
+        "voice": "Aoede",
+        "style": "warm, expressive, relieved Japanese female coworker chatting over dinner after a busy week at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Orus",
+        "style": "relaxed, candid, cheerful Japanese male coworker enjoying a hearty meal after an exhausting week at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "friend",
+        "ja": "ほんとお{疲|つか}れさま！{今週|こん しゅう}は{全|まった}く{余裕|よ ゆう}がなくて、ろくに{休|やす}めなかったよね。",
+        "zh": "真是辛苦啦！这周完全喘不过气，根本没怎么好好休息呢。",
+        "style": "empathetic, relieved coworker opener at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "だね。{昼夜|ちゅう や}もかまわず{対応|たい おう}してたから、みんながくたくたになるも{当然|とう ぜん}だよ。",
+        "zh": "是啊，昼夜不分地赶着处理问题，大家累趴下也理所当然。",
+        "style": "candid, easygoing coworker reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "friend",
+        "ja": "それに{寝不足|ね ぶ そく}のせいか、{昨日|きのう}まで{少|すこ}しも{食欲|しょく よく}がわかなかったんだ。でも、こういう{夜|よる}はおいしい{鍋|なべ}に{限|かぎ}るね！",
+        "zh": "而且可能是睡眠不足的原因，昨天之前我都一点食欲都没有。不过这种夜晚果然还是吃一顿热乎乎的火锅最棒！",
+        "style": "cheerful, warming-up coworker remark at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "それにしても、ここのだしは{絶品|ぜっ ぴん}だね！{予約|よ やく}がなかなか{取|と}れないだけのことはあるよ。",
+        "zh": "话说回来，这家店的汤底真是绝了！不愧是平时预约都很难抢到的名店。",
+        "style": "impressed, pleased coworker reaction at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "friend",
+        "ja": "あはは、よほどお{腹|なか}がすいていたんだね！これだけ{丁寧|てい ねい}に{作|つく}られていたら、{評判|ひょう ばん}になって{当然|とう ぜん}だよ。",
+        "zh": "哈哈，你肯定是饿坏了！做得这么讲究，火起来也是理所应当。",
+        "style": "laughing, upbeat coworker reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "うん！やっと{山場|やま ば}を{越|こ}えて、{明日|あした}からは{夜遅|よる おそ}くまで{残|のこ}らなくて{済|す}むね。",
+        "zh": "嗯！总算熬过高峰期了，从明天起就不用再加班到深夜了。",
+        "style": "relieved, happy coworker observation at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "friend",
+        "ja": "ほんとよかった！{今日|きょう}はゆっくり{食|た}べて、{早|はや}く{帰|かえ}って{寝|ね}よう。",
+        "zh": "真是太好了！今天吃饱喝足就早点回去睡觉吧。",
+        "style": "warm, friendly coworker suggestion at a steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "you",
+        "ja": "{賛成|さん せい}！あとでデザートも{頼|たの}もうよ。",
+        "zh": "赞成！待会儿咱们再点个甜品吧。",
+        "style": "upbeat, lighthearted coworker closing at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "sibling-car-purchase-chat",
+    "kind": "dialogue",
+    "category": "home",
+    "title": "{兄妹|きょう だい}の{貯金|ちょ きん}と{車|くるま}{購入|こう にゅう}トーク",
+    "titleZh": "兄妹闲聊攒钱与买车：互怼消费习惯、揭秘头款与互相打气",
+    "emoji": "🚗",
+    "accent": "#0369a1",
+    "accentDark": "#38bdf8",
+    "speakers": [
+      {
+        "id": "sister",
+        "label": "妹",
+        "voice": "Leda",
+        "style": "playful, teasing, cheeky Japanese younger sister bantering with her older brother at home at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Charon",
+        "style": "good-natured, playfully defensive Japanese older brother bantering with his sister at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "sister",
+        "ja": "お{兄|にい}ちゃん、また{新|あたら}しいガジェット{買|か}ったの？そんなに{使|つか}ってはお{金|かね}がたまりっこないよ。",
+        "zh": "哥，你又买新数码产品了？照你这么花法，钱根本不可能攒下来好嘛。",
+        "style": "teasing, playful sister opener at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "そういうお{前|まえ}こそ、{先週|せん しゅう}まで{節約|せつ やく}するって{言|い}っていたくせして、{昨日|きのう}もネットショッピングしていたじゃないか。",
+        "zh": "说得你好像多省一样，上周还信誓旦旦说要节俭，昨天不也在网购嘛。",
+        "style": "playfully teasing, wry brother retort at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "sister",
+        "ja": "だってあれはセールで{本当|ほん とう}に{安|やす}かったんだもん！{日用品|にち よう ひん}だから{別|べつ}だよ。",
+        "zh": "可那是因为打折真的很划算嘛！而且那是日用品，不一样啦。",
+        "style": "pouting, lighthearted sister defense at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "はいはい。まあ、もうすぐ{車|くるま}も{買|か}いたいし、{今後|こん ご}は{無駄遣|む だ づか}いなんかするものか。",
+        "zh": "好好好。不过我最近也想买车了，以后绝不会再乱花钱啦。",
+        "style": "decided, good-natured brother reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "sister",
+        "ja": "えっ、{車|くるま}？そんなに{高|たか}いもの、すぐには{買|か}えないでしょ。",
+        "zh": "啊，买车？那么贵的东西，不可能说买就买吧。",
+        "style": "surprised, skeptical sister question at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "いや、{実|じつ}は{頭金|あたま きん}ならとっくに{貯|た}めてあるんだ。あとは{車種|しゃ しゅ}を{絞|しぼ}るだけだよ。",
+        "zh": "不，其实首付我早就攒好了，现在就差定下具体车型啦。",
+        "style": "calmly proud, smug brother reveal at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "sister",
+        "ja": "すごい、{見直|み なお}した！{買|か}ったら{最初|さい しょ}にドライブに{連|つ}れていってね。",
+        "zh": "哇塞，对你刮目相看！买了之后记得第一个带我去兜风哦。",
+        "style": "impressed, cheerful sister reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "you",
+        "ja": "もちろんだよ！どこに{行|い}きたいか{考|かんが}えておいて。",
+        "zh": "那当然！你先想好想去哪儿玩吧。",
+        "style": "warm, upbeat brother closing at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "neighborhood-cafe-decision-chat",
+    "kind": "dialogue",
+    "category": "social",
+    "title": "カフェ{開業|かい ぎょう}の{夢|ゆめ}と{迷|まよ}いの{相談|そう だん}",
+    "titleZh": "和朋友聊开一家社区咖啡店的梦想：跨出犹豫、定下期限与互相打气",
+    "emoji": "🏡",
+    "accent": "#059669",
+    "accentDark": "#34d399",
+    "speakers": [
+      {
+        "id": "friend",
+        "label": "まい",
+        "voice": "Callirrhoe",
+        "style": "warm, perceptive, supportive Japanese female friend encouraging a friend's cafe dream at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Puck",
+        "style": "reflective, candid, hopeful Japanese male friend debating whether to quit his job to open a cafe at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "friend",
+        "ja": "{最近|さい きん}いつもカフェ{開業|かい ぎょう}の{本|ほん}ばかり{読|よ}んでいるところを{見|み}ると、かなり{本気|ほん き}になってきたんだね？",
+        "zh": "看你最近老是在读开咖啡店的书，看来是真的下定决心了吧？",
+        "style": "observant, warm friend opener at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "うん。{実|じつ}は{今|いま}の{会社|かい しゃ}を{辞|や}めようか{辞|や}めまいか、ずっと{考|かんが}えているんだ。{不安|ふ あん}がなくはないんだけどね。",
+        "zh": "嗯，其实我现在一直在纠结要不要辞掉现在的工作。倒也不是完全没有不安。",
+        "style": "honest, reflective friend admission at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "friend",
+        "ja": "そりゃそうだよ。でも、そうやって{迷|まよ}ってばかりはいられないし、ずっと{先延|さき の}ばししていては{何|なに}も{変|か}わらないよ。",
+        "zh": "那肯定会紧张呀。不过总这么犹豫不决也不是办法，一直拖下去的话什么都不会改变的。",
+        "style": "gently firm, encouraging friend advice at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "そうだよね。{遅|おそ}くとも{来年|らい ねん}の{春|はる}までには{自分|じ ぶん}の{店|みせ}を{持|も}ちたいって{思|おも}っているんだ。",
+        "zh": "你说得对。我心里想着最晚到明年春天一定要拥有一家自己的店。",
+        "style": "hopeful, determined friend reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "friend",
+        "ja": "すごい！そこまで{目標|もく ひょう}がはっきりしているなら、{友達|とも だち}として{応援|おう えん}しないではいられないよ。",
+        "zh": "好厉害！既然目标都这么明确了，作为朋友实在没法不支持你呀。",
+        "style": "enthusiastic, warm friend encouragement at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "ありがとう！{最初|さい しょ}は{週|しゅう}に{二|ふた}つずつ{物件|ぶっ けん}を{見|み}るというふうに、{具体的|ぐ たい てき}なスケジュールを{組|く}み{始|はじ}めたところなんだ。",
+        "zh": "谢啦！我现在已经开始定具体计划了，打算先按每周看两套商铺的节奏来推进。",
+        "style": "motivated, structured friend reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "friend",
+        "ja": "すごく{具体的|ぐ たい てき}でいいね！{物件|ぶっ けん}が{決|き}まったら、{内装|ない そう}を{見|み}に{行|い}かせてよ。",
+        "zh": "听起来超具体超棒！店铺定下来之后记得叫我去看看装修哦。",
+        "style": "enthusiastic, friendly companion response at a steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "you",
+        "ja": "もちろん！オープンしたら{一番|いち ばん}に{招待|しょう たい}するからね。",
+        "zh": "那是当然！开业了第一个请你来喝咖啡。",
+        "style": "warm, hopeful friend closing at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "craft-coffee-brand-evolution",
+    "kind": "passage",
+    "category": "opinion",
+    "title": "{老舗|しにせ}コーヒーブランドの{進化|しん か}",
+    "titleZh": "精品咖啡老店的进化与坚守（短文）",
+    "emoji": "☕",
+    "accent": "#78350f",
+    "accentDark": "#fbbf24",
+    "speakers": [
+      {
+        "id": "narrator",
+        "label": "朗读",
+        "voice": "Kore",
+        "style": "clear, warm, steady standard Japanese business documentary narration, crisp articulation, no breathiness"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "narrator",
+        "ja": "かつては{駅前|えき まえ}の{小|ちい}さな{喫茶店|きっ さ てん}だったこの{店|みせ}も、{十年|じゅう ねん}の{歳月|さい げつ}を{経|へ}て{全国|ぜん こく}に{知|し}られる{存在|そん ざい}になりました。",
+        "zh": "昔日只是车站前一家小咖啡馆的这家店，历经十年岁月后如今已成为全国闻名的品牌。",
+        "style": "reflective, warm business documentary opening at natural pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "narrator",
+        "ja": "{店頭|てん とう}での{提供|てい きょう}にとどまらず、{近年|きん ねん}の{改装|かい そう}を{機|き}にオンラインでの{定期|てい き}{配送|はい そう}も{始|はじ}めました。",
+        "zh": "不再局限于门店堂食，他们借着近年重新装修的契机，也开启了线上定期配送服务。",
+        "style": "clear, informative narration at natural pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "narrator",
+        "ja": "{豆|まめ}の{選定|せん てい}から{包装|ほう そう}の{工夫|く ふう}に{至|いた}るまで、この{店|みせ}ならではのこだわりが{随所|ずい しょ}に{詰|つ}まっています。",
+        "zh": "从咖啡豆的甄选到包装细节的设计，处处都凝聚着这家店独有的匠心。",
+        "style": "appreciative, steady narration at natural pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "narrator",
+        "ja": "とりわけ{季節|き せつ}{限定|げん てい}のブレンドは{人気|にん き}が{高|たか}く、{発売|はつ ばい}{当日|とう じつ}に{完売|かん ばい}することもあるそうです。",
+        "zh": "尤其是季节限定的拼配豆人气极高，听说有时发售当天就会售罄。",
+        "style": "engaging, clear narration at natural pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "narrator",
+        "ja": "{人気|にん き}が{出|で}ても、あえて{大量|たい りょう}{生産|せい さん}には{走|はし}らず、あくまでも{丁寧|てい ねい}な{自家|じ か}{焙煎|ばい せん}を{守|まも}り{続|つづ}けています。",
+        "zh": "即便走红了，店里也依然特意不盲目追求量产，始终坚持精细的自烘焙工艺。",
+        "style": "firm, respectful narration at natural pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "narrator",
+        "ja": "もはや{単|たん}なるカフェではなく、「{常連|じょう れん}さんあっての{店|みせ}」という{初心|しょ しん}をいかに{守|まも}り{抜|ぬ}くかが{支|ささ}えになっているのです。",
+        "zh": "它早已不再是一家普通的咖啡店，支撑它走到今天的，正是如何牢记“有熟客才有本店”这份初心。",
+        "style": "warm, thoughtful documentary closing at natural pace"
+      }
+    ]
+  },
+  {
+    "id": "annual-business-policy-brief",
+    "kind": "passage",
+    "category": "work",
+    "title": "{来期|らい き}の{勤務|きん む}{制度|せい ど}{改定|かい てい}のお{知|し}らせ",
+    "titleZh": "新财年办公与考勤制度调整通知（短文）",
+    "emoji": "📋",
+    "accent": "#334155",
+    "accentDark": "#94a3b8",
+    "speakers": [
+      {
+        "id": "narrator",
+        "label": "朗读",
+        "voice": "Fenrir",
+        "style": "clear, neutral, professional standard Japanese male corporate internal announcement narration, steady pace, no breathiness"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "narrator",
+        "ja": "{来月|らい げつ}の{新|しん}{年度|ねん ど}スタートを{控|ひか}えて、{社内|しゃ ない}の{勤務|きん む}{規定|き てい}を{一部|いち ぶ}{改定|かい てい}することになりました。",
+        "zh": "随着下个月新财年即将开启，公司决定对内部考勤制度进行部分调整。",
+        "style": "crisp, formal corporate announcement opening at steady pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "narrator",
+        "ja": "{社員|しゃ いん}アンケートの{結果|けっ か}を{踏|ふ}まえて、{原則|げん そく}{週|しゅう}{三日|みっか}{出社|しゅっ しゃ}を{前提|ぜん てい}として{柔軟|じゅう なん}に{運用|うん よう}する{方針|ほう しん}です。",
+        "zh": "结合员工问卷调查的结果，公司将以原则上每周到岗三天为前提，实行更加灵活的出勤安排。",
+        "style": "measured, professional narration at steady pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "narrator",
+        "ja": "{社会|しゃ かい}{状況|じょう きょう}によっては{運用|うん よう}が{変|か}わる{可能性|か のう せい}がありますし、{部門|ぶ もん}ごとに{追加|つい か}{調整|ちょう せい}が{入|はい}らないとも{限|かぎ}りません。",
+        "zh": "根据社会形势变化，制度运作仍有调整的可能，也不排除各部门后续会有补充微调。",
+        "style": "cautious, clear formal narration at steady pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "narrator",
+        "ja": "これは{特定|とく てい}の{職種|しょく しゅ}に{限|かぎ}ったことではなく、{会社|かい しゃ}{全体|ぜん たい}の{生産性|せい さん せい}にかかっている{重要|じゅう よう}な{見直|み なお}しです。",
+        "zh": "这并不仅限于特定岗位，而是关乎全公司整体效率的重要制度梳理。",
+        "style": "firm, neutral narration at steady pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "narrator",
+        "ja": "{今週|こん しゅう}{金曜|きん よう}をもって{現行|げん こう}{規定|き てい}は{終了|しゅう りょう}となります。{特例|とく れい}{申請|しん せい}はチャットもしくは{専用|せん よう}フォームから{提出|てい しゅつ}してください。",
+        "zh": "现行规定将于本周五正式截止。如需申请特例安排，请通过内部聊天或专用表单提交。",
+        "style": "clear, procedural corporate announcement at steady pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "narrator",
+        "ja": "{手続|て つづ}きが{変更|へん こう}になったこともあって{戸惑|とまど}う{点|てん}もあるかもしれませんが、いずれにしても{事前|じ ぜん}の{確認|かく にん}が{大切|たい せつ}なことは{言|い}うまでもありません。",
+        "zh": "由于流程有所变更，大家或许会有些许困惑，但无论如何，提前确认清楚细节的重要性自不待言。",
+        "style": "courteous, reassuring formal closing at steady pace"
+      }
+    ]
+  },
+  {
+    "id": "all-you-can-eat-travel-chat",
+    "kind": "dialogue",
+    "category": "food",
+    "title": "{旅行先|りょ こう さき}での{食|た}べ{放題|ほう だい}ホテル{体験|たい けん}",
+    "titleZh": "旅行时吃自助餐的趣事：吐槽眼大肚小、漏吃甜点与聊回程顺路采购",
+    "emoji": "🍰",
+    "accent": "#be185d",
+    "accentDark": "#f472b6",
+    "speakers": [
+      {
+        "id": "friend",
+        "label": "りな",
+        "voice": "Aoede",
+        "style": "bright, playful, expressive Japanese female friend reminiscing about a buffet trip at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Puck",
+        "style": "amused, self-deprecating, easygoing Japanese male friend talking about buffet overeating at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "friend",
+        "ja": "きのうのホテルの{朝食|ちょう しょく}ビュッフェ、いかにもリゾートホテルって{感|かん}じで{最高|さい こう}だったね！",
+        "zh": "昨天酒店的早餐自助，满满都是度假酒店的氛围，简直太棒了！",
+        "style": "cheerful, nostalgic friend opener at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "うん！なにしろ{海鮮|かい せん}からスイーツまで{食|た}べ{放題|ほう だい}だったからね。ついついお{皿|さら}に{取|と}りまくってしまったよ。",
+        "zh": "嗯！毕竟从海鲜到甜点全是畅吃嘛，我一不小心就疯狂拿了一堆。",
+        "style": "animated, slightly sheepish friend reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "friend",
+        "ja": "あはは！そろそろ{満腹|まん ぷく}で{止|と}めるかと{思|おも}いきや、また{焼|や}きたてパンを{取|と}ってくるから{笑|わら}っちゃったよ。",
+        "zh": "哈哈！看你好像差不多吃饱要收手了，结果转头又端了一盘现烤面包回来，笑死我了。",
+        "style": "laughing, teasing friend remark at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "いやあ、{案|あん}の{定|じょう}{午後|ご ご}になってお{腹|なか}が{苦|くる}しくて{動|うご}けない{羽目|は め}になったよ。{目|め}が{欲|ほ}しがると{切|き}りがないね。",
+        "zh": "哎呀，果不其然到了下午我就撑得动弹不得了。眼睛看到什么都想吃真是没个头啊。",
+        "style": "wry, self-mocking friend confession at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "friend",
+        "ja": "{私|わたし}も{結局|けっ きょく}、{制限|せい げん}{時間|じ かん}ぎりぎりで{人気|にん き}のプリンを{食|た}べそびれて、{最後|さい ご}まで{食|た}べずじまいだったんだよね。",
+        "zh": "我最后也是卡在限时结束前错过了那款超火的布丁，到头来一口都没吃上。",
+        "style": "playfully regretful friend reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "あ、それは{残念|ざん ねん}！せっかく{来|き}たのに、いつもお{互|たが}い{覚|おぼ}えたそばからすぐ{忘|わす}れるよね。",
+        "zh": "啊，那太遗憾了！好不容易来一趟，咱们每次都是刚记住教训转眼就忘得一干二净。",
+        "style": "sympathetic, amused friend observation at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "friend",
+        "ja": "ほんとだよね。じゃあ{帰|かえ}りにお{土産|みやげ}{選|えら}びを{兼|か}ねて、{駅|えき}のスイーツコーナーをのぞいてみようよ。",
+        "zh": "真是不长记性。那回去的时候顺便挑伴手礼，咱们去车站的甜品区逛逛吧。",
+        "style": "upbeat, cheerful friend suggestion at a steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "you",
+        "ja": "いいね、そうしよう！{今度|こん ど}は{少|すこ}しずつ{買|か}うようにするよ。",
+        "zh": "好呀就这么办！这次我一定少买点。",
+        "style": "warm, lighthearted friend closing at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "project-retrospective-honest-chat",
+    "kind": "dialogue",
+    "category": "work",
+    "title": "プロジェクト{振|ふ}り{返|かえ}りの{率直|そっ ちょく}な{話|はな}し{合|あ}い",
+    "titleZh": "项目复盘时的坦诚沟通：划清误会、各自复盘与准备下次优化",
+    "emoji": "🤝",
+    "accent": "#1e3a8a",
+    "accentDark": "#60a5fa",
+    "speakers": [
+      {
+        "id": "coworker",
+        "label": "同僚",
+        "voice": "Gacrux",
+        "style": "calm, constructive, honest Japanese male coworker doing a project retrospective at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Leda",
+        "style": "sincere, reflective, cooperative Japanese female coworker clarifying intentions during a retrospective at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "{今回|こん かい}のリリース、{無事|ぶ じ}{終|お}わったとはいえ、{途中|と ちゅう}はだいぶバタバタしたよね。",
+        "zh": "这次发布虽然算是顺利结束了，不过中途还是挺手忙脚乱的呢。",
+        "style": "candid, calm coworker opener at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "coworker",
+        "ja": "そうだね。ただ、{最初|さい しょ}の{設計|せっ けい}からやり{直|なお}すほどのことではないと{思|おも}うよ。",
+        "zh": "是啊。不过我觉得倒也没严重到需要推翻最初设计重来的程度。",
+        "style": "balanced, reassuring coworker response at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "そう{言|い}ってもらえると{助|たす}かるよ。{実|じつ}は{連絡|れん らく}なしで{仕様|し よう}を{変|か}えたつもりはないんだけど、{結果的|けっ か てき}に{共有|きょう ゆう}が{足|た}りなかったんだね。",
+        "zh": "听你这么说我就放心了。其实我本来没打算不打招呼就改方案，结果还是沟通同步没做到位呀。",
+        "style": "sincere, reflective coworker clarification at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "coworker",
+        "ja": "うん。つまり{手順|て じゅん}を{見直|み なお}せば{防|ふせ}げるというわけだよね。{細|こま}かい{反省|はん せい}はさておき、まずそこを{直|なお}そう。",
+        "zh": "嗯。也就是说只要把流程梳理一下就能防住嘛。具体的细枝末节先放一边，咱们先把这一点改过来。",
+        "style": "constructive, practical coworker response at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "そうだね。あの{忙|いそが}しさのなかでは、{休憩|きゅう けい}を{取|と}る{時間|じ かん}すらなかったからね。{今|いま}さら{言|い}い{訳|わけ}をしたところで{仕方|し かた}ないけど。",
+        "zh": "是啊。当时忙得连休息的时间都没有嘛。不过事到如今再找借口也没用了。",
+        "style": "candid, grounded coworker reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "coworker",
+        "ja": "{本当|ほん とう}だよ。{曖昧|あい まい}なまま{進|すす}めるより、はっきり{確認|かく にん}したほうがましだよ。{今回|こん かい}は{自分|じ ぶん}なりにいい{勉強|べん きょう}になったよ。",
+        "zh": "真没错。与其糊里糊涂推进，还不如把话说开更稳妥。这次对我自己来说也算上了一课。",
+        "style": "positive, collegial coworker insight at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "you",
+        "ja": "{次|つぎ}は{大規模|だい き ぼ}な{改修|かい しゅう}となれば、{事前|じ ぜん}のレビューを{増|ふ}やさないとね。",
+        "zh": "下次一旦涉及到大规模改动，咱们还是得增加事前评审才行。",
+        "style": "forward-looking, cooperative coworker suggestion at a steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "coworker",
+        "ja": "うん！そのルールで{進|すす}めよう。",
+        "zh": "嗯！就按这个规则来推进吧。",
+        "style": "crisp, agreeable coworker closing at a steady normal conversational pace"
+      }
+    ]
   }
 ]

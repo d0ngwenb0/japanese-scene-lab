@@ -11,7 +11,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const grammarData = JSON.parse(readFileSync(join(root, 'scripts/data/jlpt-n5-n3-grammar.json'), 'utf8'));
+const grammarData = JSON.parse(readFileSync(join(root, 'scripts/data/jlpt-grammar.json'), 'utf8'));
 const scenarios = JSON.parse(readFileSync(join(root, 'src/data/scenarios.json'), 'utf8'));
 
 const strip = (s) => s.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '$1');
@@ -178,6 +178,153 @@ const CUSTOM_MATCHERS = {
   'n3#178': /ようとしな/,
   'n3#179': /ようとし/,
   'n3#181': /ずにはいられ/,
+
+  // === N2 (197) ===
+  'n2#4': /減るばかり|ばかりだ/,
+  'n2#8': /ちっとも[^。]*(ない|なかった|ません)/,
+  'n2#15': /でしか(ない|ありません)/,
+  'n2#16': /どころじゃない|どころではない/,
+  'n2#20': /あり得ない|得ない/,
+  'n2#21': /発揮し得ます|得ます|得る/,
+  'n2#24': /をきっかけに/,
+  'n2#25': /不安げな/,
+  'n2#28': /果たして/,
+  'n2#38': /安全上/,
+  'n2#41': /着いたか着かないかのうちに/,
+  'n2#44': /甲斐があ/,
+  'n2#45': /かねません|かねない/,
+  'n2#46': /いたしかねます|かねる/,
+  'n2#47': /から言うと/,
+  'n2#49': /から見ると/,
+  'n2#52': /からすると/,
+  'n2#53': /からといって|からと言って/,
+  'n2#55': /ことだ[。よ]|ことです/,
+  'n2#57': /どれほど嬉しかったことか/,
+  'n2#59': /驚いたことに/,
+  'n2#60': /ことには(なりません|ならない)/,
+  'n2#63': /するまい/,
+  'n2#64': /心のままに/,
+  'n2#65': /全く[^。]*(ない|なかった|ません)/,
+  'n2#66': /もかまわず/,
+  'n2#67': /なるも当然だ/,
+  'n2#68': /んだもん/,
+  'n2#69': /ものだ|ものです|ものですが/,
+  'n2#72': /支えるものがあります/,
+  'n2#73': /するものか/,
+  'n2#77': /もう少しで/,
+  'n2#79': /ないことには[^。]*(ない|ません|でき)/,
+  'n2#80': /雨の中を/,
+  'n2#81': /なくはない/,
+  'n2#82': /なくて済む/,
+  'n2#83': /何も[^。]*(ない|ません|変わら)/,
+  'n2#84': /なお[、 ]/,
+  'n2#85': /ねば(ならない|なりません)/,
+  'n2#87': /にほか(ならない|なりません)/,
+  'n2#88': /に限らず/,
+  'n2#89': /に限る/,
+  'n2#90': /に限って/,
+  'n2#91': /にかかわらず/,
+  'n2#92': /に関わる/,
+  'n2#93': /に決まっている/,
+  'n2#94': /に越したことは/,
+  'n2#95': /に応えて/,
+  'n2#96': /に加えて/,
+  'n2#97': /に基づいて/,
+  'n2#98': /に向かって/,
+  'n2#100': /に際して/,
+  'n2#101': /に先立ち/,
+  'n2#102': /するにせよ/,
+  'n2#103': /にしろ[^。]*にしろ/,
+  'n2#104': /先方にしたら/,
+  'n2#105': /にしても[^。]*にしても/,
+  'n2#106': /に沿って/,
+  'n2#107': /に相違(ありません|ない)/,
+  'n2#108': /に過ぎ(ず|ない)/,
+  'n2#109': /に伴って/,
+  'n2#113': /にもかかわらず/,
+  'n2#114': /ホールにて|受付にて/,
+  'n2#116': /指導の下で/,
+  'n2#117': /計算の上では/,
+  'n2#120': /思わぬ/,
+  'n2#121': /抜きで/,
+  'n2#122': /走り抜いた/,
+  'n2#123': /を契機に/,
+  'n2#126': /を除(いて|き)/,
+  'n2#127': /を問わず/,
+  'n2#128': /お静かに願います/,
+  'n2#130': /おそらく/,
+  'n2#131': /恐れがあ/,
+  'n2#132': /企画展及び常設展/,
+  'n2#133': /ろくに[^。]*(ない|なかった|ません)/,
+  'n2#134': /幸いなことに/,
+  'n2#138': /終わり次第|打ち合わせ次第/,
+  'n2#139': /打ち合わせ次第で/,
+  'n2#140': /次第に/,
+  'n2#142': /そのうえ/,
+  'n2#146': /そういえば/,
+  'n2#148': /重ねた末に/,
+  'n2#149': /少しも[^。]*(ない|なかった|ません)/,
+  'n2#150': /少なくとも/,
+  'n2#151': /直ちに/,
+  'n2#154': /作ってでも/,
+  'n2#155': /て以来/,
+  'n2#158': /犠牲にしてまで/,
+  'n2#159': /懐かしくてなりません/,
+  'n2#161': /評判になって当然だ/,
+  'n2#162': /使っては[^。]*っこない|走っては/,
+  'n2#163': /てはいられ(ない|ません)/,
+  'n2#164': /触れてはならない/,
+  'n2#165': /間違えては弾き直し/,
+  'n2#166': /と同時に/,
+  'n2#168': /というふうに/,
+  'n2#171': /というものではない/,
+  'n2#172': /と考えられます/,
+  'n2#173': /キャンプとか釣りとか/,
+  'n2#177': /ところを見ると/,
+  'n2#178': /遅くとも/,
+  'n2#179': /一日として[^。]*(ない|ません)/,
+  'n2#180': /するとしても/,
+  'n2#181': /済ませつつ/,
+  'n2#182': /変わりつつあり/,
+  'n2#183': /引き受けた上は/,
+  'n2#188': /やら[^。]*やら/,
+  'n2#190': /十時より、/,
+  'n2#191': /頼るよりほかありません/,
+  'n2#192': /慌てるようでは/,
+  'n2#193': /残そうではないか/,
+  'n2#194': /辞めようか辞めまいか/,
+  'n2#195': /要するに/,
+  'n2#196': /ざるを得なく/,
+  'n2#197': /キャンセルせずに済んで/,
+
+  // === N1 Practical (48 curated items) ===
+  'n1_practical#1': /あえて|敢えて/,
+  'n1_practical#33': /羽目にな(る|った|ります)/,
+  'n1_practical#40': /いかに/,
+  'n1_practical#42': /いずれにしても/,
+  'n1_practical#48': /可能性があ/,
+  'n1_practical#55': /切りがない/,
+  'n1_practical#70': /言うまでもありません/,
+  'n1_practical#72': /取りまくってしまった/,
+  'n1_practical#92': /入らないとも限りません/,
+  'n1_practical#96': /なにしろ/,
+  'n1_practical#100': /自分なりに/,
+  'n1_practical#103': /連絡なしで/,
+  'n1_practical#109': /に至るまで/,
+  'n1_practical#113': /に限ったことでは/,
+  'n1_practical#115': /にかかっている/,
+  'n1_practical#143': /結果を踏まえて/,
+  'n1_practical#144': /歳月を経て/,
+  'n1_practical#145': /スタートを控えて/,
+  'n1_practical#149': /お土産選びを兼ねて/,
+  'n1_practical#151': /改装を機に/,
+  'n1_practical#154': /金曜をもって/,
+  'n1_practical#160': /出社を前提として/,
+  'n1_practical#170': /食べそびれて/,
+  'n1_practical#173': /時間すらなかった/,
+  'n1_practical#176': /言い訳をしたところで/,
+  'n1_practical#177': /変えたつもりはない/,
+  'n1_practical#213': /大規模な改修となれば/,
 };
 
 // 部分常用词形需防止假命中的补充精准规则
@@ -215,7 +362,15 @@ let totalItems = 0;
 let totalHit = 0;
 const misses = [];
 
-for (const level of ['n5', 'n4', 'n3']) {
+const LEVELS = [
+  { key: 'n5', label: 'N5' },
+  { key: 'n4', label: 'N4' },
+  { key: 'n3', label: 'N3' },
+  { key: 'n2', label: 'N2' },
+  { key: 'n1_practical', label: 'N1 高频实用精选' },
+];
+
+for (const { key: level } of LEVELS) {
   results[level] = [];
   for (const item of grammarData[level]) {
     const key = `${level}#${item.num}`;
@@ -232,7 +387,7 @@ for (const level of ['n5', 'n4', 'n3']) {
   }
 }
 
-for (const level of ['n5', 'n4', 'n3']) {
+for (const { key: level } of LEVELS) {
   const hitCount = results[level].filter((r) => r.hit).length;
   console.log(`${level.toUpperCase()}: ${hitCount}/${results[level].length}`);
 }
@@ -248,16 +403,16 @@ if (misses.length) {
 
 if (process.argv.includes('--write-doc') && misses.length === 0) {
   const md = [
-    '# JLPT N5–N3 语法全覆盖对照表',
+    '# JLPT N5–N2 全覆盖 & N1 高频实用语法对照表',
     '',
-    '本表以 [JLPT Sensei](https://jlptsensei.com/) 公开整理的 N5（84 项）、N4（132 项）、N3（182 项）共 **398 项语法目录** 为对照基准，由 `node scripts/check-grammar-coverage.mjs --write-doc` 对 [scenarios.json](../src/data/scenarios.json) 逐句扫描生成。',
+    '本表以 [JLPT Sensei](https://jlptsensei.com/) 公开整理的 N5（84 项）、N4（132 项）、N3（182 项）、N2（197 项）全部语法点及精选 N1 高频实用（48 项）共 **643 项语法目录** 为对照基准，由 `node scripts/check-grammar-coverage.mjs --write-doc` 对 [scenarios.json](../src/data/scenarios.json) 逐句扫描生成。',
     '',
-    `当前状态：**${totalHit} / ${totalItems}（${((totalHit / totalItems) * 100).toFixed(1)}%）命中** · 覆盖全站 ${scenarios.length} 个场景 / ${lines.length} 句（每条均绑定至少一条真实原句；其余高阶 N2/N1 用法另见场景正文）。`,
+    `当前状态：**${totalHit} / ${totalItems}（${((totalHit / totalItems) * 100).toFixed(1)}%）命中** · 覆盖全站 ${scenarios.length} 个场景 / ${lines.length} 句（每条均绑定至少一条真实原句）。`,
     '',
   ];
 
-  for (const level of ['n5', 'n4', 'n3']) {
-    md.push(`## JLPT ${level.toUpperCase()}（${results[level].length}/${results[level].length}）`);
+  for (const { key: level, label } of LEVELS) {
+    md.push(`## JLPT ${label}（${results[level].length}/${results[level].length}）`);
     md.push('');
     md.push('| # | 语法点 | 含义 | 命中场景/句号 | 真实原句示例 |');
     md.push('| --- | --- | --- | --- | --- |');
