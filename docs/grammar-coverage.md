@@ -111,7 +111,7 @@
 | 12 | ではないか | right?; isn't it? | `seasonal-tourism-and-regional-economy/l5` | 町のにぎわいはうれしいものですが、目先の利益だけを追うべきではありません。一度壊れた自然は、簡単に取り戻せるものではないからです。 |
 | 13 | が必要（がひつよう） | need; necessary | `thesis-draft-review-chat/l3` | 資料を集めることは集めたんですが、追加の確認が必要で、要旨を絞るのがすごく大変でした。 |
 | 14 | がする | to smell; hear; taste | `weather-report-outing-change/l6` | あ、先週オープンしたところだ！この天気なら、室内のほうがゆっくり楽しめる気がするよ。 |
-| 15 | がり | personality (someone tends to; has a tendency to; has a sensitivity to ~) | `sibling-exam-eve-home-chat/l7` | はいはい、わかったよ。おにぎりだけは作ってやるから、朝ちゃんと食べていくんだよ。寒がりなんだから、コートも忘れないでね。 |
+| 15 | がり | personality (someone tends to; has a tendency to; has a sensitivity to ~) | `sibling-exam-eve-home-chat/l7` | うん、わかったよ。おにぎりだけは作ってやるから、朝ちゃんと食べていくんだよ。寒がりなんだから、コートも忘れないでね。 |
 | 16 | がる / がっている | to show signs of; to appear; to feel, to think ~ | `glamping-holiday-chat-friend/l2` | 弟が自然の中で遊びたがっていて、キャンプとか釣りとかを考えているんだ。それに、近くにグランピングの施設もあるんだよ。 |
 | 17 | ございます | to be, to exist (the polite form of いる/ある) | `city-hall-japanese-class-practice/l2` | はい！ええと、「おはようございます、今日は寒いですね」でいいですか？ |
 | 18 | 始める（はじめる） | to start; to begin to ~ | `evening-train-window-song/l4` | 揺れる窓の向こう側に、街の灯りが並び始める。 |
@@ -200,7 +200,7 @@
 | 101 | ておく | to do something in advance | `cashless-and-cash-in-japan/l5` | 普段の支払いはキャッシュレスで手早く済ませつつ、財布に数千円だけ入れておくと安心です。生活の場面に合わせて上手に使い分けるのが、今の日本では一番快適なやり方かもしれません。 |
 | 102 | てしまう / ちゃう | to do something by accident, to finish completely | `jlpt-n2-cafe-part-time-shift/l2` | 店長、すみません。今週土曜日のシフトなんですけど、家族の用事が入ってしまいまして。 |
 | 103 | てすみません | I’m sorry for | `izakaya-reservation-change/l8` | ありがとうございます。急にいろいろ変更してすみません。よろしくお願いします。失礼します。 |
-| 104 | てやる | to do for; to do a favor (casual) | `sibling-exam-eve-home-chat/l7` | はいはい、わかったよ。おにぎりだけは作ってやるから、朝ちゃんと食べていくんだよ。寒がりなんだから、コートも忘れないでね。 |
+| 104 | てやる | to do for; to do a favor (casual) | `sibling-exam-eve-home-chat/l7` | うん、わかったよ。おにぎりだけは作ってやるから、朝ちゃんと食べていくんだよ。寒がりなんだから、コートも忘れないでね。 |
 | 105 | てよかった | I’m glad that ~ | `neighbor-moving-greeting/l5` | 建物の裏なんですね、聞いてよかったです。ちなみに、段ボールは資源ゴミの日に出すんですよね。 |
 | 106 | ているところ | in the process of doing | `family-dinner-call-cooking/l2` | うん、ちょうど今カレーを作っているところだよ。自炊を続けるために、週末にまとめて作るんだ。 |
 | 107 | ても | even; even if; even though ~ | `city-hall-japanese-class-practice/l6` | ありがとうございます！とても心強いです。よろしくお願いします！ |
@@ -412,7 +412,7 @@
 | 176 | ように | in order to, so that ~ | `dry-cleaning-stain-removal/l6` | 明後日の夕方五時からお渡しできます。こちらの引換券をなくさないようにお持ちください。 |
 | 177 | ように見える（ようにみえる） | to look; to seem; to appear ~ | `post-movie-dinner-chat/l4` | 主人公、最初はちょっと子供っぽいし冷たい人のように見えたけど、実はすごく優しかったんだね。 |
 | 178 | ようとしない | not try to; not make an effort to ~ | `sibling-exam-eve-home-chat/l3` | 机の上、何度注意しても片付けようとしないんだから。明日の朝、ちゃんと起きられるかしら。 |
-| 179 | ようとする | try to; attempt to; be about to ~ | `cooking-class-trial-with-friend/l2` | 生地に粉を混ぜて、パンケーキを急いでひっくり返そうとしたら崩れちゃって。もっと弱火にしておくべきだったよ。 |
+| 179 | ようとする | try to; attempt to; be about to ~ | `cooking-class-trial-with-friend/l2` | 生地の粉をこぼしちゃって。それにパンケーキを急いでひっくり返そうとしたら崩れちゃって。もっと弱火にしておくべきだったよ。 |
 | 180 | ずに | without doing ~ | `hair-salon-cut-request/l2` | 全体の長さは変えずに、毛先を二センチくらい切って整えてもらえますか。 |
 | 181 | ずにはいられない | can’t help but feel; can’t help but do; must do ~ | `post-movie-dinner-chat/l2` | 普段こういうジャンルはめったに見ないんだけど、最後は泣かずにはいられなかったよ。思わず声が出そうになった。 |
 | 182 | ずつ | apiece; each; at a time | `pharmacy-prescription-pickup/l3` | はい、こちらに貼っておきました。のどの炎症を抑える薬は、一日三回、毎食後に一錠ずつお飲みください。 |
@@ -433,7 +433,7 @@
 | 10 | だけましだ | it’s better than; one should feel grateful for ~ | `delayed-flight-travel-chat/l2` | ほんとだ！でも欠航にならないだけましだよ。一時間ならまだしも、翌日になったら予定がぜんぶ崩れるところだったね。 |
 | 11 | だけに | being the case; precisely because; as one would expect | `seasonal-tourism-and-regional-economy/l2` | 長年親しまれてきただけあって、リピーターの割合がとても高いそうです。期待が大きいだけに、旅館のスタッフも細かい配慮を欠かしません。 |
 | 12 | だけのことはある | no wonder; as expected of; not ... for nothing; not ... with nothing to show for it | `busy-week-recovery-dinner/l4` | それにしても、ここのだしは絶品だね！予約がなかなか取れないだけのことはあるよ。 |
-| 13 | だけは | to do all that one can | `sibling-exam-eve-home-chat/l7` | はいはい、わかったよ。おにぎりだけは作ってやるから、朝ちゃんと食べていくんだよ。寒がりなんだから、コートも忘れないでね。 |
+| 13 | だけは | to do all that one can | `sibling-exam-eve-home-chat/l7` | うん、わかったよ。おにぎりだけは作ってやるから、朝ちゃんと食べていくんだよ。寒がりなんだから、コートも忘れないでね。 |
 | 14 | だって | because; but; after all; even; too | `neighborhood-bakery-chat-friend/l2` | 会社の先輩だよ。まだそんなに有名じゃないから、平日の朝は誰も並んでいないんだって。 |
 | 15 | でしかない | merely; nothing but; no more than; there is only ~ | `ai-and-future-workplace-essay/l1` | いわゆる生成AIが職場に広がっていますが、それはあくまで業務を支える道具でしかないのです。 |
 | 16 | どころではない | not the time for; not the place for; far from; anything but ~ | `overworked-colleague-break-chat/l4` | 楽になるどころか、急な修正が入って休むどころじゃないんです。締切が気になってしかたがなくて、のんびりしてはいられません。 |
