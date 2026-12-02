@@ -4927,5 +4927,233 @@
         "style": "bright, grateful sister closing at a steady normal conversational pace"
       }
     ]
+  },
+  {
+    "id": "seasonal-tourism-and-regional-economy",
+    "kind": "passage",
+    "category": "travel",
+    "title": "{四季|し き}の{観光|かん こう}と{地域|ち いき}の{未来|み らい}",
+    "titleZh": "四季旅游与地方小镇的可持续发展（短文）",
+    "emoji": "🏞️",
+    "accent": "#047857",
+    "accentDark": "#34d399",
+    "speakers": [
+      {
+        "id": "narrator",
+        "label": "朗读",
+        "voice": "Kore",
+        "style": "clear, neutral, steady standard Japanese broadcast narration, crisp articulation, no breathiness"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "narrator",
+        "ja": "{春|はる}から{初夏|しょ か}にかけて、この{高原|こう げん}の{町|まち}は{一年|いち ねん}で{最|もっと}もにぎわいます。{温泉|おん せん}や{自然|し ぜん}に{加|くわ}えて、{季節|き せつ}ごとに{変|か}わる{地元|じ もと}{料理|りょう り}も{評判|ひょう ばん}です。",
+        "zh": "从春天到初夏，这座高原小镇迎来一年中最热闹的时节。除了温泉和自然风光，随季节变化的当地料理也很受好评。",
+        "style": "calm, clear documentary opening at natural pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "narrator",
+        "ja": "{長年|なが ねん}{親|した}しまれてきただけあって、リピーターの{割合|わり あい}がとても{高|たか}いそうです。{期待|き たい}が{大|おお}きいだけに、{旅館|りょ かん}のスタッフも{細|こま}かい{配慮|はい りょ}を{欠|か}かしません。",
+        "zh": "不愧是多年来深受喜爱的地方，回头客比例非常高。正因为游客期待很高，旅馆员工在细节照料上也丝毫不懈怠。",
+        "style": "warm, informative narration at natural pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "narrator",
+        "ja": "{最近|さい きん}では、{紙|かみ}の{案内|あん ない}{地図|ち ず}に{代|か}わって{多言語|た げん ご}{対応|たい おう}のアプリが{導入|どう にゅう}されました。{来訪者|らい ほう しゃ}の{増加|ぞう か}に{伴|ともな}って、{交通|こう つう}{案内|あん ない}もより{分|わ}かりやすくなっています。",
+        "zh": "最近，多语言导览应用取代了纸质地图投入使用。伴随着访客增加，交通指引也变得越来越清晰易懂。",
+        "style": "steady, informative narration at natural pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "narrator",
+        "ja": "{地域|ち いき}の{文化|ぶん か}を{理解|り かい}した{上|うえ}で{観光|かん こう}を{楽|たの}しむ{旅行者|りょ こう しゃ}も{増|ふ}えています。",
+        "zh": "在了解当地文化的基础上享受旅行的游客也越来越多。",
+        "style": "thoughtful, appreciative narration at natural pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "narrator",
+        "ja": "{町|まち}のにぎわいはうれしいものですが、{目先|め さき}の{利益|り えき}だけを{追|お}うべきではありません。{一度|いち ど}{壊|こわ}れた{自然|し ぜん}は、{簡単|かん たん}に{取|と}り{戻|もど}せるものではないからです。",
+        "zh": "小镇热闹起来固然令人欣喜，但不应该只追逐眼前利益。因为一旦遭到破坏的自然环境，并不是能轻易挽回的。",
+        "style": "measured, earnest narration at natural pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "narrator",
+        "ja": "{住民|じゅう みん}と{観光客|かん こう きゃく}が{互|たが}いに{環境|かん きょう}を{大切|たい せつ}にする{限|かぎ}り、この{美|うつく}しい{風景|ふう けい}は{次|つぎ}の{世代|せ だい}にも{受|う}け{継|つ}がれていくでしょう。",
+        "zh": "只要居民和游客彼此珍惜环境，这片美丽的风景就会一直传承给下一代吧。",
+        "style": "warm, hopeful prose closing at natural pace"
+      }
+    ]
+  },
+  {
+    "id": "cooking-class-trial-with-friend",
+    "kind": "dialogue",
+    "category": "food",
+    "title": "{料理|りょう り}{教室|きょう しつ}での{体験|たい けん}レッスン",
+    "titleZh": "和朋友参加料理体验课：试做蛋包饭、互相打气与预约下期课程",
+    "emoji": "🍳",
+    "accent": "#d97706",
+    "accentDark": "#fbbf24",
+    "speakers": [
+      {
+        "id": "friend",
+        "label": "さき",
+        "voice": "Aoede",
+        "style": "bright, encouraging, cheerful Japanese female friend at a cooking class at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Puck",
+        "style": "friendly, slightly clumsy yet upbeat Japanese male friend trying cooking class for the first time at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "friend",
+        "ja": "わあ、エプロンが{粉|こな}だらけだよ！さっき{何|なに}があったの？",
+        "zh": "哇，你围裙上沾满面粉了呀！刚才发生什么了？",
+        "style": "amused, lively casual friend opener at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "オムレツを{急|いそ}いでひっくり{返|かえ}そうとしたら、{少|すこ}し{形|かたち}が{崩|くず}れちゃって。もっと{弱火|よわ び}にしておくべきだったよ。",
+        "zh": "刚才急着想给煎蛋卷翻面，结果形状有点散掉了。早知道就该把火调更小一点。",
+        "style": "sheepish, candid casual reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "friend",
+        "ja": "あはは、でも{初|はじ}めてにしてはすごくきれいに{焼|や}けてるよ！まず{一口|ひと くち}{味見|あじ み}してごらん。",
+        "zh": "哈哈，不过第一次做能煎成这样已经很漂亮了！快先尝一口试试看。",
+        "style": "warm, encouraging casual friend response at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "うん……おっ、おいしい！プロほどではないけど、これなら{家|いえ}でも{作|つく}れないことはないね。",
+        "zh": "嗯……哦，真好吃！虽然比不上专业水准，但照这样看在家也不是做不出来呢。",
+        "style": "pleasantly surprised, upbeat casual reaction at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "friend",
+        "ja": "でしょ？{最初|さい しょ}はうまくいかなくても、{不器用|ぶ き よう}だからといってあきらめることはないんだよ。",
+        "zh": "对吧？就算刚开始不太顺手，也不用因为觉得自己手笨就放弃嘛。",
+        "style": "supportive, cheerful casual friend remark at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "たしかに。さきちゃんは{手際|て ぎわ}にかけてはいつも{完璧|かん ぺき}だから、{隣|となり}で{見|み}ていて{勉強|べん きょう}になるよ。",
+        "zh": "确实。论动作利落你一向无可挑剔，在旁边看着就学到好多。",
+        "style": "admiring, friendly casual compliment at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "friend",
+        "ja": "ありがとう！じゃあ{次|つぎ}はパスタのコースにも{一緒|いっ しょ}に{申|もう}し{込|こ}もうか。",
+        "zh": "谢啦！那下次咱们也一起报个意面体验课吧？",
+        "style": "happy, enthusiastic casual suggestion at a steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "you",
+        "ja": "いいね！{今度|こん ど}はエプロンを{汚|よご}さないように{頑張|がん ば}るよ。",
+        "zh": "好呀！下次我一定努力不把围裙弄脏。",
+        "style": "playful, cheerful casual closing at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "old-classmate-reunion-news",
+    "kind": "dialogue",
+    "category": "social",
+    "title": "{同級生|どう きゅう せい}の{帰国|き こく}と{歓迎会|かん げい かい}の{誘|さそ}い",
+    "titleZh": "和老同学聊旧友回国与欢迎会：打听近况、缓解紧张与决定赴约",
+    "emoji": "🥂",
+    "accent": "#4f46e5",
+    "accentDark": "#818cf8",
+    "speakers": [
+      {
+        "id": "friend",
+        "label": "けんじ",
+        "voice": "Gacrux",
+        "style": "warm, upbeat, easygoing Japanese male old classmate sharing reunion news at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Leda",
+        "style": "friendly, nostalgic, slightly shy then cheerful Japanese female classmate catching up at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "friend",
+        "ja": "ねえ、{大学|だい がく}の{同級生|どう きゅう せい}の{高橋|たか はし}くん、{覚|おぼ}えてる？{来月|らい げつ}{地元|じ もと}に{戻|もど}ってくるということだよ。",
+        "zh": "喂，你还记得大学同学高桥吗？听说他下个月要回老家这边了。",
+        "style": "cheerful, conversational friend opener at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "ええっ、{本当|ほん とう}？{海外|かい がい}に{転勤|てん きん}したかと{思|おも}ったら、もう{帰|かえ}ってくるんだね！",
+        "zh": "啊，真的吗？感觉他才刚调去海外工作，没想到这么快就回来了！",
+        "style": "surprised, animated casual reaction at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "friend",
+        "ja": "うん。{本当|ほん とう}は{三年|さん ねん}いるはずだったんだけど、プロジェクトが{早|はや}く{終|お}わったんだって。",
+        "zh": "嗯，本来应该待三年的，听说项目提前结束了。",
+        "style": "informative, casual friend explanation at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "そうなんだ。{高橋|たか はし}くんとは{卒業式|そつ ぎょう しき}で{会|あ}ったきりだったから、すごく{懐|なつ}かしいな。",
+        "zh": "原来如此。我自从毕业典礼见过高桥之后就再没见过，真令人怀念啊。",
+        "style": "nostalgic, warm casual reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "friend",
+        "ja": "それで{歓迎会|かん げい かい}をやるんだよ。さっき{幹事|かん じ}から{連絡|れん らく}があって、{土曜日|ど よう び}の{七時|しち じ}から{駅前|えき まえ}のレストランで{開|ひら}くとのことだよ。",
+        "zh": "所以大家打算办场欢迎会。刚才组织者联系说，定在周六七点在车站前的餐厅举行。",
+        "style": "friendly, helpful invitation details at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "{行|い}きたいけど、{久|ひさ}しぶりすぎて{話|はなし}が{合|あ}うかなってちょっと{緊張|きん ちょう}するんだよね。",
+        "zh": "我也想去，就是隔太久没见了，有点紧张不知道还聊不聊得来。",
+        "style": "honest, slightly hesitant casual reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "friend",
+        "ja": "{最初|さい しょ}に{少|すこ}し{緊張|きん ちょう}したって、{顔|かお}を{見|み}ればすぐ{昔|むかし}みたいに{話|はな}せるよ。{行|い}かずに{後悔|こう かい}するくらいなら、{顔|かお}だけ{出|だ}してみなよ。",
+        "zh": "就算一开始有点拘谨，一见面马上就能像以前一样聊开了。与其不去事后后悔，不如先去露个面嘛。",
+        "style": "reassuring, encouraging casual friend nudge at a steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "you",
+        "ja": "たしかにそうだね！よし、{私|わたし}も{参加|さん か}するって{幹事|かん じ}に{返信|へん しん}しておくよ。",
+        "zh": "确实是这样！好，那我也回个消息给组织者说我参加。",
+        "style": "upbeat, decided casual closing at a steady normal conversational pace"
+      }
+    ]
   }
 ]
