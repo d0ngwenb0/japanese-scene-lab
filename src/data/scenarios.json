@@ -3124,5 +3124,371 @@
         "style": "warm, reassuring cashier guidance and closing at steady normal conversational pace"
       }
     ]
+  },
+  {
+    "id": "onsen-ryokan-rules-checkin",
+    "kind": "dialogue",
+    "category": "travel",
+    "title": "{温泉|おん せん}{旅館|りょ かん}でのチェックインと{案内|あん ない}",
+    "titleZh": "温泉旅馆办理入住与馆内说明：确认同行、浴场规则与拍照禁忌",
+    "emoji": "♨️",
+    "accent": "#0f766e",
+    "accentDark": "#2dd4bf",
+    "speakers": [
+      {
+        "id": "staff",
+        "label": "フロント",
+        "voice": "Fenrir",
+        "style": "warm, polite, composed Japanese male ryokan front-desk staff explaining bath rules clearly at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Leda",
+        "style": "friendly, polite Japanese female ryokan guest checking in and asking about bath etiquette at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "すみません、{予約|よ やく}した{佐藤|さ とう}です。{友達|とも だち}がまだ{来|き}ていませんが、{先|さき}にチェックインできますか。",
+        "zh": "不好意思，我是预约过的佐藤。我朋友还没到，可以先办理入住吗？",
+        "style": "polite, friendly guest arrival inquiry at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "staff",
+        "ja": "はい、お{先|さき}にどうぞ。ちなみに、{大浴場|だい よく じょう}は{予約|よ やく}{制|せい}ではありませんので、お{好|す}きな{時間|じ かん}に{入|はい}ることができますよ。",
+        "zh": "好的，请先办理吧。顺便跟您说一下，大浴场不是预约制的，您可以在自己喜欢的时间去泡。",
+        "style": "welcoming, helpful staff explanation at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "それはうれしいです。{大浴場|だい よく じょう}に{入|はい}るとき、バスタオルも{部屋|へや}から{持|も}っていくんですか。",
+        "zh": "那太好了。去大浴场的时候，浴巾也要从房间带过去吗？",
+        "style": "pleased, curious guest follow-up question at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "staff",
+        "ja": "いいえ、{脱衣所|だつ い じょ}に{用意|よう い}してあるので、{持|も}っていかなくてもいいですよ。",
+        "zh": "不用，更衣室里已经准备好了，不用从房间带过去。",
+        "style": "reassuring, courteous staff clarification at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "わかりました。{露天風呂|ろ てん ぶ ろ}の{景色|け しき}がすごくきれいだと{聞|き}いたんですが、{写真|しゃ しん}を{撮|と}ってもいいですか。",
+        "zh": "明白了。听说露天风吕的风景特别美，可以在里面拍照吗？",
+        "style": "polite, slightly hopeful guest question at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "staff",
+        "ja": "すみませんが、プライバシーのため{浴場|よく じょう}では{写真|しゃ しん}を{撮|と}らないでください。あと、{床|ゆか}がすべりやすいので{中|なか}では{走|はし}ってはいけませんよ。",
+        "zh": "非常抱歉，为了保护隐私，请不要在浴场里拍照。另外地面很滑，里面也禁止奔跑哦。",
+        "style": "gentle yet firm, polite staff rule reminder at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "you",
+        "ja": "そうですよね、{気|き}をつけます。では、お{部屋|へや}で{友達|とも だち}を{待|ま}っていますね。{丁寧|てい ねい}にありがとうございます。",
+        "zh": "也是呢，我会注意的。那我先去房间等朋友了，谢谢您这么耐心说明。",
+        "style": "understanding, appreciative guest closing at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "weekend-travel-chat-friend",
+    "kind": "dialogue",
+    "category": "social",
+    "title": "{週末|しゅう まつ}{旅行|りょ こう}の{感想|かん そう}と{次|つぎ}の{予定|よ てい}",
+    "titleZh": "和朋友聊周末旅行：分享见闻、比较交通与下次出游计划",
+    "emoji": "🚃",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
+    "speakers": [
+      {
+        "id": "friend",
+        "label": "あかり",
+        "voice": "Aoede",
+        "style": "bright, warm, casual Japanese female friend chatting naturally over coffee at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Orus",
+        "style": "relaxed, friendly Japanese male friend sharing travel impressions at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "friend",
+        "ja": "ねえ、{先週末|せん しゅう まつ}の{鎌倉|かま くら}{旅行|りょ こう}どうだった？あっちは{雨|あめ}じゃなかった？",
+        "zh": "喂，上周末的镰仓旅行怎么样？那边没下雨吧？",
+        "style": "cheerful, curious casual friend opener at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "うん、すごくよかったよ！{朝|あさ}{早|はや}かったから{人|ひと}も{多|おお}くなかったし、カフェもそんなに{高|たか}くなかったんだ。",
+        "zh": "嗯，特别棒！因为早上去的人不多，咖啡馆也没有那么贵。",
+        "style": "happy, relaxed casual response at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "friend",
+        "ja": "へえ、いいなあ。{鎌倉|かま くら}では{何|なに}をしたの？わたし、{江|え}ノ{島|しま}には{行|い}ったことがあるけど、{鎌倉|かま くら}はまだなんだ。",
+        "zh": "哇，真不错啊。你在镰仓都干嘛了？我去过江之岛，但镰仓还没去过呢。",
+        "style": "interested, upbeat casual friend follow-up at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "お{寺|てら}を{見|み}たり、{海|うみ}のそばを{散歩|さん ぽ}したりしたよ。{移動|い どう}はバスより{江|え}ノ{電|でん}のほうが{景色|け しき}がきれいでおすすめだよ。",
+        "zh": "逛了逛寺庙，还在海边散了散步。出行的话比起坐巴士，我更推荐坐江之电，风景很美哦。",
+        "style": "warm, helpful casual friend recommendation at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "friend",
+        "ja": "そうなんだ！じゃあ、{来月|らい げつ}の{連休|れん きゅう}に{行|い}ってみるつもり。{前|まえ}はそんなに{観光地|かん こう ち}って{好|す}きじゃなかったけど、{最近|さい きん}ちょっと{興味|きょう み}がわいてきたんだ。",
+        "zh": "这样啊！那我打算下个月小长假去看看。以前我倒不是那么喜欢去景区，最近倒是慢慢有点感兴趣了。",
+        "style": "enthusiastic, reflective casual friend response at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "いいね！あっちは{夜|よる}になるとあまりお{店|みせ}が{開|あ}いていないから、{昼間|ひる ま}のうちにいろいろ{回|まわ}っておくといいよ。",
+        "zh": "好主意！那边到了晚上不太有店开着，趁着白天多逛逛比较好哦。",
+        "style": "friendly, practical casual tip at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "friend",
+        "ja": "アドバイスありがとう！おいしいカフェがあったら、あとで{場所|ば しょ}も{教|おし}えてね。",
+        "zh": "谢啦好建议！要是有好喝的咖啡馆，待会儿也把位置告诉我哦。",
+        "style": "cheerful, appreciative casual closing at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "birthday-gift-shopping-friend",
+    "kind": "dialogue",
+    "category": "shopping",
+    "title": "{友達|とも だち}の{誕生日|たん じょう び}プレゼント{選|えら}び",
+    "titleZh": "和朋友挑生日礼物：商量需求、对比大小价格与包装",
+    "emoji": "🎁",
+    "accent": "#db2777",
+    "accentDark": "#f472b6",
+    "speakers": [
+      {
+        "id": "friend",
+        "label": "みお",
+        "voice": "Zephyr",
+        "style": "bright, warm, helpful Japanese female friend shopping for a birthday gift together at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Puck",
+        "style": "easygoing, thoughtful Japanese male friend picking out a gift together at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "{来週|らい しゅう}、{健太|けん た}の{誕生日|たん じょう び}だよね。みんなで{何|なに}かプレゼントを{買|か}ってあげようか。",
+        "zh": "下周就是健太的生日了吧。咱们大家一起给他买点什么礼物吧？",
+        "style": "friendly, casual suggestion while browsing a shop at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "friend",
+        "ja": "いいね！{健太|けん た}、この{前|まえ}「おしゃれなマグカップがほしい」って{言|い}っていたよ。これにしない？",
+        "zh": "好呀！健太之前说过“想要个好看的马克杯”。要不就选这个？",
+        "style": "bright, enthusiastic casual friend suggestion at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "あ、この{青|あお}いのデザインがいいね。でも、{箱|はこ}がちょっと{大|おお}きすぎるかな。{荷物|に もつ}になりそうじゃない？",
+        "zh": "啊，这个蓝色的设计真好看。不过盒子是不是有点太大了？带着会不会太占地方？",
+        "style": "thoughtful, slightly hesitant casual evaluation at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "friend",
+        "ja": "たしかに。じゃあ、こっちのシンプルなのはどう？サイズもちょうどいいし、{値段|ね だん}も{高|たか}すぎないよ。",
+        "zh": "确实。那旁边这个简约款的怎么样？大小正合适，价格也不会太贵。",
+        "style": "agreeable, practical casual comparison at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "ほんとだ、{色|いろ}も{落|お}ち{着|つ}いていていいね。じゃあこれにして、あとでメッセージカードも{書|か}いてあげるよ。",
+        "zh": "真的诶，颜色也很沉稳好看。那就定这个吧，待会儿我再给他写张贺卡。",
+        "style": "pleased, decisive casual agreement at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "friend",
+        "ja": "{助|たす}かる！じゃあレジでラッピングをお{願|ねが}いしてこよう。{絶対|ぜっ たい}{喜|よろこ}んでくれるよ。",
+        "zh": "太省心了！那我去收银台让他们打包一下，他肯定会很开心的。",
+        "style": "happy, upbeat casual closing at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "missed-lunch-office-chat",
+    "kind": "dialogue",
+    "category": "work",
+    "title": "{雨|あめ}の{日|ひ}のオフィスでの{雑談|ざつ だん}",
+    "titleZh": "雨天办公室闲聊：忘带伞、没吃早饭、借备用伞与午休提醒",
+    "emoji": "☔",
+    "accent": "#0284c7",
+    "accentDark": "#38bdf8",
+    "speakers": [
+      {
+        "id": "coworker",
+        "label": "同僚",
+        "voice": "Callirrhoe",
+        "style": "warm, caring, polite Japanese female office coworker chatting naturally at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Fenrir",
+        "style": "friendly, slightly flustered yet polite Japanese male coworker talking on a rainy morning at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "coworker",
+        "ja": "あれ、{傘|かさ}を{持|も}たないで{出|で}かけたんですか。{今朝|けさ}の{天気予報|てん き よ ほう}、{見|み}ませんでしたか。",
+        "zh": "咦，你没带伞就出门了吗？今天早上的天气预报没看吗？",
+        "style": "surprised, friendly coworker opener at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "すみません、{寝坊|ね ぼう}して{朝|あさ}ごはんも{何|なに}も{食|た}べませんでした。しかも{財布|さい ふ}に{千円|せん えん}しかありません。",
+        "zh": "不好意思，睡过头了早饭也什么都没吃。而且钱包里只有一千日元。",
+        "style": "sheepish, candid coworker confession at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "coworker",
+        "ja": "それは{大変|たい へん}でしたね！{朝|あさ}は{空|そら}がきれいだったのに、{急|きゅう}に{雨|あめ}が{強|つよ}くなりましたよね。",
+        "zh": "那可真够呛啊！早上天还挺晴朗的，雨突然就下大了呢。",
+        "style": "empathetic, warm coworker response at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "そうなんです。あ、さっき{誰|だれ}か{会議室|かい ぎ しつ}から{傘|かさ}を{借|か}りていましたよね。あれは{会社|かい しゃ}の{傘|かさ}ですか。",
+        "zh": "是啊。对了，刚才好像有人从会议室借了把伞，那是公司的伞吗？",
+        "style": "curious, polite coworker question at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "coworker",
+        "ja": "いいえ、あれは{私物|し ぶつ}じゃありません。{田中|た なか}さんが{置|お}いてくれた{予備|よ び}なので、{仕事|し ごと}が{終|お}わったあとで{返|かえ}せばいいんですよ。",
+        "zh": "不是，那不是私人雨伞。是田中先生留给大家的备用伞，下班之后还回去就行。",
+        "style": "helpful, reassuring coworker explanation at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "よかった！じゃあ{昼|ひる}ごはんを{食|た}べたあとで{一本|いっ ぽん}{借|か}ります。{今|いま}からおにぎりを{買|か}いに{行|い}きますね。",
+        "zh": "太好了！那我吃完午饭就借一把。我现在先去买个饭团吃。",
+        "style": "relieved, cheerful coworker reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "coworker",
+        "ja": "いいですね。{午後|ご ご}もまだ{長|なが}いですし、あまり{無理|む り}をしないほうがいいですよ。{体|からだ}を{冷|ひ}やさないでくださいね。",
+        "zh": "挺好的。下午时间还长着呢，最好不要太勉强自己哦，小心别着凉了。",
+        "style": "caring, warm coworker closing reminder at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "neighborhood-bakery-chat-friend",
+    "kind": "dialogue",
+    "category": "food",
+    "title": "{近所|きん じょ}のパン{屋|や}さんでの{買|か}い{物|もの}",
+    "titleZh": "和朋友逛家附近的面包店：打听推荐、挑数量与比较甜度",
+    "emoji": "🥐",
+    "accent": "#d97706",
+    "accentDark": "#fbbf24",
+    "speakers": [
+      {
+        "id": "friend",
+        "label": "ゆうこ",
+        "voice": "Leda",
+        "style": "bright, cheerful, casual Japanese female friend browsing a local bakery at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Orus",
+        "style": "relaxed, friendly casual Japanese male friend talking about bakery recommendations at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "friend",
+        "ja": "あ、ここが{噂|うわさ}のパン{屋|や}さんだね！そういえば、このお{店|みせ}って{誰|だれ}に{教|おし}えてもらったんだっけ？",
+        "zh": "啊，这里就是传说中的面包店吧！说起来，这家店是谁推荐给你的来着？",
+        "style": "excited, curious casual friend opener at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "{会社|かい しゃ}の{先輩|せん ぱい}だよ。まだそんなに{有名|ゆう めい}じゃないから、{平日|へい じつ}の{朝|あさ}は{誰|だれ}も{並|なら}んでいないんだって。",
+        "zh": "是公司的前辈推荐的。听说现在还没那么出名，所以工作日早上完全没人排队。",
+        "style": "casual, informative friend response at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "friend",
+        "ja": "へえ、{穴場|あな ば}だね！パンはいくつ{買|か}う？クロワッサンとカレーパンがすごくおいしそう。",
+        "zh": "哇，真是宝藏小店！你打算买几个面包？可颂和咖喱面包看起来超好吃。",
+        "style": "delighted, upbeat casual friend question at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "ぼくは{三|みっ}つくらいかな。チョコパンはケーキほど{甘|あま}くないらしいから、それも{一|ひと}つ{試|ため}してみたいんだ。",
+        "zh": "我大概买三个吧。听说巧克力面包不如蛋糕那么甜，我也想买一个尝尝。",
+        "style": "easygoing, curious casual reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "friend",
+        "ja": "いいね！でも{食|た}べきれないと{困|こま}るから、あまり{買|か}いすぎないほうがいいかもね。",
+        "zh": "不错呀！不过吃不完就麻烦了，还是别买太多比较好吧。",
+        "style": "playful, sensible casual friend advice at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "たしかに。じゃあ{買|か}ったあとで{近|ちか}くの{公園|こう えん}に{行|い}って、{温|あたた}かいうちに{食|た}べようか。",
+        "zh": "确实。那买完之后咱们去附近的公园，趁热吃吧？",
+        "style": "warm, agreeable casual closing suggestion at a steady normal conversational pace"
+      }
+    ]
   }
 ]
