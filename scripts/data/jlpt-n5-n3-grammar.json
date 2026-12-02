@@ -1,0 +1,2396 @@
+{
+  "n5": [
+    {
+      "num": 1,
+      "jp": "ちゃいけない・じゃいけない",
+      "romaji": "cha ikenai / ja ikenai",
+      "en": "must not do (spoken Japanese)"
+    },
+    {
+      "num": 2,
+      "jp": "だ / です",
+      "romaji": "da / desu",
+      "en": "to be (am, is, are, were, used to)"
+    },
+    {
+      "num": 3,
+      "jp": "だけ",
+      "romaji": "dake",
+      "en": "only; just; as much as ~"
+    },
+    {
+      "num": 4,
+      "jp": "だろう",
+      "romaji": "darou",
+      "en": "I think; it seems; probably; right?"
+    },
+    {
+      "num": 5,
+      "jp": "で",
+      "romaji": "de",
+      "en": "in; at; on; by; with; via ~"
+    },
+    {
+      "num": 6,
+      "jp": "でも",
+      "romaji": "demo",
+      "en": "but; however; though ~"
+    },
+    {
+      "num": 7,
+      "jp": "でしょう",
+      "romaji": "deshou",
+      "en": "I think; it seems; probably; right?"
+    },
+    {
+      "num": 8,
+      "jp": "どんな",
+      "romaji": "donna",
+      "en": "what kind of; what sort of"
+    },
+    {
+      "num": 9,
+      "jp": "どうして",
+      "romaji": "doushite",
+      "en": "why; for what reason; how"
+    },
+    {
+      "num": 10,
+      "jp": "どうやって",
+      "romaji": "douyatte",
+      "en": "how; in what way; by what means​"
+    },
+    {
+      "num": 11,
+      "jp": "が",
+      "romaji": "ga",
+      "en": "subject marker; however; but ~"
+    },
+    {
+      "num": 12,
+      "jp": "があります",
+      "romaji": "ga arimasu",
+      "en": "there is; is (non-living things)"
+    },
+    {
+      "num": 13,
+      "jp": "がほしい",
+      "romaji": "ga hoshii",
+      "en": "to want something"
+    },
+    {
+      "num": 14,
+      "jp": "がいます",
+      "romaji": "ga imasu",
+      "en": "there is; to be; is (living things)"
+    },
+    {
+      "num": 15,
+      "jp": "ほうがいい",
+      "romaji": "hou ga ii",
+      "en": "had better; it'd be better to; should ~"
+    },
+    {
+      "num": 16,
+      "jp": "い-adjectives",
+      "romaji": "i-adjectives",
+      "en": "i-adjectives"
+    },
+    {
+      "num": 17,
+      "jp": "一番（いちばん）",
+      "romaji": "ichiban",
+      "en": "the most; the best"
+    },
+    {
+      "num": 18,
+      "jp": "一緒に（いっしょに）",
+      "romaji": "issho ni",
+      "en": "together"
+    },
+    {
+      "num": 19,
+      "jp": "いつも",
+      "romaji": "itsumo",
+      "en": "always; usually; habitually"
+    },
+    {
+      "num": 20,
+      "jp": "じゃない・ではない",
+      "romaji": "janai / dewa nai",
+      "en": "to not be (am not; is not; are not)"
+    },
+    {
+      "num": 21,
+      "jp": "か",
+      "romaji": "ka",
+      "en": "question particle"
+    },
+    {
+      "num": 22,
+      "jp": "か～か",
+      "romaji": "ka~ka",
+      "en": "or"
+    },
+    {
+      "num": 23,
+      "jp": "から",
+      "romaji": "kara",
+      "en": "because; since; from"
+    },
+    {
+      "num": 24,
+      "jp": "方（かた）",
+      "romaji": "kata",
+      "en": "the way of doing something; how to do ~"
+    },
+    {
+      "num": 25,
+      "jp": "けど",
+      "romaji": "kedo",
+      "en": "but; however; although ~"
+    },
+    {
+      "num": 26,
+      "jp": "けれども",
+      "romaji": "keredo mo",
+      "en": "but; however; although ~"
+    },
+    {
+      "num": 27,
+      "jp": "まだ",
+      "romaji": "mada",
+      "en": "still; not yet"
+    },
+    {
+      "num": 28,
+      "jp": "まだ～ていません",
+      "romaji": "mada ~te imasen",
+      "en": "have not yet ~"
+    },
+    {
+      "num": 29,
+      "jp": "まで",
+      "romaji": "made",
+      "en": "until; as far as; to (an extent); even ~"
+    },
+    {
+      "num": 30,
+      "jp": "前に（まえに）",
+      "romaji": "mae ni",
+      "en": "before; in front of ~"
+    },
+    {
+      "num": 31,
+      "jp": "ませんか",
+      "romaji": "masen ka",
+      "en": "would you; do you want to; shall we ~"
+    },
+    {
+      "num": 32,
+      "jp": "ましょう",
+      "romaji": "mashou",
+      "en": "let's ~; shall we ~"
+    },
+    {
+      "num": 33,
+      "jp": "ましょうか",
+      "romaji": "mashouka",
+      "en": "shall I ~; used to offer help to the listener"
+    },
+    {
+      "num": 34,
+      "jp": "も",
+      "romaji": "mo",
+      "en": "too; also; as well"
+    },
+    {
+      "num": 35,
+      "jp": "もう",
+      "romaji": "mou",
+      "en": "already; anymore; again; other"
+    },
+    {
+      "num": 36,
+      "jp": "な-adjectives",
+      "romaji": "na-adjectives",
+      "en": "na-adjectives"
+    },
+    {
+      "num": 37,
+      "jp": "なあ",
+      "romaji": "naa",
+      "en": "sentence ending particle; confirmation; admiration, etc"
+    },
+    {
+      "num": 38,
+      "jp": "ないで",
+      "romaji": "naide",
+      "en": "without doing ~; to do [B] without doing [A]"
+    },
+    {
+      "num": 39,
+      "jp": "ないでください",
+      "romaji": "naide kudasai",
+      "en": "please don't do ~"
+    },
+    {
+      "num": 40,
+      "jp": "ないといけない",
+      "romaji": "naito ikenai",
+      "en": "must do; have an obligation to do ~"
+    },
+    {
+      "num": 41,
+      "jp": "なくてもいい",
+      "romaji": "naku temo ii",
+      "en": "don't have to"
+    },
+    {
+      "num": 42,
+      "jp": "なくちゃ",
+      "romaji": "nakucha",
+      "en": "must do; need to; gotta do ~"
+    },
+    {
+      "num": 43,
+      "jp": "なくてはいけない",
+      "romaji": "nakute wa ikenai",
+      "en": "must do; need to do"
+    },
+    {
+      "num": 44,
+      "jp": "なくてはならない",
+      "romaji": "nakute wa naranai",
+      "en": "must do; need to do ~"
+    },
+    {
+      "num": 45,
+      "jp": "なる",
+      "romaji": "naru",
+      "en": "to become"
+    },
+    {
+      "num": 46,
+      "jp": "んです",
+      "romaji": "ndesu",
+      "en": "to explain something; show emphasis"
+    },
+    {
+      "num": 47,
+      "jp": "ね",
+      "romaji": "ne",
+      "en": "isn't it? right? eh?"
+    },
+    {
+      "num": 48,
+      "jp": "に",
+      "romaji": "ni",
+      "en": "destination particle; in; at; on; to"
+    },
+    {
+      "num": 49,
+      "jp": "に行く（にいく）",
+      "romaji": "ni iku",
+      "en": "go to do ~"
+    },
+    {
+      "num": 50,
+      "jp": "にする",
+      "romaji": "ni suru",
+      "en": "to decide on"
+    },
+    {
+      "num": 51,
+      "jp": "に/へ",
+      "romaji": "ni/e",
+      "en": "to (indicates direction / destination)"
+    },
+    {
+      "num": 52,
+      "jp": "の",
+      "romaji": "no",
+      "en": "possessive particle"
+    },
+    {
+      "num": 53,
+      "jp": "のです",
+      "romaji": "no desu",
+      "en": "to explain something; show emphasis"
+    },
+    {
+      "num": 54,
+      "jp": "のが下手（のがへた）",
+      "romaji": "no ga heta",
+      "en": "to be bad at doing something"
+    },
+    {
+      "num": 55,
+      "jp": "のが上手（のがじょうず）",
+      "romaji": "no ga jouzu",
+      "en": "to be good at"
+    },
+    {
+      "num": 56,
+      "jp": "のが好き（のがすき）",
+      "romaji": "no ga suki",
+      "en": "to like doing something"
+    },
+    {
+      "num": 57,
+      "jp": "の中で[A]が一番（のなかで[A]がいちばん）",
+      "romaji": "no naka de [A] ga ichiban",
+      "en": "out of this group, [A] is best"
+    },
+    {
+      "num": 58,
+      "jp": "ので",
+      "romaji": "node",
+      "en": "because of; given that; since ~"
+    },
+    {
+      "num": 59,
+      "jp": "お / ご",
+      "romaji": "o / go",
+      "en": "polite marker; honorific prefix particle"
+    },
+    {
+      "num": 60,
+      "jp": "を",
+      "romaji": "o / wo",
+      "en": "object marker particle"
+    },
+    {
+      "num": 61,
+      "jp": "をください",
+      "romaji": "o kudasai",
+      "en": "please give me ~"
+    },
+    {
+      "num": 62,
+      "jp": "しかし",
+      "romaji": "shikashi",
+      "en": "but; however ~"
+    },
+    {
+      "num": 63,
+      "jp": "それから",
+      "romaji": "sore kara",
+      "en": "and; and then; after that; since then"
+    },
+    {
+      "num": 64,
+      "jp": "そして",
+      "romaji": "soshite",
+      "en": "and; and then; thus; and now ~"
+    },
+    {
+      "num": 65,
+      "jp": "すぎる",
+      "romaji": "sugiru",
+      "en": "too much"
+    },
+    {
+      "num": 66,
+      "jp": "たことがある",
+      "romaji": "ta koto ga aru",
+      "en": "to have done something before"
+    },
+    {
+      "num": 67,
+      "jp": "たい",
+      "romaji": "tai",
+      "en": "want to do something"
+    },
+    {
+      "num": 68,
+      "jp": "たり～たり",
+      "romaji": "tari~tari",
+      "en": "do such things as A and B"
+    },
+    {
+      "num": 69,
+      "jp": "てある",
+      "romaji": "te aru",
+      "en": "is/has been done (resulting state)"
+    },
+    {
+      "num": 70,
+      "jp": "ている",
+      "romaji": "te iru",
+      "en": "ongoing action or current state"
+    },
+    {
+      "num": 71,
+      "jp": "てから",
+      "romaji": "te kara",
+      "en": "after doing ~"
+    },
+    {
+      "num": 72,
+      "jp": "てください",
+      "romaji": "te kudasai",
+      "en": "please do"
+    },
+    {
+      "num": 73,
+      "jp": "てはいけない",
+      "romaji": "te wa ikenai",
+      "en": "must not; may not; cannot"
+    },
+    {
+      "num": 74,
+      "jp": "てもいいです",
+      "romaji": "temo ii desu",
+      "en": "is OK to ~; is alright to ~; may I ~?"
+    },
+    {
+      "num": 75,
+      "jp": "と",
+      "romaji": "to",
+      "en": "and; with; as; connecting particle"
+    },
+    {
+      "num": 76,
+      "jp": "とき",
+      "romaji": "toki",
+      "en": "when; at this time"
+    },
+    {
+      "num": 77,
+      "jp": "とても",
+      "romaji": "totemo",
+      "en": "very; awfully; exceedingly​"
+    },
+    {
+      "num": 78,
+      "jp": "つもり",
+      "romaji": "tsumori",
+      "en": "plan to ~; intend to ~"
+    },
+    {
+      "num": 79,
+      "jp": "は",
+      "romaji": "wa - topic marker",
+      "en": "topic marker"
+    },
+    {
+      "num": 80,
+      "jp": "は〜より・・・です",
+      "romaji": "wa ~yori... desu",
+      "en": "[Noun-1] is more ~ than [Noun-2]"
+    },
+    {
+      "num": 81,
+      "jp": "はどうですか",
+      "romaji": "wa dou desu ka",
+      "en": "how about; how is"
+    },
+    {
+      "num": 82,
+      "jp": "や",
+      "romaji": "ya",
+      "en": "and; or; connecting particle"
+    },
+    {
+      "num": 83,
+      "jp": "よ",
+      "romaji": "yo",
+      "en": "you know; emphasis (ending particle)"
+    },
+    {
+      "num": 84,
+      "jp": "より～ほうが",
+      "romaji": "yori ~hou ga",
+      "en": "[2] is more than [1]"
+    }
+  ],
+  "n4": [
+    {
+      "num": 1,
+      "jp": "間（あいだ）",
+      "romaji": "aida",
+      "en": "while; during; between ~"
+    },
+    {
+      "num": 2,
+      "jp": "間に（あいだに）",
+      "romaji": "aida ni",
+      "en": "while; during~ something happened"
+    },
+    {
+      "num": 3,
+      "jp": "あまり～ない",
+      "romaji": "amari~nai",
+      "en": "not very, not much ~"
+    },
+    {
+      "num": 4,
+      "jp": "後で（あとで）",
+      "romaji": "ato de",
+      "en": "after~; later"
+    },
+    {
+      "num": 5,
+      "jp": "ば",
+      "romaji": "ba",
+      "en": "conditional form; If [A] then [B]"
+    },
+    {
+      "num": 6,
+      "jp": "場合は（ばあいは）",
+      "romaji": "baai wa",
+      "en": "in the event of; in the case that ~"
+    },
+    {
+      "num": 7,
+      "jp": "ばかり",
+      "romaji": "bakari",
+      "en": "only; nothing but ~"
+    },
+    {
+      "num": 8,
+      "jp": "だけで",
+      "romaji": "dake de",
+      "en": "just by; just by doing"
+    },
+    {
+      "num": 9,
+      "jp": "出す（だす）",
+      "romaji": "dasu",
+      "en": "to begin to; to start to; to burst into; ... out (e.g. to jump out, to carry out)​"
+    },
+    {
+      "num": 10,
+      "jp": "でございます",
+      "romaji": "de gozaimasu",
+      "en": "to be (honorific)"
+    },
+    {
+      "num": 11,
+      "jp": "でも",
+      "romaji": "demo",
+      "en": "... or something; how about~"
+    },
+    {
+      "num": 12,
+      "jp": "ではないか",
+      "romaji": "dewa nai ka",
+      "en": "right?; isn't it?"
+    },
+    {
+      "num": 13,
+      "jp": "が必要（がひつよう）",
+      "romaji": "ga hitsuyou",
+      "en": "need; necessary"
+    },
+    {
+      "num": 14,
+      "jp": "がする",
+      "romaji": "ga suru",
+      "en": "to smell; hear; taste"
+    },
+    {
+      "num": 15,
+      "jp": "がり",
+      "romaji": "gari",
+      "en": "personality (someone tends to; has a tendency to; has a sensitivity to ~)"
+    },
+    {
+      "num": 16,
+      "jp": "がる / がっている",
+      "romaji": "garu / gatteiru",
+      "en": "to show signs of; to appear; to feel, to think ~"
+    },
+    {
+      "num": 17,
+      "jp": "ございます",
+      "romaji": "gozaimasu",
+      "en": "to be, to exist (the polite form of いる/ある)"
+    },
+    {
+      "num": 18,
+      "jp": "始める（はじめる）",
+      "romaji": "hajimeru",
+      "en": "to start; to begin to ~"
+    },
+    {
+      "num": 19,
+      "jp": "はずだ",
+      "romaji": "hazu da",
+      "en": "it must be; it should be (expectation)"
+    },
+    {
+      "num": 20,
+      "jp": "はずがない",
+      "romaji": "hazu ga nai",
+      "en": "cannot be (impossible)"
+    },
+    {
+      "num": 21,
+      "jp": "必要がある（ひつようがある）",
+      "romaji": "hitsuyou ga aru",
+      "en": "need to; it is necessary to"
+    },
+    {
+      "num": 22,
+      "jp": "意向形 （いこうけい）",
+      "romaji": "ikou kei - volitional form",
+      "en": "volitional form​; let's do ~"
+    },
+    {
+      "num": 23,
+      "jp": "いらっしゃる",
+      "romaji": "irassharu",
+      "en": "to be; to come; to go (polite version)"
+    },
+    {
+      "num": 24,
+      "jp": "いたします",
+      "romaji": "itashimasu",
+      "en": "to do (polite form of する)"
+    },
+    {
+      "num": 25,
+      "jp": "じゃないか",
+      "romaji": "janai ka",
+      "en": "right? isn't it? let's~; confirmation"
+    },
+    {
+      "num": 26,
+      "jp": "かどうか",
+      "romaji": "ka dou ka",
+      "en": "whether or not ~"
+    },
+    {
+      "num": 27,
+      "jp": "かしら",
+      "romaji": "ka shira",
+      "en": "I wonder (feminine)"
+    },
+    {
+      "num": 28,
+      "jp": "かい",
+      "romaji": "kai",
+      "en": "turns a sentence into a yes/no question"
+    },
+    {
+      "num": 29,
+      "jp": "かもしれない",
+      "romaji": "kamo shirenai",
+      "en": "might; perhaps; indicates possibility"
+    },
+    {
+      "num": 30,
+      "jp": "かな",
+      "romaji": "kana",
+      "en": "I wonder; should I?"
+    },
+    {
+      "num": 31,
+      "jp": "から作る（からつくる）",
+      "romaji": "kara tsukuru",
+      "en": "made from; made with"
+    },
+    {
+      "num": 32,
+      "jp": "きっと",
+      "romaji": "kitto",
+      "en": "surely; undoubtedly; almost certainly; most likely"
+    },
+    {
+      "num": 33,
+      "jp": "頃（ころ / ごろ）",
+      "romaji": "koro / goro",
+      "en": "around; about; when"
+    },
+    {
+      "num": 34,
+      "jp": "こと",
+      "romaji": "koto",
+      "en": "Verb nominalizer"
+    },
+    {
+      "num": 35,
+      "jp": "ことがある",
+      "romaji": "koto ga aru",
+      "en": "there are times when"
+    },
+    {
+      "num": 36,
+      "jp": "ことができる",
+      "romaji": "koto ga dekiru",
+      "en": "can; able to"
+    },
+    {
+      "num": 37,
+      "jp": "ことになる",
+      "romaji": "koto ni naru",
+      "en": "It has been decided that..; it turns out that.."
+    },
+    {
+      "num": 38,
+      "jp": "ことにする",
+      "romaji": "koto ni suru",
+      "en": "to decide on"
+    },
+    {
+      "num": 39,
+      "jp": "くする",
+      "romaji": "ku suru",
+      "en": "to make something ~"
+    },
+    {
+      "num": 40,
+      "jp": "急に（きゅうに）",
+      "romaji": "kyuu ni",
+      "en": "quickly; immediately; hastily; suddenly; abruptly; unexpectedly ~"
+    },
+    {
+      "num": 41,
+      "jp": "までに",
+      "romaji": "made ni",
+      "en": "by; by the time; indicates time limit"
+    },
+    {
+      "num": 42,
+      "jp": "まま",
+      "romaji": "mama",
+      "en": "as it is; current state; without changing"
+    },
+    {
+      "num": 43,
+      "jp": "または",
+      "romaji": "matawa",
+      "en": "both; or; otherwise​; choice between [A] or [B]"
+    },
+    {
+      "num": 44,
+      "jp": "みたいだ",
+      "romaji": "mitai da",
+      "en": "like; similar to; resembling ~"
+    },
+    {
+      "num": 45,
+      "jp": "みたいな",
+      "romaji": "mitai na",
+      "en": "like, similar to ~"
+    },
+    {
+      "num": 46,
+      "jp": "みたいに",
+      "romaji": "mitai ni",
+      "en": "like; similar to ~"
+    },
+    {
+      "num": 47,
+      "jp": "も",
+      "romaji": "mo",
+      "en": "as many as; as much as; up to; nearly ~"
+    },
+    {
+      "num": 48,
+      "jp": "な",
+      "romaji": "na",
+      "en": "don’t ~ (order somebody to not do something)"
+    },
+    {
+      "num": 49,
+      "jp": "など",
+      "romaji": "nado",
+      "en": "such as; things like ~"
+    },
+    {
+      "num": 50,
+      "jp": "ながら",
+      "romaji": "nagara",
+      "en": "while; during; as; simultaneously"
+    },
+    {
+      "num": 51,
+      "jp": "なかなか～ない",
+      "romaji": "nakanaka~nai",
+      "en": "not easy to; struggling to; not able to ~"
+    },
+    {
+      "num": 52,
+      "jp": "なければいけない",
+      "romaji": "nakereba ikenai",
+      "en": "must do something; have to do something"
+    },
+    {
+      "num": 53,
+      "jp": "なければならない",
+      "romaji": "nakereba naranai",
+      "en": "must do something; have to do something"
+    },
+    {
+      "num": 54,
+      "jp": "なら",
+      "romaji": "nara",
+      "en": "if; in the case that ~"
+    },
+    {
+      "num": 55,
+      "jp": "なさい",
+      "romaji": "nasai",
+      "en": "do this (soft/firm command)"
+    },
+    {
+      "num": 56,
+      "jp": "なさる",
+      "romaji": "nasaru",
+      "en": "to do (honorific)"
+    },
+    {
+      "num": 57,
+      "jp": "に気がつく（にきがつく）",
+      "romaji": "ni ki ga tsuku",
+      "en": "to notice; to realize"
+    },
+    {
+      "num": 58,
+      "jp": "に見える（にみえる）",
+      "romaji": "ni mieru",
+      "en": "to look; to seem; to appear"
+    },
+    {
+      "num": 59,
+      "jp": "にする",
+      "romaji": "ni suru",
+      "en": "to make something ~"
+    },
+    {
+      "num": 60,
+      "jp": "にくい",
+      "romaji": "nikui",
+      "en": "difficult to do ~"
+    },
+    {
+      "num": 61,
+      "jp": "の中で（のなかで）",
+      "romaji": "no naka de",
+      "en": "in; among ~"
+    },
+    {
+      "num": 62,
+      "jp": "のに",
+      "romaji": "noni",
+      "en": "although, in spite of, even though ~"
+    },
+    {
+      "num": 63,
+      "jp": "のに",
+      "romaji": "noni",
+      "en": "to (do something); in order to ~"
+    },
+    {
+      "num": 64,
+      "jp": "のは〜だ",
+      "romaji": "nowa~da",
+      "en": "[A] is [B]; the reason for [A] is [B]"
+    },
+    {
+      "num": 65,
+      "jp": "お～ください",
+      "romaji": "o~kudasai",
+      "en": "please do ~ (honorific)"
+    },
+    {
+      "num": 66,
+      "jp": "お～になる",
+      "romaji": "o~ni naru",
+      "en": "to do (honorific)"
+    },
+    {
+      "num": 67,
+      "jp": "おきに",
+      "romaji": "oki ni",
+      "en": "repeated at intervals, every ~"
+    },
+    {
+      "num": 68,
+      "jp": "終わる（おわる）",
+      "romaji": "owaru",
+      "en": "to finish; to end~"
+    },
+    {
+      "num": 69,
+      "jp": "られる",
+      "romaji": "rareru",
+      "en": "potential form; ability or inability to do something"
+    },
+    {
+      "num": 70,
+      "jp": "らしい",
+      "romaji": "rashii",
+      "en": "it seems like; I heard; apparently ~"
+    },
+    {
+      "num": 71,
+      "jp": "さ",
+      "romaji": "sa",
+      "en": "-ness​ ; nominalizer for adjective"
+    },
+    {
+      "num": 72,
+      "jp": "さっき",
+      "romaji": "sakki",
+      "en": "some time ago; just now"
+    },
+    {
+      "num": 73,
+      "jp": "させられる",
+      "romaji": "saserareru",
+      "en": "causative-passive; to be made to do something"
+    },
+    {
+      "num": 74,
+      "jp": "させる",
+      "romaji": "saseru",
+      "en": "causative form; to make/let somebody do something"
+    },
+    {
+      "num": 75,
+      "jp": "させてください",
+      "romaji": "sasete kudasai",
+      "en": "please let me do"
+    },
+    {
+      "num": 76,
+      "jp": "さすが",
+      "romaji": "sasuga",
+      "en": "as one would expect; as is to be expected; even ~"
+    },
+    {
+      "num": 77,
+      "jp": "し",
+      "romaji": "shi",
+      "en": "and; and what’s more ~ (emphasis)"
+    },
+    {
+      "num": 78,
+      "jp": "そんなに",
+      "romaji": "sonna ni",
+      "en": "so much; so; like that"
+    },
+    {
+      "num": 79,
+      "jp": "それでも",
+      "romaji": "sore demo",
+      "en": "but still; and yet; even so ~"
+    },
+    {
+      "num": 80,
+      "jp": "それに",
+      "romaji": "sore ni",
+      "en": "besides; in addition; also; moreover ~"
+    },
+    {
+      "num": 81,
+      "jp": "そうだ",
+      "romaji": "sou da [1]",
+      "en": "I heard that; it is said that ~"
+    },
+    {
+      "num": 82,
+      "jp": "そうだ",
+      "romaji": "sou da [2]",
+      "en": "looks like; appears like; seeming ~"
+    },
+    {
+      "num": 83,
+      "jp": "そうに / そうな",
+      "romaji": "sou ni / sou na",
+      "en": "seems like; looks like ~"
+    },
+    {
+      "num": 84,
+      "jp": "たばかり",
+      "romaji": "ta bakari",
+      "en": "just finished; something just occurred"
+    },
+    {
+      "num": 85,
+      "jp": "たところ",
+      "romaji": "ta tokoro",
+      "en": "just finished doing, was just doing"
+    },
+    {
+      "num": 86,
+      "jp": "他動詞 & 自動詞（たどうし & じどうし）",
+      "romaji": "tadoushi & jidoushi",
+      "en": "Transitive & Intransitive Verbs"
+    },
+    {
+      "num": 87,
+      "jp": "たがる",
+      "romaji": "tagaru",
+      "en": "wants to do ~ (third person)"
+    },
+    {
+      "num": 88,
+      "jp": "たら",
+      "romaji": "tara",
+      "en": "if; after; when ~"
+    },
+    {
+      "num": 89,
+      "jp": "たらどう",
+      "romaji": "tara dou",
+      "en": "why don't you; how about ~ (used to give advice)"
+    },
+    {
+      "num": 90,
+      "jp": "たらいいですか",
+      "romaji": "tara ii desu ka",
+      "en": "what should I do?; speaker seeking instructions from listener"
+    },
+    {
+      "num": 91,
+      "jp": "て / で",
+      "romaji": "te / de",
+      "en": "conjunctive particle; so; because of [A], [B]..."
+    },
+    {
+      "num": 92,
+      "jp": "てあげる",
+      "romaji": "te ageru",
+      "en": "to do for; to do a favor"
+    },
+    {
+      "num": 93,
+      "jp": "てほしい",
+      "romaji": "te hoshii",
+      "en": "I want you to; need you to ~"
+    },
+    {
+      "num": 94,
+      "jp": "ていく",
+      "romaji": "te iku",
+      "en": "to start; to continue; to go on"
+    },
+    {
+      "num": 95,
+      "jp": "ていた",
+      "romaji": "te ita",
+      "en": "was doing something (past continuous)"
+    },
+    {
+      "num": 96,
+      "jp": "ていただけませんか",
+      "romaji": "te itadakemasen ka",
+      "en": "could you please ~"
+    },
+    {
+      "num": 97,
+      "jp": "てくれる",
+      "romaji": "te kureru",
+      "en": "to do a favor; do something for someone"
+    },
+    {
+      "num": 98,
+      "jp": "てくる",
+      "romaji": "te kuru",
+      "en": "to do… and come back; to become; to continue; to start ~"
+    },
+    {
+      "num": 99,
+      "jp": "てみる",
+      "romaji": "te miru",
+      "en": "try doing"
+    },
+    {
+      "num": 100,
+      "jp": "てもらう",
+      "romaji": "te morau",
+      "en": "to get somebody to do something"
+    },
+    {
+      "num": 101,
+      "jp": "ておく",
+      "romaji": "te oku",
+      "en": "to do something in advance"
+    },
+    {
+      "num": 102,
+      "jp": "てしまう / ちゃう",
+      "romaji": "te shimau / chau",
+      "en": "to do something by accident, to finish completely"
+    },
+    {
+      "num": 103,
+      "jp": "てすみません",
+      "romaji": "te sumimasen",
+      "en": "I’m sorry for"
+    },
+    {
+      "num": 104,
+      "jp": "てやる",
+      "romaji": "te yaru",
+      "en": "to do for; to do a favor (casual)"
+    },
+    {
+      "num": 105,
+      "jp": "てよかった",
+      "romaji": "te yokatta",
+      "en": "I’m glad that ~"
+    },
+    {
+      "num": 106,
+      "jp": "ているところ",
+      "romaji": "teiru tokoro",
+      "en": "in the process of doing"
+    },
+    {
+      "num": 107,
+      "jp": "ても",
+      "romaji": "temo",
+      "en": "even; even if; even though ~"
+    },
+    {
+      "num": 108,
+      "jp": "と",
+      "romaji": "to",
+      "en": "whenever [A] happens, [B] also happens"
+    },
+    {
+      "num": 109,
+      "jp": "と言ってもいい（といってもいい）",
+      "romaji": "to ittemo ii",
+      "en": "you could say; one might say; I'd say ~"
+    },
+    {
+      "num": 110,
+      "jp": "という",
+      "romaji": "to iu",
+      "en": "called; named; that ~"
+    },
+    {
+      "num": 111,
+      "jp": "ということ",
+      "romaji": "to iu koto",
+      "en": "convert phrase into noun"
+    },
+    {
+      "num": 112,
+      "jp": "と言われている（といわれている）",
+      "romaji": "to iwarete iru",
+      "en": "it is said that ~"
+    },
+    {
+      "num": 113,
+      "jp": "と聞いた（ときいた）",
+      "romaji": "to kiita",
+      "en": "I heard..."
+    },
+    {
+      "num": 114,
+      "jp": "と思う（とおもう）",
+      "romaji": "to omou",
+      "en": "to think…; I think…; you think…"
+    },
+    {
+      "num": 115,
+      "jp": "とか～とか",
+      "romaji": "toka~toka",
+      "en": "among other things; such as; like ~"
+    },
+    {
+      "num": 116,
+      "jp": "ところ",
+      "romaji": "tokoro",
+      "en": "just about to; on the verge of doing something"
+    },
+    {
+      "num": 117,
+      "jp": "続ける（つづける）",
+      "romaji": "tsuzukeru",
+      "en": "continue to; keen on ~"
+    },
+    {
+      "num": 118,
+      "jp": "って",
+      "romaji": "tte",
+      "en": "named; called ~"
+    },
+    {
+      "num": 119,
+      "jp": "受身形（うけみけい）",
+      "romaji": "ukemi kei",
+      "en": "passive form; passive voice"
+    },
+    {
+      "num": 120,
+      "jp": "は〜が… は",
+      "romaji": "wa~ga... wa",
+      "en": "[A] but [B]; however; comparison"
+    },
+    {
+      "num": 121,
+      "jp": "やすい",
+      "romaji": "yasui",
+      "en": "easy to; likely to; prone to; have a tendency to ~"
+    },
+    {
+      "num": 122,
+      "jp": "やっと",
+      "romaji": "yatto",
+      "en": "at last; finally; barely; narrowly ~"
+    },
+    {
+      "num": 123,
+      "jp": "より",
+      "romaji": "yori",
+      "en": "than; rather than; more than ~"
+    },
+    {
+      "num": 124,
+      "jp": "予定だ（よていだ）",
+      "romaji": "yotei da",
+      "en": "plan to, intend to"
+    },
+    {
+      "num": 125,
+      "jp": "ようだ",
+      "romaji": "you da",
+      "en": "appears; seems; looks as if ~"
+    },
+    {
+      "num": 126,
+      "jp": "ように / ような",
+      "romaji": "you ni / you na",
+      "en": "like; as; similar to ~"
+    },
+    {
+      "num": 127,
+      "jp": "ようになる",
+      "romaji": "you ni naru",
+      "en": "to reach the point that; to come to be that; to turn into ~"
+    },
+    {
+      "num": 128,
+      "jp": "ようにする",
+      "romaji": "you ni suru",
+      "en": "to try to; to make sure that ~"
+    },
+    {
+      "num": 129,
+      "jp": "ようと思う（ようとおもう）",
+      "romaji": "you to omou",
+      "en": "thinking of doing; planning to ~"
+    },
+    {
+      "num": 130,
+      "jp": "ぜひ",
+      "romaji": "zehi",
+      "en": "by all means; certainly; definitely ~"
+    },
+    {
+      "num": 131,
+      "jp": "全然～ない（ぜんぜん～ない）",
+      "romaji": "zenzen~nai",
+      "en": "(not) at all"
+    },
+    {
+      "num": 132,
+      "jp": "づらい",
+      "romaji": "zurai",
+      "en": "difficult to do ~"
+    }
+  ],
+  "n3": [
+    {
+      "num": 1,
+      "jp": "上げる（あげる）",
+      "romaji": "ageru",
+      "en": "to finish doing ~"
+    },
+    {
+      "num": 2,
+      "jp": "あまり",
+      "romaji": "amari",
+      "en": "so much… that"
+    },
+    {
+      "num": 3,
+      "jp": "あまりにも",
+      "romaji": "amari ni mo",
+      "en": "too much; so much… that; excessively ~"
+    },
+    {
+      "num": 4,
+      "jp": "合う（あう）",
+      "romaji": "au",
+      "en": "do something together"
+    },
+    {
+      "num": 5,
+      "jp": "ばいい",
+      "romaji": "ba ii",
+      "en": "should; can; it’d be good if ~"
+    },
+    {
+      "num": 6,
+      "jp": "ばよかった",
+      "romaji": "ba yokatta",
+      "en": "should have; would have been better if ~"
+    },
+    {
+      "num": 7,
+      "jp": "ば～ほど",
+      "romaji": "ba~hodo",
+      "en": "the more… the more ~"
+    },
+    {
+      "num": 8,
+      "jp": "ば～のに",
+      "romaji": "ba~noni",
+      "en": "would have; should have; if only ~"
+    },
+    {
+      "num": 9,
+      "jp": "ばかりで",
+      "romaji": "bakari de",
+      "en": "only; just ~ (negative description)"
+    },
+    {
+      "num": 10,
+      "jp": "ばかりでなく",
+      "romaji": "bakari denaku",
+      "en": "not only... but also; as well as ~"
+    },
+    {
+      "num": 11,
+      "jp": "べきだ",
+      "romaji": "beki da",
+      "en": "should do; must do ~"
+    },
+    {
+      "num": 12,
+      "jp": "べきではない",
+      "romaji": "beki dewa nai",
+      "en": "should not do; must not do ~"
+    },
+    {
+      "num": 13,
+      "jp": "別に～ない（べつに～ない）",
+      "romaji": "betsu ni~nai",
+      "en": "not really, not particularly"
+    },
+    {
+      "num": 14,
+      "jp": "ぶりに",
+      "romaji": "buri ni",
+      "en": "for the first time in (period of time)"
+    },
+    {
+      "num": 15,
+      "jp": "中（ちゅう）",
+      "romaji": "chuu / juu",
+      "en": "currently; during; at some point; throughout; before the end of ~"
+    },
+    {
+      "num": 16,
+      "jp": "だけ",
+      "romaji": "dake",
+      "en": "as much as ~"
+    },
+    {
+      "num": 17,
+      "jp": "だけでなく",
+      "romaji": "dake de naku",
+      "en": "not only… but also ~"
+    },
+    {
+      "num": 18,
+      "jp": "だけど",
+      "romaji": "dakedo",
+      "en": "but; however; although; regarding ~"
+    },
+    {
+      "num": 19,
+      "jp": "だらけ",
+      "romaji": "darake",
+      "en": "full of; covered with; a lot of (something undesirable)"
+    },
+    {
+      "num": 20,
+      "jp": "どんなに～ても",
+      "romaji": "donna ni~temo",
+      "en": "no matter how (much)"
+    },
+    {
+      "num": 21,
+      "jp": "どうしても",
+      "romaji": "doushitemo",
+      "en": "no matter what; at any cost; after all ~"
+    },
+    {
+      "num": 22,
+      "jp": "ふりをする",
+      "romaji": "furi o suru",
+      "en": "to pretend; to act as if ~"
+    },
+    {
+      "num": 23,
+      "jp": "ふと",
+      "romaji": "futo",
+      "en": "suddenly; accidentally; unexpectedly; unintentionally ~"
+    },
+    {
+      "num": 24,
+      "jp": "がち",
+      "romaji": "gachi",
+      "en": "tend to; tendency to; frequently; often; to do something easily"
+    },
+    {
+      "num": 25,
+      "jp": "がたい",
+      "romaji": "gatai",
+      "en": "very difficult to; hard to ~"
+    },
+    {
+      "num": 26,
+      "jp": "気味（ぎみ）",
+      "romaji": "gimi",
+      "en": "-like; -looking; -looked; tending to ~"
+    },
+    {
+      "num": 27,
+      "jp": "ごとに",
+      "romaji": "goto ni",
+      "en": "each; every; at intervals of ~"
+    },
+    {
+      "num": 28,
+      "jp": "ほど",
+      "romaji": "hodo",
+      "en": "degree; extent; bounds; upper limit"
+    },
+    {
+      "num": 29,
+      "jp": "ほど～ない",
+      "romaji": "hodo~nai",
+      "en": "is not as… as ~"
+    },
+    {
+      "num": 30,
+      "jp": "一度に（いちどに）",
+      "romaji": "ichido ni",
+      "en": "all at once"
+    },
+    {
+      "num": 31,
+      "jp": "いくら～ても",
+      "romaji": "ikura~temo",
+      "en": "no matter how ~"
+    },
+    {
+      "num": 32,
+      "jp": "一方だ（いっぽうだ）",
+      "romaji": "ippou da",
+      "en": "more and more; continue to ~"
+    },
+    {
+      "num": 33,
+      "jp": "一体（いったい）",
+      "romaji": "ittai",
+      "en": "emphasis; what on earth; what in the world"
+    },
+    {
+      "num": 34,
+      "jp": "じゃない",
+      "romaji": "janai",
+      "en": "maybe; most likely; confirmation of information; express surprise towards listener"
+    },
+    {
+      "num": 35,
+      "jp": "か何か（かなにか）",
+      "romaji": "ka nani ka",
+      "en": "or something ~"
+    },
+    {
+      "num": 36,
+      "jp": "かける",
+      "romaji": "kakeru",
+      "en": "half-; not yet finished; in the middle of~"
+    },
+    {
+      "num": 37,
+      "jp": "から〜にかけて",
+      "romaji": "kara~ni kakete",
+      "en": "through; from [A] to [B]"
+    },
+    {
+      "num": 38,
+      "jp": "代わりに（かわりに）",
+      "romaji": "kawari ni",
+      "en": "instead of; as a substitute for​; in exchange for; in return for"
+    },
+    {
+      "num": 39,
+      "jp": "結果（けっか）",
+      "romaji": "kekka",
+      "en": "as a result of; after ~"
+    },
+    {
+      "num": 40,
+      "jp": "結局（けっきょく）",
+      "romaji": "kekkyoku",
+      "en": "after all; eventually; in the end ~"
+    },
+    {
+      "num": 41,
+      "jp": "決して～ない（けっして～ない）",
+      "romaji": "kesshite~nai",
+      "en": "never; by no means ~"
+    },
+    {
+      "num": 42,
+      "jp": "切れない（きれない）",
+      "romaji": "kirenai",
+      "en": "unable to do; too much to finish/complete"
+    },
+    {
+      "num": 43,
+      "jp": "きり",
+      "romaji": "kiri",
+      "en": "only; just; since; after ~"
+    },
+    {
+      "num": 44,
+      "jp": "切る（きる）",
+      "romaji": "kiru",
+      "en": "to do something completely to the end"
+    },
+    {
+      "num": 45,
+      "jp": "っけ",
+      "romaji": "kke",
+      "en": "a casual suffix to confirm something you are trying to remember"
+    },
+    {
+      "num": 46,
+      "jp": "込む（こむ）",
+      "romaji": "komu",
+      "en": "to do something for a long time or to move something inside"
+    },
+    {
+      "num": 47,
+      "jp": "こそ",
+      "romaji": "koso",
+      "en": "for sure (emphasize preceding word); precisely; definitely ~"
+    },
+    {
+      "num": 48,
+      "jp": "こと",
+      "romaji": "koto",
+      "en": "(must) do"
+    },
+    {
+      "num": 49,
+      "jp": "ことから",
+      "romaji": "koto kara",
+      "en": "from the fact that ~"
+    },
+    {
+      "num": 50,
+      "jp": "ことになっている",
+      "romaji": "koto ni natteiru",
+      "en": "expresses a standard, rule or expectation"
+    },
+    {
+      "num": 51,
+      "jp": "ことはない",
+      "romaji": "koto wa nai",
+      "en": "there is no need to; (something) never happens; there is no possibility that ~"
+    },
+    {
+      "num": 52,
+      "jp": "ことは～が",
+      "romaji": "koto wa~ga",
+      "en": "although; but ~"
+    },
+    {
+      "num": 53,
+      "jp": "くらい / ぐらい",
+      "romaji": "kurai / gurai",
+      "en": "approximately; about; around; to the extent ~"
+    },
+    {
+      "num": 54,
+      "jp": "くせに",
+      "romaji": "kuse ni",
+      "en": "and yet; though; in spite of; despite ~"
+    },
+    {
+      "num": 55,
+      "jp": "まるで",
+      "romaji": "maru de",
+      "en": "as if; as though; just like ~"
+    },
+    {
+      "num": 56,
+      "jp": "まさか",
+      "romaji": "masaka",
+      "en": "there's no way; that's impossible; you must be joking"
+    },
+    {
+      "num": 57,
+      "jp": "めったに～ない",
+      "romaji": "metta ni~nai",
+      "en": "hardly; rarely; seldom"
+    },
+    {
+      "num": 58,
+      "jp": "も～ば～も",
+      "romaji": "mo~ba~mo",
+      "en": "and; also; as well; either/or; neither/nor"
+    },
+    {
+      "num": 59,
+      "jp": "もしかしたら",
+      "romaji": "moshika shitara",
+      "en": "perhaps; maybe; perchance; by any chance ~"
+    },
+    {
+      "num": 60,
+      "jp": "もしも〜たら",
+      "romaji": "moshimo~tara",
+      "en": "if; in the case; supposing ~"
+    },
+    {
+      "num": 61,
+      "jp": "向け（むけ）",
+      "romaji": "muke",
+      "en": "intended for; aimed at ~"
+    },
+    {
+      "num": 62,
+      "jp": "向き（むき）",
+      "romaji": "muki",
+      "en": "suitable for ~"
+    },
+    {
+      "num": 63,
+      "jp": "むしろ",
+      "romaji": "mushiro",
+      "en": "rather; instead; better ~"
+    },
+    {
+      "num": 64,
+      "jp": "ながらも",
+      "romaji": "nagara mo",
+      "en": "but; although; despite ~"
+    },
+    {
+      "num": 65,
+      "jp": "ないことはない",
+      "romaji": "nai koto wa nai",
+      "en": "can do; is not impossible to ~"
+    },
+    {
+      "num": 66,
+      "jp": "ないと",
+      "romaji": "naito",
+      "en": "must do; unless/if you don't ~"
+    },
+    {
+      "num": 67,
+      "jp": "なかなか",
+      "romaji": "nakanaka",
+      "en": "very; quite; pretty; rather; just not ~"
+    },
+    {
+      "num": 68,
+      "jp": "なんか / なんて / など",
+      "romaji": "nanka / nante / nado",
+      "en": "give examples; show modesty; make light of ~"
+    },
+    {
+      "num": 69,
+      "jp": "直す（なおす）",
+      "romaji": "naosu",
+      "en": "to do something again; to do over"
+    },
+    {
+      "num": 70,
+      "jp": "なるべく",
+      "romaji": "naru beku",
+      "en": "as much as possible"
+    },
+    {
+      "num": 71,
+      "jp": "なぜなら",
+      "romaji": "nazenara",
+      "en": "because; the reason is; if you want to know why"
+    },
+    {
+      "num": 72,
+      "jp": "んだって",
+      "romaji": "ndatte",
+      "en": "I hear that; heard that ~"
+    },
+    {
+      "num": 73,
+      "jp": "に違いない（にちがいない）",
+      "romaji": "ni chigai nai",
+      "en": "I’m sure/ certain; no doubt that ~"
+    },
+    {
+      "num": 74,
+      "jp": "に反して（にはんして）",
+      "romaji": "ni hanshite",
+      "en": "against; contrary to; in contrast to ~"
+    },
+    {
+      "num": 75,
+      "jp": "にかけて",
+      "romaji": "ni kakete",
+      "en": "over (a period); through; concerning; regarding ~"
+    },
+    {
+      "num": 76,
+      "jp": "に関する / に関して（にかんする / にかんして）",
+      "romaji": "ni kan suru / ni kan shite",
+      "en": "about; regarding; related to ~"
+    },
+    {
+      "num": 77,
+      "jp": "にかわって / にかわり",
+      "romaji": "ni kawatte / ni kawari",
+      "en": "instead of; replacing; on behalf of ~"
+    },
+    {
+      "num": 78,
+      "jp": "に比べて（にくらべて）",
+      "romaji": "ni kurabete",
+      "en": "compared to; in comparison to ~"
+    },
+    {
+      "num": 79,
+      "jp": "に慣れる（になれる）",
+      "romaji": "ni nareru",
+      "en": "to be used to something"
+    },
+    {
+      "num": 80,
+      "jp": "において / における",
+      "romaji": "ni oite / ni okeru",
+      "en": "in; at (place); regarding; as for; in relation to ~"
+    },
+    {
+      "num": 81,
+      "jp": "にしたがって",
+      "romaji": "ni shitagatte",
+      "en": "as; therefore; in accordance with; according to; consequently ~"
+    },
+    {
+      "num": 82,
+      "jp": "にしても",
+      "romaji": "ni shite mo",
+      "en": "even if; even though; regardless of ~"
+    },
+    {
+      "num": 83,
+      "jp": "にしては",
+      "romaji": "ni shite wa",
+      "en": "for; considering it’s (something or someone)"
+    },
+    {
+      "num": 84,
+      "jp": "に対して（にたいして）",
+      "romaji": "ni taishite",
+      "en": "towards; against; regarding; in contrast with​ ~"
+    },
+    {
+      "num": 85,
+      "jp": "にとって",
+      "romaji": "ni totte",
+      "en": "to; for; concerning; as far as ... is concerned; regarding ~"
+    },
+    {
+      "num": 86,
+      "jp": "について",
+      "romaji": "ni tsuite",
+      "en": "concerning; regarding; about; on ~"
+    },
+    {
+      "num": 87,
+      "jp": "につれて",
+      "romaji": "ni tsurete",
+      "en": "as; in proportion to; with; as… then ~"
+    },
+    {
+      "num": 88,
+      "jp": "には",
+      "romaji": "ni wa",
+      "en": "for the purpose of; in order to ~"
+    },
+    {
+      "num": 89,
+      "jp": "によると /によれば",
+      "romaji": "ni yoru to/ni yoreba",
+      "en": "according to ~"
+    },
+    {
+      "num": 90,
+      "jp": "によって / による",
+      "romaji": "ni yotte / ni yoru",
+      "en": "by means of; due to; owing to; because of ~"
+    },
+    {
+      "num": 91,
+      "jp": "のでしょうか",
+      "romaji": "no deshou ka",
+      "en": "ask a question in a polite way"
+    },
+    {
+      "num": 92,
+      "jp": "を中心に（をちゅうしんに）",
+      "romaji": "o chuushin ni",
+      "en": "focused on; centered on"
+    },
+    {
+      "num": 93,
+      "jp": "をはじめ",
+      "romaji": "o hajime",
+      "en": "for example; starting with ~"
+    },
+    {
+      "num": 94,
+      "jp": "を込めて（をこめて）",
+      "romaji": "o komete",
+      "en": "filled with; full of"
+    },
+    {
+      "num": 95,
+      "jp": "を通じて / を通して（をつうじて / をとおして）",
+      "romaji": "o tsuujite / o tooshite",
+      "en": "through; via; throughout; by ~"
+    },
+    {
+      "num": 96,
+      "jp": "おかげで",
+      "romaji": "okage de",
+      "en": "thanks to; owing to; because of ~"
+    },
+    {
+      "num": 97,
+      "jp": "っぱなし",
+      "romaji": "ppanashi",
+      "en": "leaving (something) on; leaving (something) still in use​"
+    },
+    {
+      "num": 98,
+      "jp": "っぽい",
+      "romaji": "ppoi",
+      "en": "seems like; somewhat; -ish; easily does; often does ~"
+    },
+    {
+      "num": 99,
+      "jp": "さえ",
+      "romaji": "sae",
+      "en": "even; so much as; not even"
+    },
+    {
+      "num": 100,
+      "jp": "さえ～ば",
+      "romaji": "sae~ba",
+      "en": "if only; as long as ~"
+    },
+    {
+      "num": 101,
+      "jp": "際に（さいに）",
+      "romaji": "sai ni",
+      "en": "when; at the time of; in the case of ~"
+    },
+    {
+      "num": 102,
+      "jp": "最中に（さいちゅうに）",
+      "romaji": "saichuu ni",
+      "en": "while; during; in the middle of ~"
+    },
+    {
+      "num": 103,
+      "jp": "さらに",
+      "romaji": "sara ni",
+      "en": "furthermore; again; more and more ~"
+    },
+    {
+      "num": 104,
+      "jp": "さて",
+      "romaji": "sate",
+      "en": "conjunction: well; now; then ~"
+    },
+    {
+      "num": 105,
+      "jp": "せいで",
+      "romaji": "sei de",
+      "en": "because of; due to; as a result of ~"
+    },
+    {
+      "num": 106,
+      "jp": "せいぜい",
+      "romaji": "seizei",
+      "en": "at the most; at best; to the utmost"
+    },
+    {
+      "num": 107,
+      "jp": "しばらく",
+      "romaji": "shibaraku",
+      "en": "for a moment; for a while; for the time being"
+    },
+    {
+      "num": 108,
+      "jp": "しかない",
+      "romaji": "shikanai",
+      "en": "have no choice but ~"
+    },
+    {
+      "num": 109,
+      "jp": "そのために",
+      "romaji": "sono tame ni",
+      "en": "hence; for that reason; because of ~"
+    },
+    {
+      "num": 110,
+      "jp": "それとも",
+      "romaji": "soretomo",
+      "en": "or; or else ~"
+    },
+    {
+      "num": 111,
+      "jp": "そうもない /そうにない",
+      "romaji": "sou mo nai /sou ni nai",
+      "en": "very unlikely to; showing no signs of ~"
+    },
+    {
+      "num": 112,
+      "jp": "すでに",
+      "romaji": "sude ni",
+      "en": "something has already been done/taken place; is already the case"
+    },
+    {
+      "num": 113,
+      "jp": "すなわち",
+      "romaji": "sunawachi",
+      "en": "in other words; namely ~"
+    },
+    {
+      "num": 114,
+      "jp": "数量 + は（すうりょう + は）",
+      "romaji": "suuryou + wa",
+      "en": "at least ~"
+    },
+    {
+      "num": 115,
+      "jp": "たものだ",
+      "romaji": "ta mono da",
+      "en": "used to do; would often do"
+    },
+    {
+      "num": 116,
+      "jp": "たとたん",
+      "romaji": "ta totan",
+      "en": "as soon as; just as ~"
+    },
+    {
+      "num": 117,
+      "jp": "たびに",
+      "romaji": "tabi ni",
+      "en": "whenever; every time ~"
+    },
+    {
+      "num": 118,
+      "jp": "ために",
+      "romaji": "tame ni",
+      "en": "for; in order to; for the benefit of; because of; as a result of ~"
+    },
+    {
+      "num": 119,
+      "jp": "確かに（たしかに）",
+      "romaji": "tashika ni",
+      "en": "surely, certainly ~"
+    },
+    {
+      "num": 120,
+      "jp": "たて",
+      "romaji": "tate",
+      "en": "just done; freshly done; newly done"
+    },
+    {
+      "num": 121,
+      "jp": "たとえ～ても",
+      "romaji": "tatoe~temo",
+      "en": "even if… is the case"
+    },
+    {
+      "num": 122,
+      "jp": "例えば（たとえば）",
+      "romaji": "tatoeba",
+      "en": "for example; for instance ~"
+    },
+    {
+      "num": 123,
+      "jp": "たって",
+      "romaji": "tatte",
+      "en": "even if; even though; no matter how ~"
+    },
+    {
+      "num": 124,
+      "jp": "てばかりいる",
+      "romaji": "te bakari iru",
+      "en": "only; nothing but ~"
+    },
+    {
+      "num": 125,
+      "jp": "てごらん",
+      "romaji": "te goran",
+      "en": "(please) try to; (please) look"
+    },
+    {
+      "num": 126,
+      "jp": "てはじめて",
+      "romaji": "te hajimete",
+      "en": "not until; only after [x] did I"
+    },
+    {
+      "num": 127,
+      "jp": "てからでないと",
+      "romaji": "te kara de nai to",
+      "en": "must first do; cannot do without first doing ~"
+    },
+    {
+      "num": 128,
+      "jp": "てしょうがない・てしかたがない",
+      "romaji": "te shou ga nai/te shikata ga nai",
+      "en": "can't help but; very; extremely ~"
+    },
+    {
+      "num": 129,
+      "jp": "て済む（てすむ）",
+      "romaji": "te sumu",
+      "en": "sufficient by; no problem to; resolve by ~"
+    },
+    {
+      "num": 130,
+      "jp": "てはいけないから",
+      "romaji": "te wa ikenai kara",
+      "en": "in order to not~; to prevent a negative situation"
+    },
+    {
+      "num": 131,
+      "jp": "ている場合じゃない（ているばあいじゃない）",
+      "romaji": "teiru baai janai",
+      "en": "this is no time to be doing ~"
+    },
+    {
+      "num": 132,
+      "jp": "的（てき）",
+      "romaji": "teki",
+      "en": "change noun into na-adjective or adverb"
+    },
+    {
+      "num": 133,
+      "jp": "ても始まらない（てもはじまらない）",
+      "romaji": "temo hajimaranai",
+      "en": "even if you... it’s no use; there is no point to ~"
+    },
+    {
+      "num": 134,
+      "jp": "ても構わない（てもかまわない）",
+      "romaji": "temo kamawanai",
+      "en": "it doesn't matter if ~"
+    },
+    {
+      "num": 135,
+      "jp": "てもしょうがない / てもしかたがない",
+      "romaji": "temo shou ga nai / temo shikata ga nai",
+      "en": "there's no point to~; it's no use to~; it cannot be helped"
+    },
+    {
+      "num": 136,
+      "jp": "と言えば（といえば）",
+      "romaji": "to ieba",
+      "en": "speaking of; when you talk of; when you say; if it were the case that ~"
+    },
+    {
+      "num": 137,
+      "jp": "といい / たらいい",
+      "romaji": "to ii / tara ii",
+      "en": "it would be nice if; should; I hope ~"
+    },
+    {
+      "num": 138,
+      "jp": "といっても",
+      "romaji": "to ittemo",
+      "en": "although I say; although one might say ~"
+    },
+    {
+      "num": 139,
+      "jp": "ということだ",
+      "romaji": "to iu koto da",
+      "en": "I heard; it means that; in other words ~"
+    },
+    {
+      "num": 140,
+      "jp": "というのは",
+      "romaji": "to iu nowa",
+      "en": "this means; the meaning of … is; because; that is to say ~"
+    },
+    {
+      "num": 141,
+      "jp": "と言うと（というと）",
+      "romaji": "to iu to",
+      "en": "speaking of; when you talk of; when you say ~"
+    },
+    {
+      "num": 142,
+      "jp": "というより",
+      "romaji": "to iu yori",
+      "en": "rather than ~"
+    },
+    {
+      "num": 143,
+      "jp": "とみえる / とみえて",
+      "romaji": "to mieru / to miete",
+      "en": "it seems that ~"
+    },
+    {
+      "num": 144,
+      "jp": "とすれば・としたら・とすると",
+      "romaji": "to sureba / to shitara / to suru to",
+      "en": "in the case of~; assuming~; if A then B"
+    },
+    {
+      "num": 145,
+      "jp": "と共に（とともに）",
+      "romaji": "to tomo ni",
+      "en": "together with; at the same time as; as well as ~"
+    },
+    {
+      "num": 146,
+      "jp": "途中で/途中に（とちゅうで/とちゅうに）",
+      "romaji": "tochuu de / tochuu ni",
+      "en": "on the way; in the middle of ~"
+    },
+    {
+      "num": 147,
+      "jp": "ところで",
+      "romaji": "tokoro de",
+      "en": "by the way ~"
+    },
+    {
+      "num": 148,
+      "jp": "ところが",
+      "romaji": "tokoro ga",
+      "en": "even so; however; even though ~"
+    },
+    {
+      "num": 149,
+      "jp": "とおりに",
+      "romaji": "toori ni",
+      "en": "in the same way as; in the way; as ~"
+    },
+    {
+      "num": 150,
+      "jp": "通す（とおす）",
+      "romaji": "toosu",
+      "en": "to do until the end; to continually do; through ~"
+    },
+    {
+      "num": 151,
+      "jp": "として",
+      "romaji": "toshite",
+      "en": "as; in the role of ~"
+    },
+    {
+      "num": 152,
+      "jp": "とても～ない",
+      "romaji": "totemo~nai",
+      "en": "cannot possibly be; hardly ~"
+    },
+    {
+      "num": 153,
+      "jp": "とは限らない（とはかぎらない）",
+      "romaji": "towa kagiranai",
+      "en": "not necessarily so; is not always true"
+    },
+    {
+      "num": 154,
+      "jp": "つい",
+      "romaji": "tsui",
+      "en": "accidentally; unintentionally; by mistake"
+    },
+    {
+      "num": 155,
+      "jp": "ついに",
+      "romaji": "tsui ni",
+      "en": "finally; at last; in the end ~"
+    },
+    {
+      "num": 156,
+      "jp": "ついでに",
+      "romaji": "tsuide ni",
+      "en": "while, incidentally, at the same time, on the way ~"
+    },
+    {
+      "num": 157,
+      "jp": "つまり",
+      "romaji": "tsumari",
+      "en": "in other words; in summary; in short ~"
+    },
+    {
+      "num": 158,
+      "jp": "つもりだった",
+      "romaji": "tsumori datta",
+      "en": "I thought I~; I believe I~; was planning to~; was intending to ~"
+    },
+    {
+      "num": 159,
+      "jp": "つもりで",
+      "romaji": "tsumori de",
+      "en": "with the intention of doing ~"
+    },
+    {
+      "num": 160,
+      "jp": "うちに",
+      "romaji": "uchi ni",
+      "en": "while; before ~"
+    },
+    {
+      "num": 161,
+      "jp": "上で（うえで）",
+      "romaji": "ue de",
+      "en": "upon; after; when; for; in order to"
+    },
+    {
+      "num": 162,
+      "jp": "上に（うえに）",
+      "romaji": "ue ni",
+      "en": "as well; besides; in addition to; not only… but also ~"
+    },
+    {
+      "num": 163,
+      "jp": "は別として（はべつとして）",
+      "romaji": "wa betsu toshite",
+      "en": "aside from; apart from; except for; whether or not ~"
+    },
+    {
+      "num": 164,
+      "jp": "はもちろん",
+      "romaji": "wa mochiron",
+      "en": "not to mention; not only ... but also ~"
+    },
+    {
+      "num": 165,
+      "jp": "は～で有名（は～でゆうめい）",
+      "romaji": "wa~de yuumei",
+      "en": "famous for ~"
+    },
+    {
+      "num": 166,
+      "jp": "わけだ",
+      "romaji": "wake da",
+      "en": "for that reason; no wonder; as you’d expect; the fact is; so you mean ~"
+    },
+    {
+      "num": 167,
+      "jp": "わけではない",
+      "romaji": "wake dewa nai",
+      "en": "it doesn’t mean that; it is not the case that; I don’t mean that; it is not true that ~"
+    },
+    {
+      "num": 168,
+      "jp": "わけがない",
+      "romaji": "wake ga nai",
+      "en": "there is no way that; it is impossible to ~"
+    },
+    {
+      "num": 169,
+      "jp": "わけにはいかない",
+      "romaji": "wake niwa ikanai",
+      "en": "must not; cannot afford to; must, have no choice but to ~"
+    },
+    {
+      "num": 170,
+      "jp": "割に（わりに）",
+      "romaji": "wari ni",
+      "en": "considering ~; for ~; despite ~"
+    },
+    {
+      "num": 171,
+      "jp": "わざと",
+      "romaji": "wazato",
+      "en": "on purpose; intentionally ~"
+    },
+    {
+      "num": 172,
+      "jp": "わざわざ",
+      "romaji": "wazawaza",
+      "en": "to go to the trouble of; to go out of one's way to ~"
+    },
+    {
+      "num": 173,
+      "jp": "よりも",
+      "romaji": "yorimo",
+      "en": "in comparison to; rather than; more than ~"
+    },
+    {
+      "num": 174,
+      "jp": "ようがない",
+      "romaji": "you ga nai",
+      "en": "there is no way to; it’s impossible to ~"
+    },
+    {
+      "num": 175,
+      "jp": "ような気がする（ようなきがする）",
+      "romaji": "you na ki ga suru",
+      "en": "have a feeling that; feels like; seems like; think that ~"
+    },
+    {
+      "num": 176,
+      "jp": "ように",
+      "romaji": "you ni",
+      "en": "in order to, so that ~"
+    },
+    {
+      "num": 177,
+      "jp": "ように見える（ようにみえる）",
+      "romaji": "you ni mieru",
+      "en": "to look; to seem; to appear ~"
+    },
+    {
+      "num": 178,
+      "jp": "ようとしない",
+      "romaji": "you to shinai",
+      "en": "not try to; not make an effort to ~"
+    },
+    {
+      "num": 179,
+      "jp": "ようとする",
+      "romaji": "you to suru",
+      "en": "try to; attempt to; be about to ~"
+    },
+    {
+      "num": 180,
+      "jp": "ずに",
+      "romaji": "zuni",
+      "en": "without doing ~"
+    },
+    {
+      "num": 181,
+      "jp": "ずにはいられない",
+      "romaji": "zuni wa irarenai",
+      "en": "can’t help but feel; can’t help but do; must do ~"
+    },
+    {
+      "num": 182,
+      "jp": "ずつ",
+      "romaji": "zutsu",
+      "en": "apiece; each; at a time"
+    }
+  ]
+}
