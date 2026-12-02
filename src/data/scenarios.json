@@ -3490,5 +3490,558 @@
         "style": "warm, agreeable casual closing suggestion at a steady normal conversational pace"
       }
     ]
+  },
+  {
+    "id": "japanese-study-habit-cafe-chat",
+    "kind": "dialogue",
+    "category": "study",
+    "title": "{日本語|に ほん ご}の{勉強|べん きょう}{習慣|しゅう かん}と{試験|し けん}{相談|そう だん}",
+    "titleZh": "和前辈聊日语学习习惯：刷完题集、背敬语困扰与备考方法",
+    "emoji": "📚",
+    "accent": "#4f46e5",
+    "accentDark": "#818cf8",
+    "speakers": [
+      {
+        "id": "senpai",
+        "label": "先輩",
+        "voice": "Kore",
+        "style": "encouraging, warm, friendly Japanese female senpai giving study advice at a cafe at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Puck",
+        "style": "earnest, polite, motivated Japanese male learner sharing study progress at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "senpai",
+        "ja": "この{前|まえ}{貸|か}した{問題集|もん だい しゅう}、どうだった？もう{進|すす}んだ？",
+        "zh": "之前借给你的那本习题集怎么样？做得还顺利吗？",
+        "style": "friendly, curious senpai check-in at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "はい、{先輩|せん ぱい}のおかげで、きのうやっと{一冊|いっ さつ}{読|よ}み{終|お}わったんです！{今|いま}までの{教材|きょう ざい}の{中|なか}で{一番|いち ばん}わかりやすかったです。",
+        "zh": "嗯，多亏了前辈，昨天终于把一整本刷完了！是我目前用过的教材里最好懂的一本。",
+        "style": "grateful, excited learner update at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "senpai",
+        "ja": "それはすごいね！{次|つぎ}の{試験|し けん}も{受|う}けるの？",
+        "zh": "那可真厉害！下次考试也打算报吗？",
+        "style": "impressed, supportive senpai question at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "ええ、{来月|らい げつ}{申|もう}し{込|こ}もうと{思|おも}っているんです。ただ、{敬語|けい ご}がなかなか{覚|おぼ}えられなくて{困|こま}っています。",
+        "zh": "是的，打算下个月报名。不过敬语怎么也记不住，正发愁呢。",
+        "style": "honest, slightly worried learner admission at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "senpai",
+        "ja": "{敬語|けい ご}は{使|つか}い{慣|な}れるのが{一番|いち ばん}だよ。たとえば、{電車|でん しゃ}に{乗|の}っている{間|あいだ}に{短|みじか}い{会話|かい わ}を{聞|き}くだけでも{違|ちが}うよ。",
+        "zh": "敬语最重要的是用习惯。比如说，光是在坐电车的时候听几段短对话就会不一样哦。",
+        "style": "practical, encouraging senpai advice at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "なるほど！{最近|さい きん}は{寝|ね}る{前|まえ}に{十分|じゅっ ぷん}だけ{復習|ふく しゅう}することにしているんですが、{声|こえ}にも{出|だ}すようにしてみます。",
+        "zh": "原来如此！我最近一直坚持睡前复习十分钟，以后也尽量试着读出声来。",
+        "style": "enlightened, determined learner reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "senpai",
+        "ja": "うん、それを{続|つづ}ければ{自然|し ぜん}と{話|はな}せるようになるよ。{応援|おう えん}してるからね！",
+        "zh": "嗯，坚持下去自然就能开口说了。我给你加油哦！",
+        "style": "warm, reassuring senpai encouragement at a steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "you",
+        "ja": "ありがとうございます！{合格|ごう かく}できるように{頑張|がん ば}ります。",
+        "zh": "谢谢前辈！为了能顺利考过我会加油的。",
+        "style": "bright, appreciative learner closing at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "late-night-work-deadline-chat",
+    "kind": "dialogue",
+    "category": "work",
+    "title": "{残業|ざん ぎょう}{終|お}わりの{同僚|どう りょう}との{会話|かい わ}",
+    "titleZh": "加班收尾与同事聊天：系统故障耽误、提交资料与结伴下班",
+    "emoji": "💼",
+    "accent": "#334155",
+    "accentDark": "#94a3b8",
+    "speakers": [
+      {
+        "id": "coworker",
+        "label": "同僚",
+        "voice": "Autonoe",
+        "style": "warm, empathetic, supportive Japanese female coworker wrapping up late at the office at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Charon",
+        "style": "polite, relieved yet tired Japanese male coworker finishing a late deadline at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "coworker",
+        "ja": "お{疲|つか}れさま！まだ{残|のこ}っていたんだ。{資料|し りょう}づくり、どうなった？",
+        "zh": "辛苦啦！你还在加班呀。资料做得怎么样了？",
+        "style": "friendly, caring coworker greeting at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "あ、ちょうど{今|いま}メールで{送|おく}ったところです。{夕方|ゆう がた}のシステムトラブルのせいで、{三十分|さん じゅっ ぷん}も{待|ま}たされたんですよ。",
+        "zh": "啊，刚才正好发邮件提交了。因为傍晚系统出故障，白白让我等了整整三十分钟。",
+        "style": "relieved, candid coworker explanation at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "coworker",
+        "ja": "ええっ、それは{大変|たい へん}だったね。しかも{今日|きょう}{中|じゅう}にって、そんなに{急|きゅう}に{終|お}わるはずがないのに。",
+        "zh": "啊，那可太折腾了。而且还要今天之内交，那么急哪可能做得完啊。",
+        "style": "sympathetic, slightly surprised coworker reaction at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "{部長|ぶ ちょう}から{明日|あした}の{朝|あさ}までに{確認|かく にん}するように{言|い}われたんです。それで、さっきまで{数字|すう じ}を{見直|み なお}していました。",
+        "zh": "部长交代说明天早上之前要核对好。所以我刚才一直在重新核对数据。",
+        "style": "calm, matter-of-fact coworker explanation at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "coworker",
+        "ja": "よく{間|ま}に{合|あ}わせたね。もう{向|む}こうにも{届|とど}いているはずだし、{部長|ぶ ちょう}も{安心|あん しん}するに{違|ちが}いないよ。",
+        "zh": "你居然真的赶上了。对方应该已经收到了，部长肯定也会放心的。",
+        "style": "reassuring, appreciative coworker praise at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "ありがとうございます。{今日|きょう}はもう{帰|かえ}ることにします。",
+        "zh": "谢谢你。我今天就决定先回去了。",
+        "style": "relieved, polite coworker decision at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "coworker",
+        "ja": "うん、もうすぐ{十時|じゅう じ}だし、そろそろ{帰|かえ}ろう。{駅|えき}まで{一緒|いっ しょ}に{行|い}くよ。",
+        "zh": "嗯，马上十点了，差不多该回去了。我跟你一起走到车站吧。",
+        "style": "warm, companionable coworker suggestion at a steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "you",
+        "ja": "ぜひお{願|ねが}いします！{今日|きょう}はゆっくり{休|やす}みます。",
+        "zh": "太好了，麻烦一起走吧！今天回去好好休息。",
+        "style": "grateful, upbeat coworker closing at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "weather-report-outing-change",
+    "kind": "dialogue",
+    "category": "travel",
+    "title": "{悪天候|あく てん こう}によるお{出|で}かけ{予定|よ てい}の{変更|へん こう}",
+    "titleZh": "因下雨临时改行程：核对天气预报、查活动停办与改逛美术馆",
+    "emoji": "🌦️",
+    "accent": "#0369a1",
+    "accentDark": "#38bdf8",
+    "speakers": [
+      {
+        "id": "friend",
+        "label": "ゆい",
+        "voice": "Aoede",
+        "style": "bright, expressive, casual Japanese female friend adjusting weekend plans due to rain at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Orus",
+        "style": "easygoing, adaptable casual Japanese male friend checking event info and agreeing on new plans at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "friend",
+        "ja": "おはよう！{今朝|けさ}のニュースによると、{午後|ご ご}から{台風|たい ふう}の{影響|えい きょう}で{風|かぜ}が{強|つよ}くなるそうだよ。",
+        "zh": "早安！听今天早上的新闻说，受台风影响下午风会变大哦。",
+        "style": "alert, friendly casual morning opener at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "ほんとだ、{窓|まど}の{外|そと}を{見|み}たらもう{小雨|こ さめ}が{降|ふ}り{出|だ}したみたいだよ。せっかく{早起|はや お}きしたのに、{残念|ざん ねん}だね。",
+        "zh": "真的诶，看窗外好像已经下起小雨了。好不容易早起一次，真可惜。",
+        "style": "slightly disappointed, relaxed casual reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "friend",
+        "ja": "{公園|こう えん}のフードフェス、{雨|あめ}が{降|ふ}っても{開催|かい さい}するかどうか{調|しら}べてみようか。",
+        "zh": "要不查查看公园的美食节下雨还办不办吧？",
+        "style": "practical, hopeful casual suggestion at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "うん、{去年|きょ ねん}は{小雨|こ さめ}でもやったんだよね。ところが、さっき{公式|こう しき}サイトを{見|み}たら{今日|きょう}は{中止|ちゅう し}って{出|で}ていたよ。",
+        "zh": "嗯，去年下小雨也照常办了来着。可是我刚才看了下官网，上面写着今天取消了。",
+        "style": "informative, matter-of-fact casual update at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "friend",
+        "ja": "そうなんだ……じゃあ、{予定|よ てい}を{変|か}えよう。たしか、{駅|えき}の{近|ちか}くに{新|あたら}しい{美術館|び じゅつ かん}ができたよね？",
+        "zh": "这样啊……那咱们改下计划吧。如果没记错，车站附近新开了家美术馆对吧？",
+        "style": "quick-thinking, upbeat casual pivot at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "あ、{先週|せん しゅう}オープンしたところだ！この{天気|てん き}なら、{室内|しつ ない}のほうがゆっくり{楽|たの}しめる{気|き}がするよ。",
+        "zh": "啊，就是上周刚开的那家！这种天气的话，我觉得待在室内反而能逛得更舒服。",
+        "style": "enthusiastic, agreeable casual reaction at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "friend",
+        "ja": "うん、やっぱり{美術館|び じゅつ かん}にしよう！{展示|てん じ}を{見|み}たあとで、{中|なか}のカフェでお{茶|ちゃ}もしようよ。",
+        "zh": "嗯，还是去美术馆吧！看完展再去里面的咖啡厅喝杯茶。",
+        "style": "cheerful, decisive casual friend suggestion at a steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "you",
+        "ja": "いい{計画|けい かく}だね！じゃあ{傘|かさ}を{持|も}って{出|で}かけよう。",
+        "zh": "好主意！那带上伞出发吧。",
+        "style": "warm, upbeat casual closing at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "glamping-holiday-chat-friend",
+    "kind": "dialogue",
+    "category": "social",
+    "title": "{連休|れん きゅう}のグランピング{計画|けい かく}と{弟|おとうと}の{話|はなし}",
+    "titleZh": "和朋友聊小长假露营：解释豪华露营、吐槽弟弟与顺便打听预约",
+    "emoji": "⛺",
+    "accent": "#15803d",
+    "accentDark": "#4ade80",
+    "speakers": [
+      {
+        "id": "friend",
+        "label": "さくら",
+        "voice": "Zephyr",
+        "style": "curious, cheerful, casual Japanese female friend chatting about holiday plans at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Fenrir",
+        "style": "relaxed, amused casual Japanese male friend talking about his little brother and camping plans at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "friend",
+        "ja": "ねえ、{今度|こん ど}の{連休|れん きゅう}は{何|なに}をするの？",
+        "zh": "喂，这次小长假你打算干嘛呀？",
+        "style": "casual, friendly opener at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "{弟|おとうと}が{自然|し ぜん}の{中|なか}で{遊|あそ}びたがっていて、キャンプとか{釣|つ}りとかを{考|かんが}えているんだ。それに、{近|ちか}くにグランピングの{施設|し せつ}もあるんだよ。",
+        "zh": "我弟弟一直嚷着想去大自然里玩，正考虑露营啦钓鱼啦之类的。而且附近还有豪华露营基地哦。",
+        "style": "easygoing, informative casual response at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "friend",
+        "ja": "グランピングってよく{聞|き}くけど、{普通|ふ つう}のキャンプとどう{違|ちが}うの？",
+        "zh": "经常听人说豪华露营，跟普通露营有什么不一样呀？",
+        "style": "genuinely curious casual question at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "グランピングというのは、{道具|どう ぐ}や{食事|しょく じ}があらかじめ{用意|よう い}されているキャンプのことなんだ。",
+        "zh": "所谓豪华露营，就是装备和餐食都提前给你准备好的露营方式。",
+        "style": "clear, friendly casual explanation at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "friend",
+        "ja": "へえ、つまり{初心者|しょ しん しゃ}でも{手|て}ぶらで{行|い}けるということ？それは{楽|らく}でいいね！",
+        "zh": "哇，也就是说新手也能两手空空直接去咯？那也太省心了吧！",
+        "style": "impressed, delighted casual reaction at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "うん。ただ、{弟|おとうと}は{朝|あさ}が{弱|よわ}いくせに「{五時|ご じ}に{起|お}きる」って{言|い}ってるから、{前|まえ}の{日|ひ}はあまり{夜更|よ ふ}かししないでほしいんだよね。",
+        "zh": "对呀。不过我弟弟明明早上起不来，还放话说“五点起床”，真希望他前一天别熬太晚。",
+        "style": "amused, affectionate older-brother tease at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "friend",
+        "ja": "あはは、{楽|たの}しみなんだね。ところで、{予約|よ やく}はもう{済|す}んだの？{人気|にん き}のところはすぐ{埋|う}まるらしいよ。",
+        "zh": "哈哈，看来他是真期待呀。对了，你们预约好了吗？听说热门营地很快就会被订满哦。",
+        "style": "warm, playfully helpful casual closing question at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "stadium-cheering-and-guidance",
+    "kind": "dialogue",
+    "category": "service",
+    "title": "スタジアムでの{案内|あん ない}と{観戦|かん せん}マナー",
+    "titleZh": "体育场问路与观赛礼仪：询问看台入口、警示标语与为朋友加油",
+    "emoji": "🏟️",
+    "accent": "#dc2626",
+    "accentDark": "#f87171",
+    "speakers": [
+      {
+        "id": "staff",
+        "label": "スタッフ",
+        "voice": "Gacrux",
+        "style": "clear, warm, courteous Japanese male stadium volunteer staff guiding a visitor at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Leda",
+        "style": "polite, cheerful, excited Japanese female spectator asking directions at a stadium at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "すみません、{東|ひがし}スタンドの{入口|いり ぐち}を{教|おし}えていただけませんか。{初|はじ}めて{来|き}たので{迷|まよ}ってしまって。",
+        "zh": "不好意思，能告诉我东看台的入口在哪儿吗？我第一次来，有点迷路了。",
+        "style": "polite, slightly flustered visitor inquiry at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "staff",
+        "ja": "{東|ひがし}スタンドですね。この{通路|つう ろ}をまっすぐ{進|すす}んで、{左|ひだり}の{階段|かい だん}を{上|あ}がるとすぐですよ。",
+        "zh": "东看台是吧。沿着这条通道一直往前走，上左边的楼梯马上就到了。",
+        "style": "helpful, crisp staff direction at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "ありがとうございます！あ、あそこに「{押|お}すな」「{走|はし}るな」って{大|おお}きく{貼|は}ってありますね。",
+        "zh": "谢谢您！啊，那边大字贴着“不要推挤”“不要奔跑”的警示呢。",
+        "style": "observant, polite visitor comment at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "staff",
+        "ja": "はい、{試合|し あい}{前後|ぜん ご}はすごく{混|こ}み{合|あ}いますからね。{安全|あん ぜん}のため、{階段|かい だん}ではゆっくりお{進|すす}みください。",
+        "zh": "是的，比赛前后会特别拥挤。为了安全，走楼梯时请放慢脚步。",
+        "style": "courteous, reassuring staff safety reminder at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "{気|き}をつけます。{今日|きょう}は{友達|とも だち}が{出場|しゅつ じょう}するので、{席|せき}から「{頑張|がん ば}れ！」って{精|せい}いっぱい{応援|おう えん}します。",
+        "zh": "我会注意的。今天我朋友要上场比赛，我会在座位上用力喊“加油！”给他打气的。",
+        "style": "bright, enthusiastic spectator reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "staff",
+        "ja": "それは{楽|たの}しみですね！{水分|すい ぶん}{補給|ほ きゅう}もしながら、ぜひ{試合|し あい}を{楽|たの}しんでください。",
+        "zh": "那真令人期待呀！记得及时补充水分，祝您观赛愉快。",
+        "style": "warm, encouraging staff farewell at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "family-dinner-call-cooking",
+    "kind": "dialogue",
+    "category": "home",
+    "title": "{母|はは}との{電話|でん わ}と{自炊|じ すい}の{近況|きん きょう}",
+    "titleZh": "和妈妈通电话聊做饭近况：炖咖喱秘诀、改掉坏习惯与约下次回家",
+    "emoji": "🍛",
+    "accent": "#ea580c",
+    "accentDark": "#fb923c",
+    "speakers": [
+      {
+        "id": "mother",
+        "label": "母",
+        "voice": "Callirrhoe",
+        "style": "warm, affectionate, gently nagging Japanese mother talking with her son on the phone at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Puck",
+        "style": "relaxed, warm, casual Japanese son talking on the phone with his mother while cooking at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "mother",
+        "ja": "もしもし、{今|いま}{大丈夫|だいじょうぶ}？もう{晩|ばん}ごはんは{食|た}べた？",
+        "zh": "喂，现在方便接电话吗？晚饭已经吃了吗？",
+        "style": "warm, casual mother phone greeting at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "うん、ちょうど{今|いま}カレーを{作|つく}っているところだよ。{自炊|じ すい}を{続|つづ}けるために、{週末|しゅう まつ}にまとめて{作|つく}るんだ。",
+        "zh": "嗯，我这会儿正好在做咖喱呢。为了把做饭坚持下去，周末会一次性多做点。",
+        "style": "cheerful, casual son reply while stirring a pot at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "mother",
+        "ja": "えらいじゃない！{前|まえ}はコンビニ{弁当|べん とう}ばかり{食|た}べていたのにね。ちゃんと{野菜|や さい}も{入|い}れなさいよ。",
+        "zh": "真能干呀！以前明明光吃便利店便当来着。记得蔬菜也要好好放进去哦。",
+        "style": "pleased, affectionate mother tease and gentle reminder at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "わかってるよ。お{母|かあ}さんが{教|おし}えてくれた{通|とお}りに、たまねぎをじっくり{炒|いた}めたんだ。",
+        "zh": "我知道啦。我是照着妈妈教我的做法，把洋葱慢慢炒香的。",
+        "style": "good-natured, slightly proud son reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "mother",
+        "ja": "そうそう、カレーは{煮込|に こ}めば{煮込|に こ}むほどおいしくなるからね。そういえばテレビをつけたまま{寝|ね}ちゃったって{言|い}ってたけど、{最近|さい きん}は{大丈夫|だいじょうぶ}？",
+        "zh": "对对，咖喱就是越炖越香嘛。说起来你之前说开着电视就睡着了，最近没那样了吧？",
+        "style": "approving, caring mother follow-up question at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "うん、あれから{気|き}をつけてるよ。だから{今日|きょう}も{食|た}べたらすぐ{片付|かた づ}けて{早|はや}く{寝|ね}るつもり。",
+        "zh": "嗯，从那以后我都有注意啦。所以今天也是吃完马上收拾干净就早点睡。",
+        "style": "reassuring, steady casual son reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "mother",
+        "ja": "それがいいわ。{来月|らい げつ}はたぶん{仕事|し ごと}も{落|お}ち{着|つ}くんでしょ？また{帰|かえ}っておいでね。",
+        "zh": "那样最好。下个月工作大概也能清闲下来吧？有空再回家看看哦。",
+        "style": "gentle, warm mother invitation at a steady normal conversational pace"
+      },
+      {
+        "id": "l8",
+        "speaker": "you",
+        "ja": "うん、そろそろ{火|ひ}を{止|と}めるところだから、また{週末|しゅう まつ}に{連絡|れん らく}するね！",
+        "zh": "嗯，我这边马上要关火了，周末再联系你哦！",
+        "style": "bright, affectionate casual phone closing at a steady normal conversational pace"
+      }
+    ]
+  },
+  {
+    "id": "spring-hanami-planning-chat",
+    "kind": "dialogue",
+    "category": "social",
+    "title": "{春|はる}のお{花見|はな み}{計画|けい かく}と{準備|じゅん び}",
+    "titleZh": "和同事商量春季赏樱计划：聊花期、描绘风景与分工占位",
+    "emoji": "🌸",
+    "accent": "#ec4899",
+    "accentDark": "#f472b6",
+    "speakers": [
+      {
+        "id": "colleague",
+        "label": "かな",
+        "voice": "Leda",
+        "style": "bright, polite, enthusiastic Japanese female colleague chatting about cherry-blossom viewing plans at a steady normal conversational pace, no sighing or gasping"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Orus",
+        "style": "friendly, polite, cooperative Japanese male colleague planning a spring picnic at a steady normal conversational pace, no sighing or gasping"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "colleague",
+        "ja": "{今日|きょう}はやっと{春|はる}らしい{天気|てん き}になりましたね！{週末|しゅう まつ}のお{花見|はな み}、{楽|たの}しみです。",
+        "zh": "今天总算有点春天的样子了呢！好期待周末去赏樱啊。",
+        "style": "cheerful, upbeat polite colleague opener at a steady normal conversational pace"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "そうですね！もしかしたら、{日曜日|にち よう び}にはもう{満開|まん かい}になっているかもしれませんね。",
+        "zh": "是呀！说不定到星期天就已经满开了呢。",
+        "style": "agreeable, hopeful polite reply at a steady normal conversational pace"
+      },
+      {
+        "id": "l3",
+        "speaker": "colleague",
+        "ja": "あそこの{川沿|かわ ぞ}いは、{桜|さくら}が{雪|ゆき}のように{舞|ま}って、まるで{映画|えい が}のワンシーンみたいな{景色|け しき}なんですよ。",
+        "zh": "那条河边的樱花飘起来就像下雪一样，风景简直跟电影里的画面似的。",
+        "style": "vivid, excited polite description at a steady normal conversational pace"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "それはきれいそうですね！{風|かぜ}も{心地|ここ ち}よさそうだし、いくら{歩|ある}いても{飽|あ}きなさそうです。",
+        "zh": "听起来一定很美！微风吹着也很舒服，走再久都不会腻吧。",
+        "style": "impressed, warm polite reaction at a steady normal conversational pace"
+      },
+      {
+        "id": "l5",
+        "speaker": "colleague",
+        "ja": "そうですね。あ、{当日|とう じつ}は{午前中|ご ぜん ちゅう}から{混|こ}むので、{先|さき}に{着|つ}いたらシートを{敷|し}いておいてくれませんか。",
+        "zh": "确实呢。对了，当天从上午就会很挤，如果你先到了能帮忙先把野餐垫铺好吗？",
+        "style": "polite, friendly colleague request at a steady normal conversational pace"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "もちろんです、{任|まか}せてください！{当日|とう じつ}も{今日|きょう}みたいに{晴|は}れるといいですね。",
+        "zh": "当然没问题，交给我吧！希望当天也能像今天一样是个大晴天。",
+        "style": "dependable, upbeat polite acceptance at a steady normal conversational pace"
+      },
+      {
+        "id": "l7",
+        "speaker": "colleague",
+        "ja": "ありがとうございます！では、お{弁当|べん とう}と{飲|の}み{物|もの}は{私|わたし}が{準備|じゅん び}していきますね。",
+        "zh": "太谢谢了！那便当和饮料就由我来准备带过去吧。",
+        "style": "grateful, cheerful polite closing at a steady normal conversational pace"
+      }
+    ]
   }
 ]
