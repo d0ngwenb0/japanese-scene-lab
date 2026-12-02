@@ -46,7 +46,7 @@
 | 36 | な-adjectives | na-adjectives | `rainy-day-kissaten/l2` | 扉を開けると、焙煎したコーヒーの香りと静かなピアノの音がやさしく迎えてくれます。木のテーブルや暖かい照明に包まれて、気持ちが自然と落ち着いていきます。 |
 | 37 | なあ | sentence ending particle; confirmation; admiration, etc | `weekend-travel-chat-friend/l3` | へえ、いいなあ。鎌倉では何をしたの？わたし、江ノ島には行ったことがあるけど、鎌倉はまだなんだ。 |
 | 38 | ないで | without doing ~; to do [B] without doing [A] | `api-progress-report-deployment/l5` | 今日の夕方には確認が終わるので、明日の午前１０時頃にテスト環境へ反映したいと考えています。スケジュール的に問題ないでしょうか。 |
-| 39 | ないでください | please don't do ~ | `onsen-ryokan-rules-checkin/l6` | すみませんが、プライバシーのため浴場では写真を撮らないでください。あと、床がすべりやすいので中では走ってはいけませんよ。 |
+| 39 | ないでください | please don't do ~ | `onsen-ryokan-rules-checkin/l6` | すみませんが、プライバシーのため浴場では写真を撮らないでください。あと、床がすべりやすいので、中では走らないようお願いいたします。 |
 | 40 | ないといけない | must do; have an obligation to do ~ | `jlpt-n2-cafe-part-time-shift/l3` | そうなんだ。土曜は忙しいから、代わりに入れる人を見つけないといけないね。 |
 | 41 | なくてもいい | don't have to | `onsen-ryokan-rules-checkin/l4` | いいえ、脱衣所に用意してあるので、持っていかなくてもいいですよ。 |
 | 42 | なくちゃ | must do; need to; gotta do ~ | `missed-express-train-recovery/l7` | うん、すぐ電話しなくちゃ。駅弁も買う時間ができたし、よかったよ。 |
@@ -64,7 +64,7 @@
 | 54 | のが下手（のがへた） | to be bad at doing something | `three-year-reunion-coffee-chat/l4` | ありがとう。でもまだまだ人を撮るのが下手なんだ。風景ばかり練習しているよ。 |
 | 55 | のが上手（のがじょうず） | to be good at | `three-year-reunion-coffee-chat/l3` | わかる！この前SNSで見たけど、写真を撮るのが上手になったね！ |
 | 56 | のが好き（のがすき） | to like doing something | `meetup-hobby-exchange-line/l3` | 最近はフィルムカメラにはまっていて、休みの日に古い商店街を歩きながら写真を撮るのが好きです。何か趣味はありますか。 |
-| 57 | の中で[A]が一番（のなかで[A]がいちばん） | out of this group, [A] is best | `japanese-study-habit-cafe-chat/l2` | はい、先輩のおかげで、きのうやっと一冊読み終わったんです！今までの教材の中で一番わかりやすかったです。 |
+| 57 | の中で[A]が一番（のなかで[A]がいちばん） | out of this group, [A] is best | `japanese-study-habit-cafe-chat/l2` | はい、先輩のおかげで、きのうやっと一冊解き終わったんです！今までの教材の中で一番わかりやすかったです。 |
 | 58 | ので | because of; given that; since ~ | `api-progress-report-deployment/l1` | 今、お時間よろしいでしょうか。担当している認証APIの実装と結合テストの進捗をご報告したいのですが。 |
 | 59 | お / ご | polite marker; honorific prefix particle | `city-hall-japanese-class-practice/l2` | はい！ええと、「おはようございます、今日は寒いですね」でいいですか？ |
 | 60 | を | object marker particle | `city-hall-japanese-class-practice/l1` | 今日は近所の人へのあいさつを練習しましょう。まずはゴミ出しの時の会話からですね。 |
@@ -80,7 +80,7 @@
 | 70 | ている | ongoing action or current state | `api-progress-report-deployment/l1` | 今、お時間よろしいでしょうか。担当している認証APIの実装と結合テストの進捗をご報告したいのですが。 |
 | 71 | てから | after doing ~ | `morning-commute-train-etiquette/l2` | 車内に入るときは、降りる人を先に通してから乗り込むのが基本です。リュックを背負っている場合は、周囲の人に当たらないよう前に抱えるのが親切とされています。 |
 | 72 | てください | please do | `apartment-viewing-inquiry/l1` | こちらが本日ご案内する１Ｋのお部屋です。南向きなので日当たりがとてもいいですよ。 |
-| 73 | てはいけない | must not; may not; cannot | `onsen-ryokan-rules-checkin/l6` | すみませんが、プライバシーのため浴場では写真を撮らないでください。あと、床がすべりやすいので中では走ってはいけませんよ。 |
+| 73 | てはいけない | must not; may not; cannot | `sibling-exam-eve-home-chat/l4` | 大丈夫だよ！試験に遅れてはいけないから、七時には起きなくてはいけないってわかってるよ。アラームも二つ設定したんだ。 |
 | 74 | てもいいです | is OK to ~; is alright to ~; may I ~? | `apartment-viewing-inquiry/l1` | こちらが本日ご案内する１Ｋのお部屋です。南向きなので日当たりがとてもいいですよ。 |
 | 75 | と | and; with; as; connecting particle | `city-hall-japanese-class-practice/l2` | はい！ええと、「おはようございます、今日は寒いですね」でいいですか？ |
 | 76 | とき | when; at this time | `rainy-day-kissaten/l4` | 窓の外を行き交う傘を眺めながら、持ってきた文庫本を読むのが私のささやかな楽しみです。ときどき手を止めてカップを両手で包むと、頭の中もすっきりと整理されていきます。 |
@@ -112,12 +112,12 @@
 | 13 | が必要（がひつよう） | need; necessary | `thesis-draft-review-chat/l3` | 資料を集めることは集めたんですが、追加の確認が必要で、要旨を絞るのがすごく大変でした。 |
 | 14 | がする | to smell; hear; taste | `weather-report-outing-change/l6` | あ、先週オープンしたところだ！この天気なら、室内のほうがゆっくり楽しめる気がするよ。 |
 | 15 | がり | personality (someone tends to; has a tendency to; has a sensitivity to ~) | `sibling-exam-eve-home-chat/l7` | うん、わかったよ。おにぎりだけは作ってやるから、朝ちゃんと食べていくんだよ。寒がりなんだから、コートも忘れないでね。 |
-| 16 | がる / がっている | to show signs of; to appear; to feel, to think ~ | `glamping-holiday-chat-friend/l2` | 弟が自然の中で遊びたがっていて、キャンプとか釣りとかを考えているんだ。それに、近くにグランピングの施設もあるんだよ。 |
+| 16 | がる / がっている | to show signs of; to appear; to feel, to think ~ | `glamping-holiday-chat-friend/l2` | 弟が自然の中で遊びたがっていて、キャンプとか釣りとかができるグランピング施設に行くつもりなんだ。それに、家からも近いんだよ。 |
 | 17 | ございます | to be, to exist (the polite form of いる/ある) | `city-hall-japanese-class-practice/l2` | はい！ええと、「おはようございます、今日は寒いですね」でいいですか？ |
 | 18 | 始める（はじめる） | to start; to begin to ~ | `evening-train-window-song/l4` | 揺れる窓の向こう側に、街の灯りが並び始める。 |
 | 19 | はずだ | it must be; it should be (expectation) | `spec-change-schedule-negotiation/l3` | はい、ステータスごとの絞り込みだけなので、画面の修正はそれほど大きくないと思います。 |
-| 20 | はずがない | cannot be (impossible) | `late-night-work-deadline-chat/l3` | ええっ、それは大変だったね。しかも今日中にって、そんなに急に終わるはずがないのに。 |
-| 21 | 必要がある（ひつようがある） | need to; it is necessary to | `urban-heat-and-lifestyle-shift/l5` | そのために、企業でも出社時間を早める必要があるという意見が広がっています。外出時はなるべく日陰を歩くことが大切です。 |
+| 20 | はずがない | cannot be (impossible) | `late-night-work-deadline-chat/l3` | ええっ、それは大変だったね。しかも明日の朝一番までって、そんなに急に終わるはずがないのに。 |
+| 21 | 必要がある（ひつようがある） | need to; it is necessary to | `urban-heat-and-lifestyle-shift/l5` | そのために、企業でも出社時間を早める必要があるという意見が広がっています。また、個人でも外出時はなるべく日陰を歩くことが大切です。 |
 | 22 | 意向形 （いこうけい） | volitional form​; let's do ~ | `jlpt-n3-weekend-hiking-plan/l5` | えっ、そうなの？雨の中で山に登るのは危ないね。じゃあ、今回はやめて、駅の近くの美術館にでも行こうか。 |
 | 23 | いらっしゃる | to be; to come; to go (polite version) | `clinic-symptom-consultation/l1` | こんにちは。今日はどのような症状でいらっしゃいましたか。 |
 | 24 | いたします | to do (polite form of する) | `izakaya-ordering-allergy/l7` | かしこまりました。お刺身は甲殻類抜きでご用意いたしますので、ご安心ください。 |
@@ -176,14 +176,14 @@
 | 77 | し | and; and what’s more ~ (emphasis) | `city-hall-japanese-class-practice/l1` | 今日は近所の人へのあいさつを練習しましょう。まずはゴミ出しの時の会話からですね。 |
 | 78 | そんなに | so much; so; like that | `weekend-travel-chat-friend/l2` | うん、すごくよかったよ！朝早かったから人も多くなかったし、カフェもそんなに高くなかったんだ。 |
 | 79 | それでも | but still; and yet; even so ~ | `morning-commute-train-etiquette/l1` | 平日の朝、都心に向かう通勤電車は多くの人で混雑します。それでもホームでは、乗車位置の線に沿って静かに列を作る光景が当たり前になっています。 |
-| 80 | それに | besides; in addition; also; moreover ~ | `glamping-holiday-chat-friend/l2` | 弟が自然の中で遊びたがっていて、キャンプとか釣りとかを考えているんだ。それに、近くにグランピングの施設もあるんだよ。 |
+| 80 | それに | besides; in addition; also; moreover ~ | `glamping-holiday-chat-friend/l2` | 弟が自然の中で遊びたがっていて、キャンプとか釣りとかができるグランピング施設に行くつもりなんだ。それに、家からも近いんだよ。 |
 | 81 | そうだ | I heard that; it is said that ~ | `weather-report-outing-change/l1` | おはよう！今朝のニュースによると、午後から台風の影響で風が強くなるそうだよ。 |
 | 82 | そうだ | looks like; appears like; seeming ~ | `weather-report-outing-change/l1` | おはよう！今朝のニュースによると、午後から台風の影響で風が強くなるそうだよ。 |
 | 83 | そうに / そうな | seems like; looks like ~ | `hotel-checkin-luggage/l3` | そうなんですね。それまで大きいスーツケースだけ預けて、先に観光へ行ってもいいですか。 |
 | 84 | たばかり | just finished; something just occurred | `missed-lunch-office-chat/l2` | すみません、寝坊して朝ごはんも何も食べませんでした。しかも財布に千円しかないので、傘も買えないんです。 |
 | 85 | たところ | just finished doing, was just doing | `late-night-work-deadline-chat/l2` | あ、ちょうど今メールで送ったところです。夕方のシステムトラブルのせいで、三十分も待たされたんですよ。 |
 | 86 | 他動詞 & 自動詞（たどうし & じどうし） | Transitive & Intransitive Verbs | `rainy-day-kissaten/l1` | 週末の午後、小雨が降り始めたので、駅の近くの古い喫茶店に入りました。傘をたたんで中へ進むと、外のにぎやかな音がすっと遠ざかります。 |
-| 87 | たがる | wants to do ~ (third person) | `glamping-holiday-chat-friend/l2` | 弟が自然の中で遊びたがっていて、キャンプとか釣りとかを考えているんだ。それに、近くにグランピングの施設もあるんだよ。 |
+| 87 | たがる | wants to do ~ (third person) | `glamping-holiday-chat-friend/l2` | 弟が自然の中で遊びたがっていて、キャンプとか釣りとかができるグランピング施設に行くつもりなんだ。それに、家からも近いんだよ。 |
 | 88 | たら | if; after; when ~ | `api-progress-report-deployment/l6` | はい、問題ありません。デプロイが終わったら、チームチャットで共有をお願いします。 |
 | 89 | たらどう | why don't you; how about ~ (used to give advice) | `job-change-advice-friend-chat/l3` | うん、でも今は引き継ぎやら新しい勉強やらで頭がいっぱいなんだ。もしも新しい環境に合わなかったらどうしようって。 |
 | 90 | たらいいですか | what should I do?; speaker seeking instructions from listener | `bakery-cafe-fresh-bread-order/l6` | なるほど！お土産に買って帰ったら、家ではどうやって温め直したらいいですか。 |
@@ -211,14 +211,14 @@
 | 112 | と言われている（といわれている） | it is said that ~ | `traditional-craft-workshop-story/l1` | この山間の町は、美しい木工漆器で有名です。その技は百年以上前から受け継がれていると言われています。 |
 | 113 | と聞いた（ときいた） | I heard... | `train-delay-transfer-inquiry/l1` | すみません、人身事故で中央線が止まっていると聞いたのですが、いつごろ再開しますか。 |
 | 114 | と思う（とおもう） | to think…; I think…; you think… | `rainy-day-kissaten/l5` | 店を出るころには雨も弱まり、街の空気がどこか澄んで見えました。忙しい毎日の中でも、こんなふうに立ち止まって深呼吸できる時間をこれからも大切にしたいと思います。 |
-| 115 | とか～とか | among other things; such as; like ~ | `glamping-holiday-chat-friend/l2` | 弟が自然の中で遊びたがっていて、キャンプとか釣りとかを考えているんだ。それに、近くにグランピングの施設もあるんだよ。 |
+| 115 | とか～とか | among other things; such as; like ~ | `glamping-holiday-chat-friend/l2` | 弟が自然の中で遊びたがっていて、キャンプとか釣りとかができるグランピング施設に行くつもりなんだ。それに、家からも近いんだよ。 |
 | 116 | ところ | just about to; on the verge of doing something | `late-night-work-deadline-chat/l2` | あ、ちょうど今メールで送ったところです。夕方のシステムトラブルのせいで、三十分も待たされたんですよ。 |
 | 117 | 続ける（つづける） | continue to; keen on ~ | `remote-work-and-office/l2` | しかし、一人で画面に向かい続けると、気持ちの切り替えが難しくなることもあります。ちょっとした疑問をその場で相談しづらいと感じる人も少なくありません。 |
 | 118 | って | named; called ~ | `city-hall-japanese-class-practice/l3` | ばっちりです！そのあと、「燃えるゴミの日は今日で合っていますか」と聞いてみましょうか。 |
 | 119 | 受身形（うけみけい） | passive form; passive voice | `late-night-work-deadline-chat/l2` | あ、ちょうど今メールで送ったところです。夕方のシステムトラブルのせいで、三十分も待たされたんですよ。 |
 | 120 | は〜が… は | [A] but [B]; however; comparison | `bakery-cafe-fresh-bread-order/l5` | 本日の残りも確認させてください。あ、まだありますよ。土日は早くなくなるんですけれども、平日は三時ごろまで残っていますよ。 |
 | 121 | やすい | easy to; likely to; prone to; have a tendency to ~ | `hair-salon-cut-request/l4` | はい、横が膨らみやすいので、内側を少し梳いていただけると助かります。 |
-| 122 | やっと | at last; finally; barely; narrowly ~ | `japanese-study-habit-cafe-chat/l2` | はい、先輩のおかげで、きのうやっと一冊読み終わったんです！今までの教材の中で一番わかりやすかったです。 |
+| 122 | やっと | at last; finally; barely; narrowly ~ | `japanese-study-habit-cafe-chat/l2` | はい、先輩のおかげで、きのうやっと一冊解き終わったんです！今までの教材の中で一番わかりやすかったです。 |
 | 123 | より | than; rather than; more than ~ | `jlpt-n2-client-meeting-prep/l5` | お茶は受付の田中さんが運んでくれることになっているので大丈夫です。それより、先に資料を印刷して、私の席に置いておいてください。 |
 | 124 | 予定だ（よていだ） | plan to, intend to | `jlpt-n3-weekend-hiking-plan/l2` | 今週の日曜日、山に登る予定だったよね。足のけがはもう大丈夫？ |
 | 125 | ようだ | appears; seems; looks as if ~ | `train-ic-card-charge-gate/l2` | お調べしますね。はい、運賃が百二十円足りないようです。 |
@@ -278,7 +278,7 @@
 | 42 | 切れない（きれない） | unable to do; too much to finish/complete | `neighborhood-bakery-chat-friend/l5` | いいね！でも食べきれないと困るから、あまり買いすぎないほうがいいかもね。 |
 | 43 | きり | only; just; since; after ~ | `old-classmate-reunion-news/l4` | そうなんだ。高橋くんとは卒業式で会ったきりだったから、すごく懐かしいな。 |
 | 44 | 切る（きる） | to do something completely to the end | `marathon-training-friend-chat/l1` | ハーフマラソン完走おめでとう！最後まで走り抜いたなんて、さすがだね！ |
-| 45 | っけ | a casual suffix to confirm something you are trying to remember | `neighborhood-bakery-chat-friend/l1` | あ、ここが噂のパン屋さんだね！そういえば、このお店って誰に教えてもらったんだっけ？ |
+| 45 | っけ | a casual suffix to confirm something you are trying to remember | `neighborhood-bakery-chat-friend/l1` | あ、ここが前に話してたパン屋さんだね！そういえば、このお店って誰に教えてもらったんだっけ？ |
 | 46 | 込む（こむ） | to do something for a long time or to move something inside | `morning-commute-train-etiquette/l2` | 車内に入るときは、降りる人を先に通してから乗り込むのが基本です。リュックを背負っている場合は、周囲の人に当たらないよう前に抱えるのが親切とされています。 |
 | 47 | こそ | for sure (emphasize preceding word); precisely; definitely ~ | `neighbor-moving-greeting/l8` | いえいえ、こちらこそよろしくお願いします。また何かあれば、いつでも声をかけてくださいね。 |
 | 48 | こと | (must) do | `jlpt-n2-client-meeting-prep/l5` | お茶は受付の田中さんが運んでくれることになっているので大丈夫です。それより、先に資料を印刷して、私の席に置いておいてください。 |
@@ -303,7 +303,7 @@
 | 67 | なかなか | very; quite; pretty; rather; just not ~ | `japanese-study-habit-cafe-chat/l4` | ええ、来月申し込もうと思っているんです。ただ、敬語がなかなか覚えられなくて困っています。 |
 | 68 | なんか / なんて / など | give examples; show modesty; make light of ~ | `clinic-symptom-consultation/l3` | そうですか。熱は今どのくらいありますか。あと、薬のアレルギーなどはありますか。 |
 | 69 | 直す（なおす） | to do something again; to do over | `jlpt-n2-cafe-part-time-shift/l5` | シフト表は私が書き直すからいいよ。チャットに流す前に、先に佐藤さんに連絡して、代われるか聞いてもらえるかな。土曜は空いてることが多いんだ。 |
-| 70 | なるべく | as much as possible | `urban-heat-and-lifestyle-shift/l5` | そのために、企業でも出社時間を早める必要があるという意見が広がっています。外出時はなるべく日陰を歩くことが大切です。 |
+| 70 | なるべく | as much as possible | `urban-heat-and-lifestyle-shift/l5` | そのために、企業でも出社時間を早める必要があるという意見が広がっています。また、個人でも外出時はなるべく日陰を歩くことが大切です。 |
 | 71 | なぜなら | because; the reason is; if you want to know why | `urban-heat-and-lifestyle-shift/l4` | 真昼の屋外ではとても長時間活動できません。なぜなら、アスファルトからの照り返しが想像以上に強いからです。 |
 | 72 | んだって | I hear that; heard that ~ | `neighborhood-bakery-chat-friend/l2` | 会社の先輩だよ。まだそんなに有名じゃないから、平日の朝は誰も並んでいないんだって。 |
 | 73 | に違いない（にちがいない） | I’m sure/ certain; no doubt that ~ | `late-night-work-deadline-chat/l5` | よく間に合わせたね。もう向こうにも届いているはずだし、部長も安心するに違いないよ。 |
@@ -329,7 +329,7 @@
 | 93 | をはじめ | for example; starting with ~ | `local-festival-revival-story/l4` | 本番は三日間にわたって行われ、屋台をはじめ地元食材の料理や体験コーナーも人気を集めました。 |
 | 94 | を込めて（をこめて） | filled with; full of | `traditional-craft-workshop-story/l2` | 器は地元の天然の木から作られます。職人たちは一品ずつ心を込めて丁寧に作り上げます。 |
 | 95 | を通じて / を通して（をつうじて / をとおして） | through; via; throughout; by ~ | `digital-reading-and-paper-books/l6` | 形式は違っても、本を通じて新しい視点に出会う喜びは変わりません。場面に合わせて両立させていくのがこれからの形でしょう。 |
-| 96 | おかげで | thanks to; owing to; because of ~ | `japanese-study-habit-cafe-chat/l2` | はい、先輩のおかげで、きのうやっと一冊読み終わったんです！今までの教材の中で一番わかりやすかったです。 |
+| 96 | おかげで | thanks to; owing to; because of ~ | `japanese-study-habit-cafe-chat/l2` | はい、先輩のおかげで、きのうやっと一冊解き終わったんです！今までの教材の中で一番わかりやすかったです。 |
 | 97 | っぱなし | leaving (something) on; leaving (something) still in use​ | `commute-mishap-morning-chat/l8` | あっ……洗面所の電気をつけっぱなしにしてきたかも。今日は深呼吸してから仕事するよ。 |
 | 98 | っぽい | seems like; somewhat; -ish; easily does; often does ~ | `post-movie-dinner-chat/l4` | 主人公、最初はちょっと子供っぽいし冷たい人のように見えたけど、実はすごく優しかったんだね。 |
 | 99 | さえ | even; so much as; not even | `marathon-training-friend-chat/l4` | うん、途中に長い坂道もあれば向かい風も強くて、ベテランでさえ苦戦していたよ。 |
@@ -342,13 +342,13 @@
 | 106 | せいぜい | at the most; at best; to the utmost | `missed-express-train-recovery/l4` | それなら大丈夫だよ。到着が遅れても、せいぜい三十分くらいでしょ？ |
 | 107 | しばらく | for a moment; for a while; for the time being | `three-year-reunion-coffee-chat/l2` | ほんと、しばらく会わないうちにずいぶん落ち着いたね。なんだか昨日も会っていたような気がするよ。 |
 | 108 | しかない | have no choice but ~ | `missed-lunch-office-chat/l2` | すみません、寝坊して朝ごはんも何も食べませんでした。しかも財布に千円しかないので、傘も買えないんです。 |
-| 109 | そのために | hence; for that reason; because of ~ | `urban-heat-and-lifestyle-shift/l5` | そのために、企業でも出社時間を早める必要があるという意見が広がっています。外出時はなるべく日陰を歩くことが大切です。 |
+| 109 | そのために | hence; for that reason; because of ~ | `urban-heat-and-lifestyle-shift/l5` | そのために、企業でも出社時間を早める必要があるという意見が広がっています。また、個人でも外出時はなるべく日陰を歩くことが大切です。 |
 | 110 | それとも | or; or else ~ | `bakery-cafe-fresh-bread-order/l3` | かしこまりました。店内でお召し上がりですか、それともお持ち帰りですか。 |
 | 111 | そうもない /そうにない | very unlikely to; showing no signs of ~ | `jlpt-n2-ryokan-dinner-change/l2` | すみません、今日宿泊の高橋です。乗る予定だった電車が遅れてしまって、五時の送迎バスに間に合いそうにないんです。 |
 | 112 | すでに | something has already been done/taken place; is already the case | `spec-change-schedule-negotiation/l2` | 承知しました。ちなみに、そのフィルターの条件はすでに確定していますか。 |
 | 113 | すなわち | in other words; namely ~ | `sleep-and-work-productivity/l3` | 専門家の間では、夜遅くまでのスマホ利用が睡眠の質に影響していると思われています。すなわち、時間よりリズムのほうが重要なのです。 |
 | 114 | 数量 + は（すうりょう + は） | at least ~ | `missed-express-train-recovery/l3` | そうだよね、焦ってもしょうがないか。次の特急まで三十分は待つしかないみたいだよ。 |
-| 115 | たものだ | used to do; would often do | `commute-mishap-morning-chat/l6` | うん、次の電車も少し遅れたものだから、つい焦って駅から全力で走ったあげく、改札でICカードの残高が足りなかったんだ。 |
+| 115 | たものだ | used to do; would often do | `commute-mishap-morning-chat/l6` | うん、次の電車も少し遅れたものだから、つい焦ってホームから全力で走ったあげく、改札でICカードの残高が足りなかったんだ。 |
 | 116 | たとたん | as soon as; just as ~ | `commute-mishap-morning-chat/l4` | しかも外に出たとたん雨が降り出してね。急いでいる日に限って、傘を取りに戻ったばかりに一本逃したんだよ。 |
 | 117 | たびに | whenever; every time ~ | `marathon-training-friend-chat/l6` | 最初のペースさえ守れば、どんなにつらくても最後まで足が動くんだよ。沿道で応援されるたびに元気が出たしね。 |
 | 118 | ために | for; in order to; for the benefit of; because of; as a result of ~ | `family-dinner-call-cooking/l2` | うん、ちょうど今カレーを作っているところだよ。自炊を続けるために、週末にまとめて作るんだ。 |
@@ -374,7 +374,7 @@
 | 138 | といっても | although I say; although one might say ~ | `city-cycling-commute-trend/l2` | 通勤といっても、片道二十分ほどの距離から始める人が多いようです。初心者向けの安全なルートもアプリで簡単に探せます。 |
 | 139 | ということだ | I heard; it means that; in other words ~ | `old-classmate-reunion-news/l1` | ねえ、大学の同級生の高橋くん、覚えてるかい？さっきメールが来たんだけど、来月地元に戻ってくるということだよ。 |
 | 140 | というのは | this means; the meaning of … is; because; that is to say ~ | `glamping-holiday-chat-friend/l4` | グランピングというのは、道具や食事があらかじめ用意されているキャンプのことなんだ。 |
-| 141 | と言うと（というと） | speaking of; when you talk of; when you say ~ | `thesis-draft-review-chat/l6` | 第三章のアンケート分析も効いてるね。どうしてあの事例を残したの？あ、事例というと、結論の前のまとめもよかったよ。 |
+| 141 | と言うと（というと） | speaking of; when you talk of; when you say ~ | `thesis-draft-review-chat/l6` | 結論の前のまとめもよかったよ。あ、事例というと、第三章のアンケート分析も効いてるね。どうしてあの事例を残したの？ |
 | 142 | というより | rather than ~ | `city-cycling-commute-trend/l4` | 半年続けた結果、朝の目覚めがよくなったという感想もよく聞かれます。運動というより、最高の気分転換といってもいいでしょう。 |
 | 143 | とみえる / とみえて | it seems that ~ | `sibling-exam-eve-home-chat/l5` | だいぶ疲れているとみえて、目が赤いよ。この前みたいに寝たふりをしても分かるからね。 |
 | 144 | とすれば・としたら・とすると | in the case of~; assuming~; if A then B | `job-change-advice-friend-chat/l5` | たしかに。もし今の会社に残るとしたら、知っている人がいるぶん相談はしやすいかもね。 |
@@ -391,7 +391,7 @@
 | 155 | ついに | finally; at last; in the end ~ | `urban-heat-and-lifestyle-shift/l1` | 近年、都市部の夏の気温は上がる一方です。今年はついに四十度を超える地域も出ました。 |
 | 156 | ついでに | while, incidentally, at the same time, on the way ~ | `post-movie-dinner-chat/l6` | わかるよ。原作の小説もあるらしいから、帰るついでに駅の本屋さんに寄ってみない？ |
 | 157 | つまり | in other words; in summary; in short ~ | `glamping-holiday-chat-friend/l5` | へえ、つまり初心者でも手ぶらで行けるということ？それは楽でいいね！ |
-| 158 | つもりだった | I thought I~; I believe I~; was planning to~; was intending to ~ | `job-change-advice-friend-chat/l1` | 実は、来月から企画部に異動することになったんだ。最初は転職するつもりだったんだけどね。 |
+| 158 | つもりだった | I thought I~; I believe I~; was planning to~; was intending to ~ | `job-change-advice-friend-chat/l1` | 実は、来月から企画部へ異動する話が出ているんだ。最初は転職するつもりだったんだけどね。 |
 | 159 | つもりで | with the intention of doing ~ | `thesis-draft-review-chat/l5` | ありがとうございます！最初から書き直すつもりで構成を練り直した甲斐がありました。 |
 | 160 | うちに | while; before ~ | `weekend-travel-chat-friend/l6` | いいね！あっちは夜になるとあまりお店が開いていないから、昼間のうちにいろいろ回っておくといいよ。 |
 | 161 | 上で（うえで） | upon; after; when; for; in order to | `seasonal-tourism-and-regional-economy/l4` | 地域の文化を理解した上で観光を楽しむ旅行者も増えています。 |
@@ -421,7 +421,7 @@
 
 | # | 语法点 | 含义 | 命中场景/句号 | 真实原句示例 |
 | --- | --- | --- | --- | --- |
-| 1 | あげく | to end up; in the end; finally; after all ~ | `commute-mishap-morning-chat/l6` | うん、次の電車も少し遅れたものだから、つい焦って駅から全力で走ったあげく、改札でICカードの残高が足りなかったんだ。 |
+| 1 | あげく | to end up; in the end; finally; after all ~ | `commute-mishap-morning-chat/l6` | うん、次の電車も少し遅れたものだから、つい焦ってホームから全力で走ったあげく、改札でICカードの残高が足りなかったんだ。 |
 | 2 | あるいは | or; either; maybe; perhaps; possibly ~ | `ai-and-future-workplace-essay/l2` | たしかに人間にはあり得ない速度で文書を作りますし、あるいは大量のデータ整理でも大きな力を発揮し得ます。 |
 | 3 | ばかり | about, approximately ~ | `meetup-hobby-exchange-line/l2` | はい、引っ越してきたばかりで、知り合いを増やしたくて来ました。普段は週末にどんなことをして過ごしていますか。 |
 | 4 | ばかりだ | continue to (go in negative direction) | `regional-rail-revitalization/l1` | この地域のローカル線は、人口減少により利用者が減るばかりでした。便数が減ったばかりか、廃止さえ検討されていました。 |
@@ -432,7 +432,7 @@
 | 9 | だけあって | being the case; precisely because; as expected from ~ | `seasonal-tourism-and-regional-economy/l2` | 長年親しまれてきただけあって、リピーターの割合がとても高いそうです。期待が大きいだけに、旅館のスタッフも細かい配慮を欠かしません。 |
 | 10 | だけましだ | it’s better than; one should feel grateful for ~ | `delayed-flight-travel-chat/l2` | ほんとだ！でも欠航にならないだけましだよ。一時間ならまだしも、翌日になったら予定がぜんぶ崩れるところだったね。 |
 | 11 | だけに | being the case; precisely because; as one would expect | `seasonal-tourism-and-regional-economy/l2` | 長年親しまれてきただけあって、リピーターの割合がとても高いそうです。期待が大きいだけに、旅館のスタッフも細かい配慮を欠かしません。 |
-| 12 | だけのことはある | no wonder; as expected of; not ... for nothing; not ... with nothing to show for it | `busy-week-recovery-dinner/l4` | それにしても、ここのだしは絶品だね！予約がなかなか取れないだけのことはあるよ。 |
+| 12 | だけのことはある | no wonder; as expected of; not ... for nothing; not ... with nothing to show for it | `busy-week-recovery-dinner/l4` | それにしても、ここのだしは絶品だね！予約がなかなか取れないだけのことはあるよ。もう二杯目いきそう！ |
 | 13 | だけは | to do all that one can | `sibling-exam-eve-home-chat/l7` | うん、わかったよ。おにぎりだけは作ってやるから、朝ちゃんと食べていくんだよ。寒がりなんだから、コートも忘れないでね。 |
 | 14 | だって | because; but; after all; even; too | `neighborhood-bakery-chat-friend/l2` | 会社の先輩だよ。まだそんなに有名じゃないから、平日の朝は誰も並んでいないんだって。 |
 | 15 | でしかない | merely; nothing but; no more than; there is only ~ | `ai-and-future-workplace-essay/l1` | いわゆる生成AIが職場に広がっていますが、それはあくまで業務を支える道具でしかないのです。 |
@@ -490,11 +490,11 @@
 | 67 | も当然だ（もとうぜんだ） | it’s only natural; no wonder; might as well ~ | `busy-week-recovery-dinner/l2` | だね。昼夜もかまわず対応してたから、みんながくたくたになるも当然だよ。 |
 | 68 | もの / もん | because; indicates reason/ excuse/ dissatisfaction | `sibling-car-purchase-chat/l3` | だってあれはセールで本当に安かったんだもん！日用品だから別だよ。 |
 | 69 | ものだ | describe feeling; express memories; state fact | `morning-commute-train-etiquette/l5` | 満員電車は決して快適とは言えませんが、一人ひとりの小さな心遣いが毎日の移動を支えています。明日も気持ちよく一日を始められるよう、周囲への配慮を忘れずにいたいものです。 |
-| 70 | ものだから | so; therefore; the reason for something | `commute-mishap-morning-chat/l6` | うん、次の電車も少し遅れたものだから、つい焦って駅から全力で走ったあげく、改札でICカードの残高が足りなかったんだ。 |
+| 70 | ものだから | so; therefore; the reason for something | `commute-mishap-morning-chat/l6` | うん、次の電車も少し遅れたものだから、つい焦ってホームから全力で走ったあげく、改札でICカードの残高が足りなかったんだ。 |
 | 71 | ものではない | shouldn’t do something; it’s impossible to ~ | `seasonal-tourism-and-regional-economy/l5` | 町のにぎわいはうれしいものですが、目先の利益だけを追うべきではありません。一度壊れた自然は、簡単に取り戻せるものではないからです。 |
 | 72 | ものがある | there is such a thing; to be the case that​; feels like ~ | `childhood-music-memories-essay/l6` | 演奏を終えて拍手を浴びたときはどれほど嬉しかったことか。あの経験には、今も心を支えるものがあります。 |
 | 73 | ものか / もんか | as if (something untrue were actually true); there's no way ~ | `sibling-car-purchase-chat/l4` | はいはい。まあ、もうすぐ車も買いたいし、今後は無駄遣いなんかするものか。 |
-| 74 | ものなら | if I/we could; if [A] is possible, then [B]; if one can do something, then ~ | `startup-mentorship-cafe-chat/l7` | はい！家族が賛成にしても反対にしても、まず本音で話してみます。挑戦できるものなら、時間を作ってでも準備したいです。 |
+| 74 | ものなら | if I/we could; if [A] is possible, then [B]; if one can do something, then ~ | `startup-mentorship-cafe-chat/l7` | はい！家族が賛成にしても反対にしても、まず本音で話してみます。選ばれるものなら、時間を作ってでも準備したいです。 |
 | 75 | ものの | but; although; even though ~ | `city-cycling-commute-trend/l3` | 最初は坂道が大変だったものの、毎日乗るうちに次第に体力がついてきます。少し疲れながらも達成感が残るそうです。 |
 | 76 | もっとも | but then; although; though ~ | `sleep-and-work-productivity/l2` | もっとも、ただ長く寝ればいいとは限りません。休日にまとめて寝ても、必ずしも疲れが取れるわけではないのです。 |
 | 77 | もう少しで（もうすこしで） | almost; nearly, close to ~ | `delayed-flight-travel-chat/l4` | いいね！あ、そういえばさっき急いで搭乗口へ向かったとき、もう少しでパスポートをベンチに忘れるところだったよ。 |
@@ -506,7 +506,7 @@
 | 83 | 何も～ない（なにも～ない） | nothing; (not) ~ at all; there’s no need to ~ | `missed-lunch-office-chat/l2` | すみません、寝坊して朝ごはんも何も食べませんでした。しかも財布に千円しかないので、傘も買えないんです。 |
 | 84 | なお | still; yet​; furthermore; in addition ~ | `jlpt-n2-museum-audio-guide/l3` | さて、常設展示室では一部の作品を除きスマートフォンでの撮影が可能です。なお、二階の特別展エリアは撮影禁止ですのでご注意ください。 |
 | 85 | ねばならない | have to do; must; should ~ | `disaster-preparedness-guide/l1` | 大きな地震はいつ起きるか分かりません。日頃から家族の命に関わる備えを点検しておかねばなりません。 |
-| 86 | にあたって | at the time; on the occasion of ~ | `new-museum-opening-announcement/l2` | オープンにあたって、企画展及び常設展の内容を一新いたしました。これは、来館者の要望に応えて実現したものです。 |
+| 86 | にあたって | at the time; on the occasion of ~ | `new-museum-opening-announcement/l2` | リニューアルオープンにあたって、企画展及び常設展の内容を一新いたしました。これは、来館者の要望に応えて実現したものです。 |
 | 87 | にほかならない | nothing but; none other than ~ | `ai-and-future-workplace-essay/l5` | 技術はあくまできっかけに過ぎず、仕事の成果を決めるのは人と人との信頼関係にほかなりません。 |
 | 88 | に限らず（にかぎらず） | not just; not only... but also ~ | `local-festival-revival-story/l5` | 人手不足にもかかわらず、住民に限らず市外からも多くのボランティアが集まりました。当日は天候にかかわらず、会場が笑顔であふれました。 |
 | 89 | に限る（にかぎる） | is best; nothing is better than ~ | `busy-week-recovery-dinner/l3` | それに寝不足のせいか、昨日まで少しも食欲がわかなかったんだ。でも、こういう夜はおいしい鍋に限るね！ |
@@ -515,32 +515,32 @@
 | 92 | に関わる（にかかわる） | to relate to; to have to do with; relating to ~ | `disaster-preparedness-guide/l1` | 大きな地震はいつ起きるか分かりません。日頃から家族の命に関わる備えを点検しておかねばなりません。 |
 | 93 | に決まっている（にきまっている） | certainly; I’m sure/certain that; it must be the case that ~ | `roommate-housework-chat/l3` | 玄関の前に置いてあったんだよ？外に出るとき目に入るに決まっているのに。 |
 | 94 | に越したことはない（にこしたことはない） | it’s best that, there’s nothing better than ~ | `disaster-preparedness-guide/l2` | 水や食料は、少なくとも三日分を家に用意しておくに越したことはありません。 |
-| 95 | に応えて（にこたえて） | in response to ~ | `new-museum-opening-announcement/l2` | オープンにあたって、企画展及び常設展の内容を一新いたしました。これは、来館者の要望に応えて実現したものです。 |
+| 95 | に応えて（にこたえて） | in response to ~ | `new-museum-opening-announcement/l2` | リニューアルオープンにあたって、企画展及び常設展の内容を一新いたしました。これは、来館者の要望に応えて実現したものです。 |
 | 96 | に加えて（にくわえて） | in addition ~ | `seasonal-tourism-and-regional-economy/l1` | 春から初夏にかけて、この高原の町は一年で最もにぎわいます。温泉や自然に加えて、季節ごとに変わる地元料理も評判です。 |
 | 97 | に基づいて（にもとづいて） | based on; on the basis of ~ | `local-festival-revival-story/l2` | 復活にあたり、町の図書館に残っていた古い記録に基づいて、太鼓のリズムや踊りの手順が丁寧に再現されました。 |
 | 98 | に向かって（にむかって） | to face; to go towards; to head to ~ | `childhood-music-memories-essay/l4` | 最初は不安げな顔をしていた私ですが、客席の光に向かって深呼吸をしました。 |
 | 99 | に応じて（におうじて） | depending on; in accordance with ~ | `remote-work-and-office/l5` | どちらか一方を正解とするのではなく、自分やチームの状況に応じて柔軟に働き方を整えることが大切です。これからも、無理なく力を発揮できる環境を模索していきたいと思います。 |
 | 100 | に際して（にさいして） | on the occasion of; at the time of ~ | `new-museum-opening-announcement/l3` | ご入館に際して、大きな荷物はロッカーにお預けください。館内案内の地図は受付にてお配りしております。 |
-| 101 | に先立ち（にさきだち） | before; prior to ~ | `new-museum-opening-announcement/l1` | 本日午前十時より、新しい市民美術館が開館いたします。開館に先立ち、一階ホールにて記念式典を行います。 |
+| 101 | に先立ち（にさきだち） | before; prior to ~ | `new-museum-opening-announcement/l1` | 本日午前十時より、改装を終えた市民美術館がリニューアル開館いたします。開館に先立ち、一階ホールにて記念式典を行います。 |
 | 102 | にせよ/ にしろ | even if; regardless; whether... or ~ | `startup-mentorship-cafe-chat/l4` | 挑戦するにせよ、今の部署に残るにせよ、家族としっかり話し合えばいいんだよ。 |
 | 103 | にしろ～にしろ | whether… or ~ | `startup-mentorship-cafe-chat/l5` | たしかに。受かるにしろ落ちるにしろ、後悔だけはするまいと思います。 |
 | 104 | にしたら / にすれば | from one’s perspective; from the point of view of ~ | `client-deadline-crisis-office/l3` | そうか……。ただ、先方にしたら一刻も早く公開したいんだろうし、急ぐのももっともだよ。 |
-| 105 | にしても～にしても | regardless of whether ~ | `startup-mentorship-cafe-chat/l7` | はい！家族が賛成にしても反対にしても、まず本音で話してみます。挑戦できるものなら、時間を作ってでも準備したいです。 |
+| 105 | にしても～にしても | regardless of whether ~ | `startup-mentorship-cafe-chat/l7` | はい！家族が賛成にしても反対にしても、まず本音で話してみます。選ばれるものなら、時間を作ってでも準備したいです。 |
 | 106 | に沿って（にそって） | along with; in accordance with ~ | `morning-commute-train-etiquette/l1` | 平日の朝、都心に向かう通勤電車は多くの人で混雑します。それでもホームでは、乗車位置の線に沿って静かに列を作る光景が当たり前になっています。 |
-| 107 | に相違ない（にそういない） | without a doubt; certain; sure | `public-speech-and-community-action/l4` | 一日として同じ風景のない季節の並木道には、思わぬ発見があるに相違ありません。 |
+| 107 | に相違ない（にそういない） | without a doubt; certain; sure | `public-speech-and-community-action/l4` | 清掃しながら歩く、一日として同じ風景のない季節の並木道には、思わぬ発見があるに相違ありません。 |
 | 108 | に過ぎない（にすぎない） | no more than; just; merely; only ~ | `ai-and-future-workplace-essay/l5` | 技術はあくまできっかけに過ぎず、仕事の成果を決めるのは人と人との信頼関係にほかなりません。 |
 | 109 | に伴って（にともなって） | as; due to; with; along with; following; accordingly ~ | `seasonal-tourism-and-regional-economy/l3` | 最近では、紙の案内地図に代わって多言語対応のアプリが導入されました。来訪者の増加に伴って、交通案内もより分かりやすくなっています。 |
 | 110 | につけ | every time; whenever; as; whether; in (either case)​ | `disaster-preparedness-guide/l6` | 地域の防災訓練にも参加し、専門家の指導の下で正しい知識を身につけましょう。 |
 | 111 | につき | due to; because of; per; each | `new-museum-opening-announcement/l4` | 展示室は作品管理につき、室温がやや低めになっております。お越しの際は羽織れるものを一枚お持ちください。 |
 | 112 | にわたって | throughout; over a period of ~ | `local-festival-revival-story/l4` | 本番は三日間にわたって行われ、屋台をはじめ地元食材の料理や体験コーナーも人気を集めました。 |
 | 113 | にも関わらず（にもかかわらず） | despite; in spite of; nevertheless; although ~ | `local-festival-revival-story/l5` | 人手不足にもかかわらず、住民に限らず市外からも多くのボランティアが集まりました。当日は天候にかかわらず、会場が笑顔であふれました。 |
-| 114 | にて | in, at, with, by (formal particle) | `new-museum-opening-announcement/l1` | 本日午前十時より、新しい市民美術館が開館いたします。開館に先立ち、一階ホールにて記念式典を行います。 |
+| 114 | にて | in, at, with, by (formal particle) | `new-museum-opening-announcement/l1` | 本日午前十時より、改装を終えた市民美術館がリニューアル開館いたします。開館に先立ち、一階ホールにて記念式典を行います。 |
 | 115 | のももっともだ | no wonder; …is only natural | `client-deadline-crisis-office/l3` | そうか……。ただ、先方にしたら一刻も早く公開したいんだろうし、急ぐのももっともだよ。 |
 | 116 | の下で（のもとで） | under; with ~ | `disaster-preparedness-guide/l6` | 地域の防災訓練にも参加し、専門家の指導の下で正しい知識を身につけましょう。 |
 | 117 | の上では（のうえでは） | according to; from the viewpoint of ~ | `disaster-preparedness-guide/l4` | 図面の上では十分な広さがある廊下でも、物を置いておくと避難の妨げになりかねません。 |
 | 118 | のみ | only; nothing but​ | `cashless-and-cash-in-japan/l3` | 一方で、個人経営の定食屋や地方のバスなどでは、今も現金のみという場面によく出会います。通信障害やバッテリー切れに備えて、最低限の現金を持ち歩く人も多いです。 |
 | 119 | のみならず | not only; besides; as well as ~ | `regional-rail-revitalization/l4` | その改装を契機に、週末のみならず平日にも観光客が訪れるようになりました。 |
-| 120 | ぬ | negative verb conjugation; traditional version of ない | `public-speech-and-community-action/l4` | 一日として同じ風景のない季節の並木道には、思わぬ発見があるに相違ありません。 |
+| 120 | ぬ | negative verb conjugation; traditional version of ない | `public-speech-and-community-action/l4` | 清掃しながら歩く、一日として同じ風景のない季節の並木道には、思わぬ発見があるに相違ありません。 |
 | 121 | 抜きにして / 抜きで（ぬきにして/ ぬきで） | without; leaving out; cutting out ~ | `izakaya-ordering-allergy/l7` | かしこまりました。お刺身は甲殻類抜きでご用意いたしますので、ご安心ください。 |
 | 122 | 抜く（ぬく） | to do something from beginning to end; completely, extremely ~ | `marathon-training-friend-chat/l1` | ハーフマラソン完走おめでとう！最後まで走り抜いたなんて、さすがだね！ |
 | 123 | を契機に（をけいきに） | as a good opportunity/chance to; as a result of; make the best of ~ | `regional-rail-revitalization/l4` | その改装を契機に、週末のみならず平日にも観光客が訪れるようになりました。 |
@@ -552,7 +552,7 @@
 | 129 | おまけに | to make matters worse; besides; what's more; in addition; on top of that​ | `delayed-flight-travel-chat/l5` | それは危なかったね！おまけに現地は午後から雨らしいよ。ただ、幸いなことにホテルの送迎はそのまま使えるって。 |
 | 130 | 恐らく（おそらく） | perhaps; likely; probably; I dare say ~ | `missing-package-and-plan-chat/l4` | そうだったのか。僕が急いでたから、おそらく部屋番号の字を雑に書いちゃったんだね。 |
 | 131 | 恐れがある（おそれがある） | it is feared that; to be in danger of; to be liable to ~ | `sleep-and-work-productivity/l1` | 忙しい日が続くと睡眠時間を削りがちですが、寝不足では判断力が落ちる恐れがあります。 |
-| 132 | 及び（および） | and; as well as ~ | `new-museum-opening-announcement/l2` | オープンにあたって、企画展及び常設展の内容を一新いたしました。これは、来館者の要望に応えて実現したものです。 |
+| 132 | 及び（および） | and; as well as ~ | `new-museum-opening-announcement/l2` | リニューアルオープンにあたって、企画展及び常設展の内容を一新いたしました。これは、来館者の要望に応えて実現したものです。 |
 | 133 | ろくに～ない | not well; not enough; improperly; insufficiently; unsatisfactorily​ ~ | `busy-week-recovery-dinner/l1` | ほんとお疲れさま！今週は全く余裕がなくて、ろくに休めなかったよね。 |
 | 134 | 幸いなことに（さいわいなことに） | fortunately; luckily; thankfully ~ | `delayed-flight-travel-chat/l5` | それは危なかったね！おまけに現地は午後から雨らしいよ。ただ、幸いなことにホテルの送迎はそのまま使えるって。 |
 | 135 | せいか | perhaps because ~ | `busy-week-recovery-dinner/l3` | それに寝不足のせいか、昨日まで少しも食欲がわかなかったんだ。でも、こういう夜はおいしい鍋に限るね！ |
@@ -565,8 +565,8 @@
 | 142 | その上（そのうえ） | besides; in addition; furthermore ~ | `first-solo-living-lessons/l3` | 初めのうちは出費が予想以上にかさみ、そのうえ部屋もすぐ散らかってしまいました。家計簿をつけてからでないと、何に使ったかも把握できません。 |
 | 143 | それなのに | and yet; despite this; but even so ~ | `roommate-housework-chat/l1` | ねえ、きのうの夜、帰ってからずっとゲームをしてばかりいたでしょ。それなのにゴミを出すの忘れてたよ。 |
 | 144 | それなら | if that’s the case; if so ~ | `electronics-store-tax-free/l5` | それなら飛行機での移動にも十分ですね、これにします。免税で購入できますか。 |
-| 145 | それにしても | nevertheless; at any rate; even so; be that as it may ~ | `busy-week-recovery-dinner/l4` | それにしても、ここのだしは絶品だね！予約がなかなか取れないだけのことはあるよ。 |
-| 146 | そう言えば（そういえば） | come to think of it; now that you mention it ~ | `neighborhood-bakery-chat-friend/l1` | あ、ここが噂のパン屋さんだね！そういえば、このお店って誰に教えてもらったんだっけ？ |
+| 145 | それにしても | nevertheless; at any rate; even so; be that as it may ~ | `busy-week-recovery-dinner/l4` | それにしても、ここのだしは絶品だね！予約がなかなか取れないだけのことはあるよ。もう二杯目いきそう！ |
+| 146 | そう言えば（そういえば） | come to think of it; now that you mention it ~ | `neighborhood-bakery-chat-friend/l1` | あ、ここが前に話してたパン屋さんだね！そういえば、このお店って誰に教えてもらったんだっけ？ |
 | 147 | そうすると | having done that; if that is done; if it is done in that way | `client-deadline-crisis-office/l5` | なるほどね。これまでの経緯からすると、バグを残したまま出すわけにはいかないよね。そうすると、主要機能だけ先行させるしかないか。 |
 | 148 | 末に（すえに） | finally; after; following; at the end/ conclusion of ~ | `regional-rail-revitalization/l3` | 住民と自治体が長い議論を重ねた末に、無人駅にカフェを開く企画が決まりました。 |
 | 149 | 少しも～ない（すこしも～ない） | not one bit; not even a little ~ | `busy-week-recovery-dinner/l3` | それに寝不足のせいか、昨日まで少しも食欲がわかなかったんだ。でも、こういう夜はおいしい鍋に限るね！ |
@@ -574,7 +574,7 @@
 | 151 | 直ちに（ただちに） | at once; immediately; directly; in person; automatically ~ | `new-museum-opening-announcement/l5` | 安全のため、展示ケースに触れてはならない決まりです。異変に気づいた場合は、直ちに近くのスタッフへお知らせください。 |
 | 152 | たまえ | do~; order somebody to do something | `startup-mentorship-cafe-chat/l6` | その意気だよ！学生時代の教授にも「まず動いてみたまえ」とよく言われたけど、行動してこそ見えてくるというものだよ。 |
 | 153 | てばかりはいられない | can’t keep doing ~ | `neighborhood-cafe-decision-chat/l3` | そりゃそうだよ。でも、そうやって迷ってばかりはいられないし、ずっと先延ばししていては何も変わらないよ。 |
-| 154 | てでも | even if I have to; by all means ~ | `startup-mentorship-cafe-chat/l7` | はい！家族が賛成にしても反対にしても、まず本音で話してみます。挑戦できるものなら、時間を作ってでも準備したいです。 |
+| 154 | てでも | even if I have to; by all means ~ | `startup-mentorship-cafe-chat/l7` | はい！家族が賛成にしても反対にしても、まず本音で話してみます。選ばれるものなら、時間を作ってでも準備したいです。 |
 | 155 | て以来（ていらい） | since; henceforth ~ | `first-solo-living-lessons/l1` | 春に一人暮らしを始めて以来、毎日の生活に対する見方が大きく変わりました。自由が増えた一方で、責任も全部自分のものです。 |
 | 156 | ていては | if one keeps doing ~ | `neighborhood-cafe-decision-chat/l3` | そりゃそうだよ。でも、そうやって迷ってばかりはいられないし、ずっと先延ばししていては何も変わらないよ。 |
 | 157 | てこそ | now that; since (something happened) | `public-speech-and-community-action/l2` | 一人ひとりのできることは小さくても、全員で協力してこそ街はきれいになるのです。 |
@@ -582,7 +582,7 @@
 | 159 | てならない | can't help but; dying to; extremely ~ | `childhood-music-memories-essay/l1` | 子供のころ弾いていたピアノの曲を耳にするにつけ、あのころの教室が懐かしくてなりません。 |
 | 160 | てたまらない | can't help but; dying to; extremely ~ | `overworked-colleague-break-chat/l2` | 昨日からちょっと風邪気味で、今も眠くてたまらないんです。忙しいと、つい昼休みも抜きがちになってしまって。 |
 | 161 | て当然だ（てとうぜんだ） | natural; as a matter of course | `busy-week-recovery-dinner/l5` | あはは、よほどお腹がすいていたんだね！これだけ丁寧に作られていたら、評判になって当然だよ。 |
-| 162 | ては / では | whenever; if; when~; repetitive action | `onsen-ryokan-rules-checkin/l6` | すみませんが、プライバシーのため浴場では写真を撮らないでください。あと、床がすべりやすいので中では走ってはいけませんよ。 |
+| 162 | ては / では | whenever; if; when~; repetitive action | `sibling-car-purchase-chat/l1` | お兄ちゃん、また新しいガジェット買ったの？そんなに使ってはお金がたまりっこないよ。 |
 | 163 | てはいられない | can’t afford to; unable to ~ | `overworked-colleague-break-chat/l4` | 楽になるどころか、急な修正が入って休むどころじゃないんです。締切が気になってしかたがなくて、のんびりしてはいられません。 |
 | 164 | てはならない | must not; cannot; should not ~ | `new-museum-opening-announcement/l5` | 安全のため、展示ケースに触れてはならない決まりです。異変に気づいた場合は、直ちに近くのスタッフへお知らせください。 |
 | 165 | ては～ては | repetitive situations/actions | `childhood-music-memories-essay/l2` | 発表会の前は何度も間違えては弾き直し、つまずいてはまた最初から練習しました。 |
@@ -593,13 +593,13 @@
 | 170 | というものだ | something like; something called ~ | `startup-mentorship-cafe-chat/l6` | その意気だよ！学生時代の教授にも「まず動いてみたまえ」とよく言われたけど、行動してこそ見えてくるというものだよ。 |
 | 171 | というものではない | there is no guarantee that…; not necessarily ~ | `startup-mentorship-cafe-chat/l2` | うまくいくかどうかはともかく、やらない後悔よりやってみるのが一番だよ。すぐ成果が出るというものではないからね。 |
 | 172 | と考えられる（とかんがえられる） | one can think that; it is conceivable that; considered ~ | `ai-and-future-workplace-essay/l4` | 逆に、出力された内容の質を見極める目が、今後ますます求められると考えられます。 |
-| 173 | とか（で） | I heard that ~ | `glamping-holiday-chat-friend/l2` | 弟が自然の中で遊びたがっていて、キャンプとか釣りとかを考えているんだ。それに、近くにグランピングの施設もあるんだよ。 |
+| 173 | とか（で） | I heard that ~ | `glamping-holiday-chat-friend/l2` | 弟が自然の中で遊びたがっていて、キャンプとか釣りとかができるグランピング施設に行くつもりなんだ。それに、家からも近いんだよ。 |
 | 174 | とっくに | long ago; already; a long time ago | `sibling-car-purchase-chat/l6` | いや、実は頭金ならとっくに貯めてあるんだ。あとは車種を絞るだけだよ。 |
 | 175 | ところだった | was just about to do something; something almost happened | `delayed-flight-travel-chat/l2` | ほんとだ！でも欠航にならないだけましだよ。一時間ならまだしも、翌日になったら予定がぜんぶ崩れるところだったね。 |
 | 176 | ところに | at the time; just as I was ~ | `delayed-flight-travel-chat/l3` | たしかに。さっき搭乗口に向かおうとしたところに案内が出たから、今から免税店でも見ようか。どうせ待つんだし。 |
 | 177 | ところを見ると（ところをみると） | judging from; seeing that ~ | `neighborhood-cafe-decision-chat/l1` | 最近いつもカフェ開業の本ばかり読んでいるところを見ると、かなり本気になってきたんだね？ |
 | 178 | とも | even if; no matter (who, what, when, where, why, how); though ~ | `neighborhood-cafe-decision-chat/l4` | そうだよね。遅くとも来年の春までには自分の店を持ちたいって思っているんだ。 |
-| 179 | として～ない | not at all; there is not even one | `public-speech-and-community-action/l4` | 一日として同じ風景のない季節の並木道には、思わぬ発見があるに相違ありません。 |
+| 179 | として～ない | not at all; there is not even one | `public-speech-and-community-action/l4` | 清掃しながら歩く、一日として同じ風景のない季節の並木道には、思わぬ発見があるに相違ありません。 |
 | 180 | としても | assuming; even if ~ | `job-change-advice-friend-chat/l4` | なるほどね。でも、仮にこのまま転職するとしても、最初の不安は同じだよ。 |
 | 181 | つつ | while; even though; despite ~ | `cashless-and-cash-in-japan/l5` | 普段の支払いはキャッシュレスで手早く済ませつつ、財布に数千円だけ入れておくと安心です。生活の場面に合わせて上手に使い分けるのが、今の日本では一番快適なやり方かもしれません。 |
 | 182 | つつある | to be doing; to be in the process of doing ~ | `digital-reading-and-paper-books/l1` | 技術の進歩につれて、私たちの読書スタイルも大きく変わりつつあります。時代の変化とともに、電子書籍を選ぶ人が増えています。 |
@@ -610,7 +610,7 @@
 | 187 | やがて | before long; soon; almost; eventually ~ | `regional-rail-revitalization/l5` | 初めはわずかに増えただけの利用数も、やがて過去最高に迫り、沿線の商店街は再び活気を取り戻しました。 |
 | 188 | やら～やら | such things as A and B; A and B and so on ~ | `job-change-advice-friend-chat/l3` | うん、でも今は引き継ぎやら新しい勉強やらで頭がいっぱいなんだ。もしも新しい環境に合わなかったらどうしようって。 |
 | 189 | よほど / よっぽど | very; greatly; much; to a large extent | `busy-week-recovery-dinner/l5` | あはは、よほどお腹がすいていたんだね！これだけ丁寧に作られていたら、評判になって当然だよ。 |
-| 190 | より [2] | from~ (a time, place, or person) | `new-museum-opening-announcement/l1` | 本日午前十時より、新しい市民美術館が開館いたします。開館に先立ち、一階ホールにて記念式典を行います。 |
+| 190 | より [2] | from~ (a time, place, or person) | `new-museum-opening-announcement/l1` | 本日午前十時より、改装を終えた市民美術館がリニューアル開館いたします。開館に先立ち、一階ホールにて記念式典を行います。 |
 | 191 | よりほかない | to have no choice but ~ | `public-speech-and-community-action/l5` | 今年のリーダーを引き受けた上は、一人で抱え込むより仲間に頼るよりほかありません。 |
 | 192 | ようでは | if ~ (bad result) | `client-deadline-crisis-office/l6` | ということは、二段階に分けて提案したほうがいいですね。こんなところで慌てるようではプロとして失格ですから。 |
 | 193 | ようではないか | let’s do (something); why don’t we ~ | `public-speech-and-community-action/l6` | せっかく始めたからには、この美しい街を次の世代へ残そうではありませんか。 |
