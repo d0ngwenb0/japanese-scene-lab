@@ -2,6 +2,8 @@ import type { SceneCategory } from './lib/sceneCategories';
 
 export type SceneKind = 'dialogue' | 'passage' | 'jlpt';
 
+export type JlptLevel = 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
+
 export type VoiceName =
   | 'Zephyr'
   | 'Puck'
@@ -56,7 +58,7 @@ export interface Line {
 }
 
 export interface JlptMeta {
-  level: 'N1' | 'N2' | 'N3' | 'N4' | 'N5';
+  level: JlptLevel;
   type: string;
   question: string;
   questionZh: string;
@@ -70,6 +72,8 @@ export interface Scenario {
   id: string;
   /** 对话场景默认不填；短文场景填 passage；JLPT 听力题填 jlpt */
   kind?: SceneKind;
+  /** JLPT 等级标签（N5–N1） */
+  level?: JlptLevel;
   /** 为 true 时段间零静音无缝拼接，适用于歌曲等连续配乐场景 */
   seamless?: boolean;
   category: SceneCategory;

@@ -26,6 +26,7 @@ import { FocusLyricsOverlay } from './FocusLyricsOverlay';
 import { SceneTimePill } from './SceneTimePill';
 import { VolumeControl } from './VolumeControl';
 import { getSpeakerColors } from '../lib/speakerColors';
+import { sceneLevel } from '../lib/jlptLevels';
 
 const SPEEDS = [0.75, 1, 1.25];
 
@@ -179,6 +180,7 @@ export function PlayerView({
 
   const isPassage = scenario.kind === 'passage';
   const isJlpt = scenario.kind === 'jlpt';
+  const level = sceneLevel(scenario);
   const line = scenario.lines[index];
   const total = scenario.lines.length;
   const overall = ((index + lineProgress) / total) * 100;
@@ -388,6 +390,11 @@ export function PlayerView({
           <h1 lang="ja" title={stripFurigana(scenario.title)}>
             <Furigana text={scenario.title} />
           </h1>
+          {level ? (
+            <span className="kind-badge level-badge" data-level={level}>
+              {isJlpt ? `JLPT ${level}` : level}
+            </span>
+          ) : null}
           {isPassage ? <span className="kind-badge">短文</span> : null}
           <span className="ptitle-zh">{scenario.titleZh}</span>
         </div>

@@ -28,6 +28,21 @@
   --pos-hl-adv: rgb(139 92 246 / 0.14);
   --pos-hl-particle: rgb(244 63 94 / 0.13);
   --pos-hl-expr: rgb(20 184 166 / 0.14);
+  --lvl-n5-fg: #166534;
+  --lvl-n5-bg: #dcfce7;
+  --lvl-n5-bd: #86efac;
+  --lvl-n4-fg: #0f5c6e;
+  --lvl-n4-bg: #dff4f8;
+  --lvl-n4-bd: #8ad4e2;
+  --lvl-n3-fg: #2d4a9e;
+  --lvl-n3-bg: #e4ebfb;
+  --lvl-n3-bd: #a6bcf0;
+  --lvl-n2-fg: #8a4b08;
+  --lvl-n2-bg: #fef0d6;
+  --lvl-n2-bd: #ebc178;
+  --lvl-n1-fg: #9e253b;
+  --lvl-n1-bg: #fce4e8;
+  --lvl-n1-bd: #eb9ead;
   --menu-shadow: 0 10px 28px rgba(30, 24, 16, 0.14);
   --dock-shadow: 0 6px 22px rgba(30, 24, 16, 0.1);
   --card-shadow: 0 2px 10px rgba(30, 24, 16, 0.05);
@@ -73,6 +88,21 @@
   --pos-hl-adv: rgb(167 139 250 / 0.16);
   --pos-hl-particle: rgb(251 113 133 / 0.15);
   --pos-hl-expr: rgb(45 212 191 / 0.16);
+  --lvl-n5-fg: #86efac;
+  --lvl-n5-bg: rgba(34, 197, 94, 0.16);
+  --lvl-n5-bd: rgba(134, 239, 172, 0.35);
+  --lvl-n4-fg: #7dd3e8;
+  --lvl-n4-bg: rgba(14, 165, 233, 0.16);
+  --lvl-n4-bd: rgba(125, 211, 232, 0.35);
+  --lvl-n3-fg: #a5b8f8;
+  --lvl-n3-bg: rgba(99, 102, 241, 0.18);
+  --lvl-n3-bd: rgba(165, 184, 248, 0.36);
+  --lvl-n2-fg: #f6c46a;
+  --lvl-n2-bg: rgba(245, 158, 11, 0.16);
+  --lvl-n2-bd: rgba(246, 196, 106, 0.36);
+  --lvl-n1-fg: #f79bab;
+  --lvl-n1-bg: rgba(244, 63, 94, 0.17);
+  --lvl-n1-bd: rgba(247, 155, 171, 0.36);
   --menu-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   --dock-shadow: 0 8px 26px rgba(0, 0, 0, 0.42);
   --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.24);
@@ -557,8 +587,9 @@ a:focus-visible {
 }
 
 .filter-chip {
-  height: 23px;
-  padding: 0 7px;
+  min-block-size: 24px;
+  height: auto;
+  padding: 2px 8px;
   border: 1px solid transparent;
   border-radius: 999px;
   color: var(--muted);
@@ -568,6 +599,13 @@ a:focus-visible {
     background 0.12s ease,
     border-color 0.12s ease,
     color 0.12s ease;
+}
+
+@media (pointer: coarse) {
+  .filter-chip {
+    min-block-size: 28px;
+    padding: 0 9px;
+  }
 }
 
 .filter-chip:hover {
@@ -751,6 +789,56 @@ a:focus-visible {
   font-weight: 600;
   letter-spacing: 0.02em;
   white-space: nowrap;
+}
+
+.level-badge,
+.scene-menu-level,
+.level-chip.is-on {
+  font-variant-numeric: tabular-nums;
+}
+
+.scene-menu-level {
+  display: inline-flex;
+  align-items: center;
+  height: 15px;
+  padding: 0 4px;
+  margin-right: 5px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: 1px;
+}
+
+:is(.level-badge, .scene-menu-level, .level-chip.is-on)[data-level='N5'] {
+  color: var(--lvl-n5-fg);
+  background: var(--lvl-n5-bg);
+  border-color: var(--lvl-n5-bd);
+}
+
+:is(.level-badge, .scene-menu-level, .level-chip.is-on)[data-level='N4'] {
+  color: var(--lvl-n4-fg);
+  background: var(--lvl-n4-bg);
+  border-color: var(--lvl-n4-bd);
+}
+
+:is(.level-badge, .scene-menu-level, .level-chip.is-on)[data-level='N3'] {
+  color: var(--lvl-n3-fg);
+  background: var(--lvl-n3-bg);
+  border-color: var(--lvl-n3-bd);
+}
+
+:is(.level-badge, .scene-menu-level, .level-chip.is-on)[data-level='N2'] {
+  color: var(--lvl-n2-fg);
+  background: var(--lvl-n2-bg);
+  border-color: var(--lvl-n2-bd);
+}
+
+:is(.level-badge, .scene-menu-level, .level-chip.is-on)[data-level='N1'] {
+  color: var(--lvl-n1-fg);
+  background: var(--lvl-n1-bg);
+  border-color: var(--lvl-n1-bd);
 }
 
 .scene-count {
@@ -5548,6 +5636,19 @@ dialog::backdrop {
 
   .gloss-pos[data-pos] {
     background: transparent;
+  }
+
+  .level-badge[data-level],
+  .scene-menu-level[data-level] {
+    background: Canvas;
+    color: ButtonText;
+    border-color: ButtonText;
+  }
+
+  .filter-chip.is-on {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
   }
 }
 

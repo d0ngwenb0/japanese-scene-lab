@@ -28,6 +28,7 @@ const VALID_CATEGORIES = new Set([
   'service',
   'opinion',
 ]);
+const VALID_LEVELS = new Set(['N5', 'N4', 'N3', 'N2', 'N1']);
 const ALLOWED_VOICES = new Set([
   'Zephyr', 'Puck', 'Charon', 'Kore', 'Fenrir',
   'Leda', 'Orus', 'Aoede', 'Callirrhoe', 'Autonoe',
@@ -121,6 +122,9 @@ for (const scene of Array.isArray(scenarios) ? scenarios : []) {
 
   if (scene.kind && !['dialogue', 'passage', 'jlpt'].includes(scene.kind)) {
     errors.push(`${where}: kind 必须是 dialogue、passage 或 jlpt`);
+  }
+  if (scene.level !== undefined && !VALID_LEVELS.has(scene.level)) {
+    errors.push(`${where}: level 无效（${scene.level}）`);
   }
   const isPassage = scene.kind === 'passage';
   const isJlpt = scene.kind === 'jlpt';

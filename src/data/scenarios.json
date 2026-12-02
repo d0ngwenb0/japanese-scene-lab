@@ -3128,6 +3128,7 @@
   {
     "id": "onsen-ryokan-rules-checkin",
     "kind": "dialogue",
+    "level": "N5",
     "category": "travel",
     "title": "{温泉|おん せん}{旅館|りょ かん}でのチェックインと{案内|あん ない}",
     "titleZh": "温泉旅馆办理入住与馆内说明：确认同行、浴场规则与拍照禁忌",
@@ -3204,6 +3205,7 @@
   {
     "id": "weekend-travel-chat-friend",
     "kind": "dialogue",
+    "level": "N5",
     "category": "social",
     "title": "{週末|しゅう まつ}{旅行|りょ こう}の{感想|かん そう}と{次|つぎ}の{予定|よ てい}",
     "titleZh": "和朋友聊周末旅行：分享见闻、比较交通与下次出游计划",
@@ -3280,6 +3282,7 @@
   {
     "id": "birthday-gift-shopping-friend",
     "kind": "dialogue",
+    "level": "N5",
     "category": "shopping",
     "title": "{友達|とも だち}の{誕生日|たん じょう び}プレゼント{選|えら}び",
     "titleZh": "和朋友挑生日礼物：商量需求、对比大小价格与包装",
@@ -3349,6 +3352,7 @@
   {
     "id": "missed-lunch-office-chat",
     "kind": "dialogue",
+    "level": "N5",
     "category": "work",
     "title": "{雨|あめ}の{日|ひ}のオフィスでの{雑談|ざつ だん}",
     "titleZh": "雨天办公室闲聊：忘带伞、没吃早饭、借备用伞与午休提醒",
@@ -3425,6 +3429,7 @@
   {
     "id": "neighborhood-bakery-chat-friend",
     "kind": "dialogue",
+    "level": "N5",
     "category": "food",
     "title": "{近所|きん じょ}のパン{屋|や}さんでの{買|か}い{物|もの}",
     "titleZh": "和朋友逛家附近的面包店：打听推荐、挑数量与比较甜度",
@@ -3494,6 +3499,7 @@
   {
     "id": "japanese-study-habit-cafe-chat",
     "kind": "dialogue",
+    "level": "N4",
     "category": "study",
     "title": "{日本語|に ほん ご}の{勉強|べん きょう}{習慣|しゅう かん}と{試験|し けん}{相談|そう だん}",
     "titleZh": "和前辈聊日语学习习惯：刷完题集、背敬语困扰与备考方法",
@@ -3577,6 +3583,7 @@
   {
     "id": "late-night-work-deadline-chat",
     "kind": "dialogue",
+    "level": "N4",
     "category": "work",
     "title": "{残業|ざん ぎょう}{終|お}わりの{同僚|どう りょう}との{会話|かい わ}",
     "titleZh": "加班收尾与同事聊天：系统故障耽误、提交资料与结伴下班",
@@ -3660,6 +3667,7 @@
   {
     "id": "weather-report-outing-change",
     "kind": "dialogue",
+    "level": "N4",
     "category": "travel",
     "title": "{悪天候|あく てん こう}によるお{出|で}かけ{予定|よ てい}の{変更|へん こう}",
     "titleZh": "因下雨临时改行程：核对天气预报、查活动停办与改逛美术馆",
@@ -3743,6 +3751,7 @@
   {
     "id": "glamping-holiday-chat-friend",
     "kind": "dialogue",
+    "level": "N4",
     "category": "social",
     "title": "{連休|れん きゅう}のグランピング{計画|けい かく}と{弟|おとうと}の{話|はなし}",
     "titleZh": "和朋友聊小长假露营：解释豪华露营、吐槽弟弟与顺便打听预约",
@@ -3819,6 +3828,7 @@
   {
     "id": "stadium-cheering-and-guidance",
     "kind": "dialogue",
+    "level": "N4",
     "category": "service",
     "title": "スタジアムでの{案内|あん ない}と{観戦|かん せん}マナー",
     "titleZh": "体育场问路与观赛礼仪：询问看台入口、警示标语与为朋友加油",
@@ -3888,6 +3898,7 @@
   {
     "id": "family-dinner-call-cooking",
     "kind": "dialogue",
+    "level": "N4",
     "category": "home",
     "title": "{母|はは}との{電話|でん わ}と{自炊|じ すい}の{近況|きん きょう}",
     "titleZh": "和妈妈通电话聊做饭近况：炖咖喱秘诀、改掉坏习惯与约下次回家",
@@ -3971,6 +3982,7 @@
   {
     "id": "spring-hanami-planning-chat",
     "kind": "dialogue",
+    "level": "N4",
     "category": "social",
     "title": "{春|はる}のお{花見|はな み}{計画|けい かく}と{準備|じゅん び}",
     "titleZh": "和同事商量春季赏樱计划：聊花期、描绘风景与分工占位",
@@ -4047,6 +4059,7 @@
   {
     "id": "digital-reading-and-paper-books",
     "kind": "passage",
+    "level": "N3",
     "category": "opinion",
     "title": "{電子書籍|でん し しょ せき}と{紙|かみ}の{本|ほん}の{共存|きょう ぞん}",
     "titleZh": "电子书与纸质书的共存（短文）",
@@ -4109,6 +4122,7 @@
   {
     "id": "local-festival-revival-story",
     "kind": "passage",
+    "level": "N3",
     "category": "travel",
     "title": "{地域|ち いき}の{伝統|でん とう}{祭|まつ}りを{守|まも}る{取|と}り{組|く}み",
     "titleZh": "守护地方传统祭典的复兴行动（短文）",
@@ -4171,6 +4185,7 @@
   {
     "id": "sleep-and-work-productivity",
     "kind": "passage",
+    "level": "N3",
     "category": "medical",
     "title": "{睡眠|すい みん}の{質|しつ}と{仕事|し ごと}の{効率|こう りつ}",
     "titleZh": "睡眠质量与工作效率（短文）",
@@ -4233,6 +4248,7 @@
   {
     "id": "city-cycling-commute-trend",
     "kind": "passage",
+    "level": "N3",
     "category": "transport",
     "title": "{自転車|じ てん しゃ}{通勤|つう きん}が{広|ひろ}がる{理由|り ゆう}",
     "titleZh": "自行车通勤逐渐普及的原因（短文）",
@@ -4295,6 +4311,7 @@
   {
     "id": "first-solo-living-lessons",
     "kind": "passage",
+    "level": "N3",
     "category": "home",
     "title": "{一人|ひと り}{暮|く}らしで{学|まな}んだこと",
     "titleZh": "第一次独居学到的事（短文）",
@@ -4357,6 +4374,7 @@
   {
     "id": "commute-mishap-morning-chat",
     "kind": "dialogue",
+    "level": "N3",
     "category": "work",
     "title": "{朝|あさ}の{通勤|つう きん}ハプニング{報告|ほう こく}",
     "titleZh": "早上通勤连环小意外：出门下雨、折返拿伞与差点迟到",
@@ -4440,6 +4458,7 @@
   {
     "id": "overworked-colleague-break-chat",
     "kind": "dialogue",
+    "level": "N3",
     "category": "work",
     "title": "{忙|いそが}しい{時期|じ き}の{先輩|せん ぱい}との{休憩|きゅう けい}{会話|かい わ}",
     "titleZh": "赶项目午休和前辈聊天：犯困感冒、放不下心与被劝别硬撑",
@@ -4523,6 +4542,7 @@
   {
     "id": "marathon-training-friend-chat",
     "kind": "dialogue",
+    "level": "N3",
     "category": "social",
     "title": "マラソン{完走|かん そう}の{報告|ほう こく}と{感想|かん そう}",
     "titleZh": "和朋友聊跑完市民马拉松：复盘路线、配速心得与互相鼓励",
@@ -4606,6 +4626,7 @@
   {
     "id": "roommate-housework-chat",
     "kind": "dialogue",
+    "level": "N3",
     "category": "home",
     "title": "ルームメイトとの{家事|か じ}{分担|ぶん たん}の{話|はなし}",
     "titleZh": "和合租室友聊家务分工：忘倒垃圾、互相体谅与补做大扫除",
@@ -4689,6 +4710,7 @@
   {
     "id": "post-movie-dinner-chat",
     "kind": "dialogue",
+    "level": "N3",
     "category": "food",
     "title": "{映画|えい が}のあとの{食事|しょく じ}と{感想|かん そう}トーク",
     "titleZh": "看完电影吃晚饭聊天：交流观后感、吐槽催泪结局与顺路逛书店",
@@ -4772,6 +4794,7 @@
   {
     "id": "job-change-advice-friend-chat",
     "kind": "dialogue",
+    "level": "N3",
     "category": "work",
     "title": "{異動|い どう}と{転職|てん しょく}についての{相談|そう だん}",
     "titleZh": "和朋友商量调岗与转职：权衡新部门机会、缓解焦虑与决定尝试",
@@ -4855,6 +4878,7 @@
   {
     "id": "missing-package-and-plan-chat",
     "kind": "dialogue",
+    "level": "N3",
     "category": "service",
     "title": "{届|とど}かない{荷物|に もつ}の{確認|かく にん}と{連絡|れん らく}",
     "titleZh": "和妹妹排查没收到的快递：核对配送状态、联系客服与找回包裹",
@@ -4931,6 +4955,7 @@
   {
     "id": "seasonal-tourism-and-regional-economy",
     "kind": "passage",
+    "level": "N3",
     "category": "travel",
     "title": "{四季|し き}の{観光|かん こう}と{地域|ち いき}の{未来|み らい}",
     "titleZh": "四季旅游与地方小镇的可持续发展（短文）",
@@ -4993,6 +5018,7 @@
   {
     "id": "cooking-class-trial-with-friend",
     "kind": "dialogue",
+    "level": "N3",
     "category": "food",
     "title": "{料理|りょう り}{教室|きょう しつ}での{体験|たい けん}レッスン",
     "titleZh": "和朋友参加料理体验课：试做蛋包饭、互相打气与预约下期课程",
@@ -5076,6 +5102,7 @@
   {
     "id": "old-classmate-reunion-news",
     "kind": "dialogue",
+    "level": "N3",
     "category": "social",
     "title": "{同級生|どう きゅう せい}の{帰国|き こく}と{歓迎会|かん げい かい}の{誘|さそ}い",
     "titleZh": "和老同学聊旧友回国与欢迎会：打听近况、缓解紧张与决定赴约",
@@ -5159,6 +5186,7 @@
   {
     "id": "traditional-craft-workshop-story",
     "kind": "passage",
+    "level": "N3",
     "category": "opinion",
     "title": "{伝統|でん とう}{工芸|こう げい}を{守|まも}る{職人|しょく にん}たち",
     "titleZh": "守护传统手工艺的匠人们（短文）",
@@ -5221,6 +5249,7 @@
   {
     "id": "urban-heat-and-lifestyle-shift",
     "kind": "passage",
+    "level": "N3",
     "category": "medical",
     "title": "{猛暑|もう しょ}と{都市|と し}{生活|せい かつ}の{工夫|く ふう}",
     "titleZh": "酷暑天气与城市防暑对策（短文）",
@@ -5283,6 +5312,7 @@
   {
     "id": "bakery-cafe-fresh-bread-order",
     "kind": "dialogue",
+    "level": "N3",
     "category": "food",
     "title": "ベーカリーカフェでの{注文|ちゅう もん}と{質問|しつ もん}",
     "titleZh": "在烘焙咖啡店点单咨询：点现烤面包、问吃法与加热建议",
@@ -5366,6 +5396,7 @@
   {
     "id": "three-year-reunion-coffee-chat",
     "kind": "dialogue",
+    "level": "N3",
     "category": "social",
     "title": "{三年|さん ねん}ぶりの{友達|とも だち}との{再会|さい かい}",
     "titleZh": "和老朋友时隔三年重逢：喝咖啡叙旧、聊摄影与新生活",
@@ -5449,6 +5480,7 @@
   {
     "id": "missed-express-train-recovery",
     "kind": "dialogue",
+    "level": "N3",
     "category": "travel",
     "title": "{特急|とっ きゅう}を{逃|のが}したあとの{予定|よ てい}{調整|ちょう せい}",
     "titleZh": "错过特快列车后的冷静补救：告别懊恼、算准时间与联系酒店",
@@ -5532,6 +5564,7 @@
   {
     "id": "sibling-exam-eve-home-chat",
     "kind": "dialogue",
+    "level": "N3",
     "category": "home",
     "title": "{試験|し けん}{前夜|ぜん や}の{姉弟|きょう だい}の{会話|かい わ}",
     "titleZh": "考前晚上的姐弟对话：催促早睡、照料花草与互道晚安",
@@ -5615,6 +5648,7 @@
   {
     "id": "thesis-draft-review-chat",
     "kind": "dialogue",
+    "level": "N3",
     "category": "study",
     "title": "{卒業|そつ ぎょう}{論文|ろん ぶん}の{提出|てい しゅつ}{前|まえ}{相談|そう だん}",
     "titleZh": "和前辈复盘毕业论文定稿：精简初稿、敲定案例与顺利收尾",
@@ -5691,6 +5725,7 @@
   {
     "id": "new-museum-opening-announcement",
     "kind": "passage",
+    "level": "N2",
     "category": "service",
     "title": "{新|あたら}しい{美術館|び じゅつ かん}の{開館|かい かん}ご{案内|あん ない}",
     "titleZh": "新美术馆开馆与入馆须知公告（短文）",
@@ -5753,6 +5788,7 @@
   {
     "id": "regional-rail-revitalization",
     "kind": "passage",
+    "level": "N2",
     "category": "transport",
     "title": "{地方|ち ほう}{鉄道|てつ どう}の{再生|さい せい}ストーリー",
     "titleZh": "地方铁路线的复兴尝试（短文）",
@@ -5815,6 +5851,7 @@
   {
     "id": "ai-and-future-workplace-essay",
     "kind": "passage",
+    "level": "N2",
     "category": "opinion",
     "title": "AIとこれからの{働|はたら}き{方|かた}",
     "titleZh": "AI 与未来的职场工作方式（短文）",
@@ -5877,6 +5914,7 @@
   {
     "id": "disaster-preparedness-guide",
     "kind": "passage",
+    "level": "N2",
     "category": "home",
     "title": "{家庭|か てい}でできる{防災|ぼう さい}の{備|そな}え",
     "titleZh": "家庭防灾准备与避险指南（短文）",
@@ -5939,6 +5977,7 @@
   {
     "id": "public-speech-and-community-action",
     "kind": "passage",
+    "level": "N2",
     "category": "opinion",
     "title": "{街|まち}をきれいにする{地域|ち いき}{活動|かつ どう}",
     "titleZh": "社区环保与美化公益倡议（短文）",
@@ -6001,6 +6040,7 @@
   {
     "id": "childhood-music-memories-essay",
     "kind": "passage",
+    "level": "N2",
     "category": "social",
     "title": "{幼|おさな}いころのピアノの{記憶|き おく}",
     "titleZh": "童年学琴与音乐回忆（短文）",
@@ -6063,6 +6103,7 @@
   {
     "id": "client-deadline-crisis-office",
     "kind": "dialogue",
+    "level": "N2",
     "category": "work",
     "title": "{急|きゅう}な{納期|のう き}{相談|そう だん}への{対応|たい おう}",
     "titleZh": "职场应对客户加急需求：评估工期、立场分析与折中方案",
@@ -6146,6 +6187,7 @@
   {
     "id": "delayed-flight-travel-chat",
     "kind": "dialogue",
+    "level": "N2",
     "category": "travel",
     "title": "{空港|くう こう}でのフライト{遅延|ち えん}と{乗|の}り{継|つ}ぎ",
     "titleZh": "机场航班延误时的应对：吐槽突发晚点、庆幸赶上接送与调整心态",
@@ -6229,6 +6271,7 @@
   {
     "id": "startup-mentorship-cafe-chat",
     "kind": "dialogue",
+    "level": "N2",
     "category": "work",
     "title": "{先輩|せん ぱい}とのキャリア{相談|そう だん}と{挑戦|ちょう せん}",
     "titleZh": "和前辈聊职业突破：前辈寄语、坚持尝试与不留遗憾",
@@ -6312,6 +6355,7 @@
   {
     "id": "busy-week-recovery-dinner",
     "kind": "dialogue",
+    "level": "N2",
     "category": "food",
     "title": "{忙|いそが}しい{一週間|いっ しゅう かん}のあとの{食事会|しょく じ かい}",
     "titleZh": "熬过忙碌一周后的聚餐吐槽：慰劳自己、感慨美味与约定早休",
@@ -6395,6 +6439,7 @@
   {
     "id": "sibling-car-purchase-chat",
     "kind": "dialogue",
+    "level": "N2",
     "category": "home",
     "title": "{兄妹|きょう だい}の{貯金|ちょ きん}と{車|くるま}{購入|こう にゅう}トーク",
     "titleZh": "兄妹闲聊攒钱与买车：互怼消费习惯、揭秘头款与互相打气",
@@ -6478,6 +6523,7 @@
   {
     "id": "neighborhood-cafe-decision-chat",
     "kind": "dialogue",
+    "level": "N2",
     "category": "social",
     "title": "カフェ{開業|かい ぎょう}の{夢|ゆめ}と{迷|まよ}いの{相談|そう だん}",
     "titleZh": "和朋友聊开一家社区咖啡店的梦想：跨出犹豫、定下期限与互相打气",
@@ -6561,6 +6607,7 @@
   {
     "id": "craft-coffee-brand-evolution",
     "kind": "passage",
+    "level": "N1",
     "category": "opinion",
     "title": "{老舗|しにせ}コーヒーブランドの{進化|しん か}",
     "titleZh": "精品咖啡老店的进化与坚守（短文）",
@@ -6623,6 +6670,7 @@
   {
     "id": "annual-business-policy-brief",
     "kind": "passage",
+    "level": "N1",
     "category": "work",
     "title": "{来期|らい き}の{勤務|きん む}{制度|せい ど}{改定|かい てい}のお{知|し}らせ",
     "titleZh": "新财年办公与考勤制度调整通知（短文）",
@@ -6685,6 +6733,7 @@
   {
     "id": "all-you-can-eat-travel-chat",
     "kind": "dialogue",
+    "level": "N1",
     "category": "food",
     "title": "{旅行先|りょ こう さき}での{食|た}べ{放題|ほう だい}ホテル{体験|たい けん}",
     "titleZh": "旅行时吃自助餐的趣事：吐槽眼大肚小、漏吃甜点与聊回程顺路采购",
@@ -6768,6 +6817,7 @@
   {
     "id": "project-retrospective-honest-chat",
     "kind": "dialogue",
+    "level": "N1",
     "category": "work",
     "title": "プロジェクト{振|ふ}り{返|かえ}りの{率直|そっ ちょく}な{話|はな}し{合|あ}い",
     "titleZh": "项目复盘时的坦诚沟通：划清误会、各自复盘与准备下次优化",

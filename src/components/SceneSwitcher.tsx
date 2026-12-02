@@ -8,6 +8,7 @@ import {
 import type { Scenario } from '../types';
 import { Furigana } from '../lib/furigana';
 import { stripFurigana } from '../lib/copy';
+import { sceneLevel } from '../lib/jlptLevels';
 import {
   CheckIcon,
   ChevronDownIcon,
@@ -35,7 +36,8 @@ export function SceneSwitcher({ scenarios, currentId, onSelect }: Props) {
     const needle = query.trim().toLocaleLowerCase();
     return scenarios.filter((scene) => {
       if (!needle) return true;
-      return `${stripFurigana(scene.title)} ${scene.titleZh}`.toLocaleLowerCase().includes(needle);
+      const lv = sceneLevel(scene) ?? '';
+      return `${lv} ${stripFurigana(scene.title)} ${scene.titleZh}`.toLocaleLowerCase().includes(needle);
     });
   }, [scenarios, query]);
   const currentIndex = scenarios.findIndex((scene) => scene.id === currentId);
@@ -205,6 +207,7 @@ export function SceneSwitcher({ scenarios, currentId, onSelect }: Props) {
           <div className="scene-menu-list">
             {filtered.map((scene) => {
               const current = scene.id === currentId;
+              const level = sceneLevel(scene);
               return (
                 <button
                   key={scene.id}
@@ -223,7 +226,14 @@ export function SceneSwitcher({ scenarios, currentId, onSelect }: Props) {
                       <Furigana text={scene.title} />
                     </span>
                     <span className="scene-menu-zh">
-                      {scene.kind === 'passage' ? '短文 · ' : scene.kind === 'jlpt' ? 'JLPT · ' : ''}
+                      {level ? (
+                        <span className="scene-menu-level" data-level={level}>
+                          {scene.kind === 'jlpt' ? `JLPT ${level}` : level}
+                        </span>
+                      ) : scene.kind === 'jlpt' ? (
+                        'JLPT · '
+                      ) : null}
+                      {scene.kind === 'passage' ? '短文 · ' : ''}
                       {scene.titleZh}
                     </span>
                   </span>

@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
-import type { Scenario, Settings } from '../types';
+import { useEffect, useId, useMemo, useState, type CSSProperties } from 'react';
+import type { JlptLevel, Scenario, Settings } from '../types';
 import { ThemeToggle } from './ThemeToggle';
 import { PaletteToggle } from './PaletteToggle';
 import { FullscreenToggle } from './FullscreenToggle';
@@ -13,6 +13,12 @@ import {
   type CategoryFilter,
   type SceneCategory,
 } from '../lib/sceneCategories';
+import {
+  JLPT_LEVELS,
+  isJlptLevel,
+  sceneLevel,
+  type LevelFilter,
+} from '../lib/jlptLevels';
 import { SceneCategoryFilter } from './SceneCategoryFilter';
 
 interface Props {
@@ -40,12 +46,13 @@ let lastRandomId: string | null = null;
 interface StoredFilters {
   kind: KindFilter;
   category: CategoryFilter;
+  level: LevelFilter;
 }
 
 function readStoredFilters(): StoredFilters {
   try {
     const raw = sessionStorage.getItem(FILTER_STORAGE_KEY);
-    if (!raw) return { kind: 'all', category: 'all' };
+    if (!raw) return { kind: 'all', category: 'all', level: 'all' };
     const parsed = JSON.parse(raw) as Partial<StoredFilters>;
     const kind = KIND_OPTIONS.some((item) => item.value === parsed.kind)
       ? (parsed.kind as KindFilter)
@@ -53,9 +60,12 @@ function readStoredFilters(): StoredFilters {
     const category = parsed.category === 'all' || isSceneCategory(parsed.category)
       ? (parsed.category as CategoryFilter)
       : 'all';
-    return { kind, category };
+    const level = parsed.level === 'all' || isJlptLevel(parsed.level)
+      ? (parsed.level as LevelFilter)
+      : 'all';
+    return { kind, category, level };
   } catch {
-    return { kind: 'all', category: 'all' };
+    return { kind: 'all', category: 'all', level: 'all' };
   }
 }
 
@@ -71,7 +81,10 @@ export function ScenarioList({
   const [storedFilters] = useState(readStoredFilters);
   const [kind, setKind] = useState<KindFilter>(storedFilters.kind);
   const [category, setCategory] = useState<CategoryFilter>(storedFilters.category);
+  const [level, setLevel] = useState<LevelFilter>(storedFilters.level);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
+  const kindLabelId = useId();
+  const levelLabelId = useId();
 
   const totalLines = scenarios.reduce((sum, scene) => sum + scene.lines.length, 0);
 
@@ -86,7 +99,18 @@ export function ScenarioList({
     return result;
   }, [scenarios]);
 
-  const activeFilters = Boolean(kind !== 'all' || category !== 'all' || onlyFavorites);
+  const levelCounts = useMemo(() => {
+    const result = Object.fromEntries(
+      JLPT_LEVELS.map((lv) => [lv, 0]),
+    ) as Record<JlptLevel, number>;
+    for (const scene of scenarios) {
+      const lv = sceneLevel(scene);
+      if (lv) result[lv] += 1;
+    }
+    return result;
+  }, [scenarios]);
+
+  const activeFilters = Boolean(kind !== 'all' || category !== 'all' || level !== 'all' || onlyFavorites);
 
   const filtered = useMemo(
     () =>
@@ -94,9 +118,10 @@ export function ScenarioList({
         if (onlyFavorites && !isFavorite(scene.id)) return false;
         if (category !== 'all' && sceneCategory(scene) !== category) return false;
         if (kind !== 'all' && (scene.kind ?? 'dialogue') !== kind) return false;
+        if (level !== 'all' && sceneLevel(scene) !== level) return false;
         return true;
       }),
-    [scenarios, category, kind, onlyFavorites, isFavorite],
+    [scenarios, category, kind, level, onlyFavorites, isFavorite],
   );
 
   const filteredLines = filtered.reduce((sum, scene) => sum + scene.lines.length, 0);
@@ -112,16 +137,23 @@ export function ScenarioList({
   }, [category, categoryCounts]);
 
   useEffect(() => {
+    if (level !== 'all' && (levelCounts[level] ?? 0) === 0) {
+      setLevel('all');
+    }
+  }, [level, levelCounts]);
+
+  useEffect(() => {
     try {
-      sessionStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({ kind, category }));
+      sessionStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({ kind, category, level }));
     } catch {
       // 隐私模式下忽略即可。
     }
-  }, [kind, category]);
+  }, [kind, category, level]);
 
   const resetFilters = () => {
     setKind('all');
     setCategory('all');
+    setLevel('all');
     setOnlyFavorites(false);
   };
 
@@ -208,8 +240,8 @@ export function ScenarioList({
         <SceneCategoryFilter value={category} onChange={setCategory} counts={categoryCounts} />
 
         <div className="filter-row home-filter-row">
-          <div className="filter-group" role="group" aria-label="按类型筛选">
-            <span className="filter-label">类型</span>
+          <div className="filter-group" role="group" aria-labelledby={kindLabelId}>
+            <span id={kindLabelId} className="filter-label">类型</span>
             {KIND_OPTIONS.map((option) => (
               <button
                 key={option.value}
@@ -232,6 +264,31 @@ export function ScenarioList({
             </button>
           </div>
 
+          <div className="filter-group" role="group" aria-labelledby={levelLabelId}>
+            <span id={levelLabelId} className="filter-label">等级</span>
+            <button
+              type="button"
+              className={level === 'all' ? 'filter-chip is-on' : 'filter-chip'}
+              onClick={() => setLevel('all')}
+              aria-pressed={level === 'all'}
+            >
+              全部
+            </button>
+            {JLPT_LEVELS.filter((lv) => levelCounts[lv] > 0 || level === lv).map((lv) => (
+              <button
+                key={lv}
+                type="button"
+                className={level === lv ? 'filter-chip level-chip is-on' : 'filter-chip level-chip'}
+                data-level={lv}
+                onClick={() => setLevel(lv)}
+                aria-pressed={level === lv}
+                title={`${lv} · ${levelCounts[lv]} 个场景`}
+              >
+                {lv}
+              </button>
+            ))}
+          </div>
+
           {activeFilters ? (
             <button type="button" className="filter-reset" onClick={resetFilters}>
               重置
@@ -248,7 +305,7 @@ export function ScenarioList({
           ) : (
             <div className="empty-state">
               <strong>没有符合条件的场景</strong>
-              <p>换个分类或类型试试。</p>
+              <p>换个分类、类型或等级试试。</p>
               <button type="button" onClick={resetFilters}>
                 清除筛选
               </button>
@@ -256,7 +313,9 @@ export function ScenarioList({
           )
         ) : settings.view === 'card' ? (
           <ul key="cards" className="scene-cards">
-            {filtered.map((scene) => (
+            {filtered.map((scene) => {
+              const lv = sceneLevel(scene);
+              return (
               <li
                 key={scene.id}
                 className="scene-card"
@@ -277,11 +336,20 @@ export function ScenarioList({
                       {scene.emoji}
                     </span>
                     <span className="card-head-right">
-                      {scene.kind === 'passage' ? (
-                        <span className="kind-badge">短文</span>
-                      ) : scene.kind === 'jlpt' ? (
-                        <span className="kind-badge">{scene.jlpt ? `JLPT ${scene.jlpt.level}` : 'JLPT'}</span>
-                      ) : null}
+                      {scene.kind === 'jlpt' ? (
+                        <span className="kind-badge level-badge" data-level={lv ?? undefined}>
+                          {lv ? `JLPT ${lv}` : 'JLPT'}
+                        </span>
+                      ) : (
+                        <>
+                          {lv ? (
+                            <span className="kind-badge level-badge" data-level={lv}>
+                              {lv}
+                            </span>
+                          ) : null}
+                          {scene.kind === 'passage' ? <span className="kind-badge">短文</span> : null}
+                        </>
+                      )}
                     </span>
                   </span>
                   <span className="card-title" lang="ja">
@@ -306,11 +374,14 @@ export function ScenarioList({
                   <StarIcon width={15} height={15} filled={isFavorite(scene.id)} />
                 </button>
               </li>
-            ))}
+              );
+            })}
           </ul>
         ) : (
           <ul key="list" className="scene-list">
-            {filtered.map((scene) => (
+            {filtered.map((scene) => {
+              const lv = sceneLevel(scene);
+              return (
               <li
                 key={scene.id}
                 className="scene-row"
@@ -331,11 +402,20 @@ export function ScenarioList({
                         <Furigana text={scene.title} />
                       </span>
                       <span className="scene-zh">{scene.titleZh}</span>
-                      {scene.kind === 'passage' ? (
-                        <span className="kind-badge">短文</span>
-                      ) : scene.kind === 'jlpt' ? (
-                        <span className="kind-badge">{scene.jlpt ? `JLPT ${scene.jlpt.level}` : 'JLPT'}</span>
-                      ) : null}
+                      {scene.kind === 'jlpt' ? (
+                        <span className="kind-badge level-badge" data-level={lv ?? undefined}>
+                          {lv ? `JLPT ${lv}` : 'JLPT'}
+                        </span>
+                      ) : (
+                        <>
+                          {lv ? (
+                            <span className="kind-badge level-badge" data-level={lv}>
+                              {lv}
+                            </span>
+                          ) : null}
+                          {scene.kind === 'passage' ? <span className="kind-badge">短文</span> : null}
+                        </>
+                      )}
                     </span>
                   </span>
                   <span className="scene-side">
@@ -356,7 +436,8 @@ export function ScenarioList({
                   <StarIcon width={15} height={15} filled={isFavorite(scene.id)} />
                 </button>
               </li>
-            ))}
+              );
+            })}
           </ul>
         )}
       </main>
