@@ -3555,13 +3555,6 @@ rt[data-reading]::before {
   word-break: break-word;
 }
 
-.ai-msg.is-live p::after {
-  content: '▍';
-  margin-left: 1px;
-  color: var(--accent);
-  animation: ai-caret 0.9s steps(1) infinite;
-}
-
 .ai-copy {
   margin-top: 4px;
   border: 0;
@@ -3922,6 +3915,16 @@ rt[data-reading]::before {
 
 .ai-msg li {
   margin: 1px 0;
+}
+
+.ai-msg li > ul,
+.ai-msg li > ol {
+  margin: 2px 0;
+}
+
+.ai-msg .md-li-cont {
+  display: block;
+  margin-top: 2px;
 }
 
 .ai-msg pre {
