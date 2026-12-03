@@ -133,8 +133,16 @@ for (const scene of Array.isArray(scenarios) ? scenarios : []) {
     if (!existsSync(videoPath)) {
       errors.push(`${where}: 缺少视频 ${scene.id}.mp4`);
     }
-    if (!existsSync(captionsPath) || !/^WEBVTT\b/.test(readFileSync(captionsPath, 'utf8'))) {
+    const captions = existsSync(captionsPath) ? readFileSync(captionsPath, 'utf8') : '';
+    if (!/^WEBVTT\b/.test(captions)) {
       errors.push(`${where}: 缺少有效的 WebVTT 字幕 ${scene.id}.vtt`);
+    } else {
+      const cues = captions.trim().replace(/\r\n/g, '\n').split(/\n{2,}/).slice(1)
+        .map((cue) => cue.split('\n').slice(1).join('\n'));
+      const lines = scene.lines.map((line) => `${stripFurigana(line.ja)}\n${line.zh}`);
+      if (cues.length !== lines.length || cues.some((cue, index) => cue !== lines[index])) {
+        errors.push(`${where}: 视频字幕必须逐句与语音场景的日文和中文一致`);
+      }
     }
     if (!existsSync(join(videoRoot, `${scene.id}.jpg`))) {
       errors.push(`${where}: 缺少视频封面 ${scene.id}.jpg`);

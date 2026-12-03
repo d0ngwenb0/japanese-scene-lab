@@ -85,7 +85,8 @@ export interface Scenario {
   accentDark: string;
   speakers: Speaker[];
   lines: Line[];
-  video?: true;
+  /** 发布视频与字幕的版本号，用于更新浏览器缓存。 */
+  video?: true | number;
   jlpt?: JlptMeta;
 }
 

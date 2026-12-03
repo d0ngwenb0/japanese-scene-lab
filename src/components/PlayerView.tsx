@@ -186,6 +186,8 @@ export function PlayerView({
 
   const isPassage = scenario.kind === 'passage';
   const isJlpt = scenario.kind === 'jlpt';
+  const videoPath = `${import.meta.env.BASE_URL}video/${scenario.id}`;
+  const videoRevision = typeof scenario.video === 'number' ? `?v=${scenario.video}` : '';
   const level = sceneLevel(scenario);
   const line = scenario.lines[index];
   const total = scenario.lines.length;
@@ -515,8 +517,8 @@ export function PlayerView({
                 playsInline
                 preload="none"
                 aria-label={`${scenario.titleZh}视频版`}
-                src={`${import.meta.env.BASE_URL}video/${scenario.id}.mp4`}
-                poster={`${import.meta.env.BASE_URL}video/${scenario.id}.jpg`}
+                src={`${videoPath}.mp4${videoRevision}`}
+                poster={`${videoPath}.jpg${videoRevision}`}
                 onPlay={() => {
                   setPausedByAi(false);
                   pause();
@@ -526,7 +528,7 @@ export function PlayerView({
                   kind="captions"
                   label="日语／中文"
                   srcLang="ja"
-                  src={`${import.meta.env.BASE_URL}video/${scenario.id}.vtt`}
+                  src={`${videoPath}.vtt${videoRevision}`}
                   default
                 />
               </video>
