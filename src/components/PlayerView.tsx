@@ -28,6 +28,7 @@ import { SceneTimePill } from './SceneTimePill';
 import { VolumeControl } from './VolumeControl';
 import { getSpeakerColors } from '../lib/speakerColors';
 import { sceneLevel } from '../lib/jlptLevels';
+import { categoryLabel, sceneCategory } from '../lib/sceneCategories';
 
 const SPEEDS = [0.75, 1, 1.25];
 
@@ -403,10 +404,12 @@ export function PlayerView({
           </h1>
           {level ? (
             <span className="kind-badge level-badge" data-level={level}>
-              {isJlpt ? `JLPT ${level}` : level}
+              {level}
             </span>
           ) : null}
+          {isJlpt ? <span className="kind-badge kind-jlpt">JLPT</span> : null}
           {isPassage ? <span className="kind-badge">短文</span> : null}
+          <span className="kind-badge cat-badge">{categoryLabel(sceneCategory(scenario))}</span>
           <span className="ptitle-zh">{scenario.titleZh}</span>
         </div>
         <div className="pbar-right">

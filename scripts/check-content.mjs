@@ -123,11 +123,14 @@ for (const scene of Array.isArray(scenarios) ? scenarios : []) {
   if (scene.kind && !['dialogue', 'passage', 'jlpt'].includes(scene.kind)) {
     errors.push(`${where}: kind 必须是 dialogue、passage 或 jlpt`);
   }
-  if (scene.level !== undefined && !VALID_LEVELS.has(scene.level)) {
-    errors.push(`${where}: level 无效（${scene.level}）`);
+  if (!scene.level || !VALID_LEVELS.has(scene.level)) {
+    errors.push(`${where}: 缺少有效 level（需为 N5–N1，当前 ${scene.level ?? '空'}）`);
   }
   const isPassage = scene.kind === 'passage';
   const isJlpt = scene.kind === 'jlpt';
+  if (isJlpt && scene.jlpt?.level !== scene.level) {
+    errors.push(`${where}: JLPT 顶层 level（${scene.level}）与 jlpt.level（${scene.jlpt?.level}）不一致`);
+  }
   const narratorOnly = scene.speakers.length === 1 && scene.speakers[0].id === 'narrator';
   if (narratorOnly && !isPassage && !isJlpt) {
     errors.push(`${where}: 单朗读者场景必须标记 kind: "passage"`);

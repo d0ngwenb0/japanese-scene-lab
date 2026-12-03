@@ -3,6 +3,7 @@ import type { Line, Scenario } from '../types';
 import { copyText, stripFurigana } from '../lib/copy';
 import { Furigana } from '../lib/furigana';
 import { sceneLevel } from '../lib/jlptLevels';
+import { categoryLabel, sceneCategory } from '../lib/sceneCategories';
 import {
   buildShareText,
   buildShareUrl,
@@ -223,12 +224,14 @@ export function ShareDialog({ scenario, currentLine, currentLineIndex = 0, onClo
             </div>
             <div className="share-preview-meta">
               <div className="share-preview-badges">
-                <span aria-hidden="true">{scenario.emoji}</span>
                 {level ? (
                   <span className="kind-badge level-badge" data-level={level}>
-                    {scenario.kind === 'jlpt' ? `JLPT ${level}` : level}
+                    {level}
                   </span>
                 ) : null}
+                {scenario.kind === 'jlpt' ? <span className="kind-badge kind-jlpt">JLPT</span> : null}
+                {scenario.kind === 'passage' ? <span className="kind-badge">短文</span> : null}
+                <span className="kind-badge cat-badge">{categoryLabel(sceneCategory(scenario))}</span>
                 <span className="share-count">
                   {scenario.lines.length} {scenario.kind === 'passage' ? '段' : '句'}
                 </span>

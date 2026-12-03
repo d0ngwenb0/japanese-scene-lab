@@ -143,11 +143,11 @@
     "id": "rainy-day-kissaten",
     "title": "{雨|あめ}の{日|ひ}の{喫茶店|きっ さ てん}",
     "titleZh": "雨天的咖啡馆（短文）",
-    "category": "social",
+    "category": "food",
     "level": "N4",
     "emoji": "☕",
-    "accent": "#8c5a3c",
-    "accentDark": "#c98b63",
+    "accent": "#d97706",
+    "accentDark": "#fbbf24",
     "kind": "passage",
     "speakers": [
       {
@@ -202,8 +202,8 @@
     "category": "work",
     "level": "N2",
     "emoji": "📋",
-    "accent": "#0d9488",
-    "accentDark": "#2dd4bf",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
     "kind": "dialogue",
     "speakers": [
       {
@@ -278,7 +278,7 @@
     "category": "work",
     "level": "N2",
     "title": "JLPT N2 {課題理解|か だい り かい}：{会議|かい ぎ}の{準備|じゅん び}",
-    "titleZh": "JLPT N2 任务理解：会议准备",
+    "titleZh": "JLPT N2 课题理解：会议准备",
     "emoji": "🎧",
     "accent": "#2563eb",
     "accentDark": "#60a5fa",
@@ -1013,8 +1013,8 @@
     "title": "{薬局|やっ きょく}での{受|う}け{取|と}り：{処方箋|しょ ほう せん}と{飲|の}み{方|かた}の{確認|かく にん}",
     "titleZh": "药局凭处方领药：确认服药方法与注意事项",
     "emoji": "💊",
-    "accent": "#0d9488",
-    "accentDark": "#2dd4bf",
+    "accent": "#0891b2",
+    "accentDark": "#22d3ee",
     "speakers": [
       {
         "id": "pharmacist",
@@ -1083,8 +1083,8 @@
     "title": "JLPT N2 ポイント{理解|り かい}：{図書館|と しょ かん}の{返却|へん きゃく}{延長|えん ちょう}",
     "titleZh": "JLPT N2 要点理解：图书馆续借条件",
     "emoji": "🎧",
-    "accent": "#4f46e5",
-    "accentDark": "#818cf8",
+    "accent": "#0d9488",
+    "accentDark": "#2dd4bf",
     "speakers": [
       {
         "id": "narrator",
@@ -1174,13 +1174,13 @@
   {
     "id": "jlpt-n2-cafe-part-time-shift",
     "kind": "jlpt",
-    "category": "food",
+    "category": "work",
     "level": "N2",
     "title": "JLPT N2 {課題理解|か だい り かい}：シフトの{変更|へん こう}",
-    "titleZh": "JLPT N2 任务理解：咖啡店调班",
+    "titleZh": "JLPT N2 课题理解：咖啡店调班",
     "emoji": "🎧",
-    "accent": "#d97706",
-    "accentDark": "#fbbf24",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
     "speakers": [
       {
         "id": "narrator",
@@ -1270,13 +1270,13 @@
   {
     "id": "jlpt-n3-weekend-hiking-plan",
     "kind": "jlpt",
-    "category": "social",
+    "category": "travel",
     "level": "N3",
     "title": "JLPT N3 ポイント{理解|り かい}：{週末|しゅう まつ}の{予定|よ てい}",
     "titleZh": "JLPT N3 要点理解：周末出游计划变更",
     "emoji": "🎧",
-    "accent": "#059669",
-    "accentDark": "#34d399",
+    "accent": "#0369a1",
+    "accentDark": "#38bdf8",
     "speakers": [
       {
         "id": "narrator",
@@ -1371,8 +1371,8 @@
     "title": "JLPT N2 {概要理解|がい よう り かい}：{美術館|び じゅつ かん}の{案内|あん ない}",
     "titleZh": "JLPT N2 概要理解：美术馆馆内通知",
     "emoji": "🎧",
-    "accent": "#7c3aed",
-    "accentDark": "#a78bfa",
+    "accent": "#0369a1",
+    "accentDark": "#38bdf8",
     "speakers": [
       {
         "id": "narrator",
@@ -1447,8 +1447,8 @@
     "title": "{改札|かい さつ}での{精算|せい さん}：{IC|アイシー}カードのチャージと{乗|の}り{越|こ}し",
     "titleZh": "检票口补票：IC 卡余额不足与充值出站",
     "emoji": "🎫",
-    "accent": "#2563eb",
-    "accentDark": "#60a5fa",
+    "accent": "#4f46e5",
+    "accentDark": "#818cf8",
     "speakers": [
       {
         "id": "you",
@@ -1517,8 +1517,8 @@
     "title": "みどりの{窓口|まど ぐち}：{新幹線|しん かん せん}の{指定席|し てい せき}と{乗|の}り{場|ば}の{確認|かく にん}",
     "titleZh": "绿色窗口购票：购买新干线指定席与确认月台",
     "emoji": "🚄",
-    "accent": "#0284c7",
-    "accentDark": "#38bdf8",
+    "accent": "#4f46e5",
+    "accentDark": "#818cf8",
     "speakers": [
       {
         "id": "you",
@@ -1587,7 +1587,7 @@
     "title": "{駅|えき}での{忘|わす}れ{物|もの}：{車内|しゃ ない}に{忘|わす}れた{傘|かさ}を{問|と}い{合|あ}わせる",
     "titleZh": "电车遗失物品：向站务员询问遗忘在车内的伞",
     "emoji": "☂️",
-    "accent": "#4338ca",
+    "accent": "#4f46e5",
     "accentDark": "#818cf8",
     "speakers": [
       {
@@ -1657,8 +1657,8 @@
     "title": "{朝|あさ}の{通勤電車|つう きん でん しゃ}とマナー",
     "titleZh": "早高峰通勤电车与乘车礼仪（短文）",
     "emoji": "🚆",
-    "accent": "#334155",
-    "accentDark": "#94a3b8",
+    "accent": "#4f46e5",
+    "accentDark": "#818cf8",
     "speakers": [
       {
         "id": "narrator",
@@ -1713,8 +1713,8 @@
     "title": "{特急電車|とっ きゅう でん しゃ}の{車内|しゃ ない}：{特急券|とっ きゅう けん}の{購入|こう にゅう}と{停車駅|てい しゃ えき}の{確認|かく にん}",
     "titleZh": "特急电车车内：补买特急券与确认停靠站",
     "emoji": "🚄",
-    "accent": "#dc2626",
-    "accentDark": "#f87171",
+    "accent": "#4f46e5",
+    "accentDark": "#818cf8",
     "speakers": [
       {
         "id": "conductor",
@@ -1783,8 +1783,8 @@
     "title": "{郵便局|ゆう びん きょく}で{荷物|に もつ}を{送|おく}る：{割|わ}れ{物|もの}{指定|し てい}と{配達|はい たつ}{時間|じ かん}の{確認|かく にん}",
     "titleZh": "邮局寄快递：易碎品标注与指定送达时间",
     "emoji": "📦",
-    "accent": "#c53030",
-    "accentDark": "#fc8181",
+    "accent": "#9333ea",
+    "accentDark": "#c084fc",
     "speakers": [
       {
         "id": "you",
@@ -1853,8 +1853,8 @@
     "title": "{服屋|ふく や}での{試着|し ちゃく}：サイズ{交換|こう かん}と{色違|いろ ちが}いの{確認|かく にん}",
     "titleZh": "服装店试穿：换尺码与询问其他颜色",
     "emoji": "🧥",
-    "accent": "#9c4221",
-    "accentDark": "#ed8936",
+    "accent": "#db2777",
+    "accentDark": "#f472b6",
     "speakers": [
       {
         "id": "you",
@@ -1923,8 +1923,8 @@
     "title": "{銀行|ぎん こう}{窓口|まど ぐち}での{相談|そう だん}：{口座|こう ざ}{開設|かい せつ}に{必要|ひつ よう}な{書類|しょ るい}",
     "titleZh": "银行窗口咨询：确认开户所需材料与流程",
     "emoji": "🏦",
-    "accent": "#2b6cb0",
-    "accentDark": "#63b3ed",
+    "accent": "#0f766e",
+    "accentDark": "#2dd4bf",
     "speakers": [
       {
         "id": "you",
@@ -1993,8 +1993,8 @@
     "title": "{管理|かん り}{会社|かい しゃ}への{連絡|れん らく}：エアコンの{故障|こ しょう}{修理|しゅう り}を{依頼|い らい}する",
     "titleZh": "联系房屋管理公司：报修空调并预约上门时间",
     "emoji": "❄️",
-    "accent": "#0b7285",
-    "accentDark": "#4fd1c5",
+    "accent": "#059669",
+    "accentDark": "#34d399",
     "speakers": [
       {
         "id": "you",
@@ -2063,8 +2063,8 @@
     "title": "{歯医者|は い しゃ}での{予約|よ やく}：{定期|てい き}{検診|けん しん}としみる{歯|は}の{相談|そう だん}",
     "titleZh": "牙科预约：定期检查与咨询牙齿遇冷发酸",
     "emoji": "🦷",
-    "accent": "#2c7a7b",
-    "accentDark": "#4fd1c5",
+    "accent": "#0891b2",
+    "accentDark": "#22d3ee",
     "speakers": [
       {
         "id": "you",
@@ -2133,8 +2133,8 @@
     "title": "ラーメン{屋|や}での{注文|ちゅう もん}：{麺|めん}の{硬|かた}さとトッピングの{好|この}み",
     "titleZh": "拉面店点单：沟通面条硬度、配料与忌口",
     "emoji": "🍜",
-    "accent": "#b7791f",
-    "accentDark": "#f6ad55",
+    "accent": "#d97706",
+    "accentDark": "#fbbf24",
     "speakers": [
       {
         "id": "you",
@@ -2203,8 +2203,8 @@
     "title": "{家電|か でん}{量販店|りょう はん てん}での{買|か}い{物|もの}：{試聴|し ちょう}と{免税|めん ぜい}{手続|て つづ}きの{確認|かく にん}",
     "titleZh": "家电卖场购物：试听降噪耳机与确认免税手续",
     "emoji": "🎧",
-    "accent": "#4c51bf",
-    "accentDark": "#a3bffa",
+    "accent": "#db2777",
+    "accentDark": "#f472b6",
     "speakers": [
       {
         "id": "you",
@@ -2273,8 +2273,8 @@
     "title": "クリーニング{店|てん}での{受付|うけ つけ}：しみ{抜|ぬ}きと{仕上|し あ}がり{日|び}の{確認|かく にん}",
     "titleZh": "干洗店送洗：确认去渍处理与取件日期",
     "emoji": "👔",
-    "accent": "#2b6cb0",
-    "accentDark": "#90cdf4",
+    "accent": "#9333ea",
+    "accentDark": "#c084fc",
     "speakers": [
       {
         "id": "you",
@@ -2343,8 +2343,8 @@
     "title": "キャッシュレスと{現金|げん きん}の{使|つか}い{分|わ}け",
     "titleZh": "无现金支付与现金的灵活并用（短文）",
     "emoji": "💳",
-    "accent": "#2f855a",
-    "accentDark": "#68d391",
+    "accent": "#475569",
+    "accentDark": "#94a3b8",
     "speakers": [
       {
         "id": "narrator",
@@ -2392,10 +2392,10 @@
     "category": "travel",
     "level": "N2",
     "title": "JLPT N2 {課題|か だい}{理解|り かい}：{旅館|りょ かん}の{送迎|そう げい}と{夕食|ゆう しょく}{時間|じ かん}",
-    "titleZh": "JLPT N2 任务理解：旅馆接驳车与晚餐时间调整",
+    "titleZh": "JLPT N2 课题理解：旅馆接驳车与晚餐时间调整",
     "emoji": "♨️",
-    "accent": "#9b2c2c",
-    "accentDark": "#feb2b2",
+    "accent": "#0369a1",
+    "accentDark": "#38bdf8",
     "speakers": [
       {
         "id": "narrator",
@@ -2487,8 +2487,8 @@
     "title": "Zoom{打|う}ち{合|あ}わせ：{画面|が めん}{共有|きょう ゆう}と{設計|せっ けい}{確認|かく にん}",
     "titleZh": "IT职场 Zoom 会议：屏幕共享与设计确认",
     "emoji": "🎥",
-    "accent": "#4f46e5",
-    "accentDark": "#818cf8",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
     "speakers": [
       {
         "id": "pm",
@@ -2556,8 +2556,8 @@
     "title": "Zoom{打|う}ち{合|あ}わせの{日程|にっ てい}{調整|ちょう せい}とルーム{確認|かく にん}",
     "titleZh": "IT职场 Zoom 约会：确认时间与会议室",
     "emoji": "📅",
-    "accent": "#0284c7",
-    "accentDark": "#38bdf8",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
     "speakers": [
       {
         "id": "you",
@@ -2627,8 +2627,8 @@
     "title": "{夕暮|ゆう ぐ}れの{窓|まど}（{日本語|に ほん ご}ソング）",
     "titleZh": "黄昏车窗（原创日语治愈民谣）",
     "emoji": "🎵",
-    "accent": "#d97706",
-    "accentDark": "#fbbf24",
+    "accent": "#8c5a3c",
+    "accentDark": "#c98b63",
     "speakers": [
       {
         "id": "narrator",
@@ -2683,8 +2683,8 @@
     "title": "{交流会|こう りゅう かい}で{趣味|しゅ み}を{話|はな}してLINEを{交換|こう かん}する",
     "titleZh": "交流会结识新朋友：聊兴趣与交换 LINE",
     "emoji": "📷",
-    "accent": "#c05621",
-    "accentDark": "#fbd38d",
+    "accent": "#8c5a3c",
+    "accentDark": "#c98b63",
     "speakers": [
       {
         "id": "partner",
@@ -2759,8 +2759,8 @@
     "title": "{引|ひ}っ{越|こ}しの{挨拶|あい さつ}とゴミ{出|だ}しの{確認|かく にん}",
     "titleZh": "搬家打招呼：向邻居问好与确认扔垃圾规矩",
     "emoji": "📦",
-    "accent": "#2f855a",
-    "accentDark": "#9ae6b4",
+    "accent": "#059669",
+    "accentDark": "#34d399",
     "speakers": [
       {
         "id": "you",
@@ -2842,8 +2842,8 @@
     "title": "カフェのカウンターで{注文|ちゅう もん}して{会計|かい けい}する",
     "titleZh": "咖啡店点单：沟通冰量、外带与刷卡结账",
     "emoji": "☕",
-    "accent": "#8b5a2b",
-    "accentDark": "#e6b88a",
+    "accent": "#d97706",
+    "accentDark": "#fbbf24",
     "speakers": [
       {
         "id": "you",
@@ -2925,8 +2925,8 @@
     "title": "{居酒屋|い ざか や}の{予約|よ やく}{変更|へん こう}を{電話|でん わ}で{頼|たの}む",
     "titleZh": "电话修改居酒屋预约：调整人数、时间与禁烟席",
     "emoji": "📞",
-    "accent": "#9c4221",
-    "accentDark": "#f6ad55",
+    "accent": "#d97706",
+    "accentDark": "#fbbf24",
     "speakers": [
       {
         "id": "staff",
@@ -3009,7 +3009,7 @@
     "title": "{居酒屋|い ざか や}での{注文|ちゅう もん}とお{会計|かい けい}",
     "titleZh": "居酒屋点餐与结账：点生啤、烤串、炸鸡与刷卡开收据",
     "emoji": "🍻",
-    "accent": "#b45309",
+    "accent": "#d97706",
     "accentDark": "#fbbf24",
     "speakers": [
       {
@@ -3092,8 +3092,8 @@
     "title": "レストランで{別々|べつ べつ}に{会計|かい けい}して{領収書|りょう しゅう しょ}をもらう",
     "titleZh": "餐厅分开结账：核对菜品、插卡支付与索要收据",
     "emoji": "🧾",
-    "accent": "#2b6cb0",
-    "accentDark": "#90cdf4",
+    "accent": "#d97706",
+    "accentDark": "#fbbf24",
     "speakers": [
       {
         "id": "you",
@@ -3176,8 +3176,8 @@
     "title": "{温泉|おん せん}{旅館|りょ かん}でのチェックインと{案内|あん ない}",
     "titleZh": "温泉旅馆办理入住与馆内说明：确认同行、浴场规则与拍照禁忌",
     "emoji": "♨️",
-    "accent": "#0f766e",
-    "accentDark": "#2dd4bf",
+    "accent": "#0369a1",
+    "accentDark": "#38bdf8",
     "speakers": [
       {
         "id": "staff",
@@ -3253,8 +3253,8 @@
     "title": "{週末|しゅう まつ}{旅行|りょ こう}の{感想|かん そう}と{次|つぎ}の{予定|よ てい}",
     "titleZh": "和朋友聊周末旅行：分享见闻、比较交通与下次出游计划",
     "emoji": "🚃",
-    "accent": "#2563eb",
-    "accentDark": "#60a5fa",
+    "accent": "#8c5a3c",
+    "accentDark": "#c98b63",
     "speakers": [
       {
         "id": "friend",
@@ -3400,8 +3400,8 @@
     "title": "{雨|あめ}の{日|ひ}のオフィスでの{雑談|ざつ だん}",
     "titleZh": "雨天办公室闲聊：忘带伞、没吃早饭、借备用伞与午休提醒",
     "emoji": "☔",
-    "accent": "#0284c7",
-    "accentDark": "#38bdf8",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
     "speakers": [
       {
         "id": "coworker",
@@ -3547,8 +3547,8 @@
     "title": "{日本語|に ほん ご}の{勉強|べん きょう}{習慣|しゅう かん}と{試験|し けん}{相談|そう だん}",
     "titleZh": "和前辈聊日语学习习惯：刷完题集、背敬语困扰与备考方法",
     "emoji": "📚",
-    "accent": "#4f46e5",
-    "accentDark": "#818cf8",
+    "accent": "#0d9488",
+    "accentDark": "#2dd4bf",
     "speakers": [
       {
         "id": "senpai",
@@ -3631,8 +3631,8 @@
     "title": "{残業|ざん ぎょう}{終|お}わりの{同僚|どう りょう}との{会話|かい わ}",
     "titleZh": "加班收尾与同事聊天：系统故障耽误、提交资料与结伴下班",
     "emoji": "💼",
-    "accent": "#334155",
-    "accentDark": "#94a3b8",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
     "speakers": [
       {
         "id": "coworker",
@@ -3799,8 +3799,8 @@
     "title": "{連休|れん きゅう}のグランピング{計画|けい かく}と{弟|おとうと}の{話|はなし}",
     "titleZh": "和朋友聊小长假露营：解释豪华露营、吐槽弟弟与顺便打听预约",
     "emoji": "⛺",
-    "accent": "#15803d",
-    "accentDark": "#4ade80",
+    "accent": "#8c5a3c",
+    "accentDark": "#c98b63",
     "speakers": [
       {
         "id": "friend",
@@ -3876,8 +3876,8 @@
     "title": "スタジアムでの{案内|あん ない}と{観戦|かん せん}マナー",
     "titleZh": "体育场问路与观赛礼仪：询问看台入口、警示标语与为朋友加油",
     "emoji": "🏟️",
-    "accent": "#dc2626",
-    "accentDark": "#f87171",
+    "accent": "#9333ea",
+    "accentDark": "#c084fc",
     "speakers": [
       {
         "id": "staff",
@@ -3946,8 +3946,8 @@
     "title": "{母|はは}との{電話|でん わ}と{自炊|じ すい}の{近況|きん きょう}",
     "titleZh": "和妈妈通电话聊做饭近况：炖咖喱秘诀、改掉坏习惯与约下次回家",
     "emoji": "🍛",
-    "accent": "#ea580c",
-    "accentDark": "#fb923c",
+    "accent": "#059669",
+    "accentDark": "#34d399",
     "speakers": [
       {
         "id": "mother",
@@ -4030,8 +4030,8 @@
     "title": "{春|はる}のお{花見|はな み}{計画|けい かく}と{準備|じゅん び}",
     "titleZh": "和同事商量春季赏樱计划：聊花期、描绘风景与分工占位",
     "emoji": "🌸",
-    "accent": "#ec4899",
-    "accentDark": "#f472b6",
+    "accent": "#8c5a3c",
+    "accentDark": "#c98b63",
     "speakers": [
       {
         "id": "colleague",
@@ -4107,8 +4107,8 @@
     "title": "{電子書籍|でん し しょ せき}と{紙|かみ}の{本|ほん}の{共存|きょう ぞん}",
     "titleZh": "电子书与纸质书的共存（短文）",
     "emoji": "📖",
-    "accent": "#4338ca",
-    "accentDark": "#818cf8",
+    "accent": "#475569",
+    "accentDark": "#94a3b8",
     "speakers": [
       {
         "id": "narrator",
@@ -4170,8 +4170,8 @@
     "title": "{地域|ち いき}の{伝統|でん とう}{祭|まつ}りを{守|まも}る{取|と}り{組|く}み",
     "titleZh": "守护地方传统祭典的复兴行动（短文）",
     "emoji": "🏮",
-    "accent": "#b91c1c",
-    "accentDark": "#f87171",
+    "accent": "#0369a1",
+    "accentDark": "#38bdf8",
     "speakers": [
       {
         "id": "narrator",
@@ -4233,8 +4233,8 @@
     "title": "{睡眠|すい みん}の{質|しつ}と{仕事|し ごと}の{効率|こう りつ}",
     "titleZh": "睡眠质量与工作效率（短文）",
     "emoji": "🌙",
-    "accent": "#0f766e",
-    "accentDark": "#2dd4bf",
+    "accent": "#0891b2",
+    "accentDark": "#22d3ee",
     "speakers": [
       {
         "id": "narrator",
@@ -4296,8 +4296,8 @@
     "title": "{自転車|じ てん しゃ}{通勤|つう きん}が{広|ひろ}がる{理由|り ゆう}",
     "titleZh": "自行车通勤逐渐普及的原因（短文）",
     "emoji": "🚲",
-    "accent": "#0284c7",
-    "accentDark": "#38bdf8",
+    "accent": "#4f46e5",
+    "accentDark": "#818cf8",
     "speakers": [
       {
         "id": "narrator",
@@ -4359,8 +4359,8 @@
     "title": "{一人|ひと り}{暮|く}らしで{学|まな}んだこと",
     "titleZh": "第一次独居学到的事（短文）",
     "emoji": "🏠",
-    "accent": "#d97706",
-    "accentDark": "#fbbf24",
+    "accent": "#059669",
+    "accentDark": "#34d399",
     "speakers": [
       {
         "id": "narrator",
@@ -4418,12 +4418,12 @@
     "id": "commute-mishap-morning-chat",
     "kind": "dialogue",
     "level": "N3",
-    "category": "work",
+    "category": "transport",
     "title": "{朝|あさ}の{通勤|つう きん}ハプニング{報告|ほう こく}",
     "titleZh": "早上通勤连环小意外：出门下雨、折返拿伞与差点迟到",
     "emoji": "🏃",
-    "accent": "#0369a1",
-    "accentDark": "#38bdf8",
+    "accent": "#4f46e5",
+    "accentDark": "#818cf8",
     "speakers": [
       {
         "id": "coworker",
@@ -4506,8 +4506,8 @@
     "title": "{忙|いそが}しい{時期|じ き}の{先輩|せん ぱい}との{休憩|きゅう けい}{会話|かい わ}",
     "titleZh": "赶项目午休和前辈聊天：犯困感冒、放不下心与被劝别硬撑",
     "emoji": "🍵",
-    "accent": "#0f766e",
-    "accentDark": "#2dd4bf",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
     "speakers": [
       {
         "id": "senpai",
@@ -4590,8 +4590,8 @@
     "title": "マラソン{完走|かん そう}の{報告|ほう こく}と{感想|かん そう}",
     "titleZh": "和朋友聊跑完市民马拉松：复盘路线、配速心得与互相鼓励",
     "emoji": "🏅",
-    "accent": "#ea580c",
-    "accentDark": "#fb923c",
+    "accent": "#8c5a3c",
+    "accentDark": "#c98b63",
     "speakers": [
       {
         "id": "friend",
@@ -4758,8 +4758,8 @@
     "title": "{映画|えい が}のあとの{食事|しょく じ}と{感想|かん そう}トーク",
     "titleZh": "看完电影吃晚饭聊天：交流观后感、吐槽催泪结局与顺路逛书店",
     "emoji": "🎬",
-    "accent": "#7c3aed",
-    "accentDark": "#a78bfa",
+    "accent": "#d97706",
+    "accentDark": "#fbbf24",
     "speakers": [
       {
         "id": "friend",
@@ -5003,8 +5003,8 @@
     "title": "{四季|し き}の{観光|かん こう}と{地域|ち いき}の{未来|み らい}",
     "titleZh": "四季旅游与地方小镇的可持续发展（短文）",
     "emoji": "🏞️",
-    "accent": "#047857",
-    "accentDark": "#34d399",
+    "accent": "#0369a1",
+    "accentDark": "#38bdf8",
     "speakers": [
       {
         "id": "narrator",
@@ -5150,8 +5150,8 @@
     "title": "{同級生|どう きゅう せい}の{帰国|き こく}と{歓迎会|かん げい かい}の{誘|さそ}い",
     "titleZh": "和老同学聊旧友回国与欢迎会：打听近况、缓解紧张与决定赴约",
     "emoji": "🥂",
-    "accent": "#4f46e5",
-    "accentDark": "#818cf8",
+    "accent": "#8c5a3c",
+    "accentDark": "#c98b63",
     "speakers": [
       {
         "id": "friend",
@@ -5234,8 +5234,8 @@
     "title": "{伝統|でん とう}{工芸|こう げい}を{守|まも}る{職人|しょく にん}たち",
     "titleZh": "守护传统手工艺的匠人们（短文）",
     "emoji": "🏺",
-    "accent": "#92400e",
-    "accentDark": "#f59e0b",
+    "accent": "#475569",
+    "accentDark": "#94a3b8",
     "speakers": [
       {
         "id": "narrator",
@@ -5297,8 +5297,8 @@
     "title": "{猛暑|もう しょ}と{都市|と し}{生活|せい かつ}の{工夫|く ふう}",
     "titleZh": "酷暑天气与城市防暑对策（短文）",
     "emoji": "☀️",
-    "accent": "#c2410c",
-    "accentDark": "#fb923c",
+    "accent": "#0891b2",
+    "accentDark": "#22d3ee",
     "speakers": [
       {
         "id": "narrator",
@@ -5360,7 +5360,7 @@
     "title": "ベーカリーカフェでの{注文|ちゅう もん}と{質問|しつ もん}",
     "titleZh": "在烘焙咖啡店点单咨询：点现烤面包、问吃法与加热建议",
     "emoji": "🥖",
-    "accent": "#b45309",
+    "accent": "#d97706",
     "accentDark": "#fbbf24",
     "speakers": [
       {
@@ -5444,8 +5444,8 @@
     "title": "{三年|さん ねん}ぶりの{友達|とも だち}との{再会|さい かい}",
     "titleZh": "和老朋友时隔三年重逢：喝咖啡叙旧、聊摄影与新生活",
     "emoji": "☕",
-    "accent": "#0d9488",
-    "accentDark": "#2dd4bf",
+    "accent": "#8c5a3c",
+    "accentDark": "#c98b63",
     "speakers": [
       {
         "id": "friend",
@@ -5528,8 +5528,8 @@
     "title": "{特急|とっ きゅう}を{逃|のが}したあとの{予定|よ てい}{調整|ちょう せい}",
     "titleZh": "错过特快列车后的冷静补救：告别懊恼、算准时间与联系酒店",
     "emoji": "🚉",
-    "accent": "#2563eb",
-    "accentDark": "#60a5fa",
+    "accent": "#0369a1",
+    "accentDark": "#38bdf8",
     "speakers": [
       {
         "id": "friend",
@@ -5612,8 +5612,8 @@
     "title": "{試験|し けん}{前夜|ぜん や}の{姉弟|きょう だい}の{会話|かい わ}",
     "titleZh": "考前晚上的姐弟对话：催促早睡、检查准考证与互道晚安",
     "emoji": "🛏️",
-    "accent": "#db2777",
-    "accentDark": "#f472b6",
+    "accent": "#059669",
+    "accentDark": "#34d399",
     "speakers": [
       {
         "id": "sister",
@@ -5696,8 +5696,8 @@
     "title": "{卒業|そつ ぎょう}{論文|ろん ぶん}の{提出|てい しゅつ}{前|まえ}{相談|そう だん}",
     "titleZh": "和前辈复盘毕业论文定稿：精简初稿、敲定案例与顺利收尾",
     "emoji": "📝",
-    "accent": "#4338ca",
-    "accentDark": "#818cf8",
+    "accent": "#0d9488",
+    "accentDark": "#2dd4bf",
     "speakers": [
       {
         "id": "senpai",
@@ -5769,12 +5769,12 @@
     "id": "new-museum-opening-announcement",
     "kind": "passage",
     "level": "N2",
-    "category": "service",
+    "category": "travel",
     "title": "{市民|しみん}{美術館|びじゅつかん}リニューアル{開館|かいかん}のご{案内|あんない}",
     "titleZh": "市民美术馆翻新重开与入馆须知公告（短文）",
     "emoji": "🏛️",
-    "accent": "#475569",
-    "accentDark": "#94a3b8",
+    "accent": "#0369a1",
+    "accentDark": "#38bdf8",
     "speakers": [
       {
         "id": "narrator",
@@ -5836,8 +5836,8 @@
     "title": "{地方|ち ほう}{鉄道|てつ どう}の{再生|さい せい}ストーリー",
     "titleZh": "地方铁路线的复兴尝试（短文）",
     "emoji": "🚋",
-    "accent": "#0f766e",
-    "accentDark": "#2dd4bf",
+    "accent": "#4f46e5",
+    "accentDark": "#818cf8",
     "speakers": [
       {
         "id": "narrator",
@@ -5899,8 +5899,8 @@
     "title": "AIとこれからの{働|はたら}き{方|かた}",
     "titleZh": "AI 与未来的职场工作方式（短文）",
     "emoji": "🤖",
-    "accent": "#4338ca",
-    "accentDark": "#818cf8",
+    "accent": "#475569",
+    "accentDark": "#94a3b8",
     "speakers": [
       {
         "id": "narrator",
@@ -5962,8 +5962,8 @@
     "title": "{家庭|か てい}でできる{防災|ぼう さい}の{備|そな}え",
     "titleZh": "家庭防灾准备与避险指南（短文）",
     "emoji": "🧯",
-    "accent": "#b91c1c",
-    "accentDark": "#f87171",
+    "accent": "#059669",
+    "accentDark": "#34d399",
     "speakers": [
       {
         "id": "narrator",
@@ -6025,8 +6025,8 @@
     "title": "{街|まち}をきれいにする{地域|ち いき}{活動|かつ どう}",
     "titleZh": "社区环保与美化公益倡议（短文）",
     "emoji": "🌱",
-    "accent": "#15803d",
-    "accentDark": "#4ade80",
+    "accent": "#475569",
+    "accentDark": "#94a3b8",
     "speakers": [
       {
         "id": "narrator",
@@ -6088,8 +6088,8 @@
     "title": "{幼|おさな}いころのピアノの{記憶|き おく}",
     "titleZh": "童年学琴与音乐回忆（短文）",
     "emoji": "🎹",
-    "accent": "#7c3aed",
-    "accentDark": "#a78bfa",
+    "accent": "#8c5a3c",
+    "accentDark": "#c98b63",
     "speakers": [
       {
         "id": "narrator",
@@ -6151,7 +6151,7 @@
     "title": "{急|きゅう}な{納期|のう き}{相談|そう だん}への{対応|たい おう}",
     "titleZh": "职场应对客户加急需求：评估工期、立场分析与折中方案",
     "emoji": "📊",
-    "accent": "#1e40af",
+    "accent": "#2563eb",
     "accentDark": "#60a5fa",
     "speakers": [
       {
@@ -6235,7 +6235,7 @@
     "title": "{空港|くうこう}でのフライト{遅延|ちえん}と{待|ま}ち{時間|じかん}",
     "titleZh": "机场航班延误时的应对：吐槽突发晚点、庆幸赶上接送与调整心态",
     "emoji": "🛫",
-    "accent": "#0284c7",
+    "accent": "#0369a1",
     "accentDark": "#38bdf8",
     "speakers": [
       {
@@ -6319,8 +6319,8 @@
     "title": "{先輩|せん ぱい}とのキャリア{相談|そう だん}と{挑戦|ちょう せん}",
     "titleZh": "和前辈聊职业突破：前辈寄语、坚持尝试与不留遗憾",
     "emoji": "🚀",
-    "accent": "#4f46e5",
-    "accentDark": "#818cf8",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
     "speakers": [
       {
         "id": "senpai",
@@ -6403,8 +6403,8 @@
     "title": "{忙|いそが}しい{一週間|いっ しゅう かん}のあとの{食事会|しょく じ かい}",
     "titleZh": "熬过忙碌一周后的聚餐吐槽：慰劳自己、感慨美味与约定早休",
     "emoji": "🍲",
-    "accent": "#c2410c",
-    "accentDark": "#fb923c",
+    "accent": "#d97706",
+    "accentDark": "#fbbf24",
     "speakers": [
       {
         "id": "friend",
@@ -6487,8 +6487,8 @@
     "title": "{兄妹|きょう だい}の{貯金|ちょ きん}と{車|くるま}{購入|こう にゅう}トーク",
     "titleZh": "兄妹闲聊攒钱与买车：互怼消费习惯、揭秘头款与互相打气",
     "emoji": "🚗",
-    "accent": "#0369a1",
-    "accentDark": "#38bdf8",
+    "accent": "#059669",
+    "accentDark": "#34d399",
     "speakers": [
       {
         "id": "sister",
@@ -6571,8 +6571,8 @@
     "title": "カフェ{開業|かい ぎょう}の{夢|ゆめ}と{迷|まよ}いの{相談|そう だん}",
     "titleZh": "和朋友聊开一家社区咖啡店的梦想：跨出犹豫、定下期限与互相打气",
     "emoji": "🏡",
-    "accent": "#059669",
-    "accentDark": "#34d399",
+    "accent": "#8c5a3c",
+    "accentDark": "#c98b63",
     "speakers": [
       {
         "id": "friend",
@@ -6655,8 +6655,8 @@
     "title": "{老舗|しにせ}コーヒーブランドの{進化|しん か}",
     "titleZh": "精品咖啡老店的进化与坚守（短文）",
     "emoji": "☕",
-    "accent": "#78350f",
-    "accentDark": "#fbbf24",
+    "accent": "#475569",
+    "accentDark": "#94a3b8",
     "speakers": [
       {
         "id": "narrator",
@@ -6718,8 +6718,8 @@
     "title": "{来期|らい き}の{勤務|きん む}{制度|せい ど}{改定|かい てい}のお{知|し}らせ",
     "titleZh": "新财年办公与考勤制度调整通知（短文）",
     "emoji": "📋",
-    "accent": "#334155",
-    "accentDark": "#94a3b8",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
     "speakers": [
       {
         "id": "narrator",
@@ -6781,8 +6781,8 @@
     "title": "{旅行先|りょ こう さき}での{食|た}べ{放題|ほう だい}ホテル{体験|たい けん}",
     "titleZh": "旅行时吃自助餐的趣事：吐槽眼大肚小、漏吃甜点与聊回程顺路采购",
     "emoji": "🍰",
-    "accent": "#be185d",
-    "accentDark": "#f472b6",
+    "accent": "#d97706",
+    "accentDark": "#fbbf24",
     "speakers": [
       {
         "id": "friend",
@@ -6865,7 +6865,7 @@
     "title": "プロジェクト{振|ふ}り{返|かえ}りの{率直|そっ ちょく}な{話|はな}し{合|あ}い",
     "titleZh": "项目复盘时的坦诚沟通：划清误会、各自复盘与准备下次优化",
     "emoji": "🤝",
-    "accent": "#1e3a8a",
+    "accent": "#2563eb",
     "accentDark": "#60a5fa",
     "speakers": [
       {
@@ -6948,8 +6948,8 @@
     "category": "shopping",
     "level": "N3",
     "emoji": "👓",
-    "accent": "#2b6cb0",
-    "accentDark": "#63b3ed",
+    "accent": "#db2777",
+    "accentDark": "#f472b6",
     "kind": "dialogue",
     "speakers": [
       {
@@ -7032,8 +7032,8 @@
     "category": "work",
     "level": "N3",
     "emoji": "💻",
-    "accent": "#2b6cb0",
-    "accentDark": "#63b3ed",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
     "kind": "dialogue",
     "speakers": [
       {
@@ -7102,8 +7102,8 @@
     "category": "admin",
     "level": "N1",
     "emoji": "🏛️",
-    "accent": "#2c5282",
-    "accentDark": "#90cdf4",
+    "accent": "#0f766e",
+    "accentDark": "#2dd4bf",
     "kind": "passage",
     "speakers": [
       {
@@ -7159,8 +7159,8 @@
     "category": "opinion",
     "level": "N1",
     "emoji": "📰",
-    "accent": "#285e61",
-    "accentDark": "#81e6d9",
+    "accent": "#475569",
+    "accentDark": "#94a3b8",
     "kind": "passage",
     "speakers": [
       {
@@ -7213,11 +7213,11 @@
     "id": "traditional-artisan-masterwork-essay",
     "title": "{百年|ひゃく ねん}{漆器|しっ き}{職人|しょく にん}と{現代|げん だい}{工芸|こう げい}{美学|び がく}{随筆|ずい ひつ}",
     "titleZh": "百年漆器职人与当代工艺美学随笔（短文）",
-    "category": "study",
+    "category": "opinion",
     "level": "N1",
     "emoji": "🏺",
-    "accent": "#744210",
-    "accentDark": "#fbd38d",
+    "accent": "#475569",
+    "accentDark": "#94a3b8",
     "kind": "passage",
     "speakers": [
       {
@@ -7270,11 +7270,11 @@
     "id": "museum-farewell-retrospective-speech",
     "title": "{市民|し みん}{美術館|び じゅつ かん}・{大規模|だい き ぼ}{改修|かい しゅう}{前|まえ}の{記念|き ねん}{挨拶|あい さつ}",
     "titleZh": "市民美术馆闭馆大修前的纪念致辞（短文）",
-    "category": "service",
+    "category": "travel",
     "level": "N1",
     "emoji": "🖼️",
-    "accent": "#553c9a",
-    "accentDark": "#b794f4",
+    "accent": "#0369a1",
+    "accentDark": "#38bdf8",
     "kind": "passage",
     "speakers": [
       {
@@ -7330,8 +7330,8 @@
     "category": "travel",
     "level": "N1",
     "emoji": "🏮",
-    "accent": "#9c4221",
-    "accentDark": "#f6ad55",
+    "accent": "#0369a1",
+    "accentDark": "#38bdf8",
     "kind": "passage",
     "speakers": [
       {
@@ -7387,8 +7387,8 @@
     "category": "medical",
     "level": "N1",
     "emoji": "🧬",
-    "accent": "#2b6cb0",
-    "accentDark": "#63b3ed",
+    "accent": "#0891b2",
+    "accentDark": "#22d3ee",
     "kind": "passage",
     "speakers": [
       {
@@ -7444,8 +7444,8 @@
     "category": "travel",
     "level": "N1",
     "emoji": "🏔️",
-    "accent": "#1a365d",
-    "accentDark": "#90cdf4",
+    "accent": "#0369a1",
+    "accentDark": "#38bdf8",
     "kind": "passage",
     "speakers": [
       {
@@ -7501,8 +7501,8 @@
     "category": "work",
     "level": "N1",
     "emoji": "💼",
-    "accent": "#2d3748",
-    "accentDark": "#a0aec0",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
     "kind": "dialogue",
     "speakers": [
       {
@@ -7577,8 +7577,8 @@
     "category": "work",
     "level": "N1",
     "emoji": "🛡️",
-    "accent": "#9b2c2c",
-    "accentDark": "#feb2b2",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
     "kind": "passage",
     "speakers": [
       {
@@ -7634,8 +7634,8 @@
     "category": "work",
     "level": "N1",
     "emoji": "🖥️",
-    "accent": "#2b6cb0",
-    "accentDark": "#63b3ed",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
     "kind": "dialogue",
     "speakers": [
       {
@@ -7710,8 +7710,8 @@
     "category": "food",
     "level": "N1",
     "emoji": "🍶",
-    "accent": "#9c4221",
-    "accentDark": "#f6ad55",
+    "accent": "#d97706",
+    "accentDark": "#fbbf24",
     "kind": "dialogue",
     "speakers": [
       {
@@ -7786,8 +7786,8 @@
     "category": "home",
     "level": "N1",
     "emoji": "🔨",
-    "accent": "#2f855a",
-    "accentDark": "#68d391",
+    "accent": "#059669",
+    "accentDark": "#34d399",
     "kind": "dialogue",
     "speakers": [
       {
@@ -7859,11 +7859,11 @@
     "id": "editorial-office-frank-critique",
     "title": "{編集部|へん しゅう ぶ}での{原稿|げん こう}{修正|しゅう せい}と{率直|そっ ちょく}な{意見|い けん}{交換|こう かん}",
     "titleZh": "出版社编辑部稿件修改与直言沟通",
-    "category": "opinion",
+    "category": "work",
     "level": "N1",
     "emoji": "✒️",
-    "accent": "#702459",
-    "accentDark": "#f687b3",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
     "kind": "dialogue",
     "speakers": [
       {
@@ -7938,8 +7938,8 @@
     "category": "transport",
     "level": "N1",
     "emoji": "⛈️",
-    "accent": "#4a5568",
-    "accentDark": "#cbd5e0",
+    "accent": "#4f46e5",
+    "accentDark": "#818cf8",
     "kind": "dialogue",
     "speakers": [
       {
@@ -8014,8 +8014,8 @@
     "category": "social",
     "level": "N1",
     "emoji": "🍡",
-    "accent": "#b7791f",
-    "accentDark": "#ecc94b",
+    "accent": "#8c5a3c",
+    "accentDark": "#c98b63",
     "kind": "dialogue",
     "speakers": [
       {
@@ -8090,8 +8090,8 @@
     "category": "study",
     "level": "N1",
     "emoji": "🎓",
-    "accent": "#4c51bf",
-    "accentDark": "#a3bffa",
+    "accent": "#0d9488",
+    "accentDark": "#2dd4bf",
     "kind": "dialogue",
     "speakers": [
       {
@@ -8166,8 +8166,8 @@
     "category": "social",
     "level": "N1",
     "emoji": "🎾",
-    "accent": "#2b6cb0",
-    "accentDark": "#63b3ed",
+    "accent": "#8c5a3c",
+    "accentDark": "#c98b63",
     "kind": "dialogue",
     "speakers": [
       {
@@ -8239,11 +8239,11 @@
     "id": "stage-actor-backstage-rehearsal",
     "title": "{小劇場|しょう げき じょう}{公演|こう えん}リハーサル{舞台裏|ぶ たい うら}での{励|はげ}まし{合|あ}い",
     "titleZh": "小剧场公演彩排后台的互相打气",
-    "category": "service",
+    "category": "work",
     "level": "N1",
     "emoji": "🎭",
-    "accent": "#c53030",
-    "accentDark": "#fc8181",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
     "kind": "dialogue",
     "speakers": [
       {
@@ -8318,8 +8318,8 @@
     "category": "social",
     "level": "N1",
     "emoji": "🎐",
-    "accent": "#d69e2e",
-    "accentDark": "#faf089",
+    "accent": "#8c5a3c",
+    "accentDark": "#c98b63",
     "kind": "dialogue",
     "speakers": [
       {
@@ -8391,11 +8391,11 @@
     "id": "late-night-bookstore-life-choices",
     "title": "{深夜|しん や}の{独立|どく りつ}{書店|しょ てん}での{再会|さい かい}と{進路|しん ろ}の{告白|こく はく}",
     "titleZh": "深夜独立书店偶遇与职业选择坦白",
-    "category": "shopping",
+    "category": "social",
     "level": "N1",
     "emoji": "📚",
-    "accent": "#319795",
-    "accentDark": "#4fd1c5",
+    "accent": "#8c5a3c",
+    "accentDark": "#c98b63",
     "kind": "dialogue",
     "speakers": [
       {
@@ -8556,13 +8556,14 @@
       }
     ],
     "accent": "#4f46e5",
-    "accentDark": "#818cf8"
+    "accentDark": "#818cf8",
+    "level": "N5"
   },
   {
     "id": "jlpt-n5-point-library-hours",
     "category": "study",
     "title": "JLPT N5 {聴解|ちょう かい}：{図書館|と しょ かん}の{利用|り よう}{案内|あん ない}",
-    "titleZh": "JLPT N5 听力：图书馆使用指南",
+    "titleZh": "JLPT N5 要点理解：图书馆使用指南",
     "emoji": "📖",
     "kind": "jlpt",
     "jlpt": {
@@ -8658,7 +8659,8 @@
       }
     ],
     "accent": "#0d9488",
-    "accentDark": "#2dd4bf"
+    "accentDark": "#2dd4bf",
+    "level": "N5"
   },
   {
     "id": "jlpt-n5-gaiyo-homestay-weekend",
@@ -8753,7 +8755,8 @@
       }
     ],
     "accent": "#8c5a3c",
-    "accentDark": "#c98b63"
+    "accentDark": "#c98b63",
+    "level": "N5"
   },
   {
     "id": "jlpt-n5-sokuji-borrowed-umbrella",
@@ -8841,7 +8844,8 @@
       }
     ],
     "accent": "#8c5a3c",
-    "accentDark": "#c98b63"
+    "accentDark": "#c98b63",
+    "level": "N5"
   },
   {
     "id": "jlpt-n5-togo-bento-menu",
@@ -8942,7 +8946,8 @@
       }
     ],
     "accent": "#d97706",
-    "accentDark": "#fbbf24"
+    "accentDark": "#fbbf24",
+    "level": "N5"
   },
   {
     "id": "jlpt-n4-kadaireikai-parttime-shift",
@@ -9044,13 +9049,14 @@
       }
     ],
     "accent": "#2563eb",
-    "accentDark": "#60a5fa"
+    "accentDark": "#60a5fa",
+    "level": "N4"
   },
   {
     "id": "jlpt-n4-point-clinic-reservation",
     "category": "medical",
     "title": "JLPT N4 {聴解|ちょう かい}：{病院|びょう いん}の{予約|よ やく}",
-    "titleZh": "JLPT N4 听力：诊所预约复诊",
+    "titleZh": "JLPT N4 要点理解：诊所预约复诊",
     "emoji": "🏥",
     "kind": "jlpt",
     "jlpt": {
@@ -9139,7 +9145,8 @@
       }
     ],
     "accent": "#0891b2",
-    "accentDark": "#22d3ee"
+    "accentDark": "#22d3ee",
+    "level": "N4"
   },
   {
     "id": "jlpt-n4-gaiyo-cooking-class-announcement",
@@ -9234,7 +9241,8 @@
       }
     ],
     "accent": "#0d9488",
-    "accentDark": "#2dd4bf"
+    "accentDark": "#2dd4bf",
+    "level": "N4"
   },
   {
     "id": "jlpt-n4-sokuji-mentor-dinner-invite",
@@ -9329,7 +9337,8 @@
       }
     ],
     "accent": "#8c5a3c",
-    "accentDark": "#c98b63"
+    "accentDark": "#c98b63",
+    "level": "N4"
   },
   {
     "id": "jlpt-n4-togo-guesthouse-rooms",
@@ -9424,7 +9433,8 @@
       }
     ],
     "accent": "#0369a1",
-    "accentDark": "#38bdf8"
+    "accentDark": "#38bdf8",
+    "level": "N4"
   },
   {
     "id": "jlpt-n3-kadaireikai-event-booth",
@@ -9526,7 +9536,8 @@
       }
     ],
     "accent": "#0d9488",
-    "accentDark": "#2dd4bf"
+    "accentDark": "#2dd4bf",
+    "level": "N3"
   },
   {
     "id": "jlpt-n3-point-apartment-moveout",
@@ -9621,7 +9632,8 @@
       }
     ],
     "accent": "#059669",
-    "accentDark": "#34d399"
+    "accentDark": "#34d399",
+    "level": "N3"
   },
   {
     "id": "jlpt-n3-gaiyo-bookstore-radio",
@@ -9723,7 +9735,8 @@
       }
     ],
     "accent": "#475569",
-    "accentDark": "#94a3b8"
+    "accentDark": "#94a3b8",
+    "level": "N3"
   },
   {
     "id": "jlpt-n3-sokuji-urgent-slide-fix",
@@ -9811,7 +9824,8 @@
       }
     ],
     "accent": "#2563eb",
-    "accentDark": "#60a5fa"
+    "accentDark": "#60a5fa",
+    "level": "N3"
   },
   {
     "id": "jlpt-n3-togo-fitness-membership",
@@ -9912,7 +9926,8 @@
       }
     ],
     "accent": "#9333ea",
-    "accentDark": "#c084fc"
+    "accentDark": "#c084fc",
+    "level": "N3"
   },
   {
     "id": "jlpt-n2-kadaireikai-factory-tour",
@@ -10021,13 +10036,14 @@
       }
     ],
     "accent": "#2563eb",
-    "accentDark": "#60a5fa"
+    "accentDark": "#60a5fa",
+    "level": "N2"
   },
   {
     "id": "jlpt-n2-point-supermarket-layout",
-    "category": "shopping",
+    "category": "work",
     "title": "JLPT N2 {売場|うり ば}の{動線|どう せん}{改善|かい ぜん}：スーパーの{配置|はい ち}{見直|み なお}し",
-    "titleZh": "JLPT N2 卖场动线改善：超市布局重构复盘",
+    "titleZh": "JLPT N2 要点理解：超市卖场动线改善复盘",
     "emoji": "🛒",
     "kind": "jlpt",
     "jlpt": {
@@ -10122,8 +10138,9 @@
         "style": "calm, standard test question delivery"
       }
     ],
-    "accent": "#db2777",
-    "accentDark": "#f472b6"
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
+    "level": "N2"
   },
   {
     "id": "jlpt-n2-gaiyo-remote-town-revival",
@@ -10218,7 +10235,8 @@
       }
     ],
     "accent": "#475569",
-    "accentDark": "#94a3b8"
+    "accentDark": "#94a3b8",
+    "level": "N2"
   },
   {
     "id": "jlpt-n2-sokuji-client-schedule-pushback",
@@ -10306,7 +10324,8 @@
       }
     ],
     "accent": "#2563eb",
-    "accentDark": "#60a5fa"
+    "accentDark": "#60a5fa",
+    "level": "N2"
   },
   {
     "id": "jlpt-n2-togo-training-seminar",
@@ -10414,7 +10433,8 @@
       }
     ],
     "accent": "#2563eb",
-    "accentDark": "#60a5fa"
+    "accentDark": "#60a5fa",
+    "level": "N2"
   },
   {
     "id": "jlpt-n1-kadaireikai-research-grant",
@@ -10516,13 +10536,14 @@
       }
     ],
     "accent": "#0d9488",
-    "accentDark": "#2dd4bf"
+    "accentDark": "#2dd4bf",
+    "level": "N1"
   },
   {
     "id": "jlpt-n1-point-packaging-regulation",
     "category": "work",
     "title": "JLPT N1 {聴解|ちょう かい}：{環境|かん きょう}{配慮|はい りょ}{包装|ほう そう}への{切|き}り{替|か}え",
-    "titleZh": "JLPT N1 听力：环保包装的更换",
+    "titleZh": "JLPT N1 要点理解：环保包装更换决策",
     "emoji": "♻️",
     "kind": "jlpt",
     "jlpt": {
@@ -10618,7 +10639,8 @@
       }
     ],
     "accent": "#2563eb",
-    "accentDark": "#60a5fa"
+    "accentDark": "#60a5fa",
+    "level": "N1"
   },
   {
     "id": "jlpt-n1-gaiyo-museum-curation",
@@ -10720,7 +10742,8 @@
       }
     ],
     "accent": "#475569",
-    "accentDark": "#94a3b8"
+    "accentDark": "#94a3b8",
+    "level": "N1"
   },
   {
     "id": "jlpt-n1-sokuji-executive-policy-pivot",
@@ -10808,7 +10831,8 @@
       }
     ],
     "accent": "#2563eb",
-    "accentDark": "#60a5fa"
+    "accentDark": "#60a5fa",
+    "level": "N1"
   },
   {
     "id": "jlpt-n1-togo-municipal-subsidy",
@@ -10910,7 +10934,8 @@
       }
     ],
     "accent": "#0f766e",
-    "accentDark": "#2dd4bf"
+    "accentDark": "#2dd4bf",
+    "level": "N1"
   },
   {
     "id": "ono-daily-rain-and-fatigue",

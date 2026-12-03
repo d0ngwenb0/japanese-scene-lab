@@ -10,6 +10,7 @@ import { stripFurigana } from '../lib/copy';
 import { ShareDialog } from './ShareDialog';
 import {
   CATEGORY_OPTIONS,
+  categoryLabel,
   isSceneCategory,
   sceneCategory,
   type CategoryFilter,
@@ -318,6 +319,7 @@ export function ScenarioList({
           <ul key="cards" className="scene-cards">
             {filtered.map((scene, idx) => {
               const lv = sceneLevel(scene);
+              const catLabel = categoryLabel(sceneCategory(scene));
               return (
               <li
                 key={scene.id}
@@ -348,20 +350,13 @@ export function ScenarioList({
                       }}
                     />
                     <span className="scene-cover-badges">
-                      {scene.kind === 'jlpt' ? (
-                        <span className="kind-badge level-badge" data-level={lv ?? undefined}>
-                          {lv ? `JLPT ${lv}` : 'JLPT'}
+                      {lv ? (
+                        <span className="kind-badge level-badge" data-level={lv}>
+                          {lv}
                         </span>
-                      ) : (
-                        <>
-                          {lv ? (
-                            <span className="kind-badge level-badge" data-level={lv}>
-                              {lv}
-                            </span>
-                          ) : null}
-                          {scene.kind === 'passage' ? <span className="kind-badge">短文</span> : null}
-                        </>
-                      )}
+                      ) : null}
+                      {scene.kind === 'jlpt' ? <span className="kind-badge kind-jlpt">JLPT</span> : null}
+                      {scene.kind === 'passage' ? <span className="kind-badge">短文</span> : null}
                     </span>
                   </div>
                   <span className="scene-card-body">
@@ -370,6 +365,8 @@ export function ScenarioList({
                     </span>
                     <span className="card-zh">{scene.titleZh}</span>
                     <span className="card-foot">
+                      <span className="card-cat">{catLabel}</span>
+                      <span className="card-dot" aria-hidden="true">·</span>
                       <span>{scene.lines.length} {scene.kind === 'passage' ? '段' : '句'}</span>
                     </span>
                   </span>
@@ -409,6 +406,7 @@ export function ScenarioList({
           <ul key="list" className="scene-list">
             {filtered.map((scene, idx) => {
               const lv = sceneLevel(scene);
+              const catLabel = categoryLabel(sceneCategory(scene));
               return (
               <li
                 key={scene.id}
@@ -440,20 +438,14 @@ export function ScenarioList({
                       <span className="scene-jp" lang="ja">
                         <Furigana text={scene.title} />
                       </span>
-                      {scene.kind === 'jlpt' ? (
-                        <span className="kind-badge level-badge" data-level={lv ?? undefined}>
-                          {lv ? `JLPT ${lv}` : 'JLPT'}
+                      {lv ? (
+                        <span className="kind-badge level-badge" data-level={lv}>
+                          {lv}
                         </span>
-                      ) : (
-                        <>
-                          {lv ? (
-                            <span className="kind-badge level-badge" data-level={lv}>
-                              {lv}
-                            </span>
-                          ) : null}
-                          {scene.kind === 'passage' ? <span className="kind-badge">短文</span> : null}
-                        </>
-                      )}
+                      ) : null}
+                      {scene.kind === 'jlpt' ? <span className="kind-badge kind-jlpt">JLPT</span> : null}
+                      {scene.kind === 'passage' ? <span className="kind-badge">短文</span> : null}
+                      <span className="scene-cat-tag">{catLabel}</span>
                     </span>
                     <span className="scene-zh">{scene.titleZh}</span>
                   </span>

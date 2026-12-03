@@ -776,6 +776,31 @@ a:focus-visible {
   white-space: nowrap;
 }
 
+.kind-badge.kind-jlpt {
+  color: var(--accent-text);
+  border-color: color-mix(in srgb, var(--accent) 26%, var(--border));
+  background: var(--accent-soft);
+}
+
+.kind-badge.cat-badge {
+  color: var(--muted);
+}
+
+.scene-cat-tag {
+  font-size: 11px;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.card-cat {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.card-dot {
+  color: var(--faint);
+}
+
 .level-badge,
 .scene-menu-level,
 .level-chip.is-on {
@@ -1009,8 +1034,8 @@ a:focus-visible {
 .card-foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: flex-start;
+  gap: 5px;
   margin-top: auto;
   padding-top: 12px;
   padding-right: 68px;

@@ -1,6 +1,7 @@
 import type { Line, Scenario } from '../types';
 import { stripFurigana } from './copy';
 import { sceneLevel } from './jlptLevels';
+import { categoryLabel, sceneCategory } from './sceneCategories';
 
 export function buildShareUrl(sceneId: string, lineId?: string): string {
   const base = `${window.location.origin}${window.location.pathname}`;
@@ -14,16 +15,18 @@ export function buildShareText(
 ): string {
   const titleJa = stripFurigana(scenario.title);
   const level = sceneLevel(scenario);
+  const cat = categoryLabel(sceneCategory(scenario));
   const kindText =
     scenario.kind === 'jlpt'
-      ? `JLPT ${level ?? ''} 听力练习`.trim()
+      ? `JLPT 听力`
       : scenario.kind === 'passage'
-        ? `${level ? `${level} ` : ''}短文精读`
-        : `${level ? `${level} ` : ''}情景对话`;
+        ? '短文精读'
+        : '情景对话';
+  const tags = [level, kindText, cat].filter(Boolean).join(' · ');
 
   const lines: string[] = [
-    `${scenario.emoji} ${titleJa}`,
-    `${scenario.titleZh}（${kindText} · ${scenario.lines.length}${scenario.kind === 'passage' ? '段' : '句'}）`,
+    `${titleJa}`,
+    `${scenario.titleZh}（${tags} · ${scenario.lines.length}${scenario.kind === 'passage' ? '段' : '句'}）`,
   ];
 
   const featured = options?.line ?? scenario.lines[0];
@@ -153,18 +156,16 @@ export async function renderShareCardBlob(
   }
   ctx.restore();
 
-  // 级别徽章 + emoji
+  // 级别 / 类型 / 分类标签
   const level = sceneLevel(scenario);
-  const badgeLabel =
-    scenario.kind === 'jlpt'
-      ? `JLPT ${level ?? ''}`.trim()
-      : scenario.kind === 'passage'
-        ? `${level ?? ''} · 短文精读`.replace(/^\s*·\s*/, '')
-        : `${level ?? ''} · 情景对话`.replace(/^\s*·\s*/, '');
+  const cat = categoryLabel(sceneCategory(scenario));
+  const kindWord =
+    scenario.kind === 'jlpt' ? 'JLPT 听力' : scenario.kind === 'passage' ? '短文精读' : '情景对话';
+  const badgeParts = [level, kindWord, cat].filter(Boolean).join(' · ');
 
   let y = imgY + imgH + 56;
-  ctx.font = '600 26px "Hiragino Sans", "PingFang SC", system-ui, sans-serif';
-  const badgeText = `${scenario.emoji}  ${badgeLabel} · ${scenario.lines.length}${scenario.kind === 'passage' ? '段' : '句'}`;
+  ctx.font = '600 25px "Hiragino Sans", "PingFang SC", system-ui, sans-serif';
+  const badgeText = `${badgeParts} · ${scenario.lines.length}${scenario.kind === 'passage' ? '段' : '句'}`;
   const badgeWidth = Math.min(imgW, ctx.measureText(badgeText).width + 44);
   drawRoundedRect(ctx, 84, y - 34, badgeWidth, 48, 24);
   ctx.fillStyle = 'rgba(140, 90, 60, 0.12)';
