@@ -10,7 +10,6 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const audioRoot = join(root, 'public', 'audio');
-const videoRoot = join(root, 'public', 'video');
 const manifestPath = join(audioRoot, 'manifest.json');
 const scenarios = JSON.parse(readFileSync(join(root, 'src', 'data', 'scenarios.json'), 'utf8'));
 const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {};
@@ -126,27 +125,6 @@ for (const scene of Array.isArray(scenarios) ? scenarios : []) {
   }
   if (scene.level !== undefined && !VALID_LEVELS.has(scene.level)) {
     errors.push(`${where}: level 无效（${scene.level}）`);
-  }
-  if (scene.video) {
-    const videoPath = join(videoRoot, `${scene.id}.mp4`);
-    const captionsPath = join(videoRoot, `${scene.id}.vtt`);
-    if (!existsSync(videoPath)) {
-      errors.push(`${where}: 缺少视频 ${scene.id}.mp4`);
-    }
-    const captions = existsSync(captionsPath) ? readFileSync(captionsPath, 'utf8') : '';
-    if (!/^WEBVTT\b/.test(captions)) {
-      errors.push(`${where}: 缺少有效的 WebVTT 字幕 ${scene.id}.vtt`);
-    } else {
-      const cues = captions.trim().replace(/\r\n/g, '\n').split(/\n{2,}/).slice(1)
-        .map((cue) => cue.split('\n').slice(1).join('\n'));
-      const lines = scene.lines.map((line) => `${stripFurigana(line.ja)}\n${line.zh}`);
-      if (cues.length !== lines.length || cues.some((cue, index) => cue !== lines[index])) {
-        errors.push(`${where}: 视频字幕必须逐句与语音场景的日文和中文一致`);
-      }
-    }
-    if (!existsSync(join(videoRoot, `${scene.id}.jpg`))) {
-      errors.push(`${where}: 缺少视频封面 ${scene.id}.jpg`);
-    }
   }
   const isPassage = scene.kind === 'passage';
   const isJlpt = scene.kind === 'jlpt';

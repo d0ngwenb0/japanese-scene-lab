@@ -336,7 +336,6 @@ export function ScenarioList({
                       {scene.emoji}
                     </span>
                     <span className="card-head-right">
-                      {scene.video ? <span className="kind-badge">视频</span> : null}
                       {scene.kind === 'jlpt' ? (
                         <span className="kind-badge level-badge" data-level={lv ?? undefined}>
                           {lv ? `JLPT ${lv}` : 'JLPT'}
@@ -403,7 +402,6 @@ export function ScenarioList({
                         <Furigana text={scene.title} />
                       </span>
                       <span className="scene-zh">{scene.titleZh}</span>
-                      {scene.video ? <span className="kind-badge">视频</span> : null}
                       {scene.kind === 'jlpt' ? (
                         <span className="kind-badge level-badge" data-level={lv ?? undefined}>
                           {lv ? `JLPT ${lv}` : 'JLPT'}
