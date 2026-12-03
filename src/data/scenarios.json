@@ -6897,5 +6897,89 @@
         "style": "crisp, agreeable coworker closing at a steady normal conversational pace"
       }
     ]
+  },
+  {
+    "id": "optical-shop-eye-exam",
+    "title": "{眼鏡|めがね}{店|てん}で{視力検査|し りょく けん さ}と{眼鏡|めがね}{選|えら}び",
+    "titleZh": "在眼镜店验光并挑选眼镜",
+    "category": "shopping",
+    "level": "N3",
+    "emoji": "👓",
+    "accent": "#2b6cb0",
+    "accentDark": "#63b3ed",
+    "kind": "dialogue",
+    "speakers": [
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Aoede",
+        "style": "polite and practical customer looking for everyday and computer glasses"
+      },
+      {
+        "id": "staff",
+        "label": "店员",
+        "voice": "Orus",
+        "style": "attentive and knowledgeable optical shop staff"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "staff",
+        "ja": "いらっしゃいませ。{今日|きょう}はどのような{眼鏡|めがね}をお{探|さが}しでしょうか。",
+        "zh": "欢迎光临。请问您今天想找什么样的眼镜呢？",
+        "style": "warm and polite shop greeting"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "{仕事|し ごと}でパソコンを{長時間|ちょう じ かん}{使|つか}うので、{普段用|ふ だん よう}とブルーライトカットの{眼鏡|めがね}を{両方|りょう ほう}{見|み}たいです。あと、{視力検査|し りょく けん さ}もお{願|ねが}いできますか。",
+        "zh": "因为工作需要长时间用电脑，我想看看日常款和防蓝光这两种眼镜。另外，也可以顺便验一下光吗？",
+        "style": "polite and clear request"
+      },
+      {
+        "id": "l3",
+        "speaker": "staff",
+        "ja": "かしこまりました。まず{視力|し りょく}を{測|はか}ってから、フレームをゆっくりお{選|えら}びいただけます。{普段|ふ だん}お{使|つか}いの{眼鏡|めがね}はお{持|も}ちですか。",
+        "zh": "好的，明白了。我们先为您测一下视力，之后您可以慢慢挑选镜框。您平时戴的眼镜带来了吗？",
+        "style": "helpful and structured explanation"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "はい、こちらです。{最近|さい きん}{少|すこ}し{見|み}えにくくなった{気|き}がするので、{度数|ど すう}も{確認|かく にん}したいです。ちなみに、ブルーライトカットのレンズは{色|いろ}がついていますか。",
+        "zh": "嗯，就是这副。最近总觉得有点看不清了，所以也想确认一下度数。顺便问一下，防蓝光镜片是带颜色的吗？",
+        "style": "casual yet polite inquiry"
+      },
+      {
+        "id": "l5",
+        "speaker": "staff",
+        "ja": "ほぼ{透明|とう めい}なタイプと、{少|すこ}し{色味|いろ み}があるタイプがございます。{事務|じ む}{作業|さ ぎょう}が{中心|ちゅう しん}でしたら、{自然|し ぜん}な{見|み}え{方|かた}の{透明|とう めい}タイプが{人気|にん き}ですよ。",
+        "zh": "有几乎透明的款式，也有略带一点颜色的款式。如果您以办公室工作为主，视觉效果更自然的透明款很受欢迎哦。",
+        "style": "informative and reassuring recommendation"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "なるほど、それなら{仕事中|し ごと ちゅう}も{気|き}になりませんね。{軽|かる}くて{長時間|ちょう じ かん}{掛|か}けても{疲|つか}れにくいフレームも{紹介|しょう かい}してほしいです。",
+        "zh": "原来如此，那样的话工作时也不会觉得违和呢。我也希望您能推荐几款轻便、戴久了也不容易累的镜框。",
+        "style": "pleased and interested"
+      },
+      {
+        "id": "l7",
+        "speaker": "staff",
+        "ja": "{承知|しょう ち}いたしました。お{顔|かお}の{形|かたち}に{合|あ}うものをいくつかご{用意|よう い}しますので、{検査|けん さ}のあとで{試着|し ちゃく}してみてください。では、{検査室|けん さ しつ}へご{案内|あん ない}いたします。",
+        "zh": "好的，明白了。我会为您准备几款贴合脸型的镜框，请您在验光之后试戴看看。那么，这边请，我带您去验光室。",
+        "style": "courteous and guiding"
+      },
+      {
+        "id": "l8",
+        "speaker": "you",
+        "ja": "ありがとうございます。よろしくお{願|ねが}いします。",
+        "zh": "谢谢您，那就麻烦您了。",
+        "style": "appreciative and polite"
+      }
+    ]
   }
 ]

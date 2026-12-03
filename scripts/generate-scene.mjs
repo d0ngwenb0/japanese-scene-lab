@@ -69,6 +69,7 @@ const prompt = `你是一个日语生活场景对话语料设计师。请围绕�
    - "title": 日语标题，所有汉字必须用标准注音标注：可拆熟语按字用空格对齐（如 "{薬局|やっ きょく}で{薬|くすり}を{受|う}け{取|と}る"），熟字训/当て字整词不分隔（如 "{今日|きょう}"、"{大丈夫|だいじょうぶ}"），送假名和假名放花括号外
    - "titleZh": 简洁中文标题
    - "category": 从以下选一个：work, shopping, medical, food, transport, home, admin, study, social, travel, service, opinion
+   - "level": JLPT 难度等级（"N5" | "N4" | "N3" | "N2" | "N1"，根据主题复杂度填写）
    - "emoji": 1 个贴切 emoji
    - "accent": 明亮模式十六进制主题色（如 "#2b6cb0"）
    - "accentDark": 暗黑模式十六进制主题色（如 "#63b3ed"）
@@ -172,5 +173,6 @@ function runStep(cmd, args) {
 }
 
 runStep('node', ['scripts/generate-audio.mjs', `--only=${generated.id}`, '--force']);
+runStep('node', ['scripts/generate-glossary.mjs', `--only=${generated.id}`]);
 runStep('npm', ['run', 'check']);
 runStep('npm', ['run', 'corpus:check']);
