@@ -2,7 +2,7 @@
 
 本表以 [JLPT Sensei](https://jlptsensei.com/) 公开整理的 N5（84 项）、N4（132 项）、N3（182 项）、N2（197 项）、N1（253 项）共 **848 项完整语法目录** 为对照基准，由 `node scripts/check-grammar-coverage.mjs --write-doc` 对 [scenarios.json](../src/data/scenarios.json) 逐句扫描生成。
 
-当前状态：**848 / 848（100.0%）命中** · 覆盖全站 115 个场景 / 788 句（每条均绑定至少一条真实原句）。
+当前状态：**848 / 848（100.0%）命中** · 覆盖全站 150 个场景 / 1041 句（每条均绑定至少一条真实原句）。
 
 ## JLPT N5（84/84）
 
