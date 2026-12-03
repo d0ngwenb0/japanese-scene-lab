@@ -12,3 +12,6 @@ dist
 .npm-cache
 
 .tts-cache
+.gcp-*.json
+*service-account*.json
+gcp-key.json
