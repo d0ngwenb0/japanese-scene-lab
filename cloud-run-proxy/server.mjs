@@ -19,7 +19,6 @@ const DEFAULT_MODELS = [
   { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash（极速稳定）' },
   { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon（深度推理・较慢）' },
   { id: 'gemini-3.5-flash', label: 'Gemini 3.5 Flash' },
-  { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash' },
 ];
 
 const MODEL_NAME_RE = /^[a-z0-9][a-z0-9._-]{1,80}$/i;

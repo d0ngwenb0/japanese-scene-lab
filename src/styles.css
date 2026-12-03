@@ -3522,10 +3522,29 @@ rt[data-reading]::before {
   border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
 }
 
+.ai-pane-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .ai-pane-title {
   color: var(--ink);
   font-size: 14px;
   font-weight: 650;
+}
+
+.ai-provider-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .ai-pane-actions {
@@ -3913,9 +3932,45 @@ rt[data-reading]::before {
   gap: 8px;
 }
 
-.ai-settings label {
+.ai-settings label,
+.ai-field-label {
   color: var(--muted);
   font-size: 11.5px;
+}
+
+.ai-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.ai-mode-btn {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.ai-mode-btn:hover {
+  color: var(--ink);
+}
+
+.ai-mode-btn.is-active {
+  background: var(--surface);
+  color: var(--accent-text);
+  border-color: var(--border);
+  font-weight: 600;
 }
 
 .ai-settings input,

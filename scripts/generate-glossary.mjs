@@ -9,6 +9,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getVertexConfig, isVertexConfigured, vertexGenerateContent } from './lib/vertex.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const scenariosPath = join(root, 'src', 'data', 'scenarios.json');
@@ -33,6 +34,9 @@ function loadEnvFile(filePath) {
 loadEnvFile(join(root, '.env.local'));
 loadEnvFile(join(root, '.env'));
 
+const useVertex = isVertexConfigured();
+const vertexConfig = getVertexConfig();
+
 const apiKeys = [...new Set([
   ...(process.env.GEMINI_API_KEYS || '').split(',').map((s) => s.trim()),
   ...Object.entries(process.env)
@@ -40,9 +44,14 @@ const apiKeys = [...new Set([
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([, v]) => (v || '').trim()),
 ].filter(Boolean))];
-if (!apiKeys.length) {
-  throw new Error('缺少 GEMINI_API_KEY / GEMINI_API_KEYS，请在 .env.local 中配置。');
+if (!useVertex && !apiKeys.length) {
+  throw new Error('缺少 VERTEX_PROXY_URL/VERTEX_PROXY_PASSCODE（或 GOOGLE_APPLICATION_CREDENTIALS）及 GEMINI_API_KEY，请在 .env.local 中配置。');
 }
+console.log(
+  useVertex
+    ? `Provider: Vertex AI (${vertexConfig.mode === 'proxy' ? 'Cloud Run Proxy' : 'Direct SA'}) [GCP Free Credit]`
+    : `Provider: AI Studio (${apiKeys.length} keys)`,
+);
 
 const TOKEN_RE = /\{([^{}|]+)\|([^{}|]+)\}/g;
 const MODELS = process.env.GEMINI_GLOSSARY_MODEL
@@ -110,6 +119,46 @@ function parseSentence(ja) {
 
 async function callGemini(prompt, keyOffset = 0) {
   let lastErr = null;
+  const body = {
+    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    generationConfig: {
+      temperature: 0.2,
+      maxOutputTokens: 16384,
+      responseMimeType: 'application/json',
+    },
+  };
+
+  if (useVertex) {
+    for (const model of MODELS) {
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        try {
+          const res = await vertexGenerateContent({
+            model,
+            body,
+            signal: AbortSignal.timeout(90_000),
+          });
+          if (!res.ok) {
+            const detail = (await res.text().catch(() => '')).slice(0, 300);
+            lastErr = new Error(`${model} ${res.status}: ${detail}`);
+            if (res.status === 429 || res.status >= 500) {
+              await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
+              continue;
+            }
+            break;
+          }
+          const payload = await res.json();
+          const text = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) continue;
+          return JSON.parse(text);
+        } catch (err) {
+          lastErr = err;
+          await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
+        }
+      }
+    }
+    throw lastErr || new Error('Vertex AI 请求失败');
+  }
+
   for (const model of MODELS) {
     for (let attempt = 0; attempt < apiKeys.length * 2; attempt += 1) {
       const key = apiKeys[(keyOffset + attempt) % apiKeys.length];
@@ -119,14 +168,7 @@ async function callGemini(prompt, keyOffset = 0) {
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-            body: JSON.stringify({
-              contents: [{ role: 'user', parts: [{ text: prompt }] }],
-              generationConfig: {
-                temperature: 0.2,
-                maxOutputTokens: 16384,
-                responseMimeType: 'application/json',
-              },
-            }),
+            body: JSON.stringify(body),
             signal: AbortSignal.timeout(90_000),
           },
         );

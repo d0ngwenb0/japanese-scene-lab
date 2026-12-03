@@ -1,9 +1,28 @@
 const KEY_STORAGE = 'scene-lab:gemini-key:v1';
+const AI_MODE_STORAGE = 'scene-lab:ai-mode:v1';
+const PROXY_URL_STORAGE = 'scene-lab:vertex-proxy-url:v1';
+const PROXY_PASSCODE_STORAGE = 'scene-lab:vertex-proxy-passcode:v1';
 const MODEL_STORAGE = 'scene-lab:gemini-model:v1';
 const MODELS_CACHE_STORAGE = 'scene-lab:gemini-models-cache:v1';
 const MODELS_CACHE_TTL_MS = 12 * 60 * 60 * 1000;
 
+export const DEFAULT_VERTEX_PROXY_URL =
+  ((import.meta as ImportMeta & { env?: Record<string, string | undefined> }).env?.VITE_VERTEX_PROXY_URL ?? '')
+    .trim()
+    .replace(/\/+$/, '') || 'https://jp-vertex-proxy-401057077550.asia-northeast1.run.app';
+
 export const AUTO_MODEL_ID = 'auto';
+
+export type AiProviderMode = 'vertex-proxy' | 'api-key';
+
+export interface AiConnectionConfig {
+  mode: AiProviderMode;
+  apiKey: string;
+  proxyUrl: string;
+  proxyPasscode: string;
+}
+
+export type AiConnectionInput = AiConnectionConfig | string;
 
 export type FallbackReason = 'timeout' | 'rate_limit' | 'unavailable' | 'server_error' | 'error';
 
@@ -17,6 +36,7 @@ export const GEMINI_MODELS: ModelOption[] = [
   { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen（均衡快）' },
   { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash（极速稳定）' },
   { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon（深度推理・较慢）' },
+  { id: 'gemini-3.5-flash', label: 'Gemini 3.5 Flash' },
 ];
 
 const NON_CHAT_MODEL_RE =
@@ -88,21 +108,60 @@ function keyFingerprint(key: string): string {
   return `${trimmed.slice(0, 6)}:${trimmed.slice(-4)}:${trimmed.length}`;
 }
 
-export function loadCachedModels(key: string): {
+function normalizeProxyUrl(url: string): string {
+  const trimmed = url.trim().replace(/\/+$/, '');
+  return trimmed || DEFAULT_VERTEX_PROXY_URL;
+}
+
+export function normalizeConnection(input: AiConnectionInput): AiConnectionConfig {
+  if (typeof input === 'string') {
+    return {
+      mode: 'api-key',
+      apiKey: input.trim(),
+      proxyUrl: DEFAULT_VERTEX_PROXY_URL,
+      proxyPasscode: '',
+    };
+  }
+  return {
+    mode: input.mode,
+    apiKey: input.apiKey.trim(),
+    proxyUrl: normalizeProxyUrl(input.proxyUrl),
+    proxyPasscode: input.proxyPasscode.trim(),
+  };
+}
+
+export function hasActiveConnection(input: AiConnectionInput): boolean {
+  const conn = normalizeConnection(input);
+  return conn.mode === 'vertex-proxy'
+    ? Boolean(conn.proxyUrl && conn.proxyPasscode)
+    : Boolean(conn.apiKey);
+}
+
+export function connectionFingerprint(input: AiConnectionInput): string {
+  const conn = normalizeConnection(input);
+  if (conn.mode === 'vertex-proxy') {
+    if (!conn.proxyUrl || !conn.proxyPasscode) return '';
+    return `proxy:${conn.proxyUrl}:${keyFingerprint(conn.proxyPasscode)}`;
+  }
+  return conn.apiKey ? `key:${keyFingerprint(conn.apiKey)}` : '';
+}
+
+export function loadCachedModels(connection: AiConnectionInput): {
   models: ModelOption[];
   fresh: boolean;
   fromCache: boolean;
 } {
   try {
+    const fp = connectionFingerprint(connection);
     const raw = localStorage.getItem(MODELS_CACHE_STORAGE);
-    if (!raw) return { models: GEMINI_MODELS, fresh: false, fromCache: false };
+    if (!fp || !raw) return { models: GEMINI_MODELS, fresh: false, fromCache: false };
     const parsed = JSON.parse(raw) as {
       keyFp?: string;
       fetchedAt?: number;
       models?: ModelOption[];
     };
     if (
-      parsed.keyFp === keyFingerprint(key) &&
+      parsed.keyFp === fp &&
       Array.isArray(parsed.models) &&
       parsed.models.length > 0
     ) {
@@ -116,13 +175,13 @@ export function loadCachedModels(key: string): {
 }
 
 export async function fetchAvailableModels(
-  key: string,
+  connection: AiConnectionInput,
   options?: { force?: boolean; signal?: AbortSignal; timeoutMs?: number },
 ): Promise<ModelOption[]> {
-  const trimmed = key.trim();
-  if (!trimmed) return GEMINI_MODELS;
+  const conn = normalizeConnection(connection);
+  if (!hasActiveConnection(conn)) return GEMINI_MODELS;
 
-  const cached = loadCachedModels(trimmed);
+  const cached = loadCachedModels(conn);
   if (!options?.force && cached.fresh) {
     return cached.models;
   }
@@ -130,14 +189,21 @@ export async function fetchAvailableModels(
   const timeoutGuard = createTimeoutSignal(options?.signal, options?.timeoutMs ?? 6000);
   let response: Response;
   try {
-    response = await fetch(
-      'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',
-      {
-        method: 'GET',
-        headers: { 'x-goog-api-key': trimmed },
-        signal: timeoutGuard.signal,
-      },
-    );
+    response =
+      conn.mode === 'vertex-proxy'
+        ? await fetch(`${conn.proxyUrl}/v1/models`, {
+            method: 'GET',
+            headers: { 'x-proxy-passcode': conn.proxyPasscode },
+            signal: timeoutGuard.signal,
+          })
+        : await fetch(
+            'https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',
+            {
+              method: 'GET',
+              headers: { 'x-goog-api-key': conn.apiKey },
+              signal: timeoutGuard.signal,
+            },
+          );
   } catch {
     return cached.models;
   } finally {
@@ -149,6 +215,8 @@ export async function fetchAvailableModels(
 
   const data = (await response.json()) as {
     models?: Array<{
+      id?: string;
+      label?: string;
       name?: string;
       displayName?: string;
       supportedGenerationMethods?: string[];
@@ -156,30 +224,42 @@ export async function fetchAvailableModels(
   };
   const rawList = Array.isArray(data.models) ? data.models : [];
 
-  const filtered = rawList
-    .filter((item) => {
-      const id = (item.name ?? '').replace(/^models\//, '');
-      if (!/^gemini-\d/i.test(id)) return false;
-      if (NON_CHAT_MODEL_RE.test(id)) return false;
-      const methods = item.supportedGenerationMethods ?? [];
-      return methods.includes('generateContent');
-    })
-    .map((item) => {
-      const id = (item.name ?? '').replace(/^models\//, '');
-      const known = GEMINI_MODELS.find((m) => m.id === id);
-      const label = known?.label ?? (item.displayName?.trim() || id);
-      return { id, label, score: scoreGeminiModel(id) };
-    })
-    .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+  let models: ModelOption[];
+  if (conn.mode === 'vertex-proxy') {
+    models = rawList
+      .map((item) => {
+        const id = (item.id ?? item.name ?? '').replace(/^models\//, '').trim();
+        if (!id || id === 'gemini-2.5-flash') return null;
+        const known = GEMINI_MODELS.find((m) => m.id === id);
+        return { id, label: known?.label ?? item.label?.trim() ?? id };
+      })
+      .filter((item): item is ModelOption => Boolean(item));
+  } else {
+    const filtered = rawList
+      .filter((item) => {
+        const id = (item.name ?? '').replace(/^models\//, '');
+        if (!/^gemini-\d/i.test(id)) return false;
+        if (NON_CHAT_MODEL_RE.test(id)) return false;
+        const methods = item.supportedGenerationMethods ?? [];
+        return methods.includes('generateContent');
+      })
+      .map((item) => {
+        const id = (item.name ?? '').replace(/^models\//, '');
+        const known = GEMINI_MODELS.find((m) => m.id === id);
+        const label = known?.label ?? (item.displayName?.trim() || id);
+        return { id, label, score: scoreGeminiModel(id) };
+      })
+      .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
 
-  // 去重并限制展示前 12 个主流候选，避免旧快照刷屏
-  const seen = new Set<string>();
-  const models: ModelOption[] = [];
-  for (const item of filtered) {
-    if (seen.has(item.id)) continue;
-    seen.add(item.id);
-    models.push({ id: item.id, label: item.label });
-    if (models.length >= 12) break;
+    // 去重并限制展示前 12 个主流候选，避免旧快照刷屏
+    const seen = new Set<string>();
+    models = [];
+    for (const item of filtered) {
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
+      models.push({ id: item.id, label: item.label });
+      if (models.length >= 12) break;
+    }
   }
 
   if (!models.length) return cached.models;
@@ -188,7 +268,7 @@ export async function fetchAvailableModels(
     localStorage.setItem(
       MODELS_CACHE_STORAGE,
       JSON.stringify({
-        keyFp: keyFingerprint(trimmed),
+        keyFp: connectionFingerprint(conn),
         fetchedAt: Date.now(),
         models,
       }),
@@ -212,6 +292,73 @@ export function loadKey(): string {
   }
 }
 
+export function loadConnectionConfig(): AiConnectionConfig {
+  try {
+    const apiKey = (localStorage.getItem(KEY_STORAGE) ?? '').trim();
+    const proxyUrl = normalizeProxyUrl(localStorage.getItem(PROXY_URL_STORAGE) ?? '');
+    const proxyPasscode = (localStorage.getItem(PROXY_PASSCODE_STORAGE) ?? '').trim();
+    const savedMode = localStorage.getItem(AI_MODE_STORAGE);
+    let mode: AiProviderMode;
+    if (savedMode === 'vertex-proxy' || savedMode === 'api-key') {
+      mode = savedMode;
+    } else if (apiKey && !proxyPasscode) {
+      mode = 'api-key';
+    } else {
+      mode = 'vertex-proxy';
+    }
+    return { mode, apiKey, proxyUrl, proxyPasscode };
+  } catch {
+    return {
+      mode: 'vertex-proxy',
+      apiKey: '',
+      proxyUrl: DEFAULT_VERTEX_PROXY_URL,
+      proxyPasscode: '',
+    };
+  }
+}
+
+export function saveConnectionConfig(config: AiConnectionConfig): void {
+  const norm = normalizeConnection(config);
+  try {
+    localStorage.setItem(AI_MODE_STORAGE, norm.mode);
+    if (norm.proxyUrl) {
+      localStorage.setItem(PROXY_URL_STORAGE, norm.proxyUrl);
+    } else {
+      localStorage.removeItem(PROXY_URL_STORAGE);
+    }
+    if (norm.proxyPasscode) {
+      localStorage.setItem(PROXY_PASSCODE_STORAGE, norm.proxyPasscode);
+    } else {
+      localStorage.removeItem(PROXY_PASSCODE_STORAGE);
+    }
+    if (norm.apiKey) {
+      localStorage.setItem(KEY_STORAGE, norm.apiKey);
+    } else {
+      localStorage.removeItem(KEY_STORAGE);
+    }
+  } catch {
+    // 隐私模式禁用 localStorage 时静默失败。
+  }
+  clearModelCooldowns();
+}
+
+export function clearConnectionConfig(mode?: AiProviderMode): AiConnectionConfig {
+  const current = loadConnectionConfig();
+  const targetMode = mode ?? current.mode;
+  try {
+    if (targetMode === 'vertex-proxy') {
+      localStorage.removeItem(PROXY_PASSCODE_STORAGE);
+    } else {
+      localStorage.removeItem(KEY_STORAGE);
+    }
+    localStorage.removeItem(MODELS_CACHE_STORAGE);
+  } catch {
+    // 同上。
+  }
+  clearModelCooldowns();
+  return loadConnectionConfig();
+}
+
 const modelCooldowns = new Map<string, number>();
 
 const COOLDOWN_MS_BY_REASON: Record<FallbackReason, number> = {
@@ -222,30 +369,30 @@ const COOLDOWN_MS_BY_REASON: Record<FallbackReason, number> = {
   error: 60 * 1000,
 };
 
-function cooldownKey(key: string, modelId: string): string {
-  const fp = keyFingerprint(key);
+function cooldownKey(connection: AiConnectionInput, modelId: string): string {
+  const fp = connectionFingerprint(connection);
   return fp ? `${fp}::${modelId}` : '';
 }
 
-function markModelCooldown(key: string, modelId: string, reason: FallbackReason): void {
-  const k = cooldownKey(key, modelId);
+function markModelCooldown(connection: AiConnectionInput, modelId: string, reason: FallbackReason): void {
+  const k = cooldownKey(connection, modelId);
   if (!k) return;
   modelCooldowns.set(k, Date.now() + COOLDOWN_MS_BY_REASON[reason]);
 }
 
-/** 清空会话级模型冷却记录（更换 Key 或手动刷新模型列表时调用）。 */
+/** 清空会话级模型冷却记录（更换凭据或手动刷新模型列表时调用）。 */
 export function clearModelCooldowns(): void {
   modelCooldowns.clear();
 }
 
-function prioritizeCandidates(key: string, candidates: string[]): string[] {
+function prioritizeCandidates(connection: AiConnectionInput, candidates: string[]): string[] {
   if (candidates.length <= 1) return candidates;
   const now = Date.now();
   const healthy: string[] = [];
   const cooling: Array<{ id: string; until: number }> = [];
 
   for (const id of candidates) {
-    const k = cooldownKey(key, id);
+    const k = cooldownKey(connection, id);
     const until = k ? modelCooldowns.get(k) : undefined;
     if (until !== undefined) {
       if (until <= now) {
@@ -374,18 +521,23 @@ function createTimeoutSignal(
   };
 }
 
-function errorMessage(status: number, detail: string): string {
+function errorMessage(status: number, detail: string, mode: AiProviderMode = 'api-key'): string {
   if (status === 400 && /API key not valid|API_KEY_INVALID/i.test(detail)) {
     return 'Key 无效，请在设置里重新填写 Gemini API key。';
   }
   if (status === 401 || status === 403) {
-    return 'Key 没有权限或已失效，请检查后重填。';
+    return mode === 'vertex-proxy'
+      ? '访问口令无效或未授权，请在设置里重新填写访问口令。'
+      : 'Key 没有权限或已失效，请检查后重填。';
+  }
+  if (mode === 'vertex-proxy' && status === 503) {
+    return '代理服务未配置完成（503），请检查 Cloud Run PROXY_PASSCODE 配置。';
   }
   if (status === 404) {
-    return '之前的会话在服务端已失效，将开始新会话。';
+    return '所选模型当前不可用或会话已失效，请切换模型或重试。';
   }
   if (status === 429) {
-    return '额度用完了（429），换一个 key 或等额度恢复。';
+    return '请求过于频繁或额度达到上限（429），请稍后再试。';
   }
   if (/previous_interaction_id|interaction.*(not found|expired)/i.test(detail)) {
     return '之前的会话在服务端已失效，将开始新会话。';
@@ -419,7 +571,8 @@ export interface GeminiContent {
  * 相比实验性的 interactions 端点，无服务端会话过期/隐式状态错位问题，响应更稳定。
  */
 export async function streamChat(options: {
-  key: string;
+  connection?: AiConnectionInput;
+  key?: string;
   model: string;
   contents: GeminiContent[];
   signal?: AbortSignal;
@@ -430,7 +583,8 @@ export async function streamChat(options: {
   onDelta: (text: string) => void;
 }): Promise<{ text: string }> {
   const {
-    key,
+    connection,
+    key = '',
     model,
     contents,
     signal,
@@ -440,6 +594,7 @@ export async function streamChat(options: {
     onThinking,
     onDelta,
   } = options;
+  const conn = normalizeConnection(connection ?? key);
   const generationConfig: Record<string, unknown> = {
     temperature: 0.4,
     maxOutputTokens: 8192,
@@ -453,29 +608,35 @@ export async function streamChat(options: {
   let clearedOnText = false;
   let notifiedThinking = false;
 
+  const endpoint =
+    conn.mode === 'vertex-proxy'
+      ? `${conn.proxyUrl}/v1/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`
+      : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`;
+  const authHeaders: Record<string, string> =
+    conn.mode === 'vertex-proxy'
+      ? { 'x-proxy-passcode': conn.proxyPasscode }
+      : { 'x-goog-api-key': conn.apiKey };
+
   try {
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'text/event-stream',
-          'x-goog-api-key': key,
-        },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-          contents,
-          generationConfig,
-        }),
-        signal: timeoutGuard.signal,
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'text/event-stream',
+        ...authHeaders,
       },
-    );
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+        contents,
+        generationConfig,
+      }),
+      signal: timeoutGuard.signal,
+    });
 
     if (!response.ok) {
       timeoutGuard.clearTimer();
       const detail = await response.text().catch(() => '');
-      const error: InteractionError = new Error(errorMessage(response.status, detail));
+      const error: InteractionError = new Error(errorMessage(response.status, detail, conn.mode));
       error.status = response.status;
       error.detail = detail;
       throw error;
@@ -623,7 +784,8 @@ function classifyFallbackReason(error: unknown): FallbackReason {
  * - 若首选模型超 20s（收到思考帧则宽限至 30s）未吐出正文，或在未输出前遇权限/下线/限流/5xx，自动顺延下一档候选模型并记入会话冷却。
  */
 export async function streamChatWithFallback(options: {
-  key: string;
+  connection?: AiConnectionInput;
+  key?: string;
   candidates: string[];
   contents: GeminiContent[];
   signal?: AbortSignal;
@@ -636,9 +798,10 @@ export async function streamChatWithFallback(options: {
   onThinking?: (info: { model: string; index: number; total: number }) => void;
   onDelta: (text: string) => void;
 }): Promise<{ text: string; usedModel: string }> {
-  const { key, candidates, contents, signal, onAttempt, onThinking, onDelta } = options;
+  const { connection, key = '', candidates, contents, signal, onAttempt, onThinking, onDelta } = options;
+  const conn = normalizeConnection(connection ?? key);
   const rawList = candidates.length ? candidates : ['gemini-4-argon', 'gemini-3.8-flash'];
-  const list = prioritizeCandidates(key, rawList);
+  const list = prioritizeCandidates(conn, rawList);
   let lastError: unknown;
   let lastFallbackReason: FallbackReason | undefined;
 
@@ -664,7 +827,7 @@ export async function streamChatWithFallback(options: {
 
     try {
       const res = await streamChat({
-        key,
+        connection: conn,
         model,
         contents,
         signal,
@@ -679,7 +842,7 @@ export async function streamChatWithFallback(options: {
       if (isThinkingConfigError(err)) {
         try {
           const retry = await streamChat({
-            key,
+            connection: conn,
             model,
             contents,
             signal,
@@ -695,7 +858,7 @@ export async function streamChatWithFallback(options: {
           lastError = retryErr;
           const reason = classifyFallbackReason(retryErr);
           if (isFallbackableModelError(retryErr)) {
-            markModelCooldown(key, model, reason);
+            markModelCooldown(conn, model, reason);
           }
           lastFallbackReason = reason;
           if (!isLast && isFallbackableModelError(retryErr)) continue;
@@ -705,7 +868,7 @@ export async function streamChatWithFallback(options: {
       lastError = err;
       const reason = classifyFallbackReason(err);
       if (isFallbackableModelError(err)) {
-        markModelCooldown(key, model, reason);
+        markModelCooldown(conn, model, reason);
       }
       lastFallbackReason = reason;
       if (!isLast && isFallbackableModelError(err)) continue;
@@ -713,7 +876,7 @@ export async function streamChatWithFallback(options: {
     }
   }
 
-  throw lastError ?? new Error('没有可用的 Gemini 模型，请检查 API Key。');
+  throw lastError ?? new Error('没有可用的 Gemini 模型，请检查配置。');
 }
 
 /**
@@ -829,12 +992,13 @@ export async function streamInteraction(options: {
   return { id, text };
 }
 
-/** 删除服务端保存的会话（清空对话时调用，失败可忽略）。 */
-export async function deleteInteraction(id: string, key: string): Promise<void> {
-  if (!id || !key) return;
+/** 删除服务端保存的会话（仅 AI Studio 历史会话需要，失败可忽略）。 */
+export async function deleteInteraction(id: string, connection: AiConnectionInput): Promise<void> {
+  const conn = normalizeConnection(connection);
+  if (!id || conn.mode === 'vertex-proxy' || !conn.apiKey) return;
   await fetch(`https://generativelanguage.googleapis.com/v1beta/interactions/${id}`, {
     method: 'DELETE',
-    headers: { 'x-goog-api-key': key },
+    headers: { 'x-goog-api-key': conn.apiKey },
   }).catch(() => undefined);
 }
 
@@ -843,14 +1007,16 @@ export async function deleteInteraction(id: string, key: string): Promise<void> 
  * 相比浏览器单语种 Web Speech API，可准确识别同一句话里的中文与日语词汇混说。
  */
 export async function transcribeMixedAudio(options: {
-  key: string;
+  connection?: AiConnectionInput;
+  key?: string;
   model?: string;
   mimeType: string;
   base64: string;
   lineHint?: string;
   signal?: AbortSignal;
 }): Promise<string> {
-  const { key, model = 'gemini-3.8-flash', mimeType, base64, lineHint, signal } = options;
+  const { connection, key = '', model = 'gemini-3.8-flash', mimeType, base64, lineHint, signal } = options;
+  const conn = normalizeConnection(connection ?? key);
   const prompt = [
     '请准确转写这段语音内容。',
     '说话者正在学习日语，可能会中日语混说（例如中文句子中夹杂日语单词、助词、语法或整句日语）。',
@@ -862,35 +1028,41 @@ export async function transcribeMixedAudio(options: {
     .filter(Boolean)
     .join('\n');
 
+  const endpoint =
+    conn.mode === 'vertex-proxy'
+      ? `${conn.proxyUrl}/v1/models/${encodeURIComponent(model)}:generateContent`
+      : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const authHeaders: Record<string, string> =
+    conn.mode === 'vertex-proxy'
+      ? { 'x-proxy-passcode': conn.proxyPasscode }
+      : { 'x-goog-api-key': conn.apiKey };
+
   const timeoutGuard = createTimeoutSignal(signal, 20000);
   try {
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({
-          contents: [
-            {
-              role: 'user',
-              parts: [
-                { inlineData: { mimeType, data: base64 } },
-                { text: prompt },
-              ],
-            },
-          ],
-          generationConfig: {
-            temperature: 0.1,
-            maxOutputTokens: 512,
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...authHeaders },
+      body: JSON.stringify({
+        contents: [
+          {
+            role: 'user',
+            parts: [
+              { inlineData: { mimeType, data: base64 } },
+              { text: prompt },
+            ],
           },
-        }),
-        signal: timeoutGuard.signal,
-      },
-    );
+        ],
+        generationConfig: {
+          temperature: 0.1,
+          maxOutputTokens: 512,
+        },
+      }),
+      signal: timeoutGuard.signal,
+    });
 
     if (!response.ok) {
       const detail = await response.text().catch(() => '');
-      const error: InteractionError = new Error(errorMessage(response.status, detail));
+      const error: InteractionError = new Error(errorMessage(response.status, detail, conn.mode));
       error.status = response.status;
       error.detail = detail;
       throw error;

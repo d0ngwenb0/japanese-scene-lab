@@ -2,19 +2,24 @@ import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 
 import type { Line, Scenario } from '../types';
 import {
   AUTO_MODEL_ID,
+  DEFAULT_VERTEX_PROXY_URL,
   GEMINI_MODELS,
-  clearKey,
+  clearConnectionConfig,
   clearModelCooldowns,
+  connectionFingerprint,
   deleteInteraction,
   fetchAvailableModels,
+  hasActiveConnection,
   loadCachedModels,
-  loadKey,
+  loadConnectionConfig,
   loadModel,
   pickAutoCandidates,
-  saveKey,
+  saveConnectionConfig,
   saveModel,
   streamChatWithFallback,
   transcribeMixedAudio,
+  type AiConnectionConfig,
+  type AiProviderMode,
   type ChatMessage,
   type FallbackReason,
   type GeminiContent,
@@ -199,14 +204,22 @@ export function AiChat({
   if (!initial.current) initial.current = loadChat(scenario.id);
 
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [connection, setConnection] = useState<AiConnectionConfig>(() => loadConnectionConfig());
+  const [modeDraft, setModeDraft] = useState<AiProviderMode>(() => connection.mode);
+  const [proxyUrlDraft, setProxyUrlDraft] = useState(
+    () => connection.proxyUrl || DEFAULT_VERTEX_PROXY_URL,
+  );
+  const [passcodeDraft, setPasscodeDraft] = useState('');
+  const [showPasscode, setShowPasscode] = useState(false);
   const [showKey, setShowKey] = useState(false);
-  const [key, setKey] = useState(() => loadKey());
   const [model, setModel] = useState(() => loadModel());
   const [availableModels, setAvailableModels] = useState<ModelOption[]>(
-    () => loadCachedModels(loadKey()).models,
+    () => loadCachedModels(connection).models,
   );
   const [refreshingModels, setRefreshingModels] = useState(false);
   const [keyDraft, setKeyDraft] = useState('');
+  const hasConnection = hasActiveConnection(connection);
+  const passcodeInputRef = useRef<HTMLInputElement>(null);
   const [messages, setMessages] = useState<ChatMessage[]>(initial.current.messages);
   const [interactionId, setInteractionId] = useState<string | undefined>(
     initial.current.interactionId,
@@ -377,7 +390,7 @@ export function AiChat({
     try {
       const base64 = await blobToBase64(blob);
       const transcript = await transcribeMixedAudio({
-        key,
+        connection,
         model: 'gemini-3.8-flash',
         mimeType: mimeType.split(';')[0],
         base64,
@@ -468,9 +481,9 @@ export function AiChat({
       return;
     }
 
-    if (!key) {
+    if (!hasConnection) {
       setSettingsOpen(true);
-      setError('先填写 Gemini API key 才能使用中日语混合语音输入。');
+      setError('先在设置中填写 Vertex AI 访问口令或 Gemini API Key，才能使用中日语混合语音输入。');
       return;
     }
 
@@ -647,7 +660,7 @@ export function AiChat({
     skipSaveRef.current = true;
     const loaded = loadChat(scenario.id);
     const sceneHash = sceneSignature(scenario);
-    const keyHash = hashString(key);
+    const keyHash = hashString(connectionFingerprint(connection));
     const stale = Boolean(
       loaded.interactionId &&
         ((loaded.sceneHash && loaded.sceneHash !== sceneHash) ||
@@ -728,8 +741,13 @@ export function AiChat({
 
   useEffect(() => {
     if (!open) return;
-    if (key) textareaRef.current?.focus();
-    else keyInputRef.current?.focus();
+    if (hasConnection && !settingsOpen) {
+      textareaRef.current?.focus();
+    } else if (modeDraft === 'vertex-proxy') {
+      passcodeInputRef.current?.focus();
+    } else {
+      keyInputRef.current?.focus();
+    }
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         if (confirmDialogRef.current?.open) return;
@@ -739,7 +757,7 @@ export function AiChat({
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
-  }, [open, key, onClose]);
+  }, [open, hasConnection, settingsOpen, modeDraft, onClose]);
 
   useEffect(() => {
     const dialog = confirmDialogRef.current;
@@ -769,7 +787,7 @@ export function AiChat({
   }, []);
 
   useEffect(() => {
-    if (!open || !key || settingsOpen) return;
+    if (!open || !hasConnection || settingsOpen) return;
     const log = logRef.current;
     if (!log || !stickRef.current) return;
     log.scrollTop = log.scrollHeight;
@@ -777,7 +795,7 @@ export function AiChat({
       if (stickRef.current) log.scrollTop = log.scrollHeight;
     });
     return () => window.cancelAnimationFrame(raf);
-  }, [messages, thinking, error, open, key, settingsOpen]);
+  }, [messages, thinking, error, open, hasConnection, settingsOpen]);
 
   useEffect(
     () => () => {
@@ -810,10 +828,10 @@ export function AiChat({
   const send = useCallback(
     async (question?: string) => {
       const text = (question ?? draft).trim();
-      if (!text || !key || busy) return;
+      if (!text || !hasConnection || busy) return;
       const contents = buildContents(scenario, line.id, lastLineRef.current, messages, text);
       sceneHashRef.current = sceneSignature(scenario);
-      keyHashRef.current = hashString(key);
+      keyHashRef.current = hashString(connectionFingerprint(connection));
 
       setMessages((prev) => [
         ...prev,
@@ -841,10 +859,10 @@ export function AiChat({
         modelId;
 
       try {
-        if (model === AUTO_MODEL_ID && !loadCachedModels(key).fromCache) {
+        if (model === AUTO_MODEL_ID && !loadCachedModels(connection).fromCache) {
           setThinkingStatus('正在获取可用模型…');
           try {
-            const fetched = await fetchAvailableModels(key, {
+            const fetched = await fetchAvailableModels(connection, {
               signal: controller.signal,
               timeoutMs: 3000,
             });
@@ -859,7 +877,7 @@ export function AiChat({
         const candidates =
           model === AUTO_MODEL_ID ? pickAutoCandidates(modelsForTurn) : [model];
         const result = await streamChatWithFallback({
-          key,
+          connection,
           candidates,
           contents,
           signal: controller.signal,
@@ -932,31 +950,31 @@ export function AiChat({
         abortRef.current = null;
       }
     },
-    [availableModels, draft, key, line.id, messages, model, busy, scenario],
+    [availableModels, busy, connection, draft, hasConnection, line.id, messages, model, scenario],
   );
 
   useEffect(() => {
     if (!open || !pendingAsk || pendingAsk.id === lastConsumedAskIdRef.current) return;
     lastConsumedAskIdRef.current = pendingAsk.id;
     onConsumePendingAsk?.();
-    if (key && !busy) {
+    if (hasConnection && !busy) {
       void send(pendingAsk.text);
     } else {
       setDraft(pendingAsk.text);
-      if (!key) setSettingsOpen(true);
+      if (!hasConnection) setSettingsOpen(true);
     }
-  }, [open, pendingAsk, key, busy, send, onConsumePendingAsk]);
+  }, [open, pendingAsk, hasConnection, busy, send, onConsumePendingAsk]);
 
   useEffect(() => {
-    if (!key) {
+    if (!hasConnection) {
       setAvailableModels(GEMINI_MODELS);
       return;
     }
-    const cached = loadCachedModels(key);
+    const cached = loadCachedModels(connection);
     setAvailableModels(cached.models);
     if (!open || cached.fresh) return;
     const controller = new AbortController();
-    fetchAvailableModels(key, { signal: controller.signal })
+    fetchAvailableModels(connection, { signal: controller.signal })
       .then((list) => {
         if (!controller.signal.aborted && list.length) {
           setAvailableModels(list);
@@ -966,22 +984,29 @@ export function AiChat({
         // 静默回退到缓存或默认列表。
       });
     return () => controller.abort();
-  }, [key, open]);
+  }, [connection, hasConnection, open]);
+
+  const previewConnection: AiConnectionConfig = {
+    mode: modeDraft,
+    proxyUrl: proxyUrlDraft.trim() || connection.proxyUrl || DEFAULT_VERTEX_PROXY_URL,
+    proxyPasscode: passcodeDraft.trim() || connection.proxyPasscode,
+    apiKey: keyDraft.trim() || connection.apiKey,
+  };
+  const canRefreshModels = hasActiveConnection(previewConnection);
 
   const refreshModels = useCallback(async () => {
-    const activeKey = keyDraft.trim() || key;
-    if (!activeKey || refreshingModels) return;
+    if (!canRefreshModels || refreshingModels) return;
     clearModelCooldowns();
     setRefreshingModels(true);
     try {
-      const list = await fetchAvailableModels(activeKey, { force: true });
+      const list = await fetchAvailableModels(previewConnection, { force: true });
       if (list.length) setAvailableModels(list);
     } catch {
       // 忽略网络错误，保留当前列表。
     } finally {
       setRefreshingModels(false);
     }
-  }, [key, keyDraft, refreshingModels]);
+  }, [canRefreshModels, previewConnection, refreshingModels]);
 
   const stop = () => {
     abortRef.current?.abort();
@@ -995,30 +1020,47 @@ export function AiChat({
     setThinkingStatus('');
   };
 
-  const submitKey = (event: FormEvent) => {
+  const canSubmitSettings =
+    modeDraft === 'vertex-proxy'
+      ? Boolean(proxyUrlDraft.trim() && (passcodeDraft.trim() || connection.proxyPasscode))
+      : Boolean(keyDraft.trim() || connection.apiKey);
+
+  const submitSettings = (event: FormEvent) => {
     event.preventDefault();
-    const next = keyDraft.trim();
-    if (!next) return;
-    saveKey(next);
-    setKey(next);
+    if (!canSubmitSettings) return;
+    const next: AiConnectionConfig = {
+      mode: modeDraft,
+      proxyUrl: (proxyUrlDraft.trim() || DEFAULT_VERTEX_PROXY_URL).replace(/\/+$/, ''),
+      proxyPasscode: passcodeDraft.trim() || connection.proxyPasscode,
+      apiKey: keyDraft.trim() || connection.apiKey,
+    };
+    saveConnectionConfig(next);
+    setConnection(next);
+    setPasscodeDraft('');
     setKeyDraft('');
     setSettingsOpen(false);
     window.setTimeout(() => textareaRef.current?.focus(), 0);
   };
 
   const clear = () => {
-    clearKey();
-    setKey('');
+    const updated = clearConnectionConfig(modeDraft);
+    setConnection(updated);
+    setPasscodeDraft('');
+    setKeyDraft('');
     setMessages([]);
     setInteractionId(undefined);
     interactionRef.current = undefined;
     setError('');
-    setSettingsOpen(false);
+    if (!hasActiveConnection(updated)) {
+      setSettingsOpen(true);
+    } else {
+      setSettingsOpen(false);
+    }
   };
 
   const clearChat = () => {
     abortRef.current?.abort();
-    void deleteInteraction(interactionRef.current ?? '', key);
+    void deleteInteraction(interactionRef.current ?? '', connection);
     pendingRef.current = '';
     endedRef.current = true;
     stopTicker();
@@ -1075,14 +1117,30 @@ export function AiChat({
         }}
       >
         <header className="ai-pane-head">
-          <strong className="ai-pane-title">问 AI</strong>
+          <div className="ai-pane-title-wrap">
+            <strong className="ai-pane-title">问 AI</strong>
+            {hasConnection && connection.mode === 'vertex-proxy' ? (
+              <span
+                className="ai-provider-badge"
+                title="已通过 Cloud Run 代理接入 Vertex AI（使用 GCP 赠金）"
+              >
+                Vertex
+              </span>
+            ) : null}
+          </div>
           <div className="ai-pane-actions">
             <button
               type="button"
               className="ai-icon-btn"
-              onClick={() => setSettingsOpen((value) => !value)}
-              aria-label="API Key 设置"
-              title="API Key 设置"
+              onClick={() => {
+                if (!settingsOpen) {
+                  setModeDraft(connection.mode);
+                  setProxyUrlDraft(connection.proxyUrl || DEFAULT_VERTEX_PROXY_URL);
+                }
+                setSettingsOpen((value) => !value);
+              }}
+              aria-label="AI 接入与模型设置"
+              title="AI 接入设置"
             >
               <KeyIcon width={14} height={14} />
             </button>
@@ -1110,42 +1168,112 @@ export function AiChat({
           </p>
         </div>
 
-        {settingsOpen || !key ? (
-          <form className="ai-settings" onSubmit={submitKey}>
+        {settingsOpen || !hasConnection ? (
+          <form className="ai-settings" onSubmit={submitSettings}>
             <div className="ai-field-head">
-              <label htmlFor="ai-key">Gemini API Key</label>
-              <a
-                className="ai-key-link"
-                href="https://aistudio.google.com/app/apikey"
-                target="_blank"
-                rel="noreferrer"
-              >
-                获取 Key ↗
-              </a>
+              <span className="ai-field-label">接入方式</span>
             </div>
-            <div className="ai-key-row">
-              <input
-                ref={keyInputRef}
-                id="ai-key"
-                type={showKey ? 'text' : 'password'}
-                value={keyDraft}
-                onChange={(event) => setKeyDraft(event.target.value)}
-                placeholder={key ? '输入新 Key 以替换' : '粘贴 Gemini API Key'}
-                autoComplete="off"
-                spellCheck={false}
-              />
+            <div className="ai-mode-switch" role="group" aria-label="AI 接入方式">
               <button
                 type="button"
-                className="ai-key-toggle"
-                onClick={() => setShowKey((value) => !value)}
+                className={modeDraft === 'vertex-proxy' ? 'ai-mode-btn is-active' : 'ai-mode-btn'}
+                aria-pressed={modeDraft === 'vertex-proxy'}
+                onClick={() => setModeDraft('vertex-proxy')}
               >
-                {showKey ? '隐藏' : '显示'}
+                Vertex AI（GCP 赠金）
+              </button>
+              <button
+                type="button"
+                className={modeDraft === 'api-key' ? 'ai-mode-btn is-active' : 'ai-mode-btn'}
+                aria-pressed={modeDraft === 'api-key'}
+                onClick={() => setModeDraft('api-key')}
+              >
+                Gemini API Key
               </button>
             </div>
 
+            {modeDraft === 'vertex-proxy' ? (
+              <>
+                <div className="ai-field-head">
+                  <label htmlFor="ai-proxy-url">代理地址（Cloud Run）</label>
+                </div>
+                <input
+                  id="ai-proxy-url"
+                  type="url"
+                  value={proxyUrlDraft}
+                  onChange={(event) => setProxyUrlDraft(event.target.value)}
+                  placeholder={DEFAULT_VERTEX_PROXY_URL}
+                  autoComplete="off"
+                  spellCheck={false}
+                />
+
+                <div className="ai-field-head">
+                  <label htmlFor="ai-proxy-passcode">访问口令</label>
+                </div>
+                <div className="ai-key-row">
+                  <input
+                    ref={passcodeInputRef}
+                    id="ai-proxy-passcode"
+                    type={showPasscode ? 'text' : 'password'}
+                    value={passcodeDraft}
+                    onChange={(event) => setPasscodeDraft(event.target.value)}
+                    placeholder={
+                      connection.proxyPasscode
+                        ? '已保存口令（输入新口令可替换）'
+                        : '输入代理访问口令'
+                    }
+                    autoComplete="off"
+                    spellCheck={false}
+                  />
+                  <button
+                    type="button"
+                    className="ai-key-toggle"
+                    aria-label={showPasscode ? '隐藏访问口令' : '显示访问口令'}
+                    onClick={() => setShowPasscode((value) => !value)}
+                  >
+                    {showPasscode ? '隐藏' : '显示'}
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="ai-field-head">
+                  <label htmlFor="ai-key">Gemini API Key</label>
+                  <a
+                    className="ai-key-link"
+                    href="https://aistudio.google.com/app/apikey"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    获取 Key ↗
+                  </a>
+                </div>
+                <div className="ai-key-row">
+                  <input
+                    ref={keyInputRef}
+                    id="ai-key"
+                    type={showKey ? 'text' : 'password'}
+                    value={keyDraft}
+                    onChange={(event) => setKeyDraft(event.target.value)}
+                    placeholder={connection.apiKey ? '输入新 Key 以替换' : '粘贴 Gemini API Key'}
+                    autoComplete="off"
+                    spellCheck={false}
+                  />
+                  <button
+                    type="button"
+                    className="ai-key-toggle"
+                    aria-label={showKey ? '隐藏 API Key' : '显示 API Key'}
+                    onClick={() => setShowKey((value) => !value)}
+                  >
+                    {showKey ? '隐藏' : '显示'}
+                  </button>
+                </div>
+              </>
+            )}
+
             <div className="ai-model-label-row">
               <label htmlFor="ai-model">模型</label>
-              {key || keyDraft.trim() ? (
+              {canRefreshModels ? (
                 <button
                   type="button"
                   className="ai-key-toggle"
@@ -1177,15 +1305,15 @@ export function AiChat({
               ) : null}
             </select>
             <div className="ai-settings-actions">
-              <button type="submit" className="ai-primary" disabled={!keyDraft.trim()}>
+              <button type="submit" className="ai-primary" disabled={!canSubmitSettings}>
                 保存
               </button>
-              {key ? (
+              {hasConnection ? (
                 <button type="button" className="ai-ghost" onClick={() => setSettingsOpen(false)}>
                   取消
                 </button>
               ) : null}
-              {key ? (
+              {(modeDraft === 'vertex-proxy' ? connection.proxyPasscode : connection.apiKey) ? (
                 <button type="button" className="ai-ghost ai-danger" onClick={clear}>
                   清除
                 </button>

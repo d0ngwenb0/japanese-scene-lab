@@ -12,6 +12,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getVertexConfig, isVertexConfigured, vertexGenerateContent } from './lib/vertex.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const scenariosPath = join(root, 'src', 'data', 'scenarios.json');
@@ -35,13 +36,22 @@ function loadEnvFile(filePath) {
 loadEnvFile(join(root, '.env.local'));
 loadEnvFile(join(root, '.env'));
 
+const useVertex = isVertexConfigured();
+const vertexConfig = getVertexConfig();
+const SCENE_MODEL = process.env.GEMINI_SCENE_MODEL || 'gemini-4-hydrogen';
+
 const apiKeys = [
   ...(process.env.GEMINI_API_KEYS || '').split(',').map((s) => s.trim()).filter(Boolean),
   ...(process.env.GEMINI_API_KEY ? [process.env.GEMINI_API_KEY.trim()] : []),
 ];
-if (!apiKeys.length) {
-  throw new Error('缺少 GEMINI_API_KEY / GEMINI_API_KEYS，请在 .env.local 中配置。');
+if (!useVertex && !apiKeys.length) {
+  throw new Error('缺少 VERTEX_PROXY_URL/VERTEX_PROXY_PASSCODE（或 GOOGLE_APPLICATION_CREDENTIALS）及 GEMINI_API_KEY，请在 .env.local 中配置。');
 }
+console.log(
+  useVertex
+    ? `Provider: Vertex AI (${vertexConfig.mode === 'proxy' ? 'Cloud Run Proxy' : 'Direct SA'}, ${SCENE_MODEL}) [GCP Free Credit]`
+    : `Provider: AI Studio (${SCENE_MODEL}, ${apiKeys.length} keys)`,
+);
 
 const topic = process.argv.slice(2).join(' ').trim();
 if (!topic) {
@@ -74,33 +84,64 @@ const prompt = `你是一个日语生活场景对话语料设计师。请围绕�
 
 let generated = null;
 let lastErr = null;
-for (const key of apiKeys) {
-  try {
-    const res = await fetch(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent',
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.4,
-            responseMimeType: 'application/json',
-          },
-        }),
-      },
-    );
-    if (!res.ok) {
-      lastErr = new Error(`gemini-4-hydrogen ${res.status}: ${(await res.text()).slice(0, 300)}`);
-      continue;
+const requestBody = {
+  contents: [{ role: 'user', parts: [{ text: prompt }] }],
+  generationConfig: {
+    temperature: 0.4,
+    responseMimeType: 'application/json',
+  },
+};
+
+if (useVertex) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const res = await vertexGenerateContent({
+        model: SCENE_MODEL,
+        body: requestBody,
+        signal: AbortSignal.timeout(90_000),
+      });
+      if (!res.ok) {
+        const detail = (await res.text().catch(() => '')).slice(0, 300);
+        lastErr = new Error(`${SCENE_MODEL} ${res.status}: ${detail}`);
+        if (res.status === 429 || res.status >= 500) {
+          await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
+          continue;
+        }
+        break;
+      }
+      const payload = await res.json();
+      const text = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) continue;
+      generated = JSON.parse(text);
+      break;
+    } catch (err) {
+      lastErr = err;
+      await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
     }
-    const payload = await res.json();
-    const text = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!text) continue;
-    generated = JSON.parse(text);
-    break;
-  } catch (err) {
-    lastErr = err;
+  }
+} else {
+  for (const key of apiKeys) {
+    try {
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${SCENE_MODEL}:generateContent`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify(requestBody),
+        },
+      );
+      if (!res.ok) {
+        lastErr = new Error(`${SCENE_MODEL} ${res.status}: ${(await res.text()).slice(0, 300)}`);
+        continue;
+      }
+      const payload = await res.json();
+      const text = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) continue;
+      generated = JSON.parse(text);
+      break;
+    } catch (err) {
+      lastErr = err;
+    }
   }
 }
 

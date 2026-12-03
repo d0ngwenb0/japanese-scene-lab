@@ -18,6 +18,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cloudTtsSynthesize, getVertexConfig, isVertexConfigured, vertexGenerateContent } from './lib/vertex.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const audioRoot = join(root, 'public', 'audio');
@@ -68,6 +69,9 @@ const geminiKeys = [...new Map(
 ).entries()].map(([key, name]) => ({ name, key, disabled: false, cooldownUntil: 0 }));
 
 const MODEL = process.env.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts';
+const useVertex = isVertexConfigured();
+const vertexConfig = getVertexConfig();
+const GCP_TTS_MODEL = vertexConfig.ttsModel;
 const ALLOWED_VOICES = new Set([
   'Zephyr', 'Puck', 'Charon', 'Kore', 'Fenrir',
   'Leda', 'Orus', 'Aoede', 'Callirrhoe', 'Autonoe',
@@ -400,9 +404,90 @@ async function synthGeminiRequest(input, speechConfig, outFile, keyState, { rawW
   await encodeMasteredMp3({ inputBuffer: wav, outFile });
 }
 
+async function synthCloudTtsRequest(input, speechConfig, outFile, { rawWav = false } = {}) {
+  const parts = Array.isArray(input) ? input : [{ text: String(input) }];
+  const audioConfig = { audioEncoding: 'LINEAR16', sampleRateHertz: 24000 };
+  let ttsInput;
+  let voice;
+
+  if (speechConfig?.multiSpeakerVoiceConfig?.speakerVoiceConfigs?.length) {
+    const turns = parts.map((part) => ({
+      speaker: part.speech_metadata?.speaker || 'Speaker1',
+      text: String(part.text || '').replace(/\s*<short pause>\s*/gi, ' ').trim(),
+    }));
+    const uniqueStyles = [...new Set(parts.map((p) => p.speech_metadata?.style).filter(Boolean))];
+    const prompt = uniqueStyles.length ? uniqueStyles.slice(0, 3).join('; ').slice(0, 240) : '';
+    ttsInput = {
+      ...(prompt ? { prompt } : {}),
+      multiSpeakerMarkup: { turns },
+    };
+    voice = {
+      languageCode: 'ja-JP',
+      modelName: GCP_TTS_MODEL,
+      multiSpeakerVoiceConfig: {
+        speakerVoiceConfigs: speechConfig.multiSpeakerVoiceConfig.speakerVoiceConfigs.map((cfg) => ({
+          speakerAlias: cfg.speaker,
+          speakerId: cfg.voiceConfig?.prebuiltVoiceConfig?.voiceName || 'Kore',
+        })),
+      },
+    };
+  } else {
+    const text = parts
+      .map((part) => String(part.text || '').replace(/\s*<short pause>\s*/gi, ' ').trim())
+      .filter(Boolean)
+      .join('\n\n');
+    const prompt = parts.find((p) => p.speech_metadata?.style)?.speech_metadata?.style || '';
+    const voiceName = speechConfig?.voiceConfig?.prebuiltVoiceConfig?.voiceName || 'Kore';
+    ttsInput = {
+      ...(prompt ? { prompt } : {}),
+      text,
+    };
+    voice = {
+      languageCode: 'ja-JP',
+      name: voiceName,
+      modelName: GCP_TTS_MODEL,
+    };
+  }
+
+  const wavBuffer = await cloudTtsSynthesize({
+    input: ttsInput,
+    voice,
+    audioConfig,
+    signal: AbortSignal.timeout(120_000),
+  });
+
+  if (rawWav) {
+    await writeFile(outFile, wavBuffer);
+    return;
+  }
+  await encodeMasteredMp3({ inputBuffer: wavBuffer, outFile });
+}
+
+async function synthCloudTtsWithRetry(input, speechConfig, outFile, options = {}) {
+  let lastError;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      await synthCloudTtsRequest(input, speechConfig, outFile, options);
+      return;
+    } catch (error) {
+      lastError = error;
+      const message = String(error?.message ?? '');
+      if (attempt < 2 && /429|rate|quota|overload|500|502|503|504|timeout|fetch|ECONN/i.test(message)) {
+        await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+        continue;
+      }
+      throw error;
+    }
+  }
+  throw lastError;
+}
+
 let keyCursor = 0;
 
 async function synthGeminiWithKeys(text, speechConfig, outFile, options = {}) {
+  if (useVertex) {
+    return synthCloudTtsWithRetry(text, speechConfig, outFile, options);
+  }
   if (!geminiKeys.length) {
     throw new Error('缺少 GEMINI_API_KEY。请在 .env.local 中配置后重试。');
   }
@@ -540,7 +625,7 @@ const SILENCE_CANDIDATES = [
 ];
 
 async function detectBoundariesWithGemini(fullFile, scene, duration) {
-  if (!geminiKeys.length) return null;
+  if (!useVertex && !geminiKeys.length) return null;
   const wavBase64 = (await readFile(fullFile)).toString('base64');
   const linesDesc = scene.lines
     .map((line, i) => `${i + 1}. [${line.speaker}] ${stripFurigana(line.ja)}`)
@@ -554,6 +639,58 @@ async function detectBoundariesWithGemini(fullFile, scene, duration) {
     `Do NOT cut inside a line (e.g. do not include the start of line i+1 like "おはようございます" or "そうなんですね" or "いいですね" inside line i).`,
   ].join('\n');
 
+  const requestBody = {
+    contents: [
+      {
+        role: 'user',
+        parts: [
+          { inlineData: { mimeType: 'audio/wav', data: wavBase64 } },
+          { text: prompt },
+        ],
+      },
+    ],
+    generationConfig: {
+      temperature: 0,
+      responseMimeType: 'application/json',
+    },
+  };
+
+  const tryParseResponse = async (response) => {
+    if (!response.ok) return null;
+    const payload = await response.json();
+    const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!rawText) return null;
+    const parsed = JSON.parse(rawText);
+    const boundaries = parsed?.boundaries;
+    if (!Array.isArray(boundaries) || boundaries.length !== scene.lines.length - 1) return null;
+    const nums = boundaries.map(Number);
+    const valid = nums.every(
+      (t, idx) =>
+        Number.isFinite(t) &&
+        t > 0.35 &&
+        t < duration - 0.35 &&
+        (idx === 0 || t - nums[idx - 1] >= 0.35),
+    );
+    return valid ? nums : null;
+  };
+
+  if (useVertex) {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        const response = await vertexGenerateContent({
+          model: 'gemini-3.8-flash',
+          body: requestBody,
+          signal: AbortSignal.timeout(90_000),
+        });
+        const nums = await tryParseResponse(response);
+        if (nums) return nums;
+      } catch {
+        // retry once
+      }
+    }
+    return null;
+  }
+
   for (const keyState of geminiKeys) {
     if (keyState.disabled) continue;
     try {
@@ -565,39 +702,11 @@ async function detectBoundariesWithGemini(fullFile, scene, duration) {
             'Content-Type': 'application/json',
             'x-goog-api-key': keyState.key,
           },
-          body: JSON.stringify({
-            contents: [
-              {
-                role: 'user',
-                parts: [
-                  { inlineData: { mimeType: 'audio/wav', data: wavBase64 } },
-                  { text: prompt },
-                ],
-              },
-            ],
-            generationConfig: {
-              temperature: 0,
-              responseMimeType: 'application/json',
-            },
-          }),
+          body: JSON.stringify(requestBody),
         },
       );
-      if (!response.ok) continue;
-      const payload = await response.json();
-      const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!rawText) continue;
-      const parsed = JSON.parse(rawText);
-      const boundaries = parsed?.boundaries;
-      if (!Array.isArray(boundaries) || boundaries.length !== scene.lines.length - 1) continue;
-      const nums = boundaries.map(Number);
-      const valid = nums.every(
-        (t, idx) =>
-          Number.isFinite(t) &&
-          t > 0.35 &&
-          t < duration - 0.35 &&
-          (idx === 0 || t - nums[idx - 1] >= 0.35),
-      );
-      if (valid) return nums;
+      const nums = await tryParseResponse(response);
+      if (nums) return nums;
     } catch {
       // try next key
     }
@@ -763,8 +872,8 @@ async function generatePassages(scenarios, manifest) {
     console.log('短文音频与哈希均已是最新，跳过。需要重生成请加 --force。');
     return;
   }
-  if (!geminiKeys.length) {
-    throw new Error('缺少 GEMINI_API_KEY。请在 .env.local 中配置后再生成音频。');
+  if (!useVertex && !geminiKeys.length) {
+    throw new Error('缺少 VERTEX_PROXY_URL/VERTEX_PROXY_PASSCODE（或 GEMINI_API_KEY）。请在 .env.local 中配置后再生成音频。');
   }
 
   let done = 0;
@@ -893,7 +1002,11 @@ async function main() {
     if (!(await hasCommand('ffmpeg')) || !(await hasCommand('ffprobe'))) {
       throw new Error('短文整篇切分需要本机安装 ffmpeg 和 ffprobe。');
     }
-    console.log(`TTS: Gemini (${MODEL}) · ${geminiKeys.length} 个 key · 短文整篇模式`);
+    console.log(
+      useVertex
+        ? `TTS: Cloud Text-to-Speech (${GCP_TTS_MODEL}) · Vertex AI [GCP Free Credit] · 短文整篇模式`
+        : `TTS: Gemini (${MODEL}) · ${geminiKeys.length} 个 key · 短文整篇模式`,
+    );
     await generatePassages(scenarios, manifest);
     await saveManifest(manifest, scenarios);
     return;
@@ -935,13 +1048,17 @@ async function main() {
     return;
   }
 
-  if (!geminiKeys.length) {
-    throw new Error('缺少 GEMINI_API_KEY。请在 .env.local 中配置后再生成音频。');
+  if (!useVertex && !geminiKeys.length) {
+    throw new Error('缺少 VERTEX_PROXY_URL/VERTEX_PROXY_PASSCODE（或 GEMINI_API_KEY）。请在 .env.local 中配置后再生成音频。');
   }
   if (!(await hasCommand('ffmpeg')) || !(await hasCommand('ffprobe'))) {
     throw new Error('Gemini TTS 需要本机安装 ffmpeg 和 ffprobe 才能转码与切分 mp3。');
   }
-  console.log(`TTS: Gemini (${MODEL}) · ${geminiKeys.length} 个 key`);
+  console.log(
+    useVertex
+      ? `TTS: Cloud Text-to-Speech (${GCP_TTS_MODEL}) · Vertex AI [GCP Free Credit]`
+      : `TTS: Gemini (${MODEL}) · ${geminiKeys.length} 个 key`,
+  );
 
   for (const scene of wholeScenes) {
     const ok = await tryWholeDialogueScene(scene, manifest, scenarios);
