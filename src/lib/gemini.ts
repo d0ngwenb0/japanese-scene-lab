@@ -1091,3 +1091,416 @@ export async function transcribeMixedAudio(options: {
     timeoutGuard.cleanup();
   }
 }
+
+export interface PronunciationIssue {
+  segment: string;
+  issue: string;
+  tip: string;
+}
+
+export interface PronunciationEval {
+  score: number;
+  accuracy: number;
+  fluency: number;
+  intonation: number;
+  recognizedText: string;
+  overallFeedback: string;
+  issues: PronunciationIssue[];
+}
+
+export interface RoleplayHistoryItem {
+  speaker: 'ai' | 'user';
+  ja: string;
+  zh?: string;
+}
+
+export interface RoleplayTurnResult {
+  userTranscript?: string;
+  userCorrection?: string;
+  aiReplyJa: string;
+  aiReplyZh: string;
+  suggestions: Array<{ ja: string; zh: string }>;
+}
+
+function clampScore(value: unknown, fallback = 75): number {
+  const num = Number(value);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.max(0, Math.min(100, Math.round(num)));
+}
+
+function extractJsonObject(raw: string): Record<string, unknown> {
+  const cleaned = raw
+    .trim()
+    .replace(/^```json\s*/i, '')
+    .replace(/^```\s*/i, '')
+    .replace(/```\s*$/i, '')
+    .trim();
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+  const slice = start >= 0 && end > start ? cleaned.slice(start, end + 1) : cleaned;
+  return JSON.parse(slice) as Record<string, unknown>;
+}
+
+async function generateStructuredJson(options: {
+  conn: AiConnectionConfig;
+  model: string;
+  parts: Array<{ text: string } | { inlineData: { mimeType: string; data: string } }>;
+  timeoutMs: number;
+  timeoutMessage: string;
+  temperature?: number;
+  maxOutputTokens?: number;
+  signal?: AbortSignal;
+}): Promise<Record<string, unknown>> {
+  const {
+    conn,
+    model,
+    parts,
+    timeoutMs,
+    timeoutMessage,
+    temperature = 0.25,
+    maxOutputTokens = 1200,
+    signal,
+  } = options;
+  const endpoint =
+    conn.mode === 'vertex-proxy'
+      ? `${conn.proxyUrl}/v1/models/${encodeURIComponent(model)}:generateContent`
+      : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const authHeaders: Record<string, string> =
+    conn.mode === 'vertex-proxy'
+      ? { 'x-proxy-passcode': conn.proxyPasscode }
+      : { 'x-goog-api-key': conn.apiKey };
+
+  const timeoutGuard = createTimeoutSignal(signal, timeoutMs);
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...authHeaders },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts }],
+        generationConfig: {
+          temperature,
+          maxOutputTokens,
+          responseMimeType: 'application/json',
+        },
+      }),
+      signal: timeoutGuard.signal,
+    });
+
+    if (!response.ok) {
+      const detail = await response.text().catch(() => '');
+      const error: InteractionError = new Error(errorMessage(response.status, detail, conn.mode));
+      error.status = response.status;
+      error.detail = detail;
+      throw error;
+    }
+
+    const data = (await response.json()) as {
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    };
+    const rawText =
+      data.candidates?.[0]?.content?.parts
+        ?.map((part) => part.text ?? '')
+        .join('')
+        .trim() ?? '';
+    if (!rawText) {
+      throw new Error('模型未返回有效结果，请重试。');
+    }
+    return extractJsonObject(rawText);
+  } catch (err) {
+    if (timeoutGuard.didTimeout()) {
+      const timeoutError: InteractionError = new Error(timeoutMessage);
+      timeoutError.isTimeout = true;
+      throw timeoutError;
+    }
+    throw err;
+  } finally {
+    timeoutGuard.cleanup();
+  }
+}
+
+/**
+ * 评测用户跟读当前台词的日语发音（声学准确度、流畅度、高低音调），返回结构化打分与纠音建议。
+ */
+export async function evaluatePronunciation(options: {
+  connection?: AiConnectionInput;
+  key?: string;
+  model?: string;
+  targetJa: string;
+  targetZh?: string;
+  mimeType: string;
+  base64: string;
+  signal?: AbortSignal;
+}): Promise<PronunciationEval> {
+  const {
+    connection,
+    key = '',
+    model,
+    targetJa,
+    targetZh,
+    mimeType,
+    base64,
+    signal,
+  } = options;
+  const conn = normalizeConnection(connection ?? key);
+  const candidates =
+    model && model !== AUTO_MODEL_ID
+      ? [model, 'gemini-3.8-flash']
+      : ['gemini-4-hydrogen', 'gemini-3.8-flash'];
+
+  const prompt = [
+    '你是一位严格但友善的日语语音教练，请根据用户朗读的真实音频，对比目标台词评测发音质量。',
+    `目标日语台词：${targetJa}`,
+    targetZh ? `中文句意参考：${targetZh}` : '',
+    '',
+    '请严格按照以下 JSON 结构输出（所有点评用简体中文，发音片段可保留日语假名）：',
+    '{',
+    '  "score": 0到100的整数（综合评分）,',
+    '  "accuracy": 0到100的整数（假名清晰度、促音/长音/拨音/浊音准确度）,',
+    '  "fluency": 0到100的整数（语速连贯度与停顿自然度）,',
+    '  "intonation": 0到100的整数（日语高低重音 Pitch Accent 与句末语调）,',
+    '  "recognizedText": "实际听到的日语转写文本",',
+    '  "overallFeedback": "2句话以内的总评，指出做得好与最需改进之处",',
+    '  "issues": [',
+    '    { "segment": "有瑕疵的词或片段", "issue": "具体发音/声调问题", "tip": "可操作的口腔/高低音调练习建议" }',
+    '  ]',
+    '}',
+    '要求：如果发音很好，issues 可以只给 1 条进阶细节或为空数组 []；最多返回 3 条最关键的 issues。',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  let lastError: unknown;
+  for (const candidate of candidates) {
+    try {
+      const parsed = await generateStructuredJson({
+        conn,
+        model: candidate,
+        parts: [{ inlineData: { mimeType, data: base64 } }, { text: prompt }],
+        timeoutMs: 30000,
+        timeoutMessage: '发音评测超时，请缩短录音或稍后重试。',
+        temperature: 0.2,
+        maxOutputTokens: 1200,
+        signal,
+      });
+
+      const accuracy = clampScore(parsed.accuracy, 75);
+      const fluency = clampScore(parsed.fluency, 75);
+      const intonation = clampScore(parsed.intonation, 75);
+      const score = clampScore(parsed.score, Math.round((accuracy + fluency + intonation) / 3));
+      const issuesRaw = Array.isArray(parsed.issues) ? parsed.issues : [];
+      const issues: PronunciationIssue[] = issuesRaw
+        .slice(0, 3)
+        .map((item) => {
+          const obj = (item ?? {}) as Record<string, unknown>;
+          return {
+            segment: String(obj.segment ?? '').trim(),
+            issue: String(obj.issue ?? '').trim(),
+            tip: String(obj.tip ?? '').trim(),
+          };
+        })
+        .filter((item) => item.segment || item.issue || item.tip);
+
+      return {
+        score,
+        accuracy,
+        fluency,
+        intonation,
+        recognizedText: String(parsed.recognizedText ?? '').trim(),
+        overallFeedback: String(parsed.overallFeedback ?? '已完成发音分析，继续保持跟读节奏。').trim(),
+        issues,
+      };
+    } catch (err) {
+      lastError = err;
+      if ((err as { name?: string })?.name === 'AbortError') throw err;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error('发音评测失败，请稍后重试。');
+}
+
+/**
+ * 场景角色扮演语音陪练：接收用户文字或真实语音音频，生成角色自然日语回复与地道润色建议。
+ */
+export async function generateRoleplayTurn(options: {
+  connection?: AiConnectionInput;
+  key?: string;
+  model?: string;
+  scenarioTitle: string;
+  scenarioContext: string;
+  aiRole: string;
+  userRole: string;
+  history: RoleplayHistoryItem[];
+  userText?: string;
+  userAudio?: { mimeType: string; base64: string };
+  signal?: AbortSignal;
+}): Promise<RoleplayTurnResult> {
+  const {
+    connection,
+    key = '',
+    model,
+    scenarioTitle,
+    scenarioContext,
+    aiRole,
+    userRole,
+    history,
+    userText,
+    userAudio,
+    signal,
+  } = options;
+  const conn = normalizeConnection(connection ?? key);
+  const candidates =
+    model && model !== AUTO_MODEL_ID
+      ? [model, 'gemini-3.8-flash']
+      : ['gemini-4-hydrogen', 'gemini-3.8-flash'];
+
+  const historyBlock =
+    history.length > 0
+      ? history
+          .slice(-10)
+          .map((item) => `${item.speaker === 'ai' ? aiRole : userRole}：${item.ja}`)
+          .join('\n')
+      : '（对话刚刚开始）';
+
+  const prompt = [
+    `正在进行日语场景角色扮演练习：「${scenarioTitle}」。`,
+    `你扮演【${aiRole}】，学习者扮演【${userRole}】。`,
+    `参考场景原台词（保持同一语境与礼貌等级，但要根据用户真实发言灵活互动）：\n${scenarioContext}`,
+    '',
+    `当前已进行的角色对话：\n${historyBlock}`,
+    userText ? `学习者刚才说（文字输入）：${userText}` : '学习者刚才发送了一段语音回复（见音频输入）。请先准确识别学习者的日语发言内容。',
+    '',
+    '请严格返回如下 JSON（不要包含代码块标记）：',
+    '{',
+    '  "userTranscript": "当有音频输入时填识别到的学习者日语（无音频则留空字符串）",',
+    '  "userCorrection": "如果学习者表达有语法错误、敬语不当或更地道的日式说法，用简洁简体中文给出1句话点评与示范；若本身就很自然则留空字符串",',
+    '  "aiReplyJa": "你作为角色在对话中的下一句自然日语回复（纯日语假名汉字，不加括号注音，长度1到2句）",',
+    '  "aiReplyZh": "aiReplyJa 的自然简体中文翻译",',
+    '  "suggestions": [',
+    '    { "ja": "给学习者下一轮可用的参考日语回复1", "zh": "对应中文" },',
+    '    { "ja": "给学习者下一轮可用的参考日语回复2", "zh": "对应中文" }',
+    '  ]',
+    '}',
+  ].join('\n');
+
+  const parts: Array<{ text: string } | { inlineData: { mimeType: string; data: string } }> = userAudio
+    ? [{ inlineData: { mimeType: userAudio.mimeType, data: userAudio.base64 } }, { text: prompt }]
+    : [{ text: prompt }];
+
+  let lastError: unknown;
+  for (const candidate of candidates) {
+    try {
+      const parsed = await generateStructuredJson({
+        conn,
+        model: candidate,
+        parts,
+        timeoutMs: 30000,
+        timeoutMessage: '角色扮演生成超时，请稍后重试。',
+        temperature: 0.45,
+        maxOutputTokens: 1000,
+        signal,
+      });
+
+      const suggestionsRaw = Array.isArray(parsed.suggestions) ? parsed.suggestions : [];
+      const suggestions = suggestionsRaw
+        .slice(0, 3)
+        .map((item) => {
+          const obj = (item ?? {}) as Record<string, unknown>;
+          return {
+            ja: String(obj.ja ?? '').trim(),
+            zh: String(obj.zh ?? '').trim(),
+          };
+        })
+        .filter((item) => item.ja);
+
+      return {
+        userTranscript: String(parsed.userTranscript ?? '').trim() || undefined,
+        userCorrection: String(parsed.userCorrection ?? '').trim() || undefined,
+        aiReplyJa: String(parsed.aiReplyJa ?? '').trim() || 'すみません、もう一度おっしゃっていただけますか？',
+        aiReplyZh: String(parsed.aiReplyZh ?? '').trim() || '不好意思，可以请您再说一遍吗？',
+        suggestions,
+      };
+    } catch (err) {
+      lastError = err;
+      if ((err as { name?: string })?.name === 'AbortError') throw err;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error('角色扮演请求失败，请稍后重试。');
+}
+
+function base64ToBlob(base64: string, mimeType: string): Blob {
+  const binary = window.atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return new Blob([bytes], { type: mimeType });
+}
+
+/**
+ * 通过 Cloud Run Vertex 代理调用 Cloud TTS（Gemini TTS 音色），首选 gemini-2.5-pro-tts 并自动兜底 flash-tts。
+ */
+export async function synthesizeSpeechViaProxy(options: {
+  connection?: AiConnectionInput;
+  text: string;
+  voiceName?: string;
+  prompt?: string;
+  signal?: AbortSignal;
+}): Promise<{ audioBlob: Blob; modelUsed: string }> {
+  const { connection, text, voiceName = 'Kore', prompt, signal } = options;
+  const conn = normalizeConnection(connection ?? loadConnectionConfig());
+  if (conn.mode !== 'vertex-proxy' || !conn.proxyPasscode) {
+    throw new Error('AI 语音合成需要启用 Vertex AI（GCP 赠金）代理并填写访问口令。');
+  }
+
+  const endpoint = `${conn.proxyUrl}/v1/tts:synthesize`;
+  const models = ['gemini-2.5-pro-tts', 'gemini-2.5-flash-tts'];
+  let lastError: unknown;
+
+  for (const ttsModel of models) {
+    const timeoutGuard = createTimeoutSignal(signal, 25000);
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-proxy-passcode': conn.proxyPasscode,
+        },
+        body: JSON.stringify({
+          input: prompt ? { text, prompt } : { text },
+          voice: {
+            languageCode: 'ja-JP',
+            name: voiceName || 'Kore',
+            modelName: ttsModel,
+          },
+          audioConfig: {
+            audioEncoding: 'MP3',
+          },
+        }),
+        signal: timeoutGuard.signal,
+      });
+
+      if (!response.ok) {
+        const detail = await response.text().catch(() => '');
+        const error: InteractionError = new Error(errorMessage(response.status, detail, 'vertex-proxy'));
+        error.status = response.status;
+        error.detail = detail;
+        throw error;
+      }
+
+      const data = (await response.json()) as { audioContent?: string };
+      if (!data.audioContent) {
+        throw new Error('TTS 代理未返回音频数据。');
+      }
+      return {
+        audioBlob: base64ToBlob(data.audioContent, 'audio/mpeg'),
+        modelUsed: ttsModel,
+      };
+    } catch (err) {
+      lastError = err;
+      if ((err as { name?: string })?.name === 'AbortError') throw err;
+    } finally {
+      timeoutGuard.cleanup();
+    }
+  }
+
+  throw lastError instanceof Error ? lastError : new Error('AI 语音合成失败，请稍后重试。');
+}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import type { Line, Scenario } from '../types';
 import {
   AUTO_MODEL_ID,
@@ -8,7 +8,9 @@ import {
   clearModelCooldowns,
   connectionFingerprint,
   deleteInteraction,
+  evaluatePronunciation,
   fetchAvailableModels,
+  generateRoleplayTurn,
   hasActiveConnection,
   loadCachedModels,
   loadConnectionConfig,
@@ -17,6 +19,7 @@ import {
   saveConnectionConfig,
   saveModel,
   streamChatWithFallback,
+  synthesizeSpeechViaProxy,
   transcribeMixedAudio,
   type AiConnectionConfig,
   type AiProviderMode,
@@ -24,10 +27,12 @@ import {
   type FallbackReason,
   type GeminiContent,
   type ModelOption,
+  type PronunciationEval,
+  type RoleplayHistoryItem,
 } from '../lib/gemini';
 import { copyText, stripFurigana } from '../lib/copy';
 import { Furigana } from '../lib/furigana';
-import { CloseIcon, CopyIcon, KeyIcon, MicIcon, PlayIcon, SendIcon, StopIcon, TrashIcon } from './Icons';
+import { CloseIcon, CopyIcon, KeyIcon, MicIcon, PlayIcon, SendIcon, StopIcon, TrashIcon, VolumeIcon } from './Icons';
 import { renderMarkdown } from '../lib/markdown';
 
 const CHAT_PREFIX = 'scene-lab:ai-chat:v2:';
@@ -177,6 +182,22 @@ function buildContents(
   return contents;
 }
 
+type AiTabId = 'qa' | 'pronunciation' | 'roleplay';
+
+const AI_TABS: Array<{ id: AiTabId; label: string }> = [
+  { id: 'qa', label: '问答' },
+  { id: 'pronunciation', label: '跟读评测' },
+  { id: 'roleplay', label: '角色扮演' },
+];
+
+interface RoleplayTurn {
+  speaker: 'ai' | 'user';
+  ja: string;
+  zh?: string;
+  correction?: string;
+  ttsModel?: string;
+}
+
 interface Props {
   scenario: Scenario;
   line: Line;
@@ -231,11 +252,37 @@ export function AiChat({
   const [thinkingStatus, setThinkingStatus] = useState('');
   const [thinkingElapsed, setThinkingElapsed] = useState(0);
   const [recording, setRecording] = useState(false);
+  const [recordingTarget, setRecordingTarget] = useState<AiTabId | null>(null);
   const [transcribing, setTranscribing] = useState(false);
+  const [activeTab, setActiveTab] = useState<AiTabId>('qa');
+  const [pronEvaluating, setPronEvaluating] = useState(false);
+  const [pronEval, setPronEval] = useState<PronunciationEval | null>(null);
+  const [pronError, setPronError] = useState('');
+  const [roleplayAiIdx, setRoleplayAiIdx] = useState(0);
+  const [roleplayTurns, setRoleplayTurns] = useState<RoleplayTurn[]>([]);
+  const [roleplayDraft, setRoleplayDraft] = useState('');
+  const [roleplayBusy, setRoleplayBusy] = useState(false);
+  const [roleplayError, setRoleplayError] = useState('');
+  const [roleplayTtsLoadingIdx, setRoleplayTtsLoadingIdx] = useState<number | null>(null);
+  const [roleplayPlayingIdx, setRoleplayPlayingIdx] = useState<number | null>(null);
+  const [roleplaySuggestions, setRoleplaySuggestions] = useState<Array<{ ja: string; zh: string }>>([]);
   const [error, setError] = useState('');
   const [copiedIndex, setCopiedIndex] = useState(-1);
   const keyInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const tabBaseId = useId();
+  const tabRefs = useRef<Record<AiTabId, HTMLButtonElement | null>>({
+    qa: null,
+    pronunciation: null,
+    roleplay: null,
+  });
+  const captureTargetRef = useRef<AiTabId>('qa');
+  const pronAbortRef = useRef<AbortController | null>(null);
+  const roleplayAbortRef = useRef<AbortController | null>(null);
+  const roleplayTtsAbortRef = useRef<AbortController | null>(null);
+  const roleplayAudioRef = useRef<HTMLAudioElement | null>(null);
+  const roleplayBlobUrlRef = useRef<string | null>(null);
+  const roleplayLogRef = useRef<HTMLDivElement>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const mediaStreamRef = useRef<MediaStream | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
@@ -291,21 +338,44 @@ export function AiChat({
     mediaStreamRef.current?.getTracks().forEach((track) => track.stop());
     mediaStreamRef.current = null;
     setRecording(false);
+    setRecordingTarget(null);
+  }, []);
+
+  const stopRoleplayAudio = useCallback(() => {
+    roleplayTtsAbortRef.current?.abort();
+    roleplayTtsAbortRef.current = null;
+    if (roleplayAudioRef.current) {
+      roleplayAudioRef.current.pause();
+      roleplayAudioRef.current.src = '';
+      roleplayAudioRef.current = null;
+    }
+    if (roleplayBlobUrlRef.current) {
+      URL.revokeObjectURL(roleplayBlobUrlRef.current);
+      roleplayBlobUrlRef.current = null;
+    }
+    setRoleplayTtsLoadingIdx(null);
+    setRoleplayPlayingIdx(null);
   }, []);
 
   useEffect(() => {
     if (!open) {
       releaseMicrophone();
+      stopRoleplayAudio();
       transcribeAbortRef.current?.abort();
+      pronAbortRef.current?.abort();
+      roleplayAbortRef.current?.abort();
     }
-  }, [open, releaseMicrophone]);
+  }, [open, releaseMicrophone, stopRoleplayAudio]);
 
   useEffect(() => {
     return () => {
       releaseMicrophone();
+      stopRoleplayAudio();
       transcribeAbortRef.current?.abort();
+      pronAbortRef.current?.abort();
+      roleplayAbortRef.current?.abort();
     };
-  }, [releaseMicrophone]);
+  }, [releaseMicrophone, stopRoleplayAudio]);
 
   const blobToBase64 = (blob: Blob): Promise<string> =>
     new Promise((resolve, reject) => {
@@ -380,19 +450,211 @@ export function AiChat({
     return new Blob([buffer], { type: 'audio/wav' });
   };
 
+  const roleplaySpeakers = scenario.speakers.length ? scenario.speakers : [{ id: 'ai', label: '对话伙伴', voice: 'Kore' as const }];
+  const safeAiSpeakerIdx = roleplayAiIdx < roleplaySpeakers.length ? roleplayAiIdx : 0;
+  const aiSpeaker = roleplaySpeakers[safeAiSpeakerIdx];
+  const userSpeakerLabel =
+    roleplaySpeakers.length > 1
+      ? roleplaySpeakers.find((_, idx) => idx !== safeAiSpeakerIdx)?.label ?? '自己（学习者）'
+      : '自己（学习者）';
+
+  const playRoleplayTts = useCallback(
+    async (turnIndex: number, textJa: string) => {
+      if (connection.mode !== 'vertex-proxy' || !connection.proxyPasscode) return;
+      stopRoleplayAudio();
+      const controller = new AbortController();
+      roleplayTtsAbortRef.current = controller;
+      setRoleplayTtsLoadingIdx(turnIndex);
+      try {
+        const { audioBlob, modelUsed } = await synthesizeSpeechViaProxy({
+          connection,
+          text: textJa,
+          voiceName: aiSpeaker.voice || 'Kore',
+          signal: controller.signal,
+        });
+        if (controller.signal.aborted) return;
+        const url = URL.createObjectURL(audioBlob);
+        roleplayBlobUrlRef.current = url;
+        const audio = new Audio(url);
+        roleplayAudioRef.current = audio;
+        setRoleplayTurns((prev) =>
+          prev.map((item, idx) => (idx === turnIndex ? { ...item, ttsModel: modelUsed } : item)),
+        );
+        setRoleplayPlayingIdx(turnIndex);
+        audio.onended = () => {
+          if (roleplayAudioRef.current === audio) {
+            setRoleplayPlayingIdx(null);
+            roleplayAudioRef.current = null;
+          }
+          if (roleplayBlobUrlRef.current === url) {
+            URL.revokeObjectURL(url);
+            roleplayBlobUrlRef.current = null;
+          }
+        };
+        audio.onerror = () => {
+          setRoleplayPlayingIdx(null);
+        };
+        await audio.play().catch(() => {
+          setRoleplayPlayingIdx(null);
+        });
+      } catch (err) {
+        if ((err as { name?: string })?.name !== 'AbortError') {
+          setRoleplayError(err instanceof Error ? err.message : 'AI 语音合成失败，请稍后重试。');
+        }
+      } finally {
+        if (roleplayTtsAbortRef.current === controller) roleplayTtsAbortRef.current = null;
+        setRoleplayTtsLoadingIdx((prev) => (prev === turnIndex ? null : prev));
+      }
+    },
+    [aiSpeaker.voice, connection, stopRoleplayAudio],
+  );
+
+  const submitRoleplayTurn = useCallback(
+    async (input: { text?: string; audio?: { mimeType: string; base64: string } }) => {
+      if (roleplayBusy || !hasConnection) return;
+      const cleanText = input.text?.trim() ?? '';
+      if (!cleanText && !input.audio) return;
+
+      roleplayAbortRef.current?.abort();
+      const controller = new AbortController();
+      roleplayAbortRef.current = controller;
+      setRoleplayBusy(true);
+      setRoleplayError('');
+
+      const historySnapshot: RoleplayHistoryItem[] = roleplayTurns.map((t) => ({
+        speaker: t.speaker,
+        ja: t.ja,
+        zh: t.zh,
+      }));
+      const pendingTurnIndex = roleplayTurns.length;
+      if (cleanText) {
+        setRoleplayDraft('');
+        setRoleplayTurns((prev) => [...prev, { speaker: 'user', ja: cleanText }]);
+      } else {
+        setRoleplayTurns((prev) => [...prev, { speaker: 'user', ja: '（正在识别你的日语语音…）' }]);
+      }
+
+      try {
+        const result = await generateRoleplayTurn({
+          connection,
+          model,
+          scenarioTitle: stripFurigana(scenario.title),
+          scenarioContext: sceneContext(scenario, line.id),
+          aiRole: aiSpeaker.label,
+          userRole: userSpeakerLabel,
+          history: historySnapshot,
+          userText: cleanText || undefined,
+          userAudio: input.audio,
+          signal: controller.signal,
+        });
+
+        const spokenText = cleanText || result.userTranscript || '（语音输入）';
+        const aiTurnIndex = pendingTurnIndex + 1;
+        setRoleplayTurns((prev) => {
+          const next = prev.slice();
+          next[pendingTurnIndex] = {
+            speaker: 'user',
+            ja: spokenText,
+            correction: result.userCorrection,
+          };
+          next.push({
+            speaker: 'ai',
+            ja: result.aiReplyJa,
+            zh: result.aiReplyZh,
+          });
+          return next;
+        });
+        setRoleplaySuggestions(result.suggestions);
+        window.requestAnimationFrame(() => {
+          const el = roleplayLogRef.current;
+          if (el) el.scrollTop = el.scrollHeight;
+        });
+        if (connection.mode === 'vertex-proxy' && connection.proxyPasscode) {
+          void playRoleplayTts(aiTurnIndex, result.aiReplyJa);
+        }
+      } catch (err) {
+        if ((err as { name?: string })?.name !== 'AbortError') {
+          setRoleplayTurns((prev) => prev.slice(0, pendingTurnIndex));
+          setRoleplayError(err instanceof Error ? err.message : '角色扮演请求失败，请稍后重试。');
+        }
+      } finally {
+        if (roleplayAbortRef.current === controller) roleplayAbortRef.current = null;
+        setRoleplayBusy(false);
+      }
+    },
+    [
+      aiSpeaker.label,
+      connection,
+      hasConnection,
+      line.id,
+      model,
+      playRoleplayTts,
+      roleplayBusy,
+      roleplayTurns,
+      scenario,
+      userSpeakerLabel,
+    ],
+  );
+
   const handleRecordedBlob = async (blob: Blob, mimeType: string) => {
+    const target = captureTargetRef.current;
     if (blob.size < 400) return;
-    if (await isSilentBlob(blob)) return;
+    if (await isSilentBlob(blob)) {
+      const msg = '未检测到清晰人声，请靠近麦克风后再试一次。';
+      if (target === 'pronunciation') setPronError(msg);
+      else if (target === 'roleplay') setRoleplayError(msg);
+      return;
+    }
+
+    const cleanMime = mimeType.split(';')[0];
+    const controller = new AbortController();
+
+    if (target === 'pronunciation') {
+      pronAbortRef.current?.abort();
+      pronAbortRef.current = controller;
+      setPronEvaluating(true);
+      setPronError('');
+      try {
+        const base64 = await blobToBase64(blob);
+        const result = await evaluatePronunciation({
+          connection,
+          model,
+          targetJa: stripFurigana(line.ja),
+          targetZh: line.zh,
+          mimeType: cleanMime,
+          base64,
+          signal: controller.signal,
+        });
+        setPronEval(result);
+      } catch (err) {
+        if ((err as { name?: string })?.name !== 'AbortError') {
+          setPronError(err instanceof Error ? err.message : '发音评测失败，请稍后重试。');
+        }
+      } finally {
+        if (pronAbortRef.current === controller) pronAbortRef.current = null;
+        setPronEvaluating(false);
+      }
+      return;
+    }
+
+    if (target === 'roleplay') {
+      try {
+        const base64 = await blobToBase64(blob);
+        await submitRoleplayTurn({ audio: { mimeType: cleanMime, base64 } });
+      } catch (err) {
+        setRoleplayError(err instanceof Error ? err.message : '读取录音失败，请重试。');
+      }
+      return;
+    }
 
     setTranscribing(true);
-    const controller = new AbortController();
     transcribeAbortRef.current = controller;
     try {
       const base64 = await blobToBase64(blob);
       const transcript = await transcribeMixedAudio({
         connection,
         model: 'gemini-3.8-flash',
-        mimeType: mimeType.split(';')[0],
+        mimeType: cleanMime,
         base64,
         lineHint: stripFurigana(line.ja),
         signal: controller.signal,
@@ -457,6 +719,7 @@ export function AiChat({
       stream.getTracks().forEach((track) => track.stop());
       if (mediaStreamRef.current === stream) mediaStreamRef.current = null;
       setRecording(false);
+      setRecordingTarget(null);
 
       if (discard || pcmChunks.length === 0) return;
       const wavBlob = encodeWav(pcmChunks, ctx.sampleRate || 44100);
@@ -464,10 +727,17 @@ export function AiChat({
     };
 
     setRecording(true);
+    setRecordingTarget(captureTargetRef.current);
   };
 
-  const toggleVoiceInput = async () => {
-    if (transcribing || busy) return;
+  const toggleVoiceInput = async (target: AiTabId = 'qa') => {
+    const busyForTarget =
+      target === 'pronunciation'
+        ? pronEvaluating
+        : target === 'roleplay'
+          ? roleplayBusy
+          : transcribing || busy;
+    if (busyForTarget && !recording) return;
 
     if (recording) {
       if (wavStopRef.current) {
@@ -478,26 +748,34 @@ export function AiChat({
         mediaRecorderRef.current.stop();
       }
       setRecording(false);
+      setRecordingTarget(null);
       return;
     }
 
+    const reportCaptureError = (msg: string) => {
+      if (target === 'pronunciation') setPronError(msg);
+      else if (target === 'roleplay') setRoleplayError(msg);
+      else setError(msg);
+    };
+
     if (!hasConnection) {
       setSettingsOpen(true);
-      setError('先在设置中填写 Vertex AI 访问口令或 Gemini API Key，才能使用中日语混合语音输入。');
+      reportCaptureError('先在设置中填写 Vertex AI 访问口令或 Gemini API Key，才能使用语音功能。');
       return;
     }
 
     if (!window.isSecureContext) {
-      setError('语音输入需要 HTTPS 安全连接，请使用 HTTPS 地址访问。');
+      reportCaptureError('语音输入需要 HTTPS 安全连接，请使用 HTTPS 地址访问。');
       return;
     }
 
     if (!navigator.mediaDevices?.getUserMedia) {
-      setError('当前浏览器不支持录音输入，请改用 Safari / Chrome 最新版。');
+      reportCaptureError('当前浏览器不支持录音输入，请改用 Safari / Chrome 最新版。');
       return;
     }
 
-    setError('');
+    captureTargetRef.current = target;
+    reportCaptureError('');
     // 在用户手势同步阶段先解锁 AudioContext，避免 iPadOS WebKit 在 await getUserMedia 后丢失手势权限
     const AudioCtx =
       window.AudioContext ||
@@ -555,6 +833,7 @@ export function AiChat({
             if (mediaStreamRef.current === stream) mediaStreamRef.current = null;
             if (mediaRecorderRef.current === recorder) mediaRecorderRef.current = null;
             setRecording(false);
+            setRecordingTarget(null);
 
             const chunks = audioChunksRef.current;
             audioChunksRef.current = [];
@@ -568,6 +847,7 @@ export function AiChat({
           recorder.start();
           prewarmedCtx?.close().catch(() => {});
           setRecording(true);
+          setRecordingTarget(captureTargetRef.current);
           return;
         } catch {
           // iPadOS Chrome 等 WebKit 环境可能对 MediaRecorder.start() 抛出 InvalidStateError，自动回退到 Web Audio WAV 录音。
@@ -581,21 +861,21 @@ export function AiChat({
       prewarmedCtx?.close().catch(() => {});
       releaseMicrophone();
       const name = (err as { name?: string })?.name ?? '';
+      let msg: string;
       if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
-        setError('麦克风权限被拒绝，请在浏览器及系统「设置 → Chrome → 麦克风」中允许访问。');
+        msg = '麦克风权限被拒绝，请在浏览器及系统「设置 → Chrome → 麦克风」中允许访问。';
       } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
-        setError('未检测到可用麦克风设备，请检查设备音频输入后重试。');
+        msg = '未检测到可用麦克风设备，请检查设备音频输入后重试。';
       } else if (name === 'NotReadableError' || name === 'TrackStartError') {
-        setError('麦克风正被占用或音频会话冲突，请关闭其他占用麦克风的应用后重试。');
+        msg = '麦克风正被占用或音频会话冲突，请关闭其他占用麦克风的应用后重试。';
       } else if (name === 'SecurityError') {
-        setError('当前页面非安全上下文（HTTPS），无法调用麦克风。');
+        msg = '当前页面非安全上下文（HTTPS），无法调用麦克风。';
       } else if (name === 'InvalidStateError') {
-        setError(
-          `麦克风状态异常（InvalidStateError · ${stage}）。iPad Chrome 内核在切后台或全屏后偶发音频会话卡死，可关闭重开标签页或改用 Safari。`,
-        );
+        msg = `麦克风状态异常（InvalidStateError · ${stage}）。iPad Chrome 内核在切后台或全屏后偶发音频会话卡死，可关闭重开标签页或改用 Safari。`;
       } else {
-        setError(`无法打开麦克风${name ? `（${name}）` : ''}，请检查设备与系统「设置 → Chrome → 麦克风」权限后重试。`);
+        msg = `无法打开麦克风${name ? `（${name}）` : ''}，请检查设备与系统「设置 → Chrome → 麦克风」权限后重试。`;
       }
+      reportCaptureError(msg);
     }
   };
 
@@ -680,7 +960,26 @@ export function AiChat({
     setBusy(false);
     setThinking(false);
     setThinkingStatus('');
-  }, [scenario.id]);
+    pronAbortRef.current?.abort();
+    roleplayAbortRef.current?.abort();
+    stopRoleplayAudio();
+    setPronEval(null);
+    setPronError('');
+    setPronEvaluating(false);
+    setRoleplayAiIdx(0);
+    setRoleplayTurns([]);
+    setRoleplayDraft('');
+    setRoleplayBusy(false);
+    setRoleplayError('');
+    setRoleplaySuggestions([]);
+  }, [scenario.id, stopRoleplayAudio]);
+
+  useEffect(() => {
+    pronAbortRef.current?.abort();
+    setPronEval(null);
+    setPronError('');
+    setPronEvaluating(false);
+  }, [line.id]);
 
   useEffect(() => {
     if (skipSaveRef.current) {
@@ -957,6 +1256,7 @@ export function AiChat({
     if (!open || !pendingAsk || pendingAsk.id === lastConsumedAskIdRef.current) return;
     lastConsumedAskIdRef.current = pendingAsk.id;
     onConsumePendingAsk?.();
+    setActiveTab('qa');
     if (hasConnection && !busy) {
       void send(pendingAsk.text);
     } else {
@@ -1083,6 +1383,49 @@ export function AiChat({
     if (copiedTimer.current) window.clearTimeout(copiedTimer.current);
     copiedTimer.current = window.setTimeout(() => setCopiedIndex(-1), 1500);
   };
+
+  const switchTab = useCallback(
+    (next: AiTabId) => {
+      if (next === activeTab) return;
+      if (recording) releaseMicrophone();
+      stopRoleplayAudio();
+      setActiveTab(next);
+    },
+    [activeTab, recording, releaseMicrophone, stopRoleplayAudio],
+  );
+
+  const onTabListKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const order: AiTabId[] = ['qa', 'pronunciation', 'roleplay'];
+    const idx = order.indexOf(activeTab);
+    let nextIdx = -1;
+    if (event.key === 'ArrowRight') nextIdx = (idx + 1) % order.length;
+    else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + order.length) % order.length;
+    else if (event.key === 'Home') nextIdx = 0;
+    else if (event.key === 'End') nextIdx = order.length - 1;
+    if (nextIdx < 0) return;
+    event.preventDefault();
+    const targetTab = order[nextIdx];
+    switchTab(targetTab);
+    window.requestAnimationFrame(() => tabRefs.current[targetTab]?.focus());
+  };
+
+  const resetRoleplay = () => {
+    roleplayAbortRef.current?.abort();
+    stopRoleplayAudio();
+    setRoleplayTurns([]);
+    setRoleplaySuggestions([]);
+    setRoleplayDraft('');
+    setRoleplayBusy(false);
+    setRoleplayError('');
+  };
+
+  const starterSuggestions =
+    roleplayTurns.length === 0 && roleplaySuggestions.length === 0
+      ? scenario.lines.slice(0, 2).map((item) => ({
+          ja: stripFurigana(item.ja),
+          zh: item.zh,
+        }))
+      : roleplaySuggestions;
 
   const autoPrimaryId = pickAutoCandidates(availableModels)[0] ?? GEMINI_MODELS[0].id;
   const autoPrimaryLabel =
@@ -1323,144 +1666,475 @@ export function AiChat({
         ) : (
           <>
             <div
-              ref={logRef}
-              className="ai-log"
-              onScroll={() => {
-                const el = logRef.current;
-                if (!el) return;
-                stickRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60;
-              }}
+              className="ai-tabs"
+              role="tablist"
+              aria-label="AI 练习模式"
+              onKeyDown={onTabListKeyDown}
             >
-              {messages.map((message, index) => {
-                if (message.role === 'user') {
-                  return (
-                    <div key={`u-${index}`} className="ai-msg is-user">
-                      <p>{message.text}</p>
-                    </div>
-                  );
-                }
-                const isLast = index === messages.length - 1;
-                const isLive = busy && isLast;
-                if (!message.text && isLive) return null;
+              {AI_TABS.map((tab) => {
+                const selected = activeTab === tab.id;
                 return (
-                  <div key={`a-${index}`} className={isLive ? 'ai-msg is-live' : 'ai-msg'}>
-                    {renderMarkdown(message.text)}
-                    {!isLive ? (
-                      <button
-                        type="button"
-                        className="ai-copy"
-                        onClick={() => void copyAnswer(message.text, index)}
-                      >
-                        <CopyIcon width={12} height={12} />
-                        {copiedIndex === index ? '已复制' : '复制'}
-                      </button>
-                    ) : null}
-                  </div>
+                  <button
+                    key={tab.id}
+                    ref={(el) => {
+                      tabRefs.current[tab.id] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    id={`${tabBaseId}-tab-${tab.id}`}
+                    aria-selected={selected}
+                    tabIndex={selected ? 0 : -1}
+                    className="ai-tab"
+                    onClick={() => switchTab(tab.id)}
+                  >
+                    {tab.label}
+                  </button>
                 );
               })}
-
-              {thinking ? (
-                <div className="ai-thinking" role="status" aria-live="polite">
-                  <span className="ai-dots" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  {thinkingStatus || '正在解析…'}
-                  {thinkingElapsed >= 3 ? `（${thinkingElapsed}s）` : ''}
-                </div>
-              ) : null}
-
-              {error ? (
-                <p className="ai-error" role="alert">
-                  {error}
-                </p>
-              ) : null}
             </div>
 
-            <div className="ai-composer">
-              {pausedByAi ? (
-                <div className="ai-resume-row">
-                  <button
-                    type="button"
-                    className="ai-resume-btn"
-                    onClick={() => {
-                      onSessionEnd?.();
-                      onClose();
-                    }}
-                    title="收起问 AI 并继续播放"
-                  >
-                    <PlayIcon width={10} height={10} />
-                    继续播放
-                  </button>
-                </div>
-              ) : null}
-              <form
-                className={transcribing ? 'ai-form is-transcribing' : 'ai-form'}
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  void send();
+            <div
+              role="tabpanel"
+              aria-labelledby={`${tabBaseId}-tab-qa`}
+              hidden={activeTab !== 'qa'}
+              className="ai-tabpanel"
+            >
+              <div
+                ref={logRef}
+                className="ai-log"
+                onScroll={() => {
+                  const el = logRef.current;
+                  if (!el) return;
+                  stickRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60;
                 }}
               >
-                <textarea
-                  ref={textareaRef}
-                  value={draft}
-                  onChange={(event) => setDraft(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' && !event.shiftKey) {
-                      if (event.nativeEvent.isComposing || event.keyCode === 229) return;
-                      event.preventDefault();
-                      void send();
-                    }
+                {messages.map((message, index) => {
+                  if (message.role === 'user') {
+                    return (
+                      <div key={`u-${index}`} className="ai-msg is-user">
+                        <p>{message.text}</p>
+                      </div>
+                    );
+                  }
+                  const isLast = index === messages.length - 1;
+                  const isLive = busy && isLast;
+                  if (!message.text && isLive) return null;
+                  return (
+                    <div key={`a-${index}`} className={isLive ? 'ai-msg is-live' : 'ai-msg'}>
+                      {renderMarkdown(message.text)}
+                      {!isLive ? (
+                        <button
+                          type="button"
+                          className="ai-copy"
+                          onClick={() => void copyAnswer(message.text, index)}
+                        >
+                          <CopyIcon width={12} height={12} />
+                          {copiedIndex === index ? '已复制' : '复制'}
+                        </button>
+                      ) : null}
+                    </div>
+                  );
+                })}
+
+                {thinking ? (
+                  <div className="ai-thinking" role="status" aria-live="polite">
+                    <span className="ai-dots" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    {thinkingStatus || '正在解析…'}
+                    {thinkingElapsed >= 3 ? `（${thinkingElapsed}s）` : ''}
+                  </div>
+                ) : null}
+
+                {error ? (
+                  <p className="ai-error" role="alert">
+                    {error}
+                  </p>
+                ) : null}
+              </div>
+
+              <div className="ai-composer">
+                {pausedByAi ? (
+                  <div className="ai-resume-row">
+                    <button
+                      type="button"
+                      className="ai-resume-btn"
+                      onClick={() => {
+                        onSessionEnd?.();
+                        onClose();
+                      }}
+                      title="收起问 AI 并继续播放"
+                    >
+                      <PlayIcon width={10} height={10} />
+                      继续播放
+                    </button>
+                  </div>
+                ) : null}
+                <form
+                  className={transcribing ? 'ai-form is-transcribing' : 'ai-form'}
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void send();
                   }}
-                  rows={1}
-                  placeholder={
-                    recording
-                      ? '正在聆听（支持中日混说）… 再次点击结束'
-                      : transcribing
-                        ? '正在识别中日语语音…'
-                        : '针对当前句或本场景提问…'
-                  }
-                  aria-label="输入问题"
-                />
-                <button
-                  type="button"
-                  className={
-                    recording
-                      ? 'ai-mic is-recording'
-                      : transcribing
-                        ? 'ai-mic is-transcribing'
-                        : 'ai-mic'
-                  }
-                  onClick={() => void toggleVoiceInput()}
-                  disabled={transcribing || busy}
-                  aria-label={recording ? '结束录音并识别' : transcribing ? '正在识别语音' : '中日语语音输入'}
-                  title={recording ? '点击结束录音' : transcribing ? '识别中…' : '语音输入（支持中日混说）'}
                 >
-                  <MicIcon width={15} height={15} />
-                </button>
-                {busy ? (
+                  <textarea
+                    ref={textareaRef}
+                    value={draft}
+                    onChange={(event) => setDraft(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' && !event.shiftKey) {
+                        if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+                        event.preventDefault();
+                        void send();
+                      }
+                    }}
+                    rows={1}
+                    placeholder={
+                      recording && recordingTarget === 'qa'
+                        ? '正在聆听（支持中日混说）… 再次点击结束'
+                        : transcribing
+                          ? '正在识别中日语语音…'
+                          : '针对当前句或本场景提问…'
+                    }
+                    aria-label="输入问题"
+                  />
                   <button
                     type="button"
-                    className="ai-send is-stop"
-                    onClick={stop}
-                    aria-label="停止生成"
-                    title="停止"
+                    className={
+                      recording && recordingTarget === 'qa'
+                        ? 'ai-mic is-recording'
+                        : transcribing
+                          ? 'ai-mic is-transcribing'
+                          : 'ai-mic'
+                    }
+                    onClick={() => void toggleVoiceInput('qa')}
+                    disabled={transcribing || busy || (recording && recordingTarget !== 'qa')}
+                    aria-label={
+                      recording && recordingTarget === 'qa'
+                        ? '结束录音并识别'
+                        : transcribing
+                          ? '正在识别语音'
+                          : '中日语语音输入'
+                    }
+                    title={
+                      recording && recordingTarget === 'qa'
+                        ? '点击结束录音'
+                        : transcribing
+                          ? '识别中…'
+                          : '语音输入（支持中日混说）'
+                    }
                   >
-                    <StopIcon width={14} height={14} />
+                    <MicIcon width={15} height={15} />
                   </button>
+                  {busy ? (
+                    <button
+                      type="button"
+                      className="ai-send is-stop"
+                      onClick={stop}
+                      aria-label="停止生成"
+                      title="停止"
+                    >
+                      <StopIcon width={14} height={14} />
+                    </button>
+                  ) : (
+                    <button
+                      type="submit"
+                      className="ai-send"
+                      disabled={!draft.trim()}
+                      aria-label="发送"
+                      title="发送"
+                    >
+                      <SendIcon width={15} height={15} />
+                    </button>
+                  )}
+                </form>
+              </div>
+            </div>
+
+            <div
+              role="tabpanel"
+              aria-labelledby={`${tabBaseId}-tab-pronunciation`}
+              hidden={activeTab !== 'pronunciation'}
+              className="ai-tabpanel"
+            >
+              <div className="ai-coach-body">
+                <div className="ai-coach-target">
+                  <div className="ai-coach-kicker">跟读目标台词（点击下方按钮开始录音）</div>
+                  <p className="ai-coach-ja" lang="ja">
+                    <Furigana text={line.ja} />
+                  </p>
+                  <p className="ai-coach-zh">{line.zh}</p>
+                </div>
+
+                <div className="ai-coach-controls">
+                  <button
+                    type="button"
+                    className={
+                      recording && recordingTarget === 'pronunciation'
+                        ? 'ai-record-btn is-recording'
+                        : 'ai-record-btn'
+                    }
+                    onClick={() => void toggleVoiceInput('pronunciation')}
+                    disabled={pronEvaluating || (recording && recordingTarget !== 'pronunciation')}
+                  >
+                    <MicIcon width={16} height={16} />
+                    {recording && recordingTarget === 'pronunciation'
+                      ? '录音中… 点击结束并评分'
+                      : pronEvaluating
+                        ? '正在声学评测与纠音…'
+                        : pronEval
+                          ? '再读一遍重新评分'
+                          : '按住/点击跟读当前台词'}
+                  </button>
+                </div>
+
+                {pronError ? (
+                  <p className="ai-error" role="alert">
+                    {pronError}
+                  </p>
+                ) : null}
+
+                {pronEval ? (
+                  <div className="ai-pron-result">
+                    <div className="ai-pron-score-card">
+                      <div className="ai-pron-total">
+                        <span className="ai-pron-num">{pronEval.score}</span>
+                        <span className="ai-pron-unit">分</span>
+                      </div>
+                      <div className="ai-pron-dims">
+                        <div className="ai-pron-dim">
+                          <span>假名准确度</span>
+                          <div className="ai-pron-bar">
+                            <div style={{ width: `${pronEval.accuracy}%` }} />
+                          </div>
+                          <strong>{pronEval.accuracy}</strong>
+                        </div>
+                        <div className="ai-pron-dim">
+                          <span>语速流畅度</span>
+                          <div className="ai-pron-bar">
+                            <div style={{ width: `${pronEval.fluency}%` }} />
+                          </div>
+                          <strong>{pronEval.fluency}</strong>
+                        </div>
+                        <div className="ai-pron-dim">
+                          <span>高低音调</span>
+                          <div className="ai-pron-bar">
+                            <div style={{ width: `${pronEval.intonation}%` }} />
+                          </div>
+                          <strong>{pronEval.intonation}</strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    {pronEval.recognizedText ? (
+                      <div className="ai-pron-heard">
+                        <span>识别内容：</span>
+                        <span lang="ja">{pronEval.recognizedText}</span>
+                      </div>
+                    ) : null}
+
+                    <p className="ai-pron-feedback">{pronEval.overallFeedback}</p>
+
+                    {pronEval.issues.length > 0 ? (
+                      <ul className="ai-pron-issues">
+                        {pronEval.issues.map((item, idx) => (
+                          <li key={idx}>
+                            <strong lang="ja">{item.segment}</strong>
+                            <p>{item.issue}</p>
+                            {item.tip ? <p className="ai-pron-tip">练习建议：{item.tip}</p> : null}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
                 ) : (
+                  <p className="ai-coach-hint">
+                    Gemini 原生多模态将直接听取你的音频，识别促音、长音、拨音及东京式高低重音，给出 3 项细分打分与针对性纠音建议。
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div
+              role="tabpanel"
+              aria-labelledby={`${tabBaseId}-tab-roleplay`}
+              hidden={activeTab !== 'roleplay'}
+              className="ai-tabpanel"
+            >
+              <div className="ai-roleplay-head">
+                <div className="ai-roleplay-roles">
+                  <span>
+                    AI：<strong>{aiSpeaker.label}</strong>
+                  </span>
+                  <span>·</span>
+                  <span>
+                    你：<strong>{userSpeakerLabel}</strong>
+                  </span>
+                </div>
+                <div className="ai-roleplay-head-actions">
+                  {roleplaySpeakers.length > 1 ? (
+                    <button
+                      type="button"
+                      className="ai-roleplay-mini"
+                      onClick={() => {
+                        setRoleplayAiIdx((idx) => (idx + 1) % roleplaySpeakers.length);
+                        resetRoleplay();
+                      }}
+                      disabled={roleplayBusy}
+                    >
+                      互换角色
+                    </button>
+                  ) : null}
+                  {roleplayTurns.length > 0 ? (
+                    <button
+                      type="button"
+                      className="ai-roleplay-mini"
+                      onClick={resetRoleplay}
+                      disabled={roleplayBusy}
+                    >
+                      重开
+                    </button>
+                  ) : null}
+                </div>
+              </div>
+
+              <div ref={roleplayLogRef} className="ai-log">
+                {roleplayTurns.length === 0 ? (
+                  <div className="ai-roleplay-empty">
+                    <p>
+                      直接按麦克风用日语开口对话，或点下方推荐开场白，AI 会以【{aiSpeaker.label}】身份回复并用 Gemini TTS 真人发声。
+                    </p>
+                  </div>
+                ) : (
+                  roleplayTurns.map((turn, idx) => (
+                    <div
+                      key={`rp-${idx}`}
+                      className={turn.speaker === 'user' ? 'ai-msg is-user' : 'ai-msg'}
+                    >
+                      <p className="ai-rp-ja" lang="ja">
+                        {turn.ja}
+                      </p>
+                      {turn.zh ? <p className="ai-rp-zh">{turn.zh}</p> : null}
+                      {turn.correction ? (
+                        <p className="ai-rp-correction">润色建议：{turn.correction}</p>
+                      ) : null}
+                      {turn.speaker === 'ai' ? (
+                        <div className="ai-rp-actions">
+                          <button
+                            type="button"
+                            className="ai-copy"
+                            onClick={() => void playRoleplayTts(idx, turn.ja)}
+                            disabled={
+                              roleplayTtsLoadingIdx === idx ||
+                              connection.mode !== 'vertex-proxy' ||
+                              !connection.proxyPasscode
+                            }
+                            title={
+                              connection.mode === 'vertex-proxy'
+                                ? '使用 Gemini TTS 朗读本句'
+                                : '需启用 Vertex AI 代理以播放合成语音'
+                            }
+                          >
+                            <VolumeIcon level={roleplayPlayingIdx === idx ? 'high' : 'low'} width={12} height={12} />
+                            {roleplayTtsLoadingIdx === idx
+                              ? '合成中…'
+                              : roleplayPlayingIdx === idx
+                                ? '播放中…'
+                                : '朗读'}
+                          </button>
+                        </div>
+                      ) : null}
+                    </div>
+                  ))
+                )}
+
+                {roleplayBusy ? (
+                  <div className="ai-thinking" role="status" aria-live="polite">
+                    <span className="ai-dots" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    对方正在思考回复…
+                  </div>
+                ) : null}
+
+                {roleplayError ? (
+                  <p className="ai-error" role="alert">
+                    {roleplayError}
+                  </p>
+                ) : null}
+              </div>
+
+              {starterSuggestions.length > 0 ? (
+                <div className="ai-rp-suggestions" aria-label="推荐日语回复">
+                  {starterSuggestions.map((sug, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      className="ai-rp-chip"
+                      disabled={roleplayBusy || recording}
+                      onClick={() => void submitRoleplayTurn({ text: sug.ja })}
+                      title={sug.zh}
+                    >
+                      <span lang="ja">{sug.ja}</span>
+                      {sug.zh ? <small>{sug.zh}</small> : null}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+
+              <div className="ai-composer">
+                <form
+                  className="ai-form"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void submitRoleplayTurn({ text: roleplayDraft });
+                  }}
+                >
+                  <textarea
+                    value={roleplayDraft}
+                    onChange={(event) => setRoleplayDraft(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' && !event.shiftKey) {
+                        if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+                        event.preventDefault();
+                        void submitRoleplayTurn({ text: roleplayDraft });
+                      }
+                    }}
+                    rows={1}
+                    placeholder={
+                      recording && recordingTarget === 'roleplay'
+                        ? '正在聆听你的日语回复… 再次点击发送'
+                        : `作为【${userSpeakerLabel}】用日语回复或点击上方推荐句…`
+                    }
+                    aria-label="输入角色扮演日语回复"
+                  />
+                  <button
+                    type="button"
+                    className={
+                      recording && recordingTarget === 'roleplay' ? 'ai-mic is-recording' : 'ai-mic'
+                    }
+                    onClick={() => void toggleVoiceInput('roleplay')}
+                    disabled={roleplayBusy || (recording && recordingTarget !== 'roleplay')}
+                    aria-label={recording && recordingTarget === 'roleplay' ? '结束录音并发送' : '语音回复'}
+                    title={recording && recordingTarget === 'roleplay' ? '点击结束并发送' : '按住/点击日语语音回复'}
+                  >
+                    <MicIcon width={15} height={15} />
+                  </button>
                   <button
                     type="submit"
                     className="ai-send"
-                    disabled={!draft.trim()}
-                    aria-label="发送"
+                    disabled={roleplayBusy || !roleplayDraft.trim()}
+                    aria-label="发送角色扮演回复"
                     title="发送"
                   >
                     <SendIcon width={15} height={15} />
                   </button>
-                )}
-              </form>
+                </form>
+              </div>
             </div>
           </>
         )}
