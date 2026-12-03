@@ -39,7 +39,7 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
-            urlPattern: /\.(?:mp3|wav|ogg)$/i,
+            urlPattern: ({ url }) => /\.(?:mp3|wav|ogg)$/i.test(url.pathname),
             handler: 'CacheFirst',
             options: {
               cacheName: 'scene-lab-audio-v1',
