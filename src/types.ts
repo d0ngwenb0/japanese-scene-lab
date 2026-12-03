@@ -85,6 +85,7 @@ export interface Scenario {
   accentDark: string;
   speakers: Speaker[];
   lines: Line[];
+  video?: true;
   jlpt?: JlptMeta;
 }
 

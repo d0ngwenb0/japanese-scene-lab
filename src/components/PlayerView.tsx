@@ -110,6 +110,7 @@ export function PlayerView({
   }, [settings.volume]);
 
   const listRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const itemRefs = useRef<Array<HTMLElement | null>>([]);
   const [toast, setToast] = useState('');
   const lastTimerStopTickRef = useRef(timerStopTick);
@@ -119,8 +120,13 @@ export function PlayerView({
     lastTimerStopTickRef.current = timerStopTick;
     setPausedByAi(false);
     pause();
+    videoRef.current?.pause();
     setToast('定时时间到，已暂停播放');
   }, [timerStopTick, pause]);
+
+  useEffect(() => {
+    if (playing) videoRef.current?.pause();
+  }, [playing]);
   const [aiWidth, setAiWidth] = useState(() => {
     try {
       const saved = Number(localStorage.getItem('scene-lab:ai-width:v1'));
@@ -494,6 +500,38 @@ export function PlayerView({
           </p>
         )}
         <div className="subs" ref={listRef}>
+          {scenario.video && (
+            <details
+              key={scenario.id}
+              className="scene-video"
+              onToggle={(event) => {
+                if (!event.currentTarget.open) videoRef.current?.pause();
+              }}
+            >
+              <summary>视频版</summary>
+              <video
+                ref={videoRef}
+                controls
+                playsInline
+                preload="none"
+                aria-label={`${scenario.titleZh}视频版`}
+                src={`${import.meta.env.BASE_URL}video/${scenario.id}.mp4`}
+                poster={`${import.meta.env.BASE_URL}video/${scenario.id}.jpg`}
+                onPlay={() => {
+                  setPausedByAi(false);
+                  pause();
+                }}
+              >
+                <track
+                  kind="captions"
+                  label="日语／中文"
+                  srcLang="ja"
+                  src={`${import.meta.env.BASE_URL}video/${scenario.id}.vtt`}
+                  default
+                />
+              </video>
+            </details>
+          )}
           {isJlpt ? (
             <JlptStage
               scenario={scenario}
