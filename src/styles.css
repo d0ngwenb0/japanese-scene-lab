@@ -5681,11 +5681,26 @@ dialog::backdrop {
   gap: 5px;
 }
 
-.fav-btn {
+.scene-card-actions {
   position: absolute;
-  right: 12px;
-  bottom: 11px;
+  right: 10px;
+  bottom: 9px;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.scene-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+
+.fav-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5700,9 +5715,16 @@ dialog::backdrop {
   transition: color 0.15s ease, background 0.15s ease, transform 0.12s ease;
 }
 
-.fav-btn:hover {
+.fav-btn:hover,
+.fav-btn:focus-visible {
   color: #d97706;
   background: var(--surface-2);
+}
+
+.card-share-btn:hover,
+.card-share-btn:focus-visible {
+  color: var(--accent-text);
+  background: var(--accent-soft);
 }
 
 .fav-btn.is-on,
@@ -5716,10 +5738,261 @@ dialog::backdrop {
   color: #fbbf24;
 }
 
+:root[data-theme='dark'] .card-share-btn:hover,
+:root[data-theme='dark'] .card-share-btn:focus-visible {
+  color: var(--accent-text);
+}
+
 .fav-btn.fav-btn-row {
-  position: static;
+  position: relative;
   flex-shrink: 0;
-  margin-right: 10px;
+}
+
+/* ---------- 分享场景模态框 ---------- */
+
+.share-dialog {
+  width: min(460px, calc(100vw - 28px));
+  max-height: min(90dvh, 660px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgba(24, 19, 12, 0.28);
+  overflow-y: auto;
+}
+
+.share-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.share-dialog::backdrop {
+  background: var(--scrim);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.share-dialog-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px 18px;
+}
+
+.share-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.share-dialog-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.share-close-btn {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 32px;
+  min-block-size: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.share-close-btn:hover,
+.share-close-btn:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.share-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface-2);
+}
+
+.share-preview-cover {
+  flex: none;
+  width: 96px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--border));
+}
+
+.share-preview-cover.is-broken {
+  display: none;
+}
+
+.share-preview-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.share-preview-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.share-preview-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.share-preview-ja {
+  margin: 0;
+  font-family: var(--jp);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.share-preview-zh {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.share-scope {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.share-scope-btn {
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.share-scope-btn.is-active {
+  background: var(--surface);
+  color: var(--accent-text);
+  box-shadow: 0 1px 3px rgba(24, 19, 12, 0.08);
+}
+
+.share-url-row input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+}
+
+.share-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.share-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-inline-size: 44px;
+  min-block-size: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.share-action-btn:hover:not(:disabled),
+.share-action-btn:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.share-action-btn.is-primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: #fff;
+}
+
+.share-action-btn.is-primary:hover:not(:disabled),
+.share-action-btn.is-primary:focus-visible {
+  background: var(--accent-hover);
+  color: #fff;
+}
+
+.share-action-btn[data-copied] {
+  border-color: #059669;
+  background: rgba(5, 150, 105, 0.12);
+  color: #047857;
+}
+
+:root[data-theme='dark'] .share-action-btn[data-copied] {
+  color: #34d399;
+}
+
+.share-action-btn[data-failed] {
+  border-color: #e11d48;
+  color: #e11d48;
+}
+
+.share-action-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.share-status {
+  display: block;
+  min-block-size: 18px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--accent-text);
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+
+.share-status.is-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-action-btn,
+  .share-status {
+    transition: opacity 0.01s linear;
+  }
 }
 
 /* ---------- 单词悬停释义（Glossary Tooltip） ---------- */
@@ -6255,9 +6528,18 @@ dialog::backdrop {
     font-size: 10.5px;
   }
 
-  .scene-card .fav-btn {
+  .scene-card-actions {
     right: 6px;
     bottom: 6px;
+    gap: 1px;
+  }
+
+  .scene-row-actions {
+    margin-right: 6px;
+    gap: 2px;
+  }
+
+  .scene-card .fav-btn {
     width: 26px;
     height: 26px;
   }
@@ -6265,6 +6547,6 @@ dialog::backdrop {
   .scene-card .fav-btn::after {
     content: '';
     position: absolute;
-    inset: -6px;
+    inset: -4px;
   }
 }

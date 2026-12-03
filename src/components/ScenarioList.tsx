@@ -4,8 +4,10 @@ import { ThemeToggle } from './ThemeToggle';
 import { PaletteToggle } from './PaletteToggle';
 import { FullscreenToggle } from './FullscreenToggle';
 import { ForceRefreshButton } from './ForceRefreshButton';
-import { GridIcon, ListIcon, ShuffleIcon, StarIcon } from './Icons';
+import { GridIcon, ListIcon, ShareIcon, ShuffleIcon, StarIcon } from './Icons';
 import { Furigana } from '../lib/furigana';
+import { stripFurigana } from '../lib/copy';
+import { ShareDialog } from './ShareDialog';
 import {
   CATEGORY_OPTIONS,
   isSceneCategory,
@@ -83,6 +85,7 @@ export function ScenarioList({
   const [category, setCategory] = useState<CategoryFilter>(storedFilters.category);
   const [level, setLevel] = useState<LevelFilter>(storedFilters.level);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
+  const [shareScene, setShareScene] = useState<Scenario | null>(null);
   const kindLabelId = useId();
   const levelLabelId = useId();
 
@@ -374,19 +377,33 @@ export function ScenarioList({
                     <span>{scene.lines.length} {scene.kind === 'passage' ? '段' : '句'}</span>
                   </span>
                 </button>
-                <button
-                  type="button"
-                  className={isFavorite(scene.id) ? 'fav-btn is-on' : 'fav-btn'}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onToggleFavorite(scene.id);
-                  }}
-                  aria-label={isFavorite(scene.id) ? '取消收藏' : '收藏场景'}
-                  aria-pressed={isFavorite(scene.id)}
-                  title={isFavorite(scene.id) ? '取消收藏' : '收藏场景'}
-                >
-                  <StarIcon width={15} height={15} filled={isFavorite(scene.id)} />
-                </button>
+                <div className="scene-card-actions">
+                  <button
+                    type="button"
+                    className="fav-btn card-share-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setShareScene(scene);
+                    }}
+                    aria-label={`分享 ${stripFurigana(scene.title)}`}
+                    title="分享场景"
+                  >
+                    <ShareIcon width={14} height={14} />
+                  </button>
+                  <button
+                    type="button"
+                    className={isFavorite(scene.id) ? 'fav-btn is-on' : 'fav-btn'}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleFavorite(scene.id);
+                    }}
+                    aria-label={isFavorite(scene.id) ? '取消收藏' : '收藏场景'}
+                    aria-pressed={isFavorite(scene.id)}
+                    title={isFavorite(scene.id) ? '取消收藏' : '收藏场景'}
+                  >
+                    <StarIcon width={15} height={15} filled={isFavorite(scene.id)} />
+                  </button>
+                </div>
               </li>
               );
             })}
@@ -450,25 +467,40 @@ export function ScenarioList({
                     <span className="scene-count">{scene.lines.length} {scene.kind === 'passage' ? '段' : '句'}</span>
                   </span>
                 </button>
-                <button
-                  type="button"
-                  className={isFavorite(scene.id) ? 'fav-btn fav-btn-row is-on' : 'fav-btn fav-btn-row'}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onToggleFavorite(scene.id);
-                  }}
-                  aria-label={isFavorite(scene.id) ? '取消收藏' : '收藏场景'}
-                  aria-pressed={isFavorite(scene.id)}
-                  title={isFavorite(scene.id) ? '取消收藏' : '收藏场景'}
-                >
-                  <StarIcon width={15} height={15} filled={isFavorite(scene.id)} />
-                </button>
+                <div className="scene-row-actions">
+                  <button
+                    type="button"
+                    className="fav-btn fav-btn-row card-share-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setShareScene(scene);
+                    }}
+                    aria-label={`分享 ${stripFurigana(scene.title)}`}
+                    title="分享场景"
+                  >
+                    <ShareIcon width={14} height={14} />
+                  </button>
+                  <button
+                    type="button"
+                    className={isFavorite(scene.id) ? 'fav-btn fav-btn-row is-on' : 'fav-btn fav-btn-row'}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleFavorite(scene.id);
+                    }}
+                    aria-label={isFavorite(scene.id) ? '取消收藏' : '收藏场景'}
+                    aria-pressed={isFavorite(scene.id)}
+                    title={isFavorite(scene.id) ? '取消收藏' : '收藏场景'}
+                  >
+                    <StarIcon width={15} height={15} filled={isFavorite(scene.id)} />
+                  </button>
+                </div>
               </li>
               );
             })}
           </ul>
         )}
       </main>
+      <ShareDialog scenario={shareScene} onClose={() => setShareScene(null)} />
     </div>
   );
 }

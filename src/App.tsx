@@ -14,14 +14,16 @@ import { ensureGlossaryLoaded } from './lib/glossary';
 // scenarios.json 按新增时间顺序追加，前端展示按最新优先倒序排列。
 const scenarios = [...(scenariosData as Scenario[])].reverse();
 
-function readSceneId(): string | null {
-  const match = window.location.hash.match(/^#\/s\/([a-z0-9-]+)/i);
-  return match?.[1] ?? null;
+function readRoute(): { sceneId: string | null; lineId?: string } {
+  const match = window.location.hash.match(/^#\/s\/([a-z0-9-]+)(?:\?([^#]*))?/i);
+  if (!match) return { sceneId: null };
+  const lineId = match[2] ? new URLSearchParams(match[2]).get('l') || undefined : undefined;
+  return { sceneId: match[1], lineId };
 }
 
 export default function App() {
   const [state, setState] = useState(loadState);
-  const [sceneId, setSceneId] = useState<string | null>(readSceneId);
+  const [route, setRoute] = useState(readRoute);
   const [systemDark, setSystemDark] = useState(
     () => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false,
   );
@@ -29,7 +31,7 @@ export default function App() {
   const { settings } = state;
 
   useEffect(() => {
-    const onHashChange = () => setSceneId(readSceneId());
+    const onHashChange = () => setRoute(readRoute());
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
@@ -49,8 +51,8 @@ export default function App() {
     settings.theme === 'auto' ? (systemDark ? 'dark' : 'light') : settings.theme;
 
   const active = useMemo(
-    () => scenarios.find((scene) => scene.id === sceneId) ?? null,
-    [sceneId],
+    () => scenarios.find((scene) => scene.id === route.sceneId) ?? null,
+    [route.sceneId],
   );
 
   const edgeRef = useRef<HTMLDivElement>(null);
@@ -206,9 +208,10 @@ export default function App() {
       <div ref={edgeRef} className="top-edge" aria-hidden="true" />
       {active ? (
         <PlayerView
-          key={`${active.id}:${replayTick}`}
+          key={`${active.id}:${route.lineId ?? ''}:${replayTick}`}
           scenario={active}
           scenarios={scenarios}
+          initialLineId={route.lineId}
           settings={settings}
           theme={settings.theme}
           autoPlay={autoPlayNext}

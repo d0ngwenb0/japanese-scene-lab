@@ -6,6 +6,7 @@ import { buildStitchedTrack, findCueIndex, type StitchedTrack } from './stitched
 interface Options {
   sceneId: string;
   lines: Line[];
+  initialIndex?: number;
   seamless?: boolean;
   loop: LoopMode;
   rate: number;
@@ -74,7 +75,7 @@ const sharedPreloadAudio =
  * - 跨场景切换复用同一个已解锁的 <audio> 实例，保证随机切场自动续播不被浏览器拦截
  * - 拼接未完成或环境不支持时无缝降级为逐句播放
  */
-export function usePlayer({ sceneId, lines, seamless = false, loop, rate, volume = 1, autoPlay = false, onSceneEnd }: Options) {
+export function usePlayer({ sceneId, lines, initialIndex = 0, seamless = false, loop, rate, volume = 1, autoPlay = false, onSceneEnd }: Options) {
   const audio = useMemo(() => sharedAudio ?? new Audio(), []);
   const preloadAudio = useMemo(() => {
     if (sharedPreloadAudio) return sharedPreloadAudio;
@@ -82,7 +83,9 @@ export function usePlayer({ sceneId, lines, seamless = false, loop, rate, volume
     a.preload = 'auto';
     return a;
   }, []);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() =>
+    Math.min(Math.max(0, initialIndex), Math.max(0, lines.length - 1)),
+  );
   const [playing, setPlaying] = useState(autoPlay);
   const [lineProgress, setLineProgress] = useState(0);
   const [sceneTime, setSceneTime] = useState(0);

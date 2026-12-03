@@ -10,7 +10,7 @@ import {
 import type { Line, LoopMode, Scenario, Settings, ThemeMode } from '../types';
 import { Furigana } from '../lib/furigana';
 import { usePlayer } from '../lib/usePlayer';
-import { BackIcon, CopyIcon, LoopAllIcon, LoopOneIcon, LyricsIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, ReplayIcon, ShuffleIcon, SparklesIcon, StarIcon } from './Icons';
+import { BackIcon, CopyIcon, LoopAllIcon, LoopOneIcon, LyricsIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, ReplayIcon, ShareIcon, ShuffleIcon, SparklesIcon, StarIcon } from './Icons';
 import { copyText, formatLine, formatScene, stripFurigana } from '../lib/copy';
 import { ThemeToggle } from './ThemeToggle';
 import { PlaybackTimer } from './PlaybackTimer';
@@ -21,6 +21,7 @@ import { JlptStage } from './JlptStage';
 import { SceneSwitcher } from './SceneSwitcher';
 import { MobileMoreMenu } from './MobileMoreMenu';
 import { AiChat } from './AiChat';
+import { ShareDialog } from './ShareDialog';
 import { PassageList } from './PassageList';
 import { FocusLyricsOverlay } from './FocusLyricsOverlay';
 import { SceneTimePill } from './SceneTimePill';
@@ -33,6 +34,7 @@ const SPEEDS = [0.75, 1, 1.25];
 interface Props {
   scenario: Scenario;
   scenarios: Scenario[];
+  initialLineId?: string;
   settings: Settings;
   theme: ThemeMode;
   autoPlay?: boolean;
@@ -68,6 +70,7 @@ function PlayingMark() {
 export function PlayerView({
   scenario,
   scenarios,
+  initialLineId,
   settings,
   theme,
   autoPlay,
@@ -90,10 +93,18 @@ export function PlayerView({
   onToggleFavorite,
 }: Props) {
   const [pausedByAi, setPausedByAi] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+
+  const initialIndex = useMemo(() => {
+    if (!initialLineId) return 0;
+    const found = scenario.lines.findIndex((item) => item.id === initialLineId);
+    return found >= 0 ? found : 0;
+  }, [initialLineId, scenario.lines]);
 
   const { index, playing, lineProgress, sceneTime, sceneDuration, missing, toggle, pause, resume, select, next, prev, replay } = usePlayer({
     sceneId: scenario.id,
     lines: scenario.lines,
+    initialIndex,
     seamless: scenario.seamless,
     loop: settings.loop,
     rate: settings.rate,
@@ -502,6 +513,15 @@ export function PlayerView({
             >
               <CopyIcon width={16} height={16} strokeWidth={2} />
             </button>
+            <button
+              type="button"
+              className="tool-btn"
+              onClick={() => setShareOpen(true)}
+              aria-label="分享场景"
+              title="分享场景"
+            >
+              <ShareIcon width={16} height={16} />
+            </button>
           </div>
         </div>
         {missing && (
@@ -776,6 +796,13 @@ export function PlayerView({
         pendingAsk={pendingAiAsk}
         onConsumePendingAsk={onConsumePendingAiAsk}
         onClose={closeAi}
+      />
+
+      <ShareDialog
+        scenario={shareOpen ? scenario : null}
+        currentLine={line}
+        currentLineIndex={index}
+        onClose={() => setShareOpen(false)}
       />
 
       {focusMode && (
