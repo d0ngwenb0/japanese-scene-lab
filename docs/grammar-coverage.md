@@ -1,8 +1,8 @@
-# JLPT N5–N2 全覆盖 & N1 高频实用语法对照表
+# JLPT N5–N1 全五级语法覆盖对照表
 
-本表以 [JLPT Sensei](https://jlptsensei.com/) 公开整理的 N5（84 项）、N4（132 项）、N3（182 项）、N2（197 项）全部语法点及精选 N1 高频实用（48 项）共 **643 项语法目录** 为对照基准，由 `node scripts/check-grammar-coverage.mjs --write-doc` 对 [scenarios.json](../src/data/scenarios.json) 逐句扫描生成。
+本表以 [JLPT Sensei](https://jlptsensei.com/) 公开整理的 N5（84 项）、N4（132 项）、N3（182 项）、N2（197 项）、N1（253 项）共 **848 项完整语法目录** 为对照基准，由 `node scripts/check-grammar-coverage.mjs --write-doc` 对 [scenarios.json](../src/data/scenarios.json) 逐句扫描生成。
 
-当前状态：**643 / 643（100.0%）命中** · 覆盖全站 93 个场景 / 630 句（每条均绑定至少一条真实原句）。
+当前状态：**848 / 848（100.0%）命中** · 覆盖全站 115 个场景 / 788 句（每条均绑定至少一条真实原句）。
 
 ## JLPT N5（84/84）
 
@@ -619,56 +619,261 @@
 | 196 | ざるを得ない（ざるをえない） | cannot help (doing); have no choice but to ~ | `sleep-and-work-productivity/l4` | 体調を崩してからでは、仕事の計画を見直さざるを得なくなります。したがって、普段から就寝前の習慣を整えるべきです。 |
 | 197 | ずに済む （ずにすむ） | get by without doing ~ | `delayed-flight-travel-chat/l6` | それなら予約をキャンセルせずに済んでよかったよ！カフェで飲み物でも買ってこようか。 |
 
-## JLPT N1 高频实用精选（48/48）
+## JLPT N1（253/253）
 
 | # | 语法点 | 含义 | 命中场景/句号 | 真实原句示例 |
 | --- | --- | --- | --- | --- |
 | 1 | 敢えて（あえて） | dare to; daringly; deliberately; purposely ~ | `craft-coffee-brand-evolution/l5` | 人気が出ても、あえて大量生産には走らず、あくまでも丁寧な自家焙煎を守り続けています。 |
 | 2 | あくまでも | to the end; persistently; absolutely; is still very ~ | `craft-coffee-brand-evolution/l5` | 人気が出ても、あえて大量生産には走らず、あくまでも丁寧な自家焙煎を守り続けています。 |
 | 3 | 案の定（あんのじょう） | just as one thought; as usual; sure enough | `all-you-can-eat-travel-chat/l4` | いやあ、案の定午後になってお腹が苦しくて動けない羽目になったよ。目が欲しがると切りがないね。 |
-| 4 | あらかじめ | beforehand; in advance; previously​ | `glamping-holiday-chat-friend/l4` | グランピングというのは、道具や食事があらかじめ用意されているキャンプのことなんだ。 |
+| 4 | あらかじめ | beforehand; in advance; previously | `glamping-holiday-chat-friend/l4` | グランピングというのは、道具や食事があらかじめ用意されているキャンプのことなんだ。 |
 | 5 | あっての | which can exist solely due to the presence of; which owes everything to | `craft-coffee-brand-evolution/l6` | もはや単なるカフェではなく、「常連さんあっての店」という初心をいかに守り抜くかが支えになっているのです。 |
+| 6 | ばこそ | only because ~ | `executive-strategy-board-debate/l6` | 厳格な基準を守ればこそ、顧客の支持が得られるのです。妥協による手直しは増えこそすれ、決して減りはしません。 |
+| 7 | ばそれまでだ / たらそれまでだ | if… then it’s over | `startup-cto-architecture-talk/l3` | 一気に止めて移行する案もありますが、切り替えに失敗したらそれまでです。無停止が最優先とあれば、段階的に機能を切り出すほかありません。 |
+| 8 | べからず / べからざる | must not; should not; do not ~ | `public-safety-governance-charter/l4` | 個人情報の管理においては、いかなる事情があろうとも第三者への目的外提供は認められない。利用者のプライバシーは侵すべからざる権利であり、防犯映像や名簿の不正閲覧は厳しく禁じられる。 |
+| 9 | べく | in order to; for the purpose of ~ | `urban-heat-and-lifestyle-shift/l5` | そのために、企業でも出社時間を早める必要があるという意見が広がっています。また、個人でも外出時はなるべく日陰を歩くことが大切です。 |
+| 10 | べくもない | cannot possibly be ~ | `economic-shift-editorial-column/l2` | 年功序列を前提とした一律の評価では、AI時代における持続的な成長など望むべくもない。労働市場における人材の流動化は、労働力不足と技術革新が重なった結果として起きるべくして起きた現象である。 |
+| 11 | べくして | as it is bound to (happen); following the natural course | `economic-shift-editorial-column/l2` | 年功序列を前提とした一律の評価では、AI時代における持続的な成長など望むべくもない。労働市場における人材の流動化は、労働力不足と技術革新が重なった結果として起きるべくして起きた現象である。 |
+| 12 | びる / びて / びた | to seem to be; to appear; to behave as ~ | `traditional-artisan-masterwork-essay/l1` | 秋めく能登の風が吹き抜ける朝、百年近く時を刻んだ古びた輪島漆器の工房に凛とした気配が漂う。七十を過ぎてなお現役を貫く主は、輪島きっての国宝級の名工として知られている。 |
+| 13 | ぶり / っぷり | style; manner; way | `traditional-artisan-masterwork-essay/l2` | 下地から上塗りまで幾重にも手を入れる仕事ぶりは緻密で、磨き上げられた器は静かな鏡のごとく光を湛える。漆にまつわる古来の知恵を何より重んじるからこそ、彼の手から生まれる椀には揺るぎない品格が宿る。 |
+| 14 | ぶる / ぶって / ぶった | assuming the air of; behaving like; to pretend / act like ~ | `editorial-office-frank-critique/l2` | そんなに評論家ぶった言い方をするなよ。言い訳がましいかもしれないけど、あの時は本当に時間がなかったんだ。 |
+| 15 | だに / だにしない | even; not even ~ | `medical-research-breakthrough-brief/l1` | 大学病院の研究チームが難病新薬の開発に挑み始めた当時、十年後に臨床試験へ進めるとは誰も想像だにしないことだった。初期の仮説は実験でことごとく覆され、治療法のない現実の前で試行錯誤が続いた。 |
+| 16 | だの～だの | and; and the like; and so forth ~ | `commute-rainstorm-resilience-chat/l3` | しかも、取引先から立て続けに午後だの来週だのって日程変更の連絡が来てさ。結局、駅前のカフェに逃げ込む始末だよ。 |
+| 17 | だろうに | (1) surely..., but ~; although... is likely, ~ (2) should have (regret); might / must have been ~ | `startup-cto-architecture-talk/l2` | 創業期に拡張性を考慮していれば、ここまで悪化しなかっただろうに。今さら過去を悔やんでも仕方ないが、この負荷を現行のモノリスで捌ききるには無理があるな。 |
+| 18 | であれ / であろうと | whoever; whatever; however; even ~ | `public-safety-governance-charter/l2` | 施設を利用する主体が市民団体であれ営利法人であれ、条例が定める安全基準の適用から免れることはできない。また、利用日や時間帯の別によらず、管理体制は常に一定の水準を保たなければならない。 |
+| 19 | であれ～であれ | whether [A] or [B] | `public-safety-governance-charter/l2` | 施設を利用する主体が市民団体であれ営利法人であれ、条例が定める安全基準の適用から免れることはできない。また、利用日や時間帯の別によらず、管理体制は常に一定の水準を保たなければならない。 |
+| 20 | でもあり～でもある | to also be; both… and ~ | `economic-shift-editorial-column/l3` | 優秀な人材を惹きつけるには、報酬水準もさることながら、専門性を正当に評価する仕組みが不可欠だ。AIの台頭は定型業務を代替する脅威でもあり、より高度な創造的業務へ移行する好機でもある。 |
+| 21 | でも何でもない / くも何ともない（でもなんでもない / くもなんともない） | not in the least; nothing like that | `commute-rainstorm-resilience-chat/l4` | それは笑い事でも何でもないよ。このまま出社できるのやら直帰になるのやら、見当もつかないね。 |
+| 22 | でなくてなんだろう | must be; is definitely ~ | `medical-research-breakthrough-brief/l4` | 患者の尊厳と同意を損なうことのないように、医師たちはリスクや不確実性まで丁寧に説明を尽くす。科学の前進と倫理の遵守を両立させるその姿勢こそ、真の医療者の信念でなくてなんだろう？ |
+| 23 | ではあるまいか | isn't it; I wonder if it’s not ~ | `economic-shift-editorial-column/l5` | もっとも、高度専門職の処遇だけを優遇すれば、組織全体の協調性や柔軟性が損なわれる恐れも否定できない。専門性の深さと部門を超えた機動力はいずれも欠くことができず、両者の均衡をどう保つかが経営の要諦ではあるまいか。 |
+| 24 | ではあるまいし | it’s not like; it isn’t as if ~ | `startup-cto-architecture-talk/l4` | 潤沢な人員を抱える大企業ではあるまいし、全てを一新するのは現実的ではない。セール前に間に合う現実解は、ボトルネックの分離といったところだ。 |
+| 25 | では済まない（ではすまない） | it doesn’t end with just ~; it will take more than ~ | `cybersecurity-incident-press-brief/l3` | 今回の事態を重く受け止め、昨日より外部専門家を交えた全社ぐるみでの徹底調査を開始いたしました。当社は今回の不備を一部の担当部門による過失では済まない組織的課題と捉え、経営陣の責任も明確化いたします。 |
+| 26 | どうにも～ない | not … by any means; no matter how hard one tries, cannot ~ | `home-renovation-unexpected-trouble/l4` | うーん、この継ぎ手は錆びついていて、工具を使ってもどうにも緩まないな。古い配管なもので、無理に回すと折れてしまいそうだよ。 |
+| 27 | が早いか（がはやいか） | no sooner than; as soon as ~ | `mountaineering-determination-chronicle/l1` | 厳冬の北アルプスで観測機器に異常が発生し、支援隊は周囲の制止を押し切って山へ向かった。基地を出発するが早いか、容赦ない吹雪が隊員たちの視界を白く閉ざした。 |
+| 28 | が/も～なら、～も～だ | negative connection/comparison (like father like son) | `neighborhood-tennis-club-banter/l3` | まあ、優勝経験のある先輩ともあろうものが、簡単なボレーをミスしたんだから。先輩が先輩なら、後輩も後輩だ。 |
+| 29 | がましい | look like; sound like; approximate; similar to; somewhat like ~ | `editorial-office-frank-critique/l2` | そんなに評論家ぶった言い方をするなよ。言い訳がましいかもしれないけど、あの時は本当に時間がなかったんだ。 |
+| 30 | がてら | while; on the same occasion; at the same time; coincidentally ~ | `gourmet-critic-izakaya-tasting/l1` | 夕方の散歩がてら、路地裏のこの老舗に寄ってみてよかったね。備前焼の酒器の佇まいといい、お通しの盛り付けといい、最初から見事だよ。 |
+| 31 | ごとき / ごとく / ごとし | like; as if; the same as ~ | `traditional-artisan-masterwork-essay/l2` | 下地から上塗りまで幾重にも手を入れる仕事ぶりは緻密で、磨き上げられた器は静かな鏡のごとく光を湛える。漆にまつわる古来の知恵を何より重んじるからこそ、彼の手から生まれる椀には揺るぎない品格が宿る。 |
+| 32 | ぐるみ | together (with); -wide | `cybersecurity-incident-press-brief/l3` | 今回の事態を重く受け止め、昨日より外部専門家を交えた全社ぐるみでの徹底調査を開始いたしました。当社は今回の不備を一部の担当部門による過失では済まない組織的課題と捉え、経営陣の責任も明確化いたします。 |
 | 33 | 羽目になる（はめになる） | to get stuck with; to end up with (something unpleasant) | `all-you-can-eat-travel-chat/l4` | いやあ、案の定午後になってお腹が苦しくて動けない羽目になったよ。目が欲しがると切りがないね。 |
 | 34 | ほどのことではない | it's not worth; no need to ~ | `project-retrospective-honest-chat/l2` | そうだね。ただ、最初の設計からやり直すほどのことではないと思うよ。 |
 | 35 | ほうがましだ | better than; would rather ~ | `project-retrospective-honest-chat/l6` | 本当だよ。曖昧なまま進めるより、はっきり確認したほうがましだよ。今回は自分なりにいい勉強になったよ。 |
 | 36 | 放題（ほうだい） | doing as one pleases; to one's heart's content; leaving uncontrolled | `all-you-can-eat-travel-chat/l2` | うん！なにしろ海鮮からスイーツまで食べ放題だったからね。ついついお皿に取りまくってしまったよ。 |
+| 37 | いかんだ / いかんでは / いかんによっては | in accordance with; depending on; whether or not ~ | `cybersecurity-incident-press-brief/l4` | なお、現在進めている内部監査の結果いかんによっては、役員を含む関係者の厳正な処分を検討せざるを得ません。原因の徹底究明とあわせ、旧来からの開発手順そのものを抜本的に見直さずには済まないという認識です。 |
+| 38 | いかんにかかわらず / いかんによらず / いかんをとわず | regardless of; whether or not; doesn't matter whether ~ | `public-safety-governance-charter/l3` | 団体の規模のいかんにかかわらず、催事の主催者は防災計画を事前に提出する義務を負う。仮に休日や夜間における少人数の利用であれ、避難経路の確保と誘導体制の確認を怠ってはならない。 |
+| 39 | いかなる | any kind of; every; whatsoever; whatever | `public-safety-governance-charter/l4` | 個人情報の管理においては、いかなる事情があろうとも第三者への目的外提供は認められない。利用者のプライバシーは侵すべからざる権利であり、防犯映像や名簿の不正閲覧は厳しく禁じられる。 |
 | 40 | いかに | how; in what way; how much; to what extent | `craft-coffee-brand-evolution/l6` | もはや単なるカフェではなく、「常連さんあっての店」という初心をいかに守り抜くかが支えになっているのです。 |
 | 41 | いかにも | indeed; really; truly; just (like); very; extremely ~ | `all-you-can-eat-travel-chat/l1` | きのうのホテルの朝食ビュッフェ、いかにもリゾートホテルって感じで最高だったね！ |
 | 42 | いずれにしても / いずれにしろ / いずれにせよ | anyhow; anyway; either way; in any case ~ | `annual-business-policy-brief/l6` | 手続きが変更になったこともあって戸惑う点もあるかもしれませんが、いずれにしても事前の確認が大切なことは言うまでもありません。 |
+| 43 | じみた | to become; to appear like; to look like; tainted with ~ | `editorial-office-frank-critique/l1` | 話題の特集記事、このまま世に出すのは見るに忍びない出来だよ。大げさな見出しばかりで、まるで宣伝じみた内容じゃないか。 |
+| 44 | か否か（かいなか） | whether or not ~ | `medical-research-breakthrough-brief/l3` | ついに始まった臨床試験は、基礎の成果が実際の治療に結びつくか否かを見極める重大な段階である。チームは安全性への配慮を一瞬たりとも怠ることなしに、慎重にデータを検証し続けている。 |
 | 45 | かと思いきや（かとおもいきや） | contrary to expectations; or so we thought, but ~ | `all-you-can-eat-travel-chat/l3` | あはは！そろそろ満腹で止めるかと思いきや、また焼きたてパンを取ってくるから笑っちゃったよ。 |
+| 46 | 限りだ（かぎりだ） | to feel strongly | `museum-farewell-retrospective-speech/l4` | 学芸員をはじめ美術館に携わる者たるもの、名作を損なうことなく守り抜き、次の世代へ引き継ぐ使命を担っています。毎日調査研究に励む職員の姿勢は、館長として心強い限りだと感じております。 |
+| 47 | 甲斐もなく（かいもなく） | despite; even though ~ | `mountaineering-determination-chronicle/l4` | 懸命に温め続けた甲斐もなく、予備のバッテリーは寒さで出力を失った。吹雪は勢いを増すばかりで、もはや麓へ助けを呼ぶ術がない。 |
 | 48 | 可能性がある（かのうせいがある） | may/might; there’s a possibility that ~ | `annual-business-policy-brief/l3` | 社会状況によっては運用が変わる可能性がありますし、部門ごとに追加調整が入らないとも限りません。 |
+| 49 | からある / からする / からの | at least; as much as; as many as ~ | `gourmet-critic-izakaya-tasting/l5` | そこらの流行りの店とは比べものにならないね。高級店なら一万円からするコースに匹敵する出来栄えだよ。 |
+| 50 | かれ～かれ | sooner or later; more or less | `commute-rainstorm-resilience-chat/l6` | まあ、この豪雨じゃ早かれ遅かれ午後の会議も延期になるよ。他のみんなも電車が止まって動けないだろうしね。 |
+| 51 | かたがた | while; at the same time; incidentally; for the purpose of ~ | `museum-farewell-retrospective-speech/l1` | 本日の開館を限りに、当館は約二年間に及ぶ大規模な耐震改修工事のため一時休館いたします。長年にわたりお支えくださった皆様へのお礼かたがた、半世紀の歩みを振り返りたく存じます。 |
+| 52 | かたわら | while; besides; at the same time; in addition | `museum-farewell-retrospective-speech/l3` | ボランティアの皆様は本業のかたわら、子ども向けの鑑賞教室や案内活動を地道に続けてこられました。その尊いご尽力は、地域の誇りとして高く称賛されてしかるべきだと存じます。 |
 | 53 | かつて | once; before; formerly; ever; former; ex- | `craft-coffee-brand-evolution/l1` | かつては駅前の小さな喫茶店だったこの店も、四十年の歳月を経て全国に知られる存在になりました。 |
-| 55 | 切りがない（きりがない） | endless; boundless; going on forever​; there’s no end to ~ | `all-you-can-eat-travel-chat/l4` | いやあ、案の定午後になってお腹が苦しくて動けない羽目になったよ。目が欲しがると切りがないね。 |
+| 54 | 嫌いがある（きらいがある） | bad habit; to have a tendency to ~ | `economic-shift-editorial-column/l4` | しかし中堅企業の現場では、ともすれば短期的な業績のみを追うあまり、長期的な人材育成を軽視する嫌いがある。専門知識の深化を評価軸に据えなければ、中核人材の流出が加速することは想像に難くない。 |
+| 55 | 切りがない（きりがない） | endless; boundless; going on forever; there’s no end to ~ | `all-you-can-eat-travel-chat/l4` | いやあ、案の定午後になってお腹が苦しくて動けない羽目になったよ。目が欲しがると切りがないね。 |
+| 56 | きっての | the most / greatest … of all | `traditional-artisan-masterwork-essay/l1` | 秋めく能登の風が吹き抜ける朝、百年近く時を刻んだ古びた輪島漆器の工房に凛とした気配が漂う。七十を過ぎてなお現役を貫く主は、輪島きっての国宝級の名工として知られている。 |
+| 57 | 極まる / 極まりない（きわまる / きわまりない） | extremely; very ~ | `late-night-bookstore-life-choices/l4` | ええっ、まさか君が突然退職を決めるとは思わなかったよ。次のあてもないなら、無謀極まりないんじゃないか？ |
+| 58 | こそあれ | although; even though ~ | `executive-strategy-board-debate/l5` | 現場からの異論こそあれ、今期中に結果を出さねばなりません。検査をすべて維持せずとも、別の工夫ができるはずです。 |
+| 59 | こそすれ | and; although; but ~ | `executive-strategy-board-debate/l6` | 厳格な基準を守ればこそ、顧客の支持が得られるのです。妥協による手直しは増えこそすれ、決して減りはしません。 |
+| 60 | こそ「～が・けれど」 | but; although (emphasis) | `executive-strategy-board-debate/l3` | ご懸念こそ理解しますが、投資家に言わせれば、今の計画は慎重すぎます。 |
+| 61 | ことごとく | altogether; entirely; completely ~ | `medical-research-breakthrough-brief/l1` | 大学病院の研究チームが難病新薬の開発に挑み始めた当時、十年後に臨床試験へ進めるとは誰も想像だにしないことだった。初期の仮説は実験でことごとく覆され、治療法のない現実の前で試行錯誤が続いた。 |
+| 62 | ことこの上ない / この上ない / この上なく（ことこのうえない / このうえない / このうえなく） | the most of all; the best; nothing is more ... than ~ | `traditional-artisan-masterwork-essay/l5` | 漆器に盛られた旬の料理が灯りに照らされる光景は、艶やかで美しいことこの上ない。手に取れば木の温もりが伝わり、日々の暮らしに静かな豊かさが宿る。 |
 | 63 | こともあって | partly because; also because of; plus the reason for ~ | `annual-business-policy-brief/l6` | 手続きが変更になったこともあって戸惑う点もあるかもしれませんが、いずれにしても事前の確認が大切なことは言うまでもありません。 |
+| 64 | ことなしに | without doing something | `medical-research-breakthrough-brief/l3` | ついに始まった臨床試験は、基礎の成果が実際の治療に結びつくか否かを見極める重大な段階である。チームは安全性への配慮を一瞬たりとも怠ることなしに、慎重にデータを検証し続けている。 |
+| 65 | ことのないように | so as not to; to not ~ | `medical-research-breakthrough-brief/l4` | 患者の尊厳と同意を損なうことのないように、医師たちはリスクや不確実性まで丁寧に説明を尽くす。科学の前進と倫理の遵守を両立させるその姿勢こそ、真の医療者の信念でなくてなんだろう？ |
+| 66 | こととて | because; since ~ | `family-business-succession-talk/l4` | せっかく都会でキャリアを積んでいるんだから、親のことなど気にせず自分の道を進めばいいものを。小さな和菓子屋のこととて、将来の保障だってないんだぞ。 |
+| 67 | くらいなら | rather than (do ...) | `old-classmate-reunion-news/l7` | 最初に少し緊張したって、顔を見ればすぐ昔みたいに話せるよ。行かずに後悔するくらいなら、顔だけ出してみなよ。 |
+| 68 | くらいのものだ | only (emphasis) | `editorial-office-frank-critique/l4` | 確かに、今読み返すと褒められるのはレイアウトの斬新さくらいのものだ。話題性にかまけて、肝心の取材をおろそかにしていたよ。 |
+| 69 | までだ / までのことだ | only; just; nothing else | `postgraduate-thesis-mentoring-session/l3` | おっしゃる通りです。曖昧なまま提出してもどうにもなりませんし、今からでも該当部分の集計からやり直すまでのことだと思っております。 |
 | 70 | までもない / までもなく | there's no need to; it’s not necessary to ~ | `annual-business-policy-brief/l6` | 手続きが変更になったこともあって戸惑う点もあるかもしれませんが、いずれにしても事前の確認が大切なことは言うまでもありません。 |
+| 71 | まじき | should not; must not ~ | `editorial-office-frank-critique/l5` | 読者の関心の高さをいいことに中身のない記事を流すのは、編集者にあるまじき姿勢だよ。僕たちまで数字ばかり追っていたら終わりだ。 |
 | 72 | まくる | to do over and over again; to do relentlessly | `all-you-can-eat-travel-chat/l2` | うん！なにしろ海鮮からスイーツまで食べ放題だったからね。ついついお皿に取りまくってしまったよ。 |
+| 73 | まみれ | covered with; stained; smeared with ~ | `mountaineering-determination-chronicle/l3` | 観測所へ辿り着くや否や、雪まみれの隊員たちは凍りついたセンサーの修復に取り掛かった。厚い氷が機器を覆い尽くし、手先がかじかんで思うように動かない。 |
+| 74 | まるっきり | completely; absolutely; totally; (not) at all ~ | `commute-rainstorm-resilience-chat/l2` | お疲れさま。今日は台風というか嵐というか、電車までまるっきり動かなくなったね。 |
+| 75 | めく | seems; show signs of; to have the appearance of ~ | `traditional-artisan-masterwork-essay/l1` | 秋めく能登の風が吹き抜ける朝、百年近く時を刻んだ古びた輪島漆器の工房に凛とした気配が漂う。七十を過ぎてなお現役を貫く主は、輪島きっての国宝級の名工として知られている。 |
+| 76 | も同然だ（もどうぜんだ） | just like; same as ~ | `home-renovation-unexpected-trouble/l1` | うわっ、この壁板を引き剥がした拍子に、奥の配管から水が噴き出してきた！前の施工が雑すぎて、手抜き工事も同然だよ。 |
+| 77 | もさることながら | one may well say so, but~; not only... but also ~ | `economic-shift-editorial-column/l3` | 優秀な人材を惹きつけるには、報酬水準もさることながら、専門性を正当に評価する仕組みが不可欠だ。AIの台頭は定型業務を代替する脅威でもあり、より高度な創造的業務へ移行する好機でもある。 |
+| 78 | もしないで | without even doing ~ | `home-renovation-unexpected-trouble/l3` | 助かった！でも前の売主、まともな点検もしないで引き渡したのかな。こんなトラブルで工期が押して敵わないよ。 |
 | 79 | もはや | already; now; no longer; not anymore | `craft-coffee-brand-evolution/l6` | もはや単なるカフェではなく、「常連さんあっての店」という初心をいかに守り抜くかが支えになっているのです。 |
+| 80 | もので | because; for that reason | `home-renovation-unexpected-trouble/l4` | うーん、この継ぎ手は錆びついていて、工具を使ってもどうにも緩まないな。古い配管なもので、無理に回すと折れてしまいそうだよ。 |
+| 81 | ものを | if only; I wish; I'm sorry it's not actually (regret) | `family-business-succession-talk/l4` | せっかく都会でキャリアを積んでいるんだから、親のことなど気にせず自分の道を進めばいいものを。小さな和菓子屋のこととて、将来の保障だってないんだぞ。 |
+| 82 | ものと思われる / ものと見られる（ものとおもわれる / ものとみられる） | to think; to suppose; it is believed/expected that ~ | `economic-shift-editorial-column/l6` | 今後は職務内容の明確化と配置転換の柔軟性を両立させる新たな人事制度への移行が、中堅企業の間で一段と進むものと思われる。変化を恐れず組織の枠組みを再構築できるかどうかが、次の時代を生き抜くための試金石となるだろう。 |
+| 83 | ものとする | shall; to assume; understood as ~ | `public-safety-governance-charter/l1` | 本市では、公共文化および体育施設の適正な運営を期するため、改正管理条例に則って新たな安全憲章を定める。すべての利用者は、施設内における安全確保と秩序維持の責務を負うものとする。 |
+| 84 | ものとして | to assume; to suppose; on the presumption that ~ | `public-safety-governance-charter/l5` | バリアフリー対応については、各施設の構造や利用実態に即して、障害のある方や高齢者への合理的配慮を講じる。すべての市民が障壁なく施設を共用できるものとして、案内表示の多言語化と設備の点字対応を順次進めていく。 |
 | 85 | もしくは | or; otherwise | `annual-business-policy-brief/l5` | 今週金曜をもって現行規定は終了となります。特例申請はチャットもしくは専用フォームから提出してください。 |
+| 86 | んばかりに | as if; as though ~ | `mountaineering-determination-chronicle/l2` | 突風は体を吹き飛ばさんばかりに唸りを上げ、極寒の斜面が行く手を阻む。それでも彼らは零下二十度の厳しい環境をものともせずに、一歩ずつ山頂を目指した。 |
+| 87 | んがために | in order to ~ | `medical-research-breakthrough-brief/l2` | それでも彼らは一人でも多くの患者を救わんがために、十年もの歳月を基礎研究に捧げてきた。地道な分子解析の積み重ねなくしては、今回の画期的な成果は決して生まれなかっただろう。 |
+| 88 | ながらに / ながらの | while; during; without change; performed in this condition | `museum-farewell-retrospective-speech/l2` | 休館を控えた折に、来館された皆様が涙ながらに思い出を語られるお姿に胸が熱くなります。半世紀前の開館当時の記録を紐解くたび、先人たちの情熱に深い感慨を禁じ得ない次第です。 |
+| 89 | ないまでも | not to say; although it does not reach the level of ~ | `startup-cto-architecture-talk/l5` | おっしゃる通りです。完全な刷新とはいかないまでも、決済と在庫だけは先に切り離すべきです。一時的に処理が重複しても差し支えないので、安全性を優先しましょう。 |
+| 90 | ないものでもない | is not entirely impossible | `family-business-succession-talk/l5` | 今日思い切って切り出さなかったら、きっと一生後悔するところだったんです。これまでの経験を生かせば、伝統を守りながら新しい客層を広げられないものでもないと思うんです。 |
+| 91 | ないものか / ないものだろうか | isn't there; can’t we…?; can’t I…? | `family-business-succession-talk/l1` | お父さん、家族の心配をよそに毎朝早くから仕込みを続けていますよね。体の負担を減らせないものかと思って、今日は店の将来について話し合いに帰ってきました。 |
 | 92 | ないとも限らない（ないともかぎらない） | not necessarily; I can't say that; maybe; might ~ | `annual-business-policy-brief/l3` | 社会状況によっては運用が変わる可能性がありますし、部門ごとに追加調整が入らないとも限りません。 |
+| 93 | なくしては | cannot do without ~ | `medical-research-breakthrough-brief/l2` | それでも彼らは一人でも多くの患者を救わんがために、十年もの歳月を基礎研究に捧げてきた。地道な分子解析の積み重ねなくしては、今回の画期的な成果は決して生まれなかっただろう。 |
+| 94 | 並み（なみ） | average; ordinary; same level as; equal to; on par with ~ | `heritage-town-revival-report/l3` | 職人から技を学べる手織り体験は本物志向の観光客に好評とあって、週末の予約は数か月先まで埋まっている。また、路地を提灯で照らす夜間企画も古い町並みの風情と相まって宿泊客の滞在時間を大きく延ばした。 |
+| 95 | なんという / なんと / なんて | how (beautiful, etc.); what a ~ | `stage-actor-backstage-rehearsal/l5` | 客電が落ちて舞台に明かりが点くたび、なんと素晴らしい瞬間だろうって胸が震えてるわ。 |
 | 96 | 何しろ（なにしろ） | at any rate; after all; anyhow; anyway; in any case; because; as you know ~ | `all-you-can-eat-travel-chat/l2` | うん！なにしろ海鮮からスイーツまで食べ放題だったからね。ついついお皿に取りまくってしまったよ。 |
 | 97 | ならでは | distinctive of; uniquely applying to; special to ~ | `craft-coffee-brand-evolution/l3` | 豆の選定から包装の工夫に至るまで、この店ならではのこだわりが随所に詰まっています。 |
+| 98 | ならいざしらず / はいざしらず | I don't know about ... but; it may be possible for ... but ~ | `family-business-succession-talk/l2` | 何十年も通ってくれる常連の手前、手を抜くわけにはいかないんだ。もっとも、若い頃はいざしらず、最近は正直足腰にこたえることもあるがな。 |
+| 99 | なり | as soon as; right after ~ | `neighborhood-tennis-club-banter/l6` | ばれたか！実は先週も家に帰るなりソファに倒れ込んだんだ。一度横になったが最後、夕方まで絶対起きられないよ。 |
 | 100 | なりに / なりの | suitable; in one's own way/style | `project-retrospective-honest-chat/l6` | 本当だよ。曖昧なまま進めるより、はっきり確認したほうがましだよ。今回は自分なりにいい勉強になったよ。 |
+| 101 | なりとも | at least; even just a little (adverbial particle) | `postgraduate-thesis-mentoring-session/l5` | はい、肝に銘じます。論旨の説得力を少しなりとも高めるため、第五章の考察についても厳しくご指摘いただけますでしょうか。 |
+| 102 | なり～なり | [A] or [B] or something; for instance ~ | `neighborhood-tennis-club-banter/l4` | 気を抜いたら抜いたで相手に攻め込まれるし、難しいよね。まずは水を飲むなりストレッチをするなりして、気持ちを切り替えようよ。 |
 | 103 | なしに / なしで | without; without doing ~ | `project-retrospective-honest-chat/l3` | そう言ってもらえると助かるよ。実は連絡なしで仕様を変えたつもりはないんだけど、結果的に共有が足りなかったんだね。 |
+| 104 | に | and; in addition to; the combination of ~ | `gourmet-critic-izakaya-tasting/l2` | ワインにチーズみたいな定番もいいけど、辛口の地酒に旬の八寸も格別だね。 |
+| 105 | に値する（にあたいする） | to be worth; to be worthy of; to deserve; to merit ~ | `heritage-town-revival-report/l5` | 地域資源を安易な開発に委ねず住民自らが文化を守り抜いてきた姿勢は、全国の地方再生の模範として高い評価に値する。歴史ある町家と現代的な感性が調和した空間は、訪れる人々に深い感動を与えている。 |
+| 106 | にあって | at; on; during; in the condition of ~ | `startup-cto-architecture-talk/l1` | 大型セールを前にしたこの局面にあって、基幹システムの遅延が限界に達しています。決済処理に至っては、応答が数秒も止まる状態です。 |
+| 107 | に引き換え（にひきかえ） | compared to; in contrast to; unlike; while; whereas ~ | `heritage-town-revival-report/l4` | かつての静まり返った光景とは打って変わって、夕暮れの通りには笑い声と温かな明かりがあふれている。活気を失いつつある近隣の駅前商店街に引き換え、この地域では移住して店を開く若い世代が増え続けている。 |
+| 108 | に至る / に至った（にいたる / にいたった） | leads to; come to a conclusion | `heritage-town-revival-report/l1` | かつて旅人の往来で栄えたこの山間の宿場町は、若者の流出を境に高齢化と過疎化が進み、一時は存続さえ危ぶまれる事態に至った。そこで地域住民は周辺地域に先駆けて伝統的な木造町家の保存計画を始動した。 |
 | 109 | に至るまで（にいたるまで） | as far as; up until; everything from ... to ~ | `craft-coffee-brand-evolution/l3` | 豆の選定から包装の工夫に至るまで、この店ならではのこだわりが随所に詰まっています。 |
+| 110 | に至っても（にいたっても） | even if; even though; although something reached the point ~ | `mountaineering-determination-chronicle/l5` | 退路を絶たれる寸前に至っても、誰ひとりとして任務を諦めようとはしなかった。麓の住民を守るため、彼らは自らの危険を顧みず手動での調整を続けた。 |
+| 111 | に至っては（にいたっては） | when it comes to; as for ~ | `startup-cto-architecture-talk/l1` | 大型セールを前にしたこの局面にあって、基幹システムの遅延が限界に達しています。決済処理に至っては、応答が数秒も止まる状態です。 |
+| 112 | に言わせれば（にいわせれば） | if you ask; if one may say ~ | `executive-strategy-board-debate/l3` | ご懸念こそ理解しますが、投資家に言わせれば、今の計画は慎重すぎます。 |
 | 113 | に限ったことではない（にかぎったことではない） | not limited to only ~ | `annual-business-policy-brief/l4` | これは特定の職種に限ったことではなく、会社全体の生産性がこの見直しにかかっています。 |
+| 114 | にかかっては / にかかったら / にかかると / かかれば | when handled by (N), becomes a completely different result | `late-night-bookstore-life-choices/l6` | それならなおさら心配だな。でも君の手にかかれば、どんな苦境も新しい道へと変わっていくのかもしれないね。 |
 | 115 | にかかっている | depending on; to depend on; whether or not | `annual-business-policy-brief/l4` | これは特定の職種に限ったことではなく、会社全体の生産性がこの見直しにかかっています。 |
+| 116 | にかこつけて | to use as a pretext; to use as an excuse | `editorial-office-frank-critique/l3` | 締め切りにかこつけて裏付け調査を省くなんて、手抜きにもほどがある。現場の声が全く拾えていないじゃないか。 |
+| 117 | にかまけて | to be too busy; to focus / concentrate only on ~ | `editorial-office-frank-critique/l4` | 確かに、今読み返すと褒められるのはレイアウトの斬新さくらいのものだ。話題性にかまけて、肝心の取材をおろそかにしていたよ。 |
+| 118 | に難くない（にかたくない） | easy to do; it’s not hard to (imagine, understand, guess) | `economic-shift-editorial-column/l4` | しかし中堅企業の現場では、ともすれば短期的な業績のみを追うあまり、長期的な人材育成を軽視する嫌いがある。専門知識の深化を評価軸に据えなければ、中核人材の流出が加速することは想像に難くない。 |
+| 119 | にまつわる | to be related to; to concern; associated with ~ | `traditional-artisan-masterwork-essay/l2` | 下地から上塗りまで幾重にも手を入れる仕事ぶりは緻密で、磨き上げられた器は静かな鏡のごとく光を湛える。漆にまつわる古来の知恵を何より重んじるからこそ、彼の手から生まれる椀には揺るぎない品格が宿る。 |
+| 120 | に則って（にのっとって） | based on; according to; in accordance with ~ | `public-safety-governance-charter/l1` | 本市では、公共文化および体育施設の適正な運営を期するため、改正管理条例に則って新たな安全憲章を定める。すべての利用者は、施設内における安全確保と秩序維持の責務を負うものとする。 |
+| 121 | に先駆けて（にさきがけて） | prior to; to be the first (pioneer); being ahead of ~ | `heritage-town-revival-report/l1` | かつて旅人の往来で栄えたこの山間の宿場町は、若者の流出を境に高齢化と過疎化が進み、一時は存続さえ危ぶまれる事態に至った。そこで地域住民は周辺地域に先駆けて伝統的な木造町家の保存計画を始動した。 |
+| 122 | に忍びない（にしのびない） | cannot bring oneself (to do); unable to bear ~ | `editorial-office-frank-critique/l1` | 話題の特集記事、このまま世に出すのは見るに忍びない出来だよ。大げさな見出しばかりで、まるで宣伝じみた内容じゃないか。 |
+| 123 | にしたところで / としたところで | even if; even supposing that ~ | `executive-strategy-board-debate/l4` | 仮にコストを削って一時的に利益を出したとしたところで、信頼を失えば意味がありません。 |
+| 124 | にして | at / on / under certain conditions (time, position, age, number of times) | `gourmet-critic-izakaya-tasting/l3` | ああ、この細やかな包丁さばきを見てよ。これほどの名店にして、大将がおよそ三十年も自ら仕込みを続けているんだって。 |
+| 125 | に即して（にそくして） | according to; in keeping with; to be based on ~ | `public-safety-governance-charter/l5` | バリアフリー対応については、各施設の構造や利用実態に即して、障害のある方や高齢者への合理的配慮を講じる。すべての市民が障壁なく施設を共用できるものとして、案内表示の多言語化と設備の点字対応を順次進めていく。 |
+| 126 | に耐える / に耐えない（にたえる / にたえない） | worth doing; can do; cannot bear doing ~ | `cybersecurity-incident-press-brief/l5` | 一部で見られる根拠なき憶測は取るに足りないものですが、事実に対する社会の厳しい目は真摯に受け止めております。今後は第三者機関による定期的な検証に耐える堅牢な監視体制を敷き、再発防止を徹底してまいります。 |
+| 127 | に足らない / に足りない（にたらない / にたりない） | cannot; not worthy; not worth doing ~ | `cybersecurity-incident-press-brief/l5` | 一部で見られる根拠なき憶測は取るに足りないものですが、事実に対する社会の厳しい目は真摯に受け止めております。今後は第三者機関による定期的な検証に耐える堅牢な監視体制を敷き、再発防止を徹底してまいります。 |
+| 128 | に足る / に足りる（にたる / にたりる） | can do; worthy; worth doing | `cybersecurity-incident-press-brief/l6` | 失われた信頼を取り戻すため、全職員の意識改革と情報管理の強化を継続して進めていく所存です。一日も早く皆様の信頼に足る安全な金融基盤を確立し、さらなる安心をお届けできるよう全力で取り組んでまいります。 |
+| 129 | に照らして（にてらして） | according to; in view of; in light of ~ | `public-safety-governance-charter/l6` | 以上の条項に照らして、指定管理者および職員は定期的な点検と防災訓練を実施し、運営の透明性を高めなければならない。本市は今後も市民との協働のもと、誰もが安心して集える公共空間の構築に努める所存である。 |
 | 130 | にとどまらず | not limited to; not only… but also ~ | `craft-coffee-brand-evolution/l2` | 店頭での提供にとどまらず、近年の改装を機にオンラインでの定期配送も始めました。 |
+| 131 | には無理がある（にはむりがある） | difficult to do; is unreasonable / unrealistic / impossible | `startup-cto-architecture-talk/l2` | 創業期に拡張性を考慮していれば、ここまで悪化しなかっただろうに。今さら過去を悔やんでも仕方ないが、この負荷を現行のモノリスで捌ききるには無理があるな。 |
+| 132 | によらず | regardless of ~ | `public-safety-governance-charter/l2` | 施設を利用する主体が市民団体であれ営利法人であれ、条例が定める安全基準の適用から免れることはできない。また、利用日や時間帯の別によらず、管理体制は常に一定の水準を保たなければならない。 |
+| 133 | に～を重ねて（に～をかさねて） | success after continuous (effort, work, adjustments, etc.) | `heritage-town-revival-report/l2` | 空き家の改修にあたっては本来の景観を損なわぬよう、関係者が協議に協議を重ねてようやく第一号となる宿泊施設を完成させた。この成功を皮切りに、古民家を活用したカフェや工芸工房が次々と開店した。 |
+| 134 | にもほどがある | there is a limit to what is acceptable; to go too far | `editorial-office-frank-critique/l3` | 締め切りにかこつけて裏付け調査を省くなんて、手抜きにもほどがある。現場の声が全く拾えていないじゃないか。 |
+| 135 | にも増して（にもまして） | more than…; above ~ | `traditional-artisan-masterwork-essay/l4` | 近年匠は以前にも増して現代の食卓との調和を模索し、洋食にも映える軽やかな漆の皿を手がけている。実用の美を追求し続けるゆえに、その造形は古さを感じさせず新しい時代の息吹を帯びている。 |
+| 136 | には当たらない（にはあたらない） | it’s not worth; there’s no need to; does not correspond to ~ | `cybersecurity-incident-press-brief/l2` | すでに問題となった通信経路は完全に遮断しており、現在お預かりしている資産の安全性を過度に危惧するには当たらないと判断しております。また、セキュリティ更新は当社側で完了しているため、お客様ご自身で特別な設定を変更なさるには及ばないのです。 |
+| 137 | には及ばない（にはおよばない） | there is no need to; unnecessary; no match for ~ | `cybersecurity-incident-press-brief/l2` | すでに問題となった通信経路は完全に遮断しており、現在お預かりしている資産の安全性を過度に危惧するには当たらないと判断しております。また、セキュリティ更新は当社側で完了しているため、お客様ご自身で特別な設定を変更なさるには及ばないのです。 |
+| 138 | の至り（のいたり） | utmost; extremely ~ | `museum-farewell-retrospective-speech/l5` | 市民の皆様とともにこの歴史ある空間を歩んでこられましたことは、私にとりまして光栄の至りです。また、休館前最後の特別展で多くの方に楽しんでいただけたことも感激の極みでございます。 |
+| 139 | の極み（のきわみ） | utmost; extremely ~ | `museum-farewell-retrospective-speech/l5` | 市民の皆様とともにこの歴史ある空間を歩んでこられましたことは、私にとりまして光栄の至りです。また、休館前最後の特別展で多くの方に楽しんでいただけたことも感激の極みでございます。 |
+| 140 | のなんのって | extremely ~ (cannot be expressed in words) | `commute-rainstorm-resilience-chat/l1` | ふう、やっと座れたよ。今朝は家を出た途端に傘は折れるわ、書類まで濡れるわで、焦ったのなんのって。 |
+| 141 | のやら / ものやら / ことやら | I wonder...; unsure; I don’t know ~ | `commute-rainstorm-resilience-chat/l4` | それは笑い事でも何でもないよ。このまま出社できるのやら直帰になるのやら、見当もつかないね。 |
+| 142 | のやら～のやら | or ~ (I don't know) | `commute-rainstorm-resilience-chat/l4` | それは笑い事でも何でもないよ。このまま出社できるのやら直帰になるのやら、見当もつかないね。 |
 | 143 | を踏まえて（をふまえて） | to be based on; to take into account ~ | `annual-business-policy-brief/l2` | 社員アンケートの結果を踏まえて、原則週三日出社を前提として柔軟に運用する方針です。 |
 | 144 | を経て（をへて） | through; by way of; after; via ~ | `craft-coffee-brand-evolution/l1` | かつては駅前の小さな喫茶店だったこの店も、四十年の歳月を経て全国に知られる存在になりました。 |
 | 145 | を控えて（をひかえて） | to be soon; the time has come to; nearby; ahead of ~ | `annual-business-policy-brief/l1` | 来月の新年度スタートを控えて、社内の勤務規定を一部改定することになりました。 |
+| 146 | をいいことに | to take advantage of ~ | `editorial-office-frank-critique/l5` | 読者の関心の高さをいいことに中身のない記事を流すのは、編集者にあるまじき姿勢だよ。僕たちまで数字ばかり追っていたら終わりだ。 |
+| 147 | を顧みず / も顧みず（をかえりみず / もかえりみず） | despite; without considering; not worrying about; regardless of ~ | `mountaineering-determination-chronicle/l5` | 退路を絶たれる寸前に至っても、誰ひとりとして任務を諦めようとはしなかった。麓の住民を守るため、彼らは自らの危険を顧みず手動での調整を続けた。 |
+| 148 | を限りに（をかぎりに） | starting from; the last time (ending a continued action) | `museum-farewell-retrospective-speech/l1` | 本日の開館を限りに、当館は約二年間に及ぶ大規模な耐震改修工事のため一時休館いたします。長年にわたりお支えくださった皆様へのお礼かたがた、半世紀の歩みを振り返りたく存じます。 |
 | 149 | を兼ねて（をかねて） | also for the purpose of ~ | `all-you-can-eat-travel-chat/l7` | ほんとだよね。じゃあ帰りにお土産選びを兼ねて、駅のスイーツコーナーをのぞいてみようよ。 |
+| 150 | を皮切りに（をかわきりに） | one after another; starting with ~ | `heritage-town-revival-report/l2` | 空き家の改修にあたっては本来の景観を損なわぬよう、関係者が協議に協議を重ねてようやく第一号となる宿泊施設を完成させた。この成功を皮切りに、古民家を活用したカフェや工芸工房が次々と開店した。 |
 | 151 | を機に（をきに） | as an opportunity/chance to ~ | `craft-coffee-brand-evolution/l2` | 店頭での提供にとどまらず、近年の改装を機にオンラインでの定期配送も始めました。 |
-| 154 | をもって / をもちまして | by means of; with; on / at / as of (time)​ | `annual-business-policy-brief/l5` | 今週金曜をもって現行規定は終了となります。特例申請はチャットもしくは専用フォームから提出してください。 |
+| 152 | を禁じ得ない（をきんじえない） | can’t help but; can’t refrain from ~ | `museum-farewell-retrospective-speech/l2` | 休館を控えた折に、来館された皆様が涙ながらに思い出を語られるお姿に胸が熱くなります。半世紀前の開館当時の記録を紐解くたび、先人たちの情熱に深い感慨を禁じ得ない次第です。 |
+| 153 | をものともせずに | in defiance of; not losing to / afraid / worrying about ~ | `mountaineering-determination-chronicle/l2` | 突風は体を吹き飛ばさんばかりに唸りを上げ、極寒の斜面が行く手を阻む。それでも彼らは零下二十度の厳しい環境をものともせずに、一歩ずつ山頂を目指した。 |
+| 154 | をもって / をもちまして | by means of; with; on / at / as of (time) | `annual-business-policy-brief/l5` | 今週金曜をもって現行規定は終了となります。特例申請はチャットもしくは専用フォームから提出してください。 |
+| 155 | をおいて～ない | only; can only be; there is no alternative, only ~ | `traditional-artisan-masterwork-essay/l3` | 弟子たちは師の背を追い、試行錯誤の中を行きつ戻りつしながら、刷毛の動きを体に刻み込む。厳しい指導の裏にある深い信頼を思えば、この伝統を継ぐのは彼らをおいて他にない。 |
+| 156 | を押して / を押し切って（をおして / をおしきって） | to overcome (opposition); to push past ~ | `mountaineering-determination-chronicle/l1` | 厳冬の北アルプスで観測機器に異常が発生し、支援隊は周囲の制止を押し切って山へ向かった。基地を出発するが早いか、容赦ない吹雪が隊員たちの視界を白く閉ざした。 |
+| 157 | を境に（をさかいに） | since ~ (indicates a large change before & after) | `heritage-town-revival-report/l1` | かつて旅人の往来で栄えたこの山間の宿場町は、若者の流出を境に高齢化と過疎化が進み、一時は存続さえ危ぶまれる事態に至った。そこで地域住民は周辺地域に先駆けて伝統的な木造町家の保存計画を始動した。 |
+| 158 | を余儀なくされる（をよぎなくされる） | to be forced to do something because one has no other choice | `economic-shift-editorial-column/l1` | 長年にわたり日本型経営の強みとされる終身雇用制だが、デジタル化の波とともにその前提は崩れつつある。さらに生成AIの急速な普及を受け、多くの中堅企業も従来の人事管理の抜本的な見直しを余儀なくされている。 |
+| 159 | をよそに | despite; without regards to ~ | `family-business-succession-talk/l1` | お父さん、家族の心配をよそに毎朝早くから仕込みを続けていますよね。体の負担を減らせないものかと思って、今日は店の将来について話し合いに帰ってきました。 |
 | 160 | を前提として（をぜんていとして） | with the intention to; on the condition / assumption ~ | `annual-business-policy-brief/l2` | 社員アンケートの結果を踏まえて、原則週三日出社を前提として柔軟に運用する方針です。 |
-| 169 | そばから | as soon as; right after​ ~ | `all-you-can-eat-travel-chat/l6` | あ、それは残念！チェックインのとき案内を聞いたそばから、二人ともすぐ忘れちゃうよね。 |
+| 161 | 思いをする（おもいをする） | to think; to feel ~ | `stage-actor-backstage-rehearsal/l3` | 全く強気なんだから。さっきの台詞のミスは見なかったことにするけど、本番で悔しい思いをするのは絶対に嫌だわ。 |
+| 162 | 折に（おりに） | when; at the time; on the occasion ~ | `museum-farewell-retrospective-speech/l2` | 休館を控えた折に、来館された皆様が涙ながらに思い出を語られるお姿に胸が熱くなります。半世紀前の開館当時の記録を紐解くたび、先人たちの情熱に深い感慨を禁じ得ない次第です。 |
+| 163 | およそ | about; roughly; generally; approximately; completely ~ | `gourmet-critic-izakaya-tasting/l3` | ああ、この細やかな包丁さばきを見てよ。これほどの名店にして、大将がおよそ三十年も自ら仕込みを続けているんだって。 |
+| 164 | さ | ending particle; indicates assertion | `stage-actor-backstage-rehearsal/l2` | へへ、心配しすぎるなよ。こんな狭い楽屋で温めた声が、そう簡単に枯れやしない。大丈夫さ！ |
+| 165 | さも | really (seem, appear, etc.); truly; as if ~ | `family-business-succession-talk/l3` | いつもさも平気そうに振る舞っていましたが、これまでさぞ無理をしてきたんでしょうね。実は、東京の会社を辞めて戻ることも考えているんです。 |
+| 166 | さもないと | otherwise; or else; if not ~ | `postgraduate-thesis-mentoring-session/l4` | 「細部は問われないだろう」という甘い見通しで審査を通ったためしがないのだから、徹底的に詰めなさい。さもないと、本番の質疑応答でたちまち行き詰まるぞ。 |
+| 167 | さぞ | surely; certainly; no doubt; indeed ~ | `family-business-succession-talk/l3` | いつもさも平気そうに振る舞っていましたが、これまでさぞ無理をしてきたんでしょうね。実は、東京の会社を辞めて戻ることも考えているんです。 |
+| 168 | 始末だ（しまつだ） | end up; in the end; as a result (negative) | `commute-rainstorm-resilience-chat/l3` | しかも、取引先から立て続けに午後だの来週だのって日程変更の連絡が来てさ。結局、駅前のカフェに逃げ込む始末だよ。 |
+| 169 | そばから | as soon as; right after ~ | `all-you-can-eat-travel-chat/l6` | あ、それは残念！チェックインのとき案内を聞いたそばから、二人ともすぐ忘れちゃうよね。 |
 | 170 | そびれる | to miss a chance; to fail to do ~ | `all-you-can-eat-travel-chat/l5` | 私も結局、制限時間ぎりぎりで人気のプリンを食べそびれて、最後まで食べずじまいだったんだよね。 |
+| 171 | 損なう / 損ねる / 損じる（そこなう / そこねる / そんじる） | to do something wrong; by mistake; to miss a chance; to fail to ~ | `museum-farewell-retrospective-speech/l4` | 学芸員をはじめ美術館に携わる者たるもの、名作を損なうことなく守り抜き、次の世代へ引き継ぐ使命を担っています。毎日調査研究に励む職員の姿勢は、館長として心強い限りだと感じております。 |
+| 172 | 術がない（すべがない） | there is no way / means; cannot do ~ | `mountaineering-determination-chronicle/l4` | 懸命に温め続けた甲斐もなく、予備のバッテリーは寒さで出力を失った。吹雪は勢いを増すばかりで、もはや麓へ助けを呼ぶ術がない。 |
 | 173 | すら / ですら | even ~ (with emphasis) | `project-retrospective-honest-chat/l5` | そうだね。あの忙しさのなかでは、休憩を取る時間すらなかったからね。今さら言い訳をしたところで仕方ないけど。 |
+| 174 | た弾みに / た拍子に（たはずみに / たひょうしに） | the moment [A], unintentionally / inadvertently caused something to happen | `home-renovation-unexpected-trouble/l1` | うわっ、この壁板を引き剥がした拍子に、奥の配管から水が噴き出してきた！前の施工が雑すぎて、手抜き工事も同然だよ。 |
+| 175 | たことにする / たことになる | pretend to; see things as untrue; contrary to the truth ~ | `stage-actor-backstage-rehearsal/l3` | 全く強気なんだから。さっきの台詞のミスは見なかったことにするけど、本番で悔しい思いをするのは絶対に嫌だわ。 |
 | 176 | たところで | even if; no matter (who, what, when, where, why, how) | `project-retrospective-honest-chat/l5` | そうだね。あの忙しさのなかでは、休憩を取る時間すらなかったからね。今さら言い訳をしたところで仕方ないけど。 |
 | 177 | たつもりはない | have no intention to / didn't mean to ~ | `project-retrospective-honest-chat/l3` | そう言ってもらえると助かるよ。実は連絡なしで仕様を変えたつもりはないんだけど、結果的に共有が足りなかったんだね。 |
+| 178 | ただ～のみだ | all we can do is; can do nothing but; only ~ | `medical-research-breakthrough-brief/l5` | 十年の執念が結実したこの一歩は、同じ病と闘う多くの人々に希望を与えずにはおかない。厳格な倫理審査のもとで臨床へ進んだ今、彼らにできるのはただ誠実に検証を重ねるのみだ。 |
+| 179 | ためしがない | is never the case; has never happened; I have never seen or heard of ~ | `postgraduate-thesis-mentoring-session/l4` | 「細部は問われないだろう」という甘い見通しで審査を通ったためしがないのだから、徹底的に詰めなさい。さもないと、本番の質疑応答でたちまち行き詰まるぞ。 |
+| 180 | たら最後 / たが最後（たらさいご / たがさいご） | if you do... negative result | `neighborhood-tennis-club-banter/l6` | ばれたか！実は先週も家に帰るなりソファに倒れ込んだんだ。一度横になったが最後、夕方まで絶対起きられないよ。 |
+| 181 | たら～たで | if / in the case... of course / should ~ | `neighborhood-tennis-club-banter/l4` | 気を抜いたら抜いたで相手に攻め込まれるし、難しいよね。まずは水を飲むなりストレッチをするなりして、気持ちを切り替えようよ。 |
+| 182 | たら～ところだ | if... (counterfactual condition), then would be ~ | `family-business-succession-talk/l5` | 今日思い切って切り出さなかったら、きっと一生後悔するところだったんです。これまでの経験を生かせば、伝統を守りながら新しい客層を広げられないものでもないと思うんです。 |
+| 183 | たりとも | not even; not any ~ | `medical-research-breakthrough-brief/l3` | ついに始まった臨床試験は、基礎の成果が実際の治療に結びつくか否かを見極める重大な段階である。チームは安全性への配慮を一瞬たりとも怠ることなしに、慎重にデータを検証し続けている。 |
+| 184 | たるもの / たる | (those) who are; (that) which is; in the capacity of ... should ~ | `museum-farewell-retrospective-speech/l4` | 学芸員をはじめ美術館に携わる者たるもの、名作を損なうことなく守り抜き、次の世代へ引き継ぐ使命を担っています。毎日調査研究に励む職員の姿勢は、館長として心強い限りだと感じております。 |
+| 185 | て敵わない（てかなわない） | can't bear to; unable to; troublesome to; can’t stand to ~ | `home-renovation-unexpected-trouble/l3` | 助かった！でも前の売主、まともな点検もしないで引き渡したのかな。こんなトラブルで工期が押して敵わないよ。 |
+| 186 | てからというもの | ever since ~ | `postgraduate-thesis-mentoring-session/l1` | 先生、口頭試問まであと二週間となりました。先月ご指摘を受けてからというもの、通学中も意識するともなく実証データの整合性ばかり考えております。 |
+| 187 | てみせる | I’ll do my best; I'll definitely do; I'll show you ~ | `neighborhood-tennis-club-banter/l8` | 大賛成！そのかわり来週は、マッチポイントで絶対に決めてみせるからね！ |
+| 188 | てしかるべきだ | should; appropriate; it is natural to do ~ | `museum-farewell-retrospective-speech/l3` | ボランティアの皆様は本業のかたわら、子ども向けの鑑賞教室や案内活動を地道に続けてこられました。その尊いご尽力は、地域の誇りとして高く称賛されてしかるべきだと存じます。 |
+| 189 | て済むことではない（てすむことではない） | ~ is not enough to solve the problem; cannot be resolved by ~ | `cybersecurity-incident-press-brief/l1` | 先日発覚した当社システムの脆弱性に関し、お客様ならびに関係各位に多大なるご心配をおかけしたことを深くお詫び申し上げます。金融機関として一秒たりとも油断は許されず、単に該当箇所を修正して済むことではないと考えております。 |
+| 190 | てやまない | always; never stop; can’t help but ~ | `medical-research-breakthrough-brief/l6` | 未知の領域に挑む道のりは険しいが、患者の安全を最優先とする誓いは揺るがない。この研究が確かな光となり、一日も早く必要とする人々のもとへ届くことを願ってやまない。 |
+| 191 | 手前（てまえ） | considering; before; in front of; one’s standpoint | `family-business-succession-talk/l2` | 何十年も通ってくれる常連の手前、手を抜くわけにはいかないんだ。もっとも、若い頃はいざしらず、最近は正直足腰にこたえることもあるがな。 |
+| 192 | てもどうにもならない | it's no use; can't do anything | `postgraduate-thesis-mentoring-session/l3` | おっしゃる通りです。曖昧なまま提出してもどうにもなりませんし、今からでも該当部分の集計からやり直すまでのことだと思っております。 |
+| 193 | ても差し支えない（てもさしつかえない） | can ~; it’s okay if ~ (indicates permission or compromise) | `startup-cto-architecture-talk/l5` | おっしゃる通りです。完全な刷新とはいかないまでも、決済と在庫だけは先に切り離すべきです。一時的に処理が重複しても差し支えないので、安全性を優先しましょう。 |
+| 194 | ても知らない（てもしらない） | if (you) continue... you'll end up / I don't care about it | `stage-actor-backstage-rehearsal/l1` | ちょっとってば！そんなに大声で発声練習をしてたら、本番前に喉を潰しても知らないわよ！ |
+| 195 | と相まって（とあいまって） | together with..., more; because of the influence of..., more ~ | `heritage-town-revival-report/l3` | 職人から技を学べる手織り体験は本物志向の観光客に好評とあって、週末の予約は数か月先まで埋まっている。また、路地を提灯で照らす夜間企画も古い町並みの風情と相まって宿泊客の滞在時間を大きく延ばした。 |
+| 196 | とあれば | if it is the case that; if ~ | `startup-cto-architecture-talk/l3` | 一気に止めて移行する案もありますが、切り替えに失敗したらそれまでです。無停止が最優先とあれば、段階的に機能を切り出すほかありません。 |
+| 197 | とあって | due to the fact that; because of ~ | `heritage-town-revival-report/l3` | 職人から技を学べる手織り体験は本物志向の観光客に好評とあって、週末の予約は数か月先まで埋まっている。また、路地を提灯で照らす夜間企画も古い町並みの風情と相まって宿泊客の滞在時間を大きく延ばした。 |
+| 198 | とばかりに | as if to say; as though~ | `home-renovation-unexpected-trouble/l5` | それにしても、さっきの対処は職人並みの手際だったよ！「ここは任せて」とばかりに、迷わず元栓へ走ったもんね。 |
+| 199 | といえども | even if; even though; despite ~ | `executive-strategy-board-debate/l2` | 収益確保の重要性は承知しています。ただ、立ち上げ期の新規事業といえども、安全基準を軽視していいというわけではありません。 |
+| 200 | と言えなくもない（といえなくもない） | one can even say that; it can also be said that ~ | `executive-strategy-board-debate/l1` | 短期的には品質管理費の圧縮も合理的な選択だと言えなくもないですが、まずは黒字化が最優先です。 |
+| 201 | といい～といい | both ... and; not only ... also; whether it be ... or ~ | `gourmet-critic-izakaya-tasting/l1` | 夕方の散歩がてら、路地裏のこの老舗に寄ってみてよかったね。備前焼の酒器の佇まいといい、お通しの盛り付けといい、最初から見事だよ。 |
+| 202 | といったらない | extremely; very; nothing more ... than this; as ... as it could possibly be | `late-night-bookstore-life-choices/l1` | こんな深夜の書店でばったり会うなんて、驚きといったらないよ。仕事帰りかい？ |
+| 203 | という | all; every single ~ (no exceptions) | `community-festival-committee-talk/l1` | 会長、今度の夏祭りの件ですが、商店街の店という店を回って、飾り付けの協力をお願いしてきました。 |
+| 204 | というか～というか | or rather; or perhaps I should say; I mean ~ | `commute-rainstorm-resilience-chat/l2` | お疲れさま。今日は台風というか嵐というか、電車までまるっきり動かなくなったね。 |
+| 205 | というもの | during; for; since; over a period of time | `late-night-bookstore-life-choices/l3` | 実はこの数年というもの、ずっと本当にやりたいことを模索していてね。普通ならそのまま残るところを、来月で退職するんだ。 |
+| 206 | というところだ / といったところだ | at the most; no more than; at best; roughly; about ~ | `startup-cto-architecture-talk/l4` | 潤沢な人員を抱える大企業ではあるまいし、全てを一新するのは現実的ではない。セール前に間に合う現実解は、ボトルネックの分離といったところだ。 |
 | 207 | というわけだ | that's why; no wonder; this means; it is the case that ~ | `project-retrospective-honest-chat/l4` | うん。つまり手順を見直せば防げるというわけだよね。細かい反省はさておき、まずそこを直そう。 |
+| 208 | というわけではない | it’s not that; it doesn’t mean that ~ | `executive-strategy-board-debate/l2` | 収益確保の重要性は承知しています。ただ、立ち上げ期の新規事業といえども、安全基準を軽視していいというわけではありません。 |
+| 209 | といわず～といわず | both; not only A or B, but (overall) ~ | `gourmet-critic-izakaya-tasting/l4` | なにしろ大将の目利きが確かときているからね。出汁といわず火入れといわず、一つ一つの仕事にまったく妥協がないよ。 |
+| 210 | ときている | because of ~ | `gourmet-critic-izakaya-tasting/l4` | なにしろ大将の目利きが確かときているからね。出汁といわず火入れといわず、一つ一つの仕事にまったく妥協がないよ。 |
+| 211 | とみると | as soon as one realizes ..., then ~ | `stage-actor-backstage-rehearsal/l4` | わかってるさ。客席は役者が迷っているとみると、すぐに気づくものだからな。今までで一番、集中してるぜ。 |
+| 212 | と見るや（とみるや） | at the sight of; upon seeing; after confirming ~ | `home-renovation-unexpected-trouble/l2` | 水が漏れ出したと見るや、とっさに元栓を閉めておいたよ。とりあえず大惨事は免れたね。 |
 | 213 | となると / となれば | when it comes to; in such a case; if that happens | `project-retrospective-honest-chat/l7` | 次は大規模な改修となれば、事前のレビューを増やさないとね。 |
+| 214 | とされる | is considered to; it is said that ~ | `economic-shift-editorial-column/l1` | 長年にわたり日本型経営の強みとされる終身雇用制だが、デジタル化の波とともにその前提は崩れつつある。さらに生成AIの急速な普及を受け、多くの中堅企業も従来の人事管理の抜本的な見直しを余儀なくされている。 |
+| 215 | ときたら | when it comes to; concerning ~ | `neighborhood-tennis-club-banter/l1` | お疲れさま。今日の君のダブルスときたら、やれ風が強いだの、やれラケットが重いだのと言い訳ばかりじゃないか！ |
+| 216 | ところを | although (it is a certain time/condition); even though normally | `late-night-bookstore-life-choices/l3` | 実はこの数年というもの、ずっと本当にやりたいことを模索していてね。普通ならそのまま残るところを、来月で退職するんだ。 |
+| 217 | ともあろうものが | of all people (expression showing surprise at a high standing person's misbehavior) | `neighborhood-tennis-club-banter/l3` | まあ、優勝経験のある先輩ともあろうものが、簡単なボレーをミスしたんだから。先輩が先輩なら、後輩も後輩だ。 |
+| 218 | ともなく / ともなしに | somehow; without knowing; without thinking; unconsciously ~ | `postgraduate-thesis-mentoring-session/l1` | 先生、口頭試問まであと二週間となりました。先月ご指摘を受けてからというもの、通学中も意識するともなく実証データの整合性ばかり考えております。 |
+| 219 | ともすれば | apt to (do); tend to; liable to; prone to ~ | `economic-shift-editorial-column/l4` | しかし中堅企業の現場では、ともすれば短期的な業績のみを追うあまり、長期的な人材育成を軽視する嫌いがある。専門知識の深化を評価軸に据えなければ、中核人材の流出が加速することは想像に難くない。 |
+| 220 | とも～とも | unable to draw a conclusion; unable to judge | `postgraduate-thesis-mentoring-session/l2` | そうか、だが第三章と第四章の分析には、仮説を裏付けているとも否定しているとも言い難い箇所がある。肝心な因果関係を捉え損ねているのではないか。 |
 | 221 | とりわけ | especially; above all ~ | `craft-coffee-brand-evolution/l4` | とりわけ季節限定のブレンドは人気が高く、発売当日に完売することもあるそうです。 |
+| 222 | としたことが | of all people, who would have thought? | `neighborhood-tennis-club-banter/l2` | はは、まいったなあ。いつも冷静な僕としたことが、マッチポイントで手が震えちゃってさ。 |
+| 223 | とっさに | at once; right away; promptly | `home-renovation-unexpected-trouble/l2` | 水が漏れ出したと見るや、とっさに元栓を閉めておいたよ。とりあえず大惨事は免れたね。 |
+| 224 | とて | even; even if/though ~ | `late-night-bookstore-life-choices/l7` | ありがとう。でも僕とて、将来への不安がないわけじゃない。それでも、今挑まなければ一生後悔する気がしたんだ。 |
+| 225 | とは | I didn't know; I was surprised that; the fact that ~ | `late-night-bookstore-life-choices/l4` | ええっ、まさか君が突然退職を決めるとは思わなかったよ。次のあてもないなら、無謀極まりないんじゃないか？ |
 | 226 | とはいえ | though; although; be that as it may; nonetheless | `project-retrospective-honest-chat/l1` | 今回のリリース、無事終わったとはいえ、途中はだいぶバタバタしたよね。 |
+| 227 | とは比べものにならない（とはくらべものにならない） | can't compare with ~ | `gourmet-critic-izakaya-tasting/l5` | そこらの流行りの店とは比べものにならないね。高級店なら一万円からするコースに匹敵する出来栄えだよ。 |
+| 228 | とは打って変わって / とは打って変わり（とはうってかわって / とはうってかわり） | unlike; totally different; very different from ~ | `heritage-town-revival-report/l4` | かつての静まり返った光景とは打って変わって、夕暮れの通りには笑い声と温かな明かりがあふれている。活気を失いつつある近隣の駅前商店街に引き換え、この地域では移住して店を開く若い世代が増え続けている。 |
+| 229 | つ～つ | and ~ (indicates two contrasting actions) | `traditional-artisan-masterwork-essay/l3` | 弟子たちは師の背を追い、試行錯誤の中を行きつ戻りつしながら、刷毛の動きを体に刻み込む。厳しい指導の裏にある深い信頼を思えば、この伝統を継ぐのは彼らをおいて他にない。 |
+| 230 | 尽くす（つくす） | to use up (completely without anything remaining); to exhaust; to run out of ~ | `medical-research-breakthrough-brief/l4` | 患者の尊厳と同意を損なうことのないように、医師たちはリスクや不確実性まで丁寧に説明を尽くす。科学の前進と倫理の遵守を両立させるその姿勢こそ、真の医療者の信念でなくてなんだろう？ |
+| 231 | ってば / ったら | speaking of; I told you already; come on (annoyance / dissatisfaction) | `stage-actor-backstage-rehearsal/l1` | ちょっとってば！そんなに大声で発声練習をしてたら、本番前に喉を潰しても知らないわよ！ |
+| 232 | うちに入らない（うちにはいらない） | not really; can't be regarded as ~ | `late-night-bookstore-life-choices/l5` | 正直、独立起業はおろか、当面の生活費さえやりくりが大変なんだ。今の貯金なんて、開業資金のうちに入らないよ。 |
+| 233 | わ | feminine sentence ending particle | `family-dinner-call-cooking/l7` | それがいいわ。来月はたぶん仕事も落ち着くんでしょ？また帰っておいでね。 |
+| 234 | はどうであれ | however; whatever ~ | `community-festival-committee-talk/l4` | なるほど。とはいえ、予算はどうであれ、今年は地域の特色を出した祭りにしたいですね。 |
+| 235 | はおろか | let alone; not to mention; needless to say ~ | `late-night-bookstore-life-choices/l5` | 正直、独立起業はおろか、当面の生活費さえやりくりが大変なんだ。今の貯金なんて、開業資金のうちに入らないよ。 |
 | 236 | はさておき | setting aside ~ | `project-retrospective-honest-chat/l4` | うん。つまり手順を見直せば防げるというわけだよね。細かい反省はさておき、まずそこを直そう。 |
+| 237 | はそっちのけで / をそっちのけで | ignoring (one thing) for (another); instead of ~ | `neighborhood-tennis-club-banter/l5` | そう言いながら、君は試合の反省をそっちのけで、もう帰りのスイーツのことばかり考えてるんだろう？ |
+| 238 | わ〜わで | and (listing negative things happening at the same time) | `commute-rainstorm-resilience-chat/l1` | ふう、やっと座れたよ。今朝は家を出た途端に傘は折れるわ、書類まで濡れるわで、焦ったのなんのって。 |
+| 239 | や否や（やいなや） | as soon as; the moment ~ | `mountaineering-determination-chronicle/l3` | 観測所へ辿り着くや否や、雪まみれの隊員たちは凍りついたセンサーの修復に取り掛かった。厚い氷が機器を覆い尽くし、手先がかじかんで思うように動かない。 |
+| 240 | やしない | should do, but don't; absolutely not; there's no way ~ | `stage-actor-backstage-rehearsal/l2` | へへ、心配しすぎるなよ。こんな狭い楽屋で温めた声が、そう簡単に枯れやしない。大丈夫さ！ |
+| 241 | やれ～やれ | pattern to give two representative examples (usually negative) | `neighborhood-tennis-club-banter/l1` | お疲れさま。今日の君のダブルスときたら、やれ風が強いだの、やれラケットが重いだのと言い訳ばかりじゃないか！ |
+| 242 | ようが / ようと | even if; no matter how/what ~ | `community-festival-committee-talk/l5` | はい！予定通り開催しようが規模を縮小しようが、提灯と地元の屋台だけはしっかり準備するつもりです。 |
+| 243 | ようが～ようが / ようと～ようと | no matter; whether; even if [A] or [B] | `community-festival-committee-talk/l5` | はい！予定通り開催しようが規模を縮小しようが、提灯と地元の屋台だけはしっかり準備するつもりです。 |
+| 244 | ようによっては / ようでは | depending on the way; depending on how; according to how ~ | `client-deadline-crisis-office/l6` | ということは、二段階に分けて提案したほうがいいですね。こんなところで慌てるようではプロとして失格ですから。 |
+| 245 | ようにも～ない | even if I wanted to… I couldn’t ~ | `community-festival-committee-talk/l3` | それが、皆さんお仕事が忙しいようで、人手を集めようにも集められない状況なんです。 |
+| 246 | ようと～まいと / ようが～まいが | whether or not; regardless | `community-festival-committee-talk/l7` | ありがとうございます！補助金が出ようが出まいが、今できる工夫から進めておきます。 |
+| 247 | ゆえに | therefore; consequently; because of; due to ~ | `traditional-artisan-masterwork-essay/l4` | 近年匠は以前にも増して現代の食卓との調和を模索し、洋食にも映える軽やかな漆の皿を手がけている。実用の美を追求し続けるゆえに、その造形は古さを感じさせず新しい時代の息吹を帯びている。 |
+| 248 | ぞ・ぜ | ending particle; adds force or indicates command | `startup-cto-architecture-talk/l8` | 頼んだぞ。今夜はもう切り上げて、明日の改修作業に備えよう。 |
 | 249 | ずじまい | ended up not doing ~ | `all-you-can-eat-travel-chat/l5` | 私も結局、制限時間ぎりぎりで人気のプリンを食べそびれて、最後まで食べずじまいだったんだよね。 |
+| 250 | ずにはおかない / ないではおかない | will definitely/certainly do something; cannot not ~ | `medical-research-breakthrough-brief/l5` | 十年の執念が結実したこの一歩は、同じ病と闘う多くの人々に希望を与えずにはおかない。厳格な倫理審査のもとで臨床へ進んだ今、彼らにできるのはただ誠実に検証を重ねるのみだ。 |
+| 251 | ずには済まない / ないでは済まない（ずにはすまない / ないではすまない） | must; will definitely; can’t help but to ~ | `cybersecurity-incident-press-brief/l4` | なお、現在進めている内部監査の結果いかんによっては、役員を含む関係者の厳正な処分を検討せざるを得ません。原因の徹底究明とあわせ、旧来からの開発手順そのものを抜本的に見直さずには済まないという認識です。 |
+| 252 | ずとも | even without doing; even without being ~ | `executive-strategy-board-debate/l5` | 現場からの異論こそあれ、今期中に結果を出さねばなりません。検査をすべて維持せずとも、別の工夫ができるはずです。 |
+| 253 | ずくめ | completely; entirely; nothing but ~ | `gourmet-critic-izakaya-tasting/l6` | お造りに焼き物、締めの土鍋ご飯まで、今夜はまさに旬の味覚ずくめだね。こういう手仕事を味わうと、心まで豊かになるよ。 |
 
