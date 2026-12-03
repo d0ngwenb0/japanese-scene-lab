@@ -1158,7 +1158,7 @@ async function generateStructuredJson(options: {
     timeoutMs,
     timeoutMessage,
     temperature = 0.25,
-    maxOutputTokens = 1200,
+    maxOutputTokens = 2048,
     signal,
   } = options;
   const endpoint =
@@ -1172,16 +1172,21 @@ async function generateStructuredJson(options: {
 
   const timeoutGuard = createTimeoutSignal(signal, timeoutMs);
   try {
+    const generationConfig: Record<string, unknown> = {
+      temperature,
+      maxOutputTokens,
+      responseMimeType: 'application/json',
+    };
+    if (model.includes('gemini-4')) {
+      generationConfig.thinkingConfig = { thinkingLevel: 'low' };
+    }
+
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', ...authHeaders },
       body: JSON.stringify({
         contents: [{ role: 'user', parts }],
-        generationConfig: {
-          temperature,
-          maxOutputTokens,
-          responseMimeType: 'application/json',
-        },
+        generationConfig,
       }),
       signal: timeoutGuard.signal,
     });
@@ -1195,11 +1200,12 @@ async function generateStructuredJson(options: {
     }
 
     const data = (await response.json()) as {
-      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+      candidates?: Array<{ content?: { parts?: Array<{ text?: string; thought?: boolean }> } }>;
     };
     const rawText =
       data.candidates?.[0]?.content?.parts
-        ?.map((part) => part.text ?? '')
+        ?.filter((part) => !part.thought)
+        .map((part) => part.text ?? '')
         .join('')
         .trim() ?? '';
     if (!rawText) {
@@ -1245,7 +1251,7 @@ export async function evaluatePronunciation(options: {
   const candidates =
     model && model !== AUTO_MODEL_ID
       ? [model, 'gemini-3.8-flash']
-      : ['gemini-4-hydrogen', 'gemini-3.8-flash'];
+      : ['gemini-3.8-flash', 'gemini-4-hydrogen'];
 
   const prompt = [
     '你是一位严格但友善的日语语音教练，请根据用户朗读的真实音频，对比目标台词评测发音质量。',
@@ -1279,7 +1285,7 @@ export async function evaluatePronunciation(options: {
         timeoutMs: 30000,
         timeoutMessage: '发音评测超时，请缩短录音或稍后重试。',
         temperature: 0.2,
-        maxOutputTokens: 1200,
+        maxOutputTokens: 2048,
         signal,
       });
 
@@ -1350,7 +1356,7 @@ export async function generateRoleplayTurn(options: {
   const candidates =
     model && model !== AUTO_MODEL_ID
       ? [model, 'gemini-3.8-flash']
-      : ['gemini-4-hydrogen', 'gemini-3.8-flash'];
+      : ['gemini-3.8-flash', 'gemini-4-hydrogen'];
 
   const historyBlock =
     history.length > 0
@@ -1395,7 +1401,7 @@ export async function generateRoleplayTurn(options: {
         timeoutMs: 30000,
         timeoutMessage: '角色扮演生成超时，请稍后重试。',
         temperature: 0.45,
-        maxOutputTokens: 1000,
+        maxOutputTokens: 2048,
         signal,
       });
 

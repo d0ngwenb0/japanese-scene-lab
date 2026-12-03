@@ -432,7 +432,7 @@ export function PlayerView({
 
       <div className="list-pane">
         {!focusMode ? (
-          <div className="scene-hero-banner" aria-hidden="true">
+          <div key={scenario.id} className="scene-hero-banner" aria-hidden="true">
             <img
               className="scene-hero-img"
               src={`${import.meta.env.BASE_URL}covers/${scenario.id}.webp`}

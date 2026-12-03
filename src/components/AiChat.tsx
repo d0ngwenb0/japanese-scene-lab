@@ -1504,12 +1504,14 @@ export function AiChat({
           </div>
         </header>
 
-        <div className="ai-line" lang="ja">
-          <span className="ai-line-speaker">{speakerLabel(scenario, line)}</span>
-          <p>
-            <Furigana text={line.ja} />
-          </p>
-        </div>
+        {settingsOpen || !hasConnection || activeTab !== 'pronunciation' ? (
+          <div className="ai-line" lang="ja">
+            <span className="ai-line-speaker">{speakerLabel(scenario, line)}</span>
+            <p>
+              <Furigana text={line.ja} />
+            </p>
+          </div>
+        ) : null}
 
         {settingsOpen || !hasConnection ? (
           <form className="ai-settings" onSubmit={submitSettings}>
