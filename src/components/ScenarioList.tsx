@@ -313,7 +313,7 @@ export function ScenarioList({
           )
         ) : settings.view === 'card' ? (
           <ul key="cards" className="scene-cards">
-            {filtered.map((scene) => {
+            {filtered.map((scene, idx) => {
               const lv = sceneLevel(scene);
               return (
               <li
@@ -331,6 +331,20 @@ export function ScenarioList({
                   className="scene-card-main"
                   onClick={() => onOpen(scene.id)}
                 >
+                  <div className="scene-cover-wrap" aria-hidden="true">
+                    <img
+                      className="scene-cover"
+                      src={`${import.meta.env.BASE_URL}covers/${scene.id}.webp`}
+                      alt=""
+                      width={640}
+                      height={360}
+                      decoding="async"
+                      {...(idx < 2 ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })}
+                      onError={(event) => {
+                        event.currentTarget.parentElement?.classList.add('is-broken');
+                      }}
+                    />
+                  </div>
                   <span className="card-head">
                     <span className="scene-icon" aria-hidden="true">
                       {scene.emoji}
@@ -379,7 +393,7 @@ export function ScenarioList({
           </ul>
         ) : (
           <ul key="list" className="scene-list">
-            {filtered.map((scene) => {
+            {filtered.map((scene, idx) => {
               const lv = sceneLevel(scene);
               return (
               <li
@@ -393,6 +407,20 @@ export function ScenarioList({
                 }
               >
                 <button type="button" className="scene" onClick={() => onOpen(scene.id)}>
+                  <span className="scene-row-cover-wrap" aria-hidden="true">
+                    <img
+                      className="scene-row-cover"
+                      src={`${import.meta.env.BASE_URL}covers/${scene.id}.webp`}
+                      alt=""
+                      width={640}
+                      height={360}
+                      decoding="async"
+                      {...(idx < 2 ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })}
+                      onError={(event) => {
+                        event.currentTarget.parentElement?.classList.add('is-broken');
+                      }}
+                    />
+                  </span>
                   <span className="scene-icon" aria-hidden="true">
                     {scene.emoji}
                   </span>

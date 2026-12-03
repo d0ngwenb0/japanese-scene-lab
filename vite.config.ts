@@ -53,6 +53,20 @@ export default defineConfig({
               },
             },
           },
+          {
+            urlPattern: ({ url }) => /\/covers\/.*\.webp$/i.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'scene-lab-covers-v1',
+              expiration: {
+                maxEntries: 200,
+                maxAgeSeconds: 60 * 60 * 24 * 90,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
         ],
       },
     }),

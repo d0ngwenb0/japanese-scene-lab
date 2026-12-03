@@ -911,6 +911,78 @@ a:focus-visible {
   text-align: left;
 }
 
+.scene-cover-wrap {
+  margin: -14px -14px 12px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid color-mix(in srgb, var(--scene-accent) 16%, var(--border));
+  background: color-mix(in srgb, var(--scene-accent) 8%, var(--surface-2));
+}
+
+.scene-cover-wrap.is-broken {
+  display: none;
+}
+
+.scene-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.28s ease;
+}
+
+.scene-card:hover .scene-cover {
+  transform: scale(1.03);
+}
+
+.scene-row-cover-wrap {
+  flex: none;
+  width: 68px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--scene-accent) 18%, var(--border));
+  background: color-mix(in srgb, var(--scene-accent) 8%, var(--surface-2));
+}
+
+.scene-row-cover-wrap.is-broken {
+  display: none;
+}
+
+.scene-row-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scene-hero-banner {
+  flex: none;
+  height: 74px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface-2));
+}
+
+.scene-hero-banner.is-broken {
+  display: none;
+}
+
+.scene-hero-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.92;
+}
+
+:root[data-theme='dark'] .scene-cover,
+:root[data-theme='dark'] .scene-row-cover,
+:root[data-theme='dark'] .scene-hero-img {
+  filter: brightness(0.9) contrast(1.03);
+}
+
 .card-head {
   display: flex;
   align-items: flex-start;
@@ -6139,6 +6211,18 @@ dialog::backdrop {
 
   .scene-card-main {
     padding: 10px 10px 9px;
+  }
+
+  .scene-cover-wrap {
+    margin: -10px -10px 8px;
+  }
+
+  .scene-row-cover-wrap {
+    width: 56px;
+  }
+
+  .scene-hero-banner {
+    height: 54px;
   }
 
   .card-head {
