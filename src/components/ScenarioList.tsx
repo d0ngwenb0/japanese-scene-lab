@@ -334,7 +334,7 @@ export function ScenarioList({
                   className="scene-card-main"
                   onClick={() => onOpen(scene.id)}
                 >
-                  <div className="scene-cover-wrap" aria-hidden="true">
+                  <div className="scene-cover-wrap">
                     <img
                       className="scene-cover"
                       src={`${import.meta.env.BASE_URL}covers/${scene.id}.webp`}
@@ -347,12 +347,7 @@ export function ScenarioList({
                         event.currentTarget.parentElement?.classList.add('is-broken');
                       }}
                     />
-                  </div>
-                  <span className="card-head">
-                    <span className="scene-icon" aria-hidden="true">
-                      {scene.emoji}
-                    </span>
-                    <span className="card-head-right">
+                    <span className="scene-cover-badges">
                       {scene.kind === 'jlpt' ? (
                         <span className="kind-badge level-badge" data-level={lv ?? undefined}>
                           {lv ? `JLPT ${lv}` : 'JLPT'}
@@ -368,13 +363,15 @@ export function ScenarioList({
                         </>
                       )}
                     </span>
-                  </span>
-                  <span className="card-title" lang="ja">
-                    <Furigana text={scene.title} />
-                  </span>
-                  <span className="card-zh">{scene.titleZh}</span>
-                  <span className="card-foot">
-                    <span>{scene.lines.length} {scene.kind === 'passage' ? '段' : '句'}</span>
+                  </div>
+                  <span className="scene-card-body">
+                    <span className="card-title" lang="ja">
+                      <Furigana text={scene.title} />
+                    </span>
+                    <span className="card-zh">{scene.titleZh}</span>
+                    <span className="card-foot">
+                      <span>{scene.lines.length} {scene.kind === 'passage' ? '段' : '句'}</span>
+                    </span>
                   </span>
                 </button>
                 <div className="scene-card-actions">
@@ -438,15 +435,11 @@ export function ScenarioList({
                       }}
                     />
                   </span>
-                  <span className="scene-icon" aria-hidden="true">
-                    {scene.emoji}
-                  </span>
                   <span className="scene-main">
                     <span className="scene-title">
                       <span className="scene-jp" lang="ja">
                         <Furigana text={scene.title} />
                       </span>
-                      <span className="scene-zh">{scene.titleZh}</span>
                       {scene.kind === 'jlpt' ? (
                         <span className="kind-badge level-badge" data-level={lv ?? undefined}>
                           {lv ? `JLPT ${lv}` : 'JLPT'}
@@ -462,6 +455,7 @@ export function ScenarioList({
                         </>
                       )}
                     </span>
+                    <span className="scene-zh">{scene.titleZh}</span>
                   </span>
                   <span className="scene-side">
                     <span className="scene-count">{scene.lines.length} {scene.kind === 'passage' ? '段' : '句'}</span>

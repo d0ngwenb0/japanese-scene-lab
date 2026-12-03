@@ -442,22 +442,6 @@ export function PlayerView({
       </header>
 
       <div className="list-pane">
-        {!focusMode ? (
-          <div key={scenario.id} className="scene-hero-banner" aria-hidden="true">
-            <img
-              className="scene-hero-img"
-              src={`${import.meta.env.BASE_URL}covers/${scenario.id}.webp`}
-              alt=""
-              width={640}
-              height={360}
-              fetchPriority="high"
-              decoding="async"
-              onError={(event) => {
-                event.currentTarget.parentElement?.classList.add('is-broken');
-              }}
-            />
-          </div>
-        ) : null}
         <div className="list-tools">
           <div className="list-tools-left">
             <div className="list-progress">
