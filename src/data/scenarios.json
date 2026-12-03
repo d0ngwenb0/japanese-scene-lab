@@ -6981,5 +6981,75 @@
         "style": "appreciative and polite"
       }
     ]
+  },
+  {
+    "id": "pr-re-review-request",
+    "title": "{修正|しゅう せい}したPRの{再|さい}レビュー{依頼|い らい}",
+    "titleZh": "请同事复审修改后的 PR",
+    "category": "work",
+    "level": "N3",
+    "emoji": "💻",
+    "accent": "#2b6cb0",
+    "accentDark": "#63b3ed",
+    "kind": "dialogue",
+    "speakers": [
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Puck",
+        "style": "polite and focused software developer"
+      },
+      {
+        "id": "reviewer",
+        "label": "同事",
+        "voice": "Aoede",
+        "style": "helpful and attentive colleague"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "お{忙|いそが}しいところすみません。さっきのPRを{修正|しゅう せい}したので、もう{一度|いち ど}レビューをお{願|ねが}いできますか。",
+        "zh": "百忙之中打扰了。刚才那个 PR 我改好了，能麻烦你再看一遍吗？",
+        "style": "polite request"
+      },
+      {
+        "id": "l2",
+        "speaker": "reviewer",
+        "ja": "はい、{大丈夫|だいじょうぶ}ですよ。{今回|こん かい}はエラー{処理|しょ り}の{部分|ぶ ぶん}を{直|なお}したんですよね。{午後|ご ご}の{会議|かい ぎ}が{終|お}わったらすぐ{見|み}ますね。",
+        "zh": "没问题。这次改的是错误处理那部分，对吧？下午开完会我就看。",
+        "style": "confirming and reassuring"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "はい、そうです。{入力|にゅう りょく}のチェックも{追加|つい か}して、テストはすべて{通|とお}りました。",
+        "zh": "是的，没错。我也加上了输入校验，所有测试都已经通过了。",
+        "style": "clear explanation"
+      },
+      {
+        "id": "l4",
+        "speaker": "reviewer",
+        "ja": "それは{助|たす}かります。{三時|さん じ}ごろには{確認|かく にん}して、{問題|もん だい}がなければ{承認|しょう にん}しますね。",
+        "zh": "那就太好了。我三点左右会看一下，没问题的话就批准。",
+        "style": "appreciative and scheduling"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "ありがとうございます。では、{承認|しょう にん}を{待|ま}ってからマージしますね。",
+        "zh": "谢谢。那我等你批准后再合并。",
+        "style": "relieved and cooperative"
+      },
+      {
+        "id": "l6",
+        "speaker": "reviewer",
+        "ja": "はい、お{願|ねが}いします。またあとで{連絡|れん らく}しますね。",
+        "zh": "好，那就拜托你了。我晚点再联系你。",
+        "style": "friendly closing"
+      }
+    ]
   }
 ]
