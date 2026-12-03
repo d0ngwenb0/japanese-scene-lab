@@ -10,10 +10,10 @@ const METADATA_BASE = 'http://metadata.google.internal/computeMetadata/v1';
 const MODEL_NAME_RE = /^[a-z0-9][a-z0-9._-]{1,80}$/i;
 
 const DEFAULT_MODELS = [
-  { id: 'gemini-4-argon', label: 'Gemini 4 Argon（高阶推理・推荐）' },
+  { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon（最高智力・旗舰推荐）' },
+  { id: 'gemini-4-argon', label: 'Gemini 4 Argon（高阶推理）' },
   { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen（均衡快）' },
   { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash（极速稳定）' },
-  { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon（深度推理・较慢）' },
   { id: 'gemini-3.5-flash', label: 'Gemini 3.5 Flash' },
 ];
 

@@ -3,7 +3,7 @@ const AI_MODE_STORAGE = 'scene-lab:ai-mode:v1';
 const PROXY_URL_STORAGE = 'scene-lab:vertex-proxy-url:v1';
 const PROXY_PASSCODE_STORAGE = 'scene-lab:vertex-proxy-passcode:v1';
 const MODEL_STORAGE = 'scene-lab:gemini-model:v1';
-const MODELS_CACHE_STORAGE = 'scene-lab:gemini-models-cache:v1';
+const MODELS_CACHE_STORAGE = 'scene-lab:gemini-models-cache:v2';
 const MODELS_CACHE_TTL_MS = 12 * 60 * 60 * 1000;
 
 export const DEFAULT_VERTEX_PROXY_URL =
@@ -32,33 +32,32 @@ export interface ModelOption {
 }
 
 export const GEMINI_MODELS: ModelOption[] = [
-  { id: 'gemini-4-argon', label: 'Gemini 4 Argon（高阶推理・推荐）' },
+  { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon（最高智力・旗舰推荐）' },
+  { id: 'gemini-4-argon', label: 'Gemini 4 Argon（高阶推理）' },
   { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen（均衡快）' },
   { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash（极速稳定）' },
-  { id: 'gemini-4-carbon', label: 'Gemini 4 Carbon（深度推理・较慢）' },
   { id: 'gemini-3.5-flash', label: 'Gemini 3.5 Flash' },
 ];
 
 const NON_CHAT_MODEL_RE =
   /tts|image|imagen|veo|lyria|embedding|aqa|robotics|computer-use|native-audio|live|learnlm|vision|gemma|bison|gecko|dialog|transcribe|customtools/i;
 
-const SLOW_AUTO_MODEL_RE = /\b(?:carbon|ultra)\b/i;
-
 /**
- * 为「自动模式」挑选兼顾推理质量与首字响应速度的候选链：
- * - 避开极易长时间挂起的 carbon / ultra（用户仍可在下拉框手动切换）
- * - 按高阶均衡 -> 轻量均衡 -> 标准 Flash 排序，且确保始终包含快速 Flash 兜底
+ * 为「自动模式」挑选最高智力优先的候选链：
+ * Ultra -> Carbon -> Argon / Pro -> Hydrogen -> Flash（末位保留快速 Flash 兜底）。
  */
 export function pickAutoCandidates(availableModels: ModelOption[]): string[] {
   const usable = availableModels
     .map((m) => m.id)
-    .filter((id) => id && !NON_CHAT_MODEL_RE.test(id) && !SLOW_AUTO_MODEL_RE.test(id));
+    .filter((id) => id && !NON_CHAT_MODEL_RE.test(id));
 
   const picked: string[] = [];
   const pushUnique = (id: string | undefined) => {
     if (id && !picked.includes(id)) picked.push(id);
   };
 
+  pushUnique(usable.find((id) => /\bultra\b/i.test(id)));
+  pushUnique(usable.find((id) => /\bcarbon\b/i.test(id)));
   pushUnique(usable.find((id) => /\bargon\b|\bpro\b/i.test(id)));
   pushUnique(usable.find((id) => /\bhydrogen\b/i.test(id)));
   const topFlash =
@@ -76,7 +75,9 @@ export function pickAutoCandidates(availableModels: ModelOption[]): string[] {
     pushUnique('gemini-3.8-flash');
   }
 
-  return picked.length ? picked.slice(0, 4) : ['gemini-4-argon', 'gemini-4-hydrogen', 'gemini-3.8-flash'];
+  return picked.length
+    ? picked.slice(0, 4)
+    : ['gemini-4-carbon', 'gemini-4-argon', 'gemini-4-hydrogen', 'gemini-3.8-flash'];
 }
 
 function scoreGeminiModel(id: string): number {
@@ -600,7 +601,8 @@ export async function streamChat(options: {
     maxOutputTokens: 8192,
   };
   if (!disableThinkingConfig) {
-    generationConfig.thinkingConfig = { thinkingLevel: 'low' };
+    const isFlagshipReasoning = /\b(?:carbon|ultra|argon|pro)\b/i.test(model);
+    generationConfig.thinkingConfig = { thinkingLevel: isFlagshipReasoning ? 'high' : 'low' };
   }
 
   const startedAt = Date.now();
@@ -800,7 +802,7 @@ export async function streamChatWithFallback(options: {
 }): Promise<{ text: string; usedModel: string }> {
   const { connection, key = '', candidates, contents, signal, onAttempt, onThinking, onDelta } = options;
   const conn = normalizeConnection(connection ?? key);
-  const rawList = candidates.length ? candidates : ['gemini-4-argon', 'gemini-3.8-flash'];
+  const rawList = candidates.length ? candidates : ['gemini-4-carbon', 'gemini-4-argon', 'gemini-3.8-flash'];
   const list = prioritizeCandidates(conn, rawList);
   let lastError: unknown;
   let lastFallbackReason: FallbackReason | undefined;
@@ -808,8 +810,8 @@ export async function streamChatWithFallback(options: {
   for (let i = 0; i < list.length; i += 1) {
     const model = list[i];
     const isLast = i === list.length - 1;
-    const firstTokenTimeoutMs = isLast ? 35000 : 20000;
-    const maxThinkingWaitMs = isLast ? 55000 : 30000;
+    const firstTokenTimeoutMs = isLast ? 45000 : 35000;
+    const maxThinkingWaitMs = isLast ? 110000 : 85000;
     onAttempt?.({
       model,
       index: i,
@@ -1250,8 +1252,8 @@ export async function evaluatePronunciation(options: {
   const conn = normalizeConnection(connection ?? key);
   const candidates =
     model && model !== AUTO_MODEL_ID
-      ? [model, 'gemini-3.8-flash']
-      : ['gemini-3.8-flash', 'gemini-4-hydrogen'];
+      ? [model, 'gemini-4-argon', 'gemini-3.8-flash']
+      : ['gemini-4-argon', 'gemini-4-hydrogen', 'gemini-3.8-flash'];
 
   const prompt = [
     '你是一位严格但友善的日语语音教练，请根据用户朗读的真实音频，对比目标台词评测发音质量。',
@@ -1282,7 +1284,7 @@ export async function evaluatePronunciation(options: {
         conn,
         model: candidate,
         parts: [{ inlineData: { mimeType, data: base64 } }, { text: prompt }],
-        timeoutMs: 30000,
+        timeoutMs: 35000,
         timeoutMessage: '发音评测超时，请缩短录音或稍后重试。',
         temperature: 0.2,
         maxOutputTokens: 2048,
@@ -1355,8 +1357,8 @@ export async function generateRoleplayTurn(options: {
   const conn = normalizeConnection(connection ?? key);
   const candidates =
     model && model !== AUTO_MODEL_ID
-      ? [model, 'gemini-3.8-flash']
-      : ['gemini-3.8-flash', 'gemini-4-hydrogen'];
+      ? [model, 'gemini-4-argon', 'gemini-3.8-flash']
+      : ['gemini-4-argon', 'gemini-4-hydrogen', 'gemini-3.8-flash'];
 
   const historyBlock =
     history.length > 0
@@ -1398,7 +1400,7 @@ export async function generateRoleplayTurn(options: {
         conn,
         model: candidate,
         parts,
-        timeoutMs: 30000,
+        timeoutMs: 35000,
         timeoutMessage: '角色扮演生成超时，请稍后重试。',
         temperature: 0.45,
         maxOutputTokens: 2048,
