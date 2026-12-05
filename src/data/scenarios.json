@@ -11706,5 +11706,733 @@
     ],
     "accent": "#2563eb",
     "accentDark": "#60a5fa"
+  },
+  {
+    "id": "city-hall-residence-card-juminhyo",
+    "title": "{市役所|し やく しょ}で{在留|ざい りゅう}カード{更新|こう しん}と{住民票|じゅう みん ひょう}を{申請|しん せい}する",
+    "titleZh": "在市役所办理在留卡更新并申请住民票副本",
+    "category": "admin",
+    "level": "N3",
+    "emoji": "🏛️",
+    "accent": "#0f766e",
+    "accentDark": "#5eead4",
+    "kind": "dialogue",
+    "speakers": [
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Leda",
+        "style": "Polite, slightly hesitant resident asking for clear administrative guidance"
+      },
+      {
+        "id": "clerk",
+        "label": "市役所职员",
+        "voice": "Charon",
+        "style": "Calm, courteous municipal clerk speaking clear and standard polite Japanese"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "すみません、{在留|ざい りゅう}カードの{更新|こう しん}と、{住民票|じゅう みん ひょう}の{写|うつ}しの{申請|しん せい}をお{願|ねが}いしたいのですが。",
+        "zh": "请问，我想办理在留卡更新并申请住民票副本。",
+        "style": "polite and slightly hesitant inquiry"
+      },
+      {
+        "id": "l2",
+        "speaker": "clerk",
+        "ja": "{恐|おそ}れ{入|い}ります。{在留|ざい りゅう}{期間|き かん}そのものの{更新|こう しん}は{出入国|しゅつ にゅう こく}{在留|ざい りゅう}{管理局|かん り きょく}でのお{手続|て つづ}きですが、{今回|こん かい}は{住所|じゅう しょ}の{変更|へん こう}でしょうか。",
+        "zh": "不好意思。在留期间本身的更新需要到出入国在留管理局办理，您这次是要办理住址变更吗？",
+        "style": "courteous clarification"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "あ、そうなんですね。{実|じつ}は{先週|せん しゅう}{引|ひ}っ{越|こ}しまして、カードの{住所|じゅう しょ}{変更|へん こう}と{住民票|じゅう みん ひょう}の{写|うつ}しを{一通|いっ つう}いただきたいです。",
+        "zh": "啊，是这样啊。其实我上周搬了家，想办理在留卡的住址变更，并开具一份住民票副本。",
+        "style": "realization and clear request"
+      },
+      {
+        "id": "l4",
+        "speaker": "clerk",
+        "ja": "{承知|しょう ち}いたしました。では、こちらの{転入届|てん にゅう とどけ}と{申請書|しん せい しょ}にご{記入|き にゅう}をお{願|ねが}いいたします。また、{在留|ざい りゅう}カードを{確認|かく にん}させていただけますか。",
+        "zh": "明白了。那么请您填写这份迁入申报表和申请书。另外，可以请您出示一下在留卡让我核对吗？",
+        "style": "professional and helpful guidance"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "はい、こちらです。ちなみに、{住民票|じゅう みん ひょう}の{写|うつ}しにマイナンバーは{記載|き さい}したほうがいいでしょうか。",
+        "zh": "好的，给您。顺便问一下，住民票副本上需要注明个人编号（My Number）吗？",
+        "style": "cooperative, asking a practical question"
+      },
+      {
+        "id": "l6",
+        "speaker": "clerk",
+        "ja": "{提出先|てい しゅつ さき}から{特|とく}に{指定|し てい}がなければ、{記載|き さい}なしで{構|かま}いません。ご{記入|き にゅう}が{終|お}わりましたら、3{番|ばん}{窓口|まど ぐち}へお{出|だ}しください。なお、{住民票|じゅう みん ひょう}の{発行|はっ こう}{手数料|て すう りょう}は300{円|えん}です。",
+        "zh": "如果提交单位没有特别要求，不注明也没有关系。填好后请交到3号窗口。另外，开具住民票的手续费是300日元。",
+        "style": "reassuring and clear instructions"
+      },
+      {
+        "id": "l7",
+        "speaker": "you",
+        "ja": "よくわかりました。{丁寧|てい ねい}にご{案内|あん ない}いただきありがとうございます。",
+        "zh": "我明白了，非常感谢您耐心的指引。",
+        "style": "relieved and grateful"
+      }
+    ]
+  },
+  {
+    "id": "electronics-store-washing-machine",
+    "title": "{家電|か でん}{売|う}り{場|ば}で{洗濯機|せん たく き}を{購入|こう にゅう}：{配送|はい そう}・{設置|せっ ち}と{回収|かい しゅう}の{確認|かく にん}",
+    "titleZh": "家电卖场购买洗衣机：确认配送、安装与旧机回收",
+    "category": "shopping",
+    "level": "N2",
+    "emoji": "🧺",
+    "accent": "#0284c7",
+    "accentDark": "#38bdf8",
+    "kind": "dialogue",
+    "speakers": [
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Kore",
+        "style": "Polite, practical, and attentive customer"
+      },
+      {
+        "id": "clerk",
+        "label": "店员",
+        "voice": "Orus",
+        "style": "Professional, courteous, and helpful electronics store staff"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "すみません、こちらの{縦型|たて がた}{洗濯機|せん たく き}に{決|き}めたいのですが、{配送|はい そう}と{設置|せっ ち}、それと{今|いま}{使|つか}っている{洗濯機|せん たく き}の{回収|かい しゅう}もお{願|ねが}いできますか。",
+        "zh": "不好意思，我想买这台波轮洗衣机，请问可以一起办理配送、安装以及现在在用的旧洗衣机回收吗？",
+        "style": "polite inquiry"
+      },
+      {
+        "id": "l2",
+        "speaker": "clerk",
+        "ja": "ありがとうございます。{標準|ひょう じゅん}{設置|せっ ち}と{古|ふる}い{洗濯機|せん たく き}のリサイクル{回収|かい しゅう}も{承|うけたまわ}っております。まず、{設置|せっ ち}{場所|ば しょ}の{防水|ぼう すい}パンの{広|ひろ}さと、{玄関|げん かん}や{廊下|ろう か}など{搬入|はん にゅう}{経路|けい ろ}の{幅|はば}はお{測|はか}りになりましたか。",
+        "zh": "非常感谢。标准安装和旧洗衣机的环保回收我们都可以办理。首先，请问您量过安装位置的防水底座尺寸，以及玄关和走廊等搬运通道的宽度了吗？",
+        "style": "warm and professional confirmation"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "はい、{事前|じ ぜん}に{測|はか}ってきました。{幅|はば}も{高|たか}さも{余裕|よ ゆう}があります。{今|いま}{使|つか}っているのは{国内|こく ない}メーカーの7キロの{縦型|たて がた}なんですが、リサイクル{料金|りょう きん}はいくらかかりますか。",
+        "zh": "是的，我提前量好了，宽度和高度都很充裕。现在用的是一台日本国产品牌的7公斤波轮洗衣机，请问回收费用需要多少？",
+        "style": "reassured and asking about cost"
+      },
+      {
+        "id": "l4",
+        "speaker": "clerk",
+        "ja": "{国内|こく ない}メーカーの{洗濯機|せん たく き}でしたら、リサイクル{料金|りょう きん}と{収集|しゅう しゅう}{運搬料|うん ぱん りょう}を{合|あ}わせて4,000{円|えん}ほどです。こちらは{配送|はい そう}{当日|とう じつ}に、{配送員|はい そう いん}へ{現金|げん きん}でお{支払|し はら}いいただきます。",
+        "zh": "如果是日本国产品牌的洗衣机，家电回收费加上收集搬运费一共大约4,000日元。这部分费用请在配送当天以现金形式直接交给配送人员。",
+        "style": "clear and informative explanation"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "{分|わ}かりました。では、{今度|こん ど}の{土曜日|ど よう び}の{午前中|ご ぜん ちゅう}に{届|とど}けてもらうことはできますか。あと、{当日|とう じつ}までに{何|なに}か{準備|じゅん び}しておくことはありますか。",
+        "zh": "明白了。那可以安排在这周六上午送到吗？另外，在配送当天之前需要我提前准备些什么吗？",
+        "style": "decisive and practical"
+      },
+      {
+        "id": "l6",
+        "speaker": "clerk",
+        "ja": "はい、{土曜日|ど よう び}の{午前中|ご ぜん ちゅう}で{手配|て はい}できます。{当日|とう じつ}は{古|ふる}い{洗濯機|せん たく き}の{中|なか}を{空|から}にしていただき、{玄関|げん かん}までの{通路|つう ろ}を{少|すこ}し{片付|かた づ}けておいていただけますと{助|たす}かります。それでは、レジにてお{会計|かい けい}と{配送|はい そう}の{手続|て つづ}きを{承|うけたまわ}ります。",
+        "zh": "好的，周六上午可以为您安排。当天麻烦您将旧洗衣机内部清空，并稍微整理一下通往玄关的通道。那么，请随我到收银台办理结账和配送手续。",
+        "style": "courteous guidance"
+      },
+      {
+        "id": "l7",
+        "speaker": "you",
+        "ja": "はい、{分|わ}かりました。よろしくお{願|ねが}いします。",
+        "zh": "好的，明白了，那就拜托您了。",
+        "style": "polite and appreciative"
+      }
+    ]
+  },
+  {
+    "id": "mobile-shop-new-plan",
+    "title": "{携帯電話|けい たい でん わ}ショップで{新|あたら}しいプランを{契約|けい やく}する",
+    "titleZh": "在手机营业厅办理新套餐",
+    "category": "service",
+    "level": "N3",
+    "emoji": "📱",
+    "accent": "#0284c7",
+    "accentDark": "#38bdf8",
+    "kind": "dialogue",
+    "speakers": [
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Puck",
+        "style": "Polite customer asking clear questions about mobile plans"
+      },
+      {
+        "id": "staff",
+        "label": "店員",
+        "voice": "Kore",
+        "style": "Courteous and helpful mobile shop staff explaining plan details clearly"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "すみません、{新|あたら}しくスマホのプランを{契約|けい やく}したいのですが、{相談|そう だん}できますか。",
+        "zh": "不好意思，我想办理一个新的智能手机套餐，可以咨询一下吗？",
+        "style": "polite inquiry"
+      },
+      {
+        "id": "l2",
+        "speaker": "staff",
+        "ja": "いらっしゃいませ。はい、もちろんです。{普段|ふ だん}はどのくらいデータ{容量|よう りょう}をお{使|つか}いですか。",
+        "zh": "欢迎光临。好的，当然可以。您平时大概使用多少流量呢？",
+        "style": "warm and welcoming"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "{動画|どう が}や{地図|ち ず}をよく{見|み}るので、{月|つき}に20ギガくらいあると{安心|あん しん}です。{月額料金|げつ がく りょう きん}はおいくらですか。",
+        "zh": "因为经常看视频和查地图，每月有20GB左右的话比较放心。月租费是多少呢？",
+        "style": "thoughtful and inquisitive"
+      },
+      {
+        "id": "l4",
+        "speaker": "staff",
+        "ja": "20ギガのプランですと、{月額|げつ がく}2,980{円|えん}でございます。{通話|つう わ}も5{分|ふん}{以内|い ない}でしたら{毎回|まい かい}{無料|む りょう}です。",
+        "zh": "20GB的套餐月租是2,980日元。每次通话在5分钟以内也是免费的。",
+        "style": "clear explanation"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "いいですね。ちなみに、20ギガを{超|こ}えたら{速度制限|そく ど せい げん}がかかりますか。それと、{途中|と ちゅう}で{解約|かい やく}する{場合|ば あい}、{解約金|かい やく きん}はかかりますか。",
+        "zh": "听起来不错。顺便问一下，超过20GB后会限速吗？还有，如果中途解约的话，需要支付解约金吗？",
+        "style": "careful confirmation"
+      },
+      {
+        "id": "l6",
+        "speaker": "staff",
+        "ja": "20ギガを{超|こ}えますと{通信速度|つう しん そく ど}は{落|お}ちますが、{追加料金|つい か りょう きん}はかかりません。また、{契約期間|けい やく き かん}の{縛|しば}りや{解約金|かい やく きん}もございませんので、ご{安心|あん しん}ください。",
+        "zh": "超过20GB后网速会变慢，但不会产生额外费用。另外也没有合约期限制和解约金，请您放心。",
+        "style": "reassuring and informative"
+      },
+      {
+        "id": "l7",
+        "speaker": "you",
+        "ja": "わかりました。{解約金|かい やく きん}がないなら{安心|あん しん}ですね。では、そのプランで{申|もう}し{込|こ}みをお{願|ねが}いします。",
+        "zh": "我明白了。没有解约金的话就放心了。那我就申请这个套餐吧。",
+        "style": "relieved and decisive"
+      }
+    ]
+  },
+  {
+    "id": "vet-clinic-dog-checkup-vaccine",
+    "title": "{愛犬|あい けん}と{動物病院|どう ぶつ びょう いん}へ：{診察|しん さつ}とワクチン・{駆虫|く ちゅう}の{相談|そう だん}",
+    "titleZh": "带爱犬去宠物医院：看诊、接种疫苗与驱虫咨询",
+    "category": "medical",
+    "level": "N3",
+    "emoji": "🐶",
+    "accent": "#2f855a",
+    "accentDark": "#68d391",
+    "kind": "dialogue",
+    "speakers": [
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Leda",
+        "style": "Caring dog owner speaking politely, slightly worried at first and then relieved."
+      },
+      {
+        "id": "vet",
+        "label": "兽医",
+        "voice": "Orus",
+        "style": "Calm, reassuring veterinarian speaking warmly and clearly during a consultation."
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "vet",
+        "ja": "{今日|きょう}はどうされましたか。ワクチン{接種|せっ しゅ}のご{予約|よ やく}ですね。",
+        "zh": "今天怎么了？您预约了接种疫苗对吧。",
+        "style": "warm, polite greeting"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "はい、{年|ねん}{一回|いっ かい}の{混合|こん ごう}ワクチンをお{願|ねが}いしたいのですが、{昨日|きのう}からよく{耳|みみ}をかいているのも{気|き}になっていて。",
+        "zh": "是的，我想请您帮忙打一年一次的混合疫苗，另外我也很在意它从昨天开始就一直抓耳朵。",
+        "style": "polite and slightly concerned"
+      },
+      {
+        "id": "l3",
+        "speaker": "vet",
+        "ja": "では、{先|さき}に{耳|みみ}を{診|み}ますね。{少|すこ}し{赤|あか}みがありますが、{軽|かる}い{外耳炎|がい じ えん}です。{熱|ねつ}もないので、このままワクチンも{打|う}てますよ。",
+        "zh": "那我先帮它看看耳朵吧。虽然有点发红，不过只是轻微的外耳炎。也没有发烧，今天可以直接打疫苗哦。",
+        "style": "calm and reassuring explanation"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "ほっとしました。それから、{暖|あたた}かくなってきたので、フィラリアとノミ・マダニの{予防薬|よ ぼう やく}についても{相談|そう だん}したいのですが。",
+        "zh": "那就放心了。另外，最近天气变暖了，我也想咨询一下心丝虫以及跳蚤、蜱虫的预防药。",
+        "style": "relieved, polite inquiry"
+      },
+      {
+        "id": "l5",
+        "speaker": "vet",
+        "ja": "{月|つき}に{一度|いち ど}{食|た}べるタイプでまとめて{駆虫|く ちゅう}・{予防|よ ぼう}ができますよ。{耳|みみ}の{点耳薬|てん じ やく}と{一緒|いっ しょ}に{処方|しょ ほう}しますので、{今日|きょう}は{接種後|せっ しゅ ご}なので、シャンプーや{激|はげ}しい{運動|うん どう}は{控|ひか}えてくださいね。",
+        "zh": "有一种每月喂食一次的药，可以一起驱虫和预防哦。我会和耳药水一起开给您，不过今天刚接种完疫苗，请避免给它洗澡或做剧烈运动。",
+        "style": "clear guidance and gentle reminder"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "はい、わかりました。お{薬|くすり}も{忘|わす}れずに{使|つか}って、{今日|きょう}はゆっくり{休|やす}ませます。ありがとうございました。",
+        "zh": "好的，明白了。我会记得给它用药，今天也会让它好好休息。非常感谢。",
+        "style": "attentive and grateful"
+      }
+    ]
+  },
+  {
+    "id": "library-card-borrow-and-renew",
+    "title": "{図書館|と しょ かん}のカード{作成|さく せい}と{本|ほん}の{貸出|かし だし}・{延長|えん ちょう}",
+    "titleZh": "图书馆办理借书证、借书与续借",
+    "category": "study",
+    "level": "N3",
+    "emoji": "📚",
+    "accent": "#2c7a7b",
+    "accentDark": "#4fd1c5",
+    "kind": "dialogue",
+    "speakers": [
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Puck",
+        "style": "polite and earnest library visitor speaking naturally in everyday Japanese"
+      },
+      {
+        "id": "librarian",
+        "label": "图书馆工作人员",
+        "voice": "Kore",
+        "style": "calm, helpful, and polite municipal library counter staff"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "すみません、{今日|きょう}{初|はじ}めて{利用|り よう}カードを{作|つく}って、{本|ほん}を{借|か}りたいのですが。",
+        "zh": "不好意思，我今天想第一次办理借书证并借书。",
+        "style": "polite inquiry"
+      },
+      {
+        "id": "l2",
+        "speaker": "librarian",
+        "ja": "かしこまりました。こちらの{申込書|もうし こみ しょ}にご{記入|き にゅう}のうえ、お{名前|な まえ}とご{住所|じゅう しょ}が{確認|かく にん}できるものをお{見|み}せいただけますか。",
+        "zh": "好的。请填写这张申请表，并出示可以确认您姓名和住址的证件，可以吗？",
+        "style": "polite and clear guidance"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "はい、{記入|き にゅう}しました。{在留|ざい りゅう}カードと、こちらの{三冊|さん さつ}をお{願|ねが}いします。",
+        "zh": "好的，填好了。这是我的在留卡，还有这三本书麻烦您办理一下。",
+        "style": "cooperative and polite"
+      },
+      {
+        "id": "l4",
+        "speaker": "librarian",
+        "ja": "ありがとうございます。カードをお{作|つく}りして、{本|ほん}の{貸|か}し{出|だ}し{手続|て つづ}きをいたしますね。{返却|へん きゃく}{期限|き げん}は{二週間後|に しゅう かん ご}の{五月|ご がつ}{二十日|はつか}です。",
+        "zh": "谢谢您。我来为您制作借书证并办理图书外借手续。归还期限是两周后的五月二十日。",
+        "style": "efficient and reassuring"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "ありがとうございます。もし{期限|き げん}までに{読|よ}み{終|お}わらない{場合|ば あい}、{借|か}りる{期間|き かん}を{延長|えん ちょう}することはできますか。",
+        "zh": "谢谢。如果在期限前没看完的话，可以延长借阅时间吗？",
+        "style": "grateful and curious"
+      },
+      {
+        "id": "l6",
+        "speaker": "librarian",
+        "ja": "はい、{他|ほか}の{方|かた}の{予約|よ やく}が{入|はい}っていなければ、{返却|へん きゃく}{期限|き げん}までにホームページやお{電話|でん わ}から{一度|いち ど}だけ{二週間|に しゅう かん}{延長|えん ちょう}できますよ。",
+        "zh": "可以的，只要没有其他读者预约，在归还期限前通过官网或电话可以续借一次，延长两周。",
+        "style": "friendly and informative"
+      }
+    ]
+  },
+  {
+    "id": "bank-overseas-remittance",
+    "title": "{銀行|ぎん こう}での{海外|かい がい}{送金|そう きん}{相談|そう だん}",
+    "titleZh": "银行海外汇款咨询",
+    "category": "admin",
+    "level": "N2",
+    "emoji": "🏦",
+    "accent": "#1e6b52",
+    "accentDark": "#4fd1a5",
+    "kind": "dialogue",
+    "speakers": [
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Leda",
+        "style": "Polite and attentive bank customer asking clear questions about international transfers"
+      },
+      {
+        "id": "clerk",
+        "label": "银行职员",
+        "voice": "Orus",
+        "style": "Professional, calm, and courteous bank teller explaining procedures clearly"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "すみません、{海外|かい がい}{送金|そう きん}をお{願|ねが}いしたいのですが、{手数料|て すう りょう}と{為替|かわせ}レートを{教|おし}えていただけますか。",
+        "zh": "不好意思，我想办理海外汇款，请问可以告诉我手续费和汇率吗？",
+        "style": "polite inquiry"
+      },
+      {
+        "id": "l2",
+        "speaker": "clerk",
+        "ja": "はい、{承知|しょう ち}いたしました。{当行|とう こう}の{送金|そう きん}{手数料|て すう りょう}は{一律|いち りつ}{四千円|よん せん えん}で、{本日|ほん じつ}のレートは{一|いち}ドルあたり{百五十二円|ひゃく ご じゅう に えん}でございます。",
+        "zh": "好的，明白了。本行的汇款手续费统一为四千日元，今天的汇率为一美元兑一百五十二日元。",
+        "style": "courteous and clear explanation"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "わかりました。ちなみに、{相手|あい て}の{口座|こう ざ}にはどのくらいで{着金|ちゃっ きん}しますか。また、{必要|ひつ よう}な{書類|しょ るい}も{確認|かく にん}したいです。",
+        "zh": "我明白了。顺便问一下，大概多久能到对方账户呢？另外，我也想确认一下需要带什么证件和资料。",
+        "style": "focused follow-up question"
+      },
+      {
+        "id": "l4",
+        "speaker": "clerk",
+        "ja": "{通常|つう じょう}、{着金|ちゃっ きん}まで{三|さん}{営業日|えい ぎょう び}から{五|ご}{営業日|えい ぎょう び}ほどかかります。お{手続|て つづ}きにはご{本人|ほん にん}{確認|かく にん}{書類|しょ るい}とマイナンバー、{送金|そう きん}{先|さき}の{口座|こう ざ}{情報|じょう ほう}が{必要|ひつ よう}です。",
+        "zh": "通常到账需要三到五个工作日左右。办理手续时需要您的身份证件、个人编号以及收款方的账户信息。",
+        "style": "informative and structured"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "{在留|ざい りゅう}カードとマイナンバーカード、それから{銀行|ぎん こう}のSWIFTコードのメモも{持|も}っています。このあと{申|もう}し{込|こ}めば、{先|さき}ほどのレートが{適用|てき よう}されますか。",
+        "zh": "我带着在留卡和个人编号卡，还有记着银行SWIFT代码的便条。如果一会儿就提交申请，会适用刚才说的汇率吗？",
+        "style": "checking confirmation"
+      },
+      {
+        "id": "l6",
+        "speaker": "clerk",
+        "ja": "はい、{本日|ほん じつ}{中|じゅう}にお{手続|て つづ}きを{完了|かん りょう}していただければ、そちらのレートで{確定|かく てい}いたします。では、こちらの{申込書|もうし こみ しょ}にご{記入|き にゅう}をお{願|ねが}いいたします。",
+        "zh": "是的，只要您在今天之内完成手续，就会按该汇率锁定。那么，请您填写一下这份申请表。",
+        "style": "reassuring and guiding"
+      },
+      {
+        "id": "l7",
+        "speaker": "you",
+        "ja": "ありがとうございます。では、こちらで{記入|き にゅう}して、すぐに{提出|てい しゅつ}します。",
+        "zh": "谢谢您。那我就在这边填好，马上提交。",
+        "style": "relieved and grateful"
+      }
+    ]
+  },
+  {
+    "id": "airport-checkin-luggage-gate",
+    "title": "{空港|くう こう}でのチェックインと{手荷物|て に もつ}の{確認|かく にん}",
+    "titleZh": "机场值机：托运行李与确认登机口",
+    "category": "travel",
+    "level": "N3",
+    "emoji": "✈️",
+    "accent": "#0284c7",
+    "accentDark": "#38bdf8",
+    "kind": "dialogue",
+    "speakers": [
+      {
+        "id": "staff",
+        "label": "值机柜台人员",
+        "voice": "Kore",
+        "style": "warm, professional, and clear airport ground staff"
+      },
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Puck",
+        "style": "polite and cooperative traveler at an airport check-in counter"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "staff",
+        "ja": "おはようございます。パスポートをお{見|み}せいただけますでしょうか。お{預|あず}けになるお{荷物|に もつ}はございますか。",
+        "zh": "早上好。请问可以出示一下您的护照吗？请问您有需要托运的行李吗？",
+        "style": "polite and welcoming greeting"
+      },
+      {
+        "id": "l2",
+        "speaker": "you",
+        "ja": "はい、お{願|ねが}いします。このスーツケースを{一|ひと}つ{預|あず}けたいのですが、{重|おも}さは{大丈夫|だいじょうぶ}でしょうか。",
+        "zh": "好的，麻烦您了。我想托运这一个行李箱，请问重量没问题吗？",
+        "style": "polite and slightly concerned"
+      },
+      {
+        "id": "l3",
+        "speaker": "staff",
+        "ja": "では、こちらの{台|だい}にお{乗|の}せいただけますか。……はい、19キロで{無料|む りょう}お{預|あず}かりの23キロ{以内|い ない}に{収|おさ}まっております。モバイルバッテリーなどのリチウムイオン{電池|でん ち}は{中|なか}に{入|はい}っておりませんか。",
+        "zh": "好的，请放到这边的秤台上。……好的，一共19公斤，在23公斤的免费托运限额以内。请问里面没有装充电宝等锂电池吧？",
+        "style": "attentive and reassuring explanation"
+      },
+      {
+        "id": "l4",
+        "speaker": "you",
+        "ja": "はい、モバイルバッテリーは{手荷物|て に もつ}のバッグに{入|い}れてあります。あの、{搭乗口|とう じょう ぐち}と{搭乗|とう じょう}{時間|じ かん}も{教|おし}えていただけますか。",
+        "zh": "是的，充电宝放在随身行李包里了。请问能告诉我登机口和登机时间吗？",
+        "style": "clear confirmation and polite inquiry"
+      },
+      {
+        "id": "l5",
+        "speaker": "staff",
+        "ja": "{確|たし}かに{承|うけたまわ}りました。こちらがパスポートと{搭乗券|とう じょう けん}でございます。{搭乗口|とう じょう ぐち}は34{番|ばん}で、{搭乗|とう じょう}{開始|かい し}は10{時|じ}15{分|ふん}の{予定|よ てい}でございます。",
+        "zh": "好的，明白了。这是您的护照和登机牌。登机口是34号，预计10点15分开始登机。",
+        "style": "courteous and informative"
+      },
+      {
+        "id": "l6",
+        "speaker": "you",
+        "ja": "ありがとうございます。それでは、{保安|ほ あん}{検査場|けん さ じょう}の{方|ほう}へ{向|む}かいます。",
+        "zh": "谢谢您。那我现在去安检处了。",
+        "style": "relieved and grateful"
+      }
+    ]
+  },
+  {
+    "id": "car-rental-insurance-fuel",
+    "title": "レンタカー{店|てん}で{保険|ほ けん}・チャイルドシート・{給油|きゅう ゆ}を{確認|かく にん}する",
+    "titleZh": "租车店租车：确认保险、儿童座椅与还车油量",
+    "category": "travel",
+    "level": "N3",
+    "emoji": "🚗",
+    "accent": "#2563eb",
+    "accentDark": "#60a5fa",
+    "kind": "dialogue",
+    "speakers": [
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Kore",
+        "style": "polite and attentive traveler confirming rental details at the counter"
+      },
+      {
+        "id": "staff",
+        "label": "租车店店员",
+        "voice": "Puck",
+        "style": "courteous, clear and reassuring rental shop staff"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "すみません、{十時|じゅう じ}から{予約|よ やく}している{者|もの}ですが、{運転|うん てん}{免許証|めん きょ しょう}とクレジットカードをお{出|だ}しすればよろしいでしょうか。",
+        "zh": "不好意思，我是预约了十点取车的客人，请问出示驾照和信用卡就可以了吗？",
+        "style": "polite greeting at the counter"
+      },
+      {
+        "id": "l2",
+        "speaker": "staff",
+        "ja": "はい、ありがとうございます。ただいま{確認|かく にん}いたします。なお、{事故|じ こ}{時|じ}の{自己|じ こ}{負担|ふ たん}がなくなる{免責|めん せき}{補償|ほ しょう}にはご{加入|か にゅう}なさいますか。",
+        "zh": "好的，谢谢您。我现在为您确认。另外，请问您要加保事故时免除自负额的免责赔偿险吗？",
+        "style": "courteous confirmation and clear inquiry"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "はい、{安心|あん しん}のために{入|はい}っておきたいです。それと、{予約|よ やく}{時|じ}にお{願|ねが}いしたチャイルドシートは、もう{車|くるま}に{取|と}り{付|つ}けてありますか。",
+        "zh": "是的，为了安心我想加上这个保险。还有，预约时申请的儿童座椅已经安装到车上了吗？",
+        "style": "decisive and thoughtful follow-up"
+      },
+      {
+        "id": "l4",
+        "speaker": "staff",
+        "ja": "はい、すでに{後部|こう ぶ}{座席|ざ せき}へ{設置|せっ ち}してございます。お{車|くるま}をご{案内|あん ない}する{際|さい}に、{固定|こ てい}{具合|ぐ あい}もいっしょにご{確認|かく にん}ください。",
+        "zh": "是的，已经为您安装在后座上了。待会儿带您去看车时，请您也一起确认一下固定情况。",
+        "style": "reassuring and attentive guidance"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "それは{助|たす}かります。あと、{返却|へん きゃく}{時|じ}のガソリンは{満|まん}タンにして{戻|もど}せばよろしいでしょうか。",
+        "zh": "那就太好了。另外，还车时只需要把油加满再开回来就可以了吗？",
+        "style": "relieved and practical question"
+      },
+      {
+        "id": "l6",
+        "speaker": "staff",
+        "ja": "はい、お{戻|もど}りの{前|まえ}に{近|ちか}くのガソリンスタンドで{満|まん}タンに{給油|きゅう ゆ}していただき、{返却|へん きゃく}{時|じ}にレシートをご{提示|てい じ}ください。",
+        "zh": "是的，请您在还车前到附近的加油站把油加满，并在还车时出示加油小票。",
+        "style": "clear and friendly closing instruction"
+      }
+    ]
+  },
+  {
+    "id": "sento-rules-ticket-towel",
+    "title": "{銭湯|せん とう}の{受付|うけ つけ}で{入浴券|にゅう よく けん}とタオルを{買|か}う",
+    "titleZh": "钱汤入浴：购票毛巾与馆内规矩",
+    "category": "service",
+    "level": "N3",
+    "emoji": "♨️",
+    "accent": "#0d9488",
+    "accentDark": "#5eead4",
+    "kind": "dialogue",
+    "speakers": [
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Leda",
+        "style": "Polite, curious first-time sento visitor speaking in natural everyday Japanese"
+      },
+      {
+        "id": "staff",
+        "label": "钱汤前台",
+        "voice": "Orus",
+        "style": "Warm, experienced public bathhouse receptionist speaking clearly and politely"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "すみません、こちらの{銭湯|せん とう}は{初|はじ}めてなんですが、{入浴券|にゅう よく けん}とタオルはここで{買|か}えますか。",
+        "zh": "不好意思，我是第一次来这家钱汤，请问入浴券和毛巾可以在这里买吗？",
+        "style": "polite inquiry"
+      },
+      {
+        "id": "l2",
+        "speaker": "staff",
+        "ja": "いらっしゃいませ。はい、こちらで{販売|はん ばい}しております。{入浴料|にゅう よく りょう}が520{円|えん}、フェイスタオルが150{円|えん}でございます。",
+        "zh": "欢迎光临。是的，这里就可以购买。入浴费是520日元，洗脸毛巾是150日元。",
+        "style": "welcoming and clear"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "では、{大人|おとな}1{名|めい}とタオルを1{枚|まい}お{願|ねが}いします。あと、{館内|かん ない}のルールで{気|き}をつけることはありますか。",
+        "zh": "那请给我1位成人票和1条毛巾。另外，馆内有什么需要注意的规矩吗？",
+        "style": "decisive and attentive"
+      },
+      {
+        "id": "l4",
+        "speaker": "staff",
+        "ja": "ありがとうございます。{湯船|ゆ ぶね}に{入|はい}る{前|まえ}に{掛|か}け{湯|ゆ}をして、タオルはお{湯|ゆ}につけないでください。{脱衣所|だつ い じょ}でのスマートフォンのご{使用|し よう}もご{遠慮|えん りょ}いただいております。",
+        "zh": "谢谢。进入浴池前请先用热水淋身，毛巾也请不要泡进热水里。另外，更衣室内也请不要使用智能手机。",
+        "style": "clear rule explanation"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "わかりました。シャンプーやボディソープ、それとロッカーは{有料|ゆう りょう}ですか。",
+        "zh": "明白了。请问洗发水、沐浴露还有储物柜是收费的吗？",
+        "style": "confirming practical details"
+      },
+      {
+        "id": "l6",
+        "speaker": "staff",
+        "ja": "シャンプーとボディソープは{無料|む りょう}でご{利用|り よう}いただけます。ロッカーは100{円玉|えん だま}が{必要|ひつ よう}ですが、お{帰|かえ}りの{際|さい}に{戻|もど}りますのでご{安心|あん しん}ください。",
+        "zh": "洗发水和沐浴露都可以免费使用。储物柜需要投入一枚100日元硬币，不过离开时会退还，请放心。",
+        "style": "reassuring and hospitable"
+      }
+    ]
+  },
+  {
+    "id": "flower-shop-bouquet-delivery",
+    "title": "{花屋|はな や}で{花束|はな たば}を{注文|ちゅう もん}する",
+    "titleZh": "花店订花：选择花束与配送",
+    "category": "shopping",
+    "level": "N3",
+    "emoji": "💐",
+    "accent": "#b83280",
+    "accentDark": "#f687b3",
+    "kind": "dialogue",
+    "speakers": [
+      {
+        "id": "you",
+        "label": "わたし",
+        "self": true,
+        "voice": "Aoede",
+        "style": "warm and polite customer tone"
+      },
+      {
+        "id": "florist",
+        "label": "花店店员",
+        "voice": "Leda",
+        "style": "cheerful, attentive, and polite shop staff tone"
+      }
+    ],
+    "lines": [
+      {
+        "id": "l1",
+        "speaker": "you",
+        "ja": "すみません、{母|はは}の{誕生日|たん じょう び}プレゼントに、{花束|はな たば}を{作|つく}っていただきたいのですが。",
+        "zh": "不好意思，我想为妈妈的生日礼物定制一束花。",
+        "style": "polite opening request"
+      },
+      {
+        "id": "l2",
+        "speaker": "florist",
+        "ja": "いらっしゃいませ。でしたら、{淡|あわ}いピンクのガーベラとバラを{合|あ}わせたものはいかがですか。",
+        "zh": "欢迎光临。那样的话，淡粉色的非洲菊搭配玫瑰怎么样呢？",
+        "style": "welcoming and helpful recommendation"
+      },
+      {
+        "id": "l3",
+        "speaker": "you",
+        "ja": "きれいですね。ちなみに、ピンクのガーベラにはどんな{花言葉|はな こと ば}がありますか。",
+        "zh": "真漂亮呢。顺便问一下，粉色的非洲菊有什么花语吗？",
+        "style": "curious and appreciative"
+      },
+      {
+        "id": "l4",
+        "speaker": "florist",
+        "ja": "「{感謝|かん しゃ}」や「{思|おも}いやり」という{意味|い み}がございます。お{母様|かあ さま}への{贈|おく}り{物|もの}にぴったりですよ。",
+        "zh": "它有“感谢”和“体贴”的意思，非常适合作为送给母亲的礼物哦。",
+        "style": "gentle and reassuring explanation"
+      },
+      {
+        "id": "l5",
+        "speaker": "you",
+        "ja": "すてきな{意味|い み}ですね。では、{予算|よ さん}{五千円|ご せん えん}ほどでお{願|ねが}いします。{明日|あした}の{午前中|ご ぜん ちゅう}に{届|とど}けていただけますか。",
+        "zh": "真是美好的寓意呢。那就按这个方案，预算五千日元左右拜托您了。明天上午能送到吗？",
+        "style": "decisive and polite inquiry"
+      },
+      {
+        "id": "l6",
+        "speaker": "florist",
+        "ja": "{承知|しょう ち}いたしました。{明日|あした}の{午前|ご ぜん}{十時|じゅう じ}から{十二時|じゅう に じ}の{間|あいだ}にお{届|とど}けいたします。こちらの{伝票|でん ぴょう}にお{名前|な まえ}とご{住所|じゅう しょ}をご{記入|き にゅう}いただけますか。",
+        "zh": "好的，明白了。明天上午十点到十二点之间会为您送到。请您在这张配送单上填写姓名和地址好吗？",
+        "style": "professional confirmation and polite guidance"
+      }
+    ]
   }
 ]
