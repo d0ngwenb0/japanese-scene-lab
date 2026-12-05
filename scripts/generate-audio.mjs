@@ -49,6 +49,8 @@ const concurrencyArg = process.argv.find((a) => a.startsWith('--concurrency='));
 const concurrency = concurrencyArg
   ? Math.max(1, Math.min(4, Number(concurrencyArg.slice('--concurrency='.length)) || 1))
   : 2;
+const modelArg = process.argv.find((a) => a.startsWith('--model='));
+const cliModel = modelArg ? modelArg.slice('--model='.length).trim() : null;
 
 for (const file of ['.env.local', '.env']) {
   const envPath = join(root, file);
@@ -68,10 +70,11 @@ const geminiKeys = [...new Map(
     .map(([name, value]) => [value.trim(), name]),
 ).entries()].map(([key, name]) => ({ name, key, disabled: false, cooldownUntil: 0 }));
 
-const MODEL = process.env.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts';
+const MODEL = cliModel || process.env.GEMINI_TTS_MODEL || 'gemini-3.8-flash-tts';
 const useVertex = isVertexConfigured();
 const vertexConfig = getVertexConfig();
-const GCP_TTS_MODEL = vertexConfig.ttsModel;
+const GCP_TTS_MODEL = cliModel || vertexConfig.ttsModel;
+const useVertexGeminiTts = useVertex && (/^gemini-3\.8-/i.test(GCP_TTS_MODEL) || process.env.VERTEX_TTS_VIA_GEMINI === '1');
 const ALLOWED_VOICES = new Set([
   'Zephyr', 'Puck', 'Charon', 'Kore', 'Fenrir',
   'Leda', 'Orus', 'Aoede', 'Callirrhoe', 'Autonoe',
@@ -347,34 +350,7 @@ async function encodeMasteredMp3({ inputPath, inputBuffer, start, length, outFil
   await run('ffmpeg', args, inputBuffer);
 }
 
-async function synthGeminiRequest(input, speechConfig, outFile, keyState, { rawWav = false } = {}) {
-  const parts = Array.isArray(input) ? input : [{ text: input }];
-  const body = {
-    contents: [{ role: 'user', parts }],
-    generationConfig: {
-      responseModalities: ['AUDIO'],
-      speechConfig,
-    },
-  };
-
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': keyState.key,
-      },
-      body: JSON.stringify(body),
-    },
-  );
-
-  if (!response.ok) {
-    const detail = (await response.text()).slice(0, 500);
-    throw new Error(`Gemini TTS ${response.status}: ${detail}`);
-  }
-
-  const payload = await response.json();
+async function decodeAndSaveAudioPart(payload, outFile, rawWav) {
   const part = payload?.candidates?.[0]?.content?.parts?.find((p) => p.inlineData);
   if (!part) throw new Error('Gemini TTS 返回里没有音频数据');
 
@@ -402,6 +378,79 @@ async function synthGeminiRequest(input, speechConfig, outFile, keyState, { rawW
     return;
   }
   await encodeMasteredMp3({ inputBuffer: wav, outFile });
+}
+
+async function synthGeminiRequest(input, speechConfig, outFile, keyState, { rawWav = false } = {}) {
+  const parts = Array.isArray(input) ? input : [{ text: input }];
+  const body = {
+    contents: [{ role: 'user', parts }],
+    generationConfig: {
+      responseModalities: ['AUDIO'],
+      speechConfig,
+    },
+  };
+
+  const response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': keyState.key,
+      },
+      body: JSON.stringify(body),
+    },
+  );
+
+  if (!response.ok) {
+    const detail = (await response.text()).slice(0, 500);
+    throw new Error(`Gemini TTS ${response.status}: ${detail}`);
+  }
+
+  await decodeAndSaveAudioPart(await response.json(), outFile, rawWav);
+}
+
+async function synthVertexGeminiRequest(input, speechConfig, outFile, modelName, { rawWav = false } = {}) {
+  const parts = Array.isArray(input) ? input : [{ text: input }];
+  const body = {
+    contents: [{ role: 'user', parts }],
+    generationConfig: {
+      responseModalities: ['AUDIO'],
+      speechConfig,
+    },
+  };
+
+  const response = await vertexGenerateContent({
+    model: modelName,
+    body,
+    signal: AbortSignal.timeout(120_000),
+  });
+
+  if (!response.ok) {
+    const detail = (await response.text()).slice(0, 500);
+    throw new Error(`Vertex Gemini TTS ${response.status}: ${detail}`);
+  }
+
+  await decodeAndSaveAudioPart(await response.json(), outFile, rawWav);
+}
+
+async function synthVertexGeminiWithRetry(input, speechConfig, outFile, modelName, options = {}) {
+  let lastError;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      await synthVertexGeminiRequest(input, speechConfig, outFile, modelName, options);
+      return;
+    } catch (error) {
+      lastError = error;
+      const message = String(error?.message ?? '');
+      if (attempt < 2 && /429|rate|quota|overload|500|502|503|504|timeout|fetch|ECONN/i.test(message)) {
+        await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+        continue;
+      }
+      throw error;
+    }
+  }
+  throw lastError;
 }
 
 async function synthCloudTtsRequest(input, speechConfig, outFile, { rawWav = false } = {}) {
@@ -485,6 +534,9 @@ async function synthCloudTtsWithRetry(input, speechConfig, outFile, options = {}
 let keyCursor = 0;
 
 async function synthGeminiWithKeys(text, speechConfig, outFile, options = {}) {
+  if (useVertexGeminiTts) {
+    return synthVertexGeminiWithRetry(text, speechConfig, outFile, GCP_TTS_MODEL, options);
+  }
   if (useVertex) {
     return synthCloudTtsWithRetry(text, speechConfig, outFile, options);
   }
@@ -1003,9 +1055,11 @@ async function main() {
       throw new Error('短文整篇切分需要本机安装 ffmpeg 和 ffprobe。');
     }
     console.log(
-      useVertex
-        ? `TTS: Cloud Text-to-Speech (${GCP_TTS_MODEL}) · Vertex AI [GCP Free Credit] · 短文整篇模式`
-        : `TTS: Gemini (${MODEL}) · ${geminiKeys.length} 个 key · 短文整篇模式`,
+      useVertexGeminiTts
+        ? `TTS: Vertex AI Gemini (${GCP_TTS_MODEL}) [GCP Free Credit] · 短文整篇模式`
+        : useVertex
+          ? `TTS: Cloud Text-to-Speech (${GCP_TTS_MODEL}) · Vertex AI [GCP Free Credit] · 短文整篇模式`
+          : `TTS: Gemini (${MODEL}) · ${geminiKeys.length} 个 key · 短文整篇模式`,
     );
     await generatePassages(scenarios, manifest);
     await saveManifest(manifest, scenarios);
@@ -1055,9 +1109,11 @@ async function main() {
     throw new Error('Gemini TTS 需要本机安装 ffmpeg 和 ffprobe 才能转码与切分 mp3。');
   }
   console.log(
-    useVertex
-      ? `TTS: Cloud Text-to-Speech (${GCP_TTS_MODEL}) · Vertex AI [GCP Free Credit]`
-      : `TTS: Gemini (${MODEL}) · ${geminiKeys.length} 个 key`,
+    useVertexGeminiTts
+      ? `TTS: Vertex AI Gemini (${GCP_TTS_MODEL}) [GCP Free Credit]`
+      : useVertex
+        ? `TTS: Cloud Text-to-Speech (${GCP_TTS_MODEL}) · Vertex AI [GCP Free Credit]`
+        : `TTS: Gemini (${MODEL}) · ${geminiKeys.length} 个 key`,
   );
 
   for (const scene of wholeScenes) {

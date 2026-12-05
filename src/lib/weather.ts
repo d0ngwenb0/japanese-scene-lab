@@ -1,9 +1,9 @@
 /**
  * 当日天气装饰：纯前端获取（无后端、无 key）。
  *
- * - 定位：IP 地理（ipwho.is，城市级精度，无需授权、不弹权限框），失败回退东京坐标。
- * - 天气：Open-Meteo 当前天气（免费、无 key、支持 CORS）。
- * - 只读取当前天气码 + 温度，用于决定页面「色温洗」的天气类型；不持久化、不上报。
+ * - 定位：IP 地理（ipwho.is，城市级精度，无需授权、不弹权限框），超时或失败回退东京坐标。
+ * - 天气：Open-Meteo 当前天气（免费、无 key、支持 CORS），含 30 分钟会话缓存。
+ * - 支持 `?weather=clear|night|partly|cloudy|fog|rain|snow|thunder` 预览不同天气挂件效果。
  */
 
 export type WeatherKind =
@@ -32,6 +32,16 @@ export const WEATHER_LABELS: Record<WeatherKind, string> = {
   thunder: '雷雨',
 };
 
+const WEATHER_CACHE_KEY = 'scene-lab:weather-cache:v1';
+const WEATHER_CACHE_TTL_MS = 30 * 60 * 1000;
+const GEO_TIMEOUT_MS = 3_500;
+const WEATHER_TIMEOUT_MS = 8_000;
+
+interface CachedWeather {
+  info: WeatherInfo;
+  fetchedAt: number;
+}
+
 /** WMO Weather interpretation codes（Open-Meteo 使用）→ 简化天气类型。 */
 function wmoToKind(code: number): WeatherKind {
   if (code === 0 || code === 1) return 'clear';
@@ -44,6 +54,80 @@ function wmoToKind(code: number): WeatherKind {
   if (code === 85 || code === 86) return 'snow';
   if (code >= 95) return 'thunder';
   return 'clear';
+}
+
+function readWeatherPreviewOverride(): WeatherInfo | null {
+  try {
+    const hashQuery = window.location.hash.split('?')[1] ?? '';
+    const raw =
+      new URLSearchParams(window.location.search).get('weather') ??
+      new URLSearchParams(hashQuery).get('weather');
+    if (!raw) return null;
+    const mode = raw.trim().toLowerCase();
+    if (mode === 'night' || mode === 'clear-night') {
+      return { kind: 'clear', isDay: false, tempC: 16, city: 'Tokyo' };
+    }
+    if (mode === 'clear' || mode === 'partly' || mode === 'cloudy' || mode === 'fog' || mode === 'rain' || mode === 'snow' || mode === 'thunder') {
+      const sampleTemps: Record<WeatherKind, number> = {
+        clear: 22,
+        partly: 20,
+        cloudy: 18,
+        fog: 15,
+        rain: 16,
+        snow: 1,
+        thunder: 24,
+      };
+      return { kind: mode, isDay: true, tempC: sampleTemps[mode], city: 'Tokyo' };
+    }
+  } catch {
+    // 忽略 URL 解析异常。
+  }
+  return null;
+}
+
+function isValidWeatherKind(value: unknown): value is WeatherKind {
+  return (
+    value === 'clear' ||
+    value === 'partly' ||
+    value === 'cloudy' ||
+    value === 'fog' ||
+    value === 'rain' ||
+    value === 'snow' ||
+    value === 'thunder'
+  );
+}
+
+function readCachedWeather(): WeatherInfo | null {
+  try {
+    const raw = sessionStorage.getItem(WEATHER_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<CachedWeather>;
+    if (
+      typeof parsed?.fetchedAt !== 'number' ||
+      Date.now() - parsed.fetchedAt > WEATHER_CACHE_TTL_MS ||
+      !parsed.info ||
+      !isValidWeatherKind(parsed.info.kind)
+    ) {
+      return null;
+    }
+    return {
+      kind: parsed.info.kind,
+      tempC: typeof parsed.info.tempC === 'number' ? parsed.info.tempC : null,
+      city: typeof parsed.info.city === 'string' ? parsed.info.city : null,
+      isDay: typeof parsed.info.isDay === 'boolean' ? parsed.info.isDay : true,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeCachedWeather(info: WeatherInfo): void {
+  try {
+    const payload: CachedWeather = { info, fetchedAt: Date.now() };
+    sessionStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(payload));
+  } catch {
+    // sessionStorage 不可写时忽略。
+  }
 }
 
 interface IpWhoisResponse {
@@ -61,19 +145,47 @@ interface OpenMeteoResponse {
   };
 }
 
-async function fetchJson<T>(url: string, signal: AbortSignal): Promise<T> {
-  const res = await fetch(url, { signal });
-  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-  return (await res.json()) as T;
+async function fetchJsonWithTimeout<T>(
+  url: string,
+  timeoutMs: number,
+  parentSignal?: AbortSignal,
+): Promise<T> {
+  if (parentSignal?.aborted) {
+    throw new DOMException('Aborted', 'AbortError');
+  }
+
+  const controller = new AbortController();
+  const onParentAbort = () => controller.abort();
+  parentSignal?.addEventListener('abort', onParentAbort, { once: true });
+  const timerId = window.setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+    return (await res.json()) as T;
+  } finally {
+    window.clearTimeout(timerId);
+    parentSignal?.removeEventListener('abort', onParentAbort);
+  }
 }
 
-export async function fetchWeather(signal: AbortSignal): Promise<WeatherInfo> {
+export async function fetchWeather(signal?: AbortSignal): Promise<WeatherInfo> {
+  const preview = readWeatherPreviewOverride();
+  if (preview) return preview;
+
+  const cached = readCachedWeather();
+  if (cached) return cached;
+
   let latitude = 35.6762;
   let longitude = 139.6503;
   let city: string | null = null;
 
   try {
-    const geo = await fetchJson<IpWhoisResponse>('https://ipwho.is/', signal);
+    const geo = await fetchJsonWithTimeout<IpWhoisResponse>(
+      'https://ipwho.is/',
+      GEO_TIMEOUT_MS,
+      signal,
+    );
     if (
       geo?.success &&
       typeof geo.latitude === 'number' &&
@@ -84,7 +196,10 @@ export async function fetchWeather(signal: AbortSignal): Promise<WeatherInfo> {
       city = geo.city?.trim() || null;
     }
   } catch {
-    // 定位失败：继续用东京坐标，城市留空（不误导用户）。
+    if (signal?.aborted) {
+      throw new DOMException('Aborted', 'AbortError');
+    }
+    // 定位超时或被拦截：继续用东京坐标，城市留空。
   }
 
   const query = new URLSearchParams({
@@ -93,8 +208,9 @@ export async function fetchWeather(signal: AbortSignal): Promise<WeatherInfo> {
     current: 'temperature_2m,weather_code,is_day',
     timezone: 'auto',
   });
-  const data = await fetchJson<OpenMeteoResponse>(
+  const data = await fetchJsonWithTimeout<OpenMeteoResponse>(
     `https://api.open-meteo.com/v1/forecast?${query.toString()}`,
+    WEATHER_TIMEOUT_MS,
     signal,
   );
 
@@ -103,7 +219,7 @@ export async function fetchWeather(signal: AbortSignal): Promise<WeatherInfo> {
     throw new Error('Missing weather_code in Open-Meteo response');
   }
 
-  return {
+  const info: WeatherInfo = {
     kind: wmoToKind(code),
     tempC: typeof data?.current?.temperature_2m === 'number'
       ? data.current.temperature_2m
@@ -111,4 +227,6 @@ export async function fetchWeather(signal: AbortSignal): Promise<WeatherInfo> {
     city,
     isDay: data?.current?.is_day !== 0,
   };
+  writeCachedWeather(info);
+  return info;
 }

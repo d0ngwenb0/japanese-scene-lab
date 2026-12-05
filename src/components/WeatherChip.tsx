@@ -1,8 +1,9 @@
-import type { WeatherInfo, WeatherKind } from '../lib/weather';
+import type { WeatherKind } from '../lib/weather';
 import { WEATHER_LABELS } from '../lib/weather';
+import type { WeatherState } from '../lib/useWeather';
 
 interface Props {
-  weather: WeatherInfo | null;
+  weatherState: WeatherState;
   enabled: boolean;
   onToggle: () => void;
 }
@@ -51,21 +52,29 @@ function WeatherIcon({ kind, isDay, size }: { kind: WeatherKind; isDay: boolean;
   );
 }
 
-export function WeatherChip({ weather, enabled, onToggle }: Props) {
-  const kind: WeatherKind = enabled && weather ? weather.kind : 'cloudy';
-  const isDay = weather?.isDay ?? true;
+export function WeatherChip({ weatherState, enabled, onToggle }: Props) {
+  const { info, status } = weatherState;
+  const kind: WeatherKind = enabled && info ? info.kind : 'cloudy';
+  const isDay = info?.isDay ?? true;
 
-  let label: string;
-  if (enabled && weather) {
-    const parts = [`天气装饰：${WEATHER_LABELS[weather.kind]}`];
-    if (weather.tempC != null) parts.push(`${Math.round(weather.tempC)}°`);
-    if (weather.city) parts.push(weather.city);
-    parts.push('（点击关闭）');
-    label = parts.join(' ');
-  } else if (enabled) {
-    label = '天气装饰：正在获取当日天气…';
-  } else {
-    label = '天气装饰已关闭（点击开启）';
+  let ariaLabel = '天气装饰';
+  let title = '天气装饰已关闭（点击开启）';
+
+  if (enabled) {
+    if (status === 'ready' && info) {
+      const parts = [WEATHER_LABELS[info.kind]];
+      if (info.tempC != null) parts.push(`${Math.round(info.tempC)}°`);
+      if (info.city) parts.push(info.city);
+      const summary = parts.join(' ');
+      ariaLabel = `天气装饰（${summary}）`;
+      title = `天气装饰：${summary}（点击关闭）`;
+    } else if (status === 'error') {
+      ariaLabel = '天气装饰（暂无法获取天气）';
+      title = '天气装饰：暂无法获取当日天气（点击关闭）';
+    } else {
+      ariaLabel = '天气装饰（获取中）';
+      title = '天气装饰：正在获取当日天气…';
+    }
   }
 
   return (
@@ -74,8 +83,8 @@ export function WeatherChip({ weather, enabled, onToggle }: Props) {
       className={enabled ? 'icon-btn weather-chip is-on' : 'icon-btn weather-chip'}
       onClick={onToggle}
       aria-pressed={enabled}
-      aria-label={label}
-      title={label}
+      aria-label={ariaLabel}
+      title={title}
     >
       <WeatherIcon kind={kind} isDay={isDay} size={15} />
     </button>

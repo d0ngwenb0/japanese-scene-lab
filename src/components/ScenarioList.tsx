@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useState, type CSSProperties } from 'react';
 import type { JlptLevel, Scenario, Settings } from '../types';
-import type { WeatherInfo } from '../lib/weather';
+import type { WeatherState } from '../lib/useWeather';
 import { ThemeToggle } from './ThemeToggle';
 import { PaletteToggle } from './PaletteToggle';
 import { FullscreenToggle } from './FullscreenToggle';
@@ -34,7 +34,7 @@ interface Props {
   isFavorite: (id: string) => boolean;
   onToggleFavorite: (id: string) => void;
   favoriteCount: number;
-  weather: WeatherInfo | null;
+  weatherState: WeatherState;
 }
 
 type KindFilter = 'all' | 'dialogue' | 'passage' | 'jlpt';
@@ -83,7 +83,7 @@ export function ScenarioList({
   isFavorite,
   onToggleFavorite,
   favoriteCount,
-  weather,
+  weatherState,
 }: Props) {
   const [storedFilters] = useState(readStoredFilters);
   const [kind, setKind] = useState<KindFilter>(storedFilters.kind);
@@ -197,7 +197,7 @@ export function ScenarioList({
             onChange={(palette) => onSettingsChange({ palette })}
           />
           <WeatherChip
-            weather={weather}
+            weatherState={weatherState}
             enabled={settings.weather}
             onToggle={() => onSettingsChange({ weather: !settings.weather })}
           />

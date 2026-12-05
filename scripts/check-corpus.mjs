@@ -7,6 +7,9 @@
  *   E5 数量词/日期读音命中已知错误白名单
  *   E6 日文正文含多余分词空格
  *   E7 场景句数或短文段数超出规定范围（对话 5–8 句；短文 5–6 段；JLPT 4–12 句）
+ *   E8 敬语红线（误用/二重敬语/语体割裂）
+ *   E9 数字+量词未整体包裹在同一注音花括号内（如 2{人|ふたり} 应为 {2人|ふたり}）
+ *   E10 熟字训/当て字被空格误拆（如 {大丈夫|だい じょう ぶ} 应为 {大丈夫|だいじょうぶ}）
  *   W1 跨场景实质重复台词（≥12 字，需人工判定为 B 类）
  *   W2 中文相同但日文不同的台词（疑似复制）
  *   W3 句末缺标点或单句逗号过多（影响 TTS 韵律）
@@ -89,7 +92,16 @@ const OKURIGANA_RULES = [
   { surface: '閉', next: /^め/, expected: 'し' },
   { surface: '出', next: /^[すしせ]/, expected: 'だ' },
   { surface: '出', next: /^[てたる]/, expected: 'で' },
+  { surface: '何', next: /^(?:だ|です|で|と|の)/, expected: 'なん' },
 ];
+
+// E10：熟字训 / 当て字应整词注音、不用空格拆分（仅今年在「ことし」读音下适用，排除「こん ねん ど」）
+const JUKUJIKUN_NO_SPLIT = new Set([
+  '今日', '昨日', '明日', '今朝', '大人', '一人', '二人', '友達',
+  '上手', '下手', '田舎', '土産', '風邪', '時計', '部屋', '眼鏡',
+  '二十歳', '大丈夫', '真面目', '冗談', '一昨日', '明後日',
+]);
+const DIGIT_COUNTER_UNWRAPPED_RE = /[0-9０-９,]+\{(?:人|日|分|時|円|円玉|番|冊|枚|名|食|年)\|/;
 
 // E8：常见敬语误用、二重敬语与语体割裂红线（真实服务业高频的「〜になります」打工敬语已放开，不再拦截）
 const KEIGO_RULES = [
@@ -160,9 +172,18 @@ for (const scene of scenarios) {
         errors.push(`E8 ${where}: ${rule.reason} → ${plainText}`);
       }
     }
+    if (DIGIT_COUNTER_UNWRAPPED_RE.test(ja)) {
+      errors.push(`E9 ${where}: 数字与量词未整体包入注音花括号（如 2{人|ふたり} 应为 {2人|ふたり}） → ${ja}`);
+    }
     for (const match of ja.matchAll(/\{([^{}|]+)\|([^{}|]+)\}([ぁ-んー]*)/g)) {
       const [, surface, reading, following] = match;
       const normalizedReading = reading.replace(/[\s・]+/g, '');
+      if (
+        /\s/.test(reading.trim()) &&
+        (JUKUJIKUN_NO_SPLIT.has(surface) || (surface === '今年' && normalizedReading === 'ことし'))
+      ) {
+        errors.push(`E10 ${where}: 熟字训 ${surface} 不应按字拆分注音 → ${match[0]}`);
+      }
       const expected = READING_RULES[surface];
       if (expected && normalizedReading !== expected) {
         errors.push(`E5 ${where}: ${surface} 应读 ${expected}，实际标注 ${reading}`);

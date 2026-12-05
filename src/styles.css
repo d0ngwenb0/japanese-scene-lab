@@ -2797,7 +2797,7 @@ a:focus-visible {
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 400px) {
   .brand-sub {
     display: none;
   }
@@ -6564,79 +6564,443 @@ dialog::backdrop {
   }
 }
 
-/* ---------- 天气装饰（按当日天气的环境色温洗） ---------- */
+/* ---------- 和风天气屋檐挂件与边角自然氛围装饰 ---------- */
 
-/* 叠加在 body::before 之上、内容之下的固定色温层；默认透明，仅识别到天气时显现 */
-body::after {
-  content: '';
+/* 挂件容器置于顶栏 (.topbar z-index: 20) 之下、主内容区视觉留白处，全程 pointer-events: none */
+.weather-decor {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: 15;
   pointer-events: none;
-  background-image: var(--weather-wash, none);
-  background-repeat: no-repeat;
-  opacity: 0;
-  transition: opacity 0.7s ease;
+  overflow: hidden;
 }
 
-:root[data-weather] body::after {
-  opacity: 1;
+.weather-charm {
+  position: absolute;
+  top: calc(52px + var(--safe-top));
+  right: clamp(12px, 2.6vw, 34px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  opacity: 0.92;
+  filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.08));
 }
 
-:root[data-theme='dark'][data-weather] body::after {
+.weather-charm-thread {
+  width: 1px;
+  height: 10px;
+  background: linear-gradient(180deg, transparent, rgba(120, 113, 108, 0.48));
+}
+
+.weather-charm-svg {
+  display: block;
+}
+
+.weather-tanzaku {
+  transform-origin: 26px 49px;
+}
+
+.weather-ambient {
+  position: absolute;
+  inset: 0;
+}
+
+/* 晴日木漏れ日 */
+.komorebi-branch {
+  position: absolute;
+  top: calc(54px + var(--safe-top));
+  color: rgba(114, 134, 96, 0.22);
+}
+
+.komorebi-branch--left {
+  left: -4px;
+}
+
+.komorebi-branch--right {
+  right: 8px;
+  color: rgba(245, 166, 62, 0.16);
+}
+
+.komorebi-spot {
+  fill: rgba(251, 191, 36, 0.22);
+  opacity: 0.72;
+}
+
+:root[data-theme='dark'] .komorebi-branch--left {
+  color: rgba(163, 190, 140, 0.2);
+}
+
+:root[data-theme='dark'] .komorebi-spot {
+  fill: rgba(251, 191, 36, 0.14);
+}
+
+/* 晴夜星屑 */
+.weather-star {
+  position: absolute;
+  color: rgba(217, 165, 58, 0.65);
   opacity: 0.55;
 }
 
-:root[data-weather='clear'] {
-  --weather-wash:
-    radial-gradient(900px 560px at 12% -8%, rgba(255, 176, 64, 0.18), transparent 62%),
-    radial-gradient(760px 520px at 88% 110%, rgba(255, 138, 76, 0.1), transparent 60%);
+:root[data-theme='dark'] .weather-star {
+  color: rgba(250, 224, 138, 0.72);
 }
 
-:root[data-weather='partly'] {
-  --weather-wash:
-    radial-gradient(860px 500px at 10% -6%, rgba(255, 200, 120, 0.13), transparent 58%),
-    radial-gradient(820px 560px at 92% 108%, rgba(120, 144, 168, 0.12), transparent 60%);
+/* 多云 / 阴天慢漂云影 */
+.weather-cloud {
+  position: absolute;
+  top: calc(64px + var(--safe-top));
+  color: rgba(148, 163, 184, 0.16);
 }
 
-:root[data-weather='cloudy'] {
-  --weather-wash: linear-gradient(
-    180deg,
-    rgba(120, 136, 156, 0.14),
-    rgba(120, 136, 156, 0.04) 60%,
-    transparent
-  );
+.weather-ambient--cloudy .weather-cloud {
+  color: rgba(100, 116, 139, 0.2);
 }
 
-:root[data-weather='fog'] {
-  --weather-wash: radial-gradient(1000px 620px at 50% 38%, rgba(226, 232, 240, 0.26), transparent 72%);
+:root[data-theme='dark'] .weather-cloud {
+  color: rgba(203, 213, 225, 0.1);
 }
 
-:root[data-weather='rain'] {
-  --weather-wash: linear-gradient(
-    180deg,
-    rgba(90, 124, 168, 0.18),
-    rgba(90, 124, 168, 0.07) 58%,
-    rgba(90, 124, 168, 0.05)
-  );
+.weather-cloud--a {
+  left: 6%;
 }
 
-:root[data-weather='snow'] {
-  --weather-wash: linear-gradient(
-    180deg,
-    rgba(198, 218, 240, 0.22),
-    rgba(198, 218, 240, 0.08) 58%,
-    rgba(198, 218, 240, 0.05)
-  );
+.weather-cloud--b {
+  right: 12%;
+  top: calc(92px + var(--safe-top));
+  opacity: 0.8;
 }
 
-:root[data-weather='thunder'] {
-  --weather-wash: linear-gradient(
-    180deg,
-    rgba(68, 90, 128, 0.22),
-    rgba(68, 90, 128, 0.09) 58%,
-    rgba(68, 90, 128, 0.06)
-  );
+/* 雾天边角轻岚 */
+.weather-mist {
+  position: absolute;
+  top: calc(74px + var(--safe-top));
+  width: 220px;
+  height: 44px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(148, 163, 184, 0.18), transparent 72%);
+  opacity: 0.85;
+}
+
+.weather-mist--left {
+  left: -36px;
+}
+
+.weather-mist--right {
+  right: -24px;
+  top: calc(130px + var(--safe-top));
+}
+
+:root[data-theme='dark'] .weather-mist {
+  background: radial-gradient(ellipse at center, rgba(203, 213, 225, 0.11), transparent 72%);
+}
+
+/* 细雨 / 雷雨与底部水纹 */
+.weather-raindrop {
+  position: absolute;
+  top: -40px;
+  width: 1.4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent, rgba(96, 140, 192, 0.72));
+  opacity: 0;
+  transform: translate3d(0, 0, 0) rotate(10deg);
+}
+
+.weather-ambient--thunder .weather-raindrop {
+  background: linear-gradient(180deg, transparent, rgba(82, 112, 162, 0.78));
+  transform: translate3d(0, 0, 0) rotate(14deg);
+}
+
+:root[data-theme='dark'] .weather-raindrop {
+  background: linear-gradient(180deg, transparent, rgba(147, 197, 253, 0.56));
+}
+
+.weather-ripple {
+  position: absolute;
+  bottom: 26px;
+  width: 56px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(96, 140, 192, 0.32);
+  opacity: 0.4;
+}
+
+.weather-ripple--a {
+  left: 4%;
+}
+
+.weather-ripple--b {
+  right: 5%;
+  bottom: 40px;
+}
+
+.weather-lightning {
+  position: absolute;
+  top: calc(58px + var(--safe-top));
+  right: clamp(58px, 8vw, 110px);
+  color: rgba(245, 176, 65, 0.55);
+  opacity: 0;
+}
+
+/* 粉雪与六角雪花 */
+.weather-snowflake {
+  position: absolute;
+  top: -24px;
+  opacity: 0;
+  color: rgba(110, 165, 218, 0.72);
+}
+
+.weather-snowflake--dot {
+  border-radius: 50%;
+  background: rgba(140, 186, 232, 0.72);
+}
+
+:root[data-theme='dark'] .weather-snowflake {
+  color: rgba(219, 234, 254, 0.72);
+}
+
+:root[data-theme='dark'] .weather-snowflake--dot {
+  background: rgba(219, 234, 254, 0.68);
+}
+
+@media (max-width: 760px) {
+  .weather-charm {
+    right: 6px;
+    top: calc(50px + var(--safe-top));
+    transform: scale(0.78);
+    opacity: 0.84;
+  }
+
+  .komorebi-branch--left {
+    transform: scale(0.76);
+    transform-origin: top left;
+  }
+
+  .weather-cloud,
+  .weather-mist {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .weather-charm {
+    animation: weather-sway 5.6s ease-in-out infinite;
+  }
+
+  .weather-tanzaku {
+    animation: weather-tanzaku-sway 3.8s ease-in-out infinite;
+  }
+
+  .komorebi-spot {
+    animation: weather-breathe 6.2s ease-in-out infinite;
+  }
+
+  .komorebi-spot--delay {
+    animation-delay: 2.8s;
+  }
+
+  .weather-star {
+    animation: weather-twinkle var(--w-dur, 4.5s) ease-in-out var(--w-delay, 0s) infinite;
+  }
+
+  .weather-cloud--a {
+    animation: weather-drift-x 28s ease-in-out infinite alternate;
+  }
+
+  .weather-cloud--b {
+    animation: weather-drift-x 34s ease-in-out infinite alternate-reverse;
+  }
+
+  .weather-mist--left {
+    animation: weather-drift-x 18s ease-in-out infinite alternate;
+  }
+
+  .weather-mist--right {
+    animation: weather-drift-x 22s ease-in-out infinite alternate-reverse;
+  }
+
+  .weather-raindrop {
+    animation: weather-rain-fall var(--w-dur, 1.3s) linear var(--w-delay, 0s) infinite;
+  }
+
+  .weather-ambient--thunder .weather-raindrop {
+    animation-name: weather-rain-fall-steep;
+  }
+
+  .weather-ripple--a {
+    animation: weather-ripple-expand 3.6s ease-out infinite;
+  }
+
+  .weather-ripple--b {
+    animation: weather-ripple-expand 3.6s ease-out 1.8s infinite;
+  }
+
+  .weather-lightning {
+    animation: weather-lightning-pulse 9.5s ease-out infinite;
+  }
+
+  .weather-snowflake {
+    animation: weather-snow-fall var(--w-dur, 9.5s) linear var(--w-delay, 0s) infinite;
+  }
+
+  .weather-snowflake--crystal {
+    animation-name: weather-snow-spin;
+  }
+}
+
+@keyframes weather-sway {
+  0%,
+  100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes weather-tanzaku-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes weather-breathe {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes weather-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes weather-drift-x {
+  from {
+    transform: translate3d(-14px, 0, 0);
+  }
+  to {
+    transform: translate3d(20px, 0, 0);
+  }
+}
+
+@keyframes weather-rain-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(10deg);
+  }
+  12% {
+    opacity: var(--w-op, 0.45);
+  }
+  88% {
+    opacity: var(--w-op, 0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-44px, 98vh, 0) rotate(10deg);
+  }
+}
+
+@keyframes weather-rain-fall-steep {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(14deg);
+  }
+  12% {
+    opacity: var(--w-op, 0.52);
+  }
+  88% {
+    opacity: var(--w-op, 0.52);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-66px, 98vh, 0) rotate(14deg);
+  }
+}
+
+@keyframes weather-ripple-expand {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.45);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes weather-lightning-pulse {
+  0%,
+  89%,
+  100% {
+    opacity: 0;
+  }
+  91% {
+    opacity: 0.5;
+  }
+  92.5% {
+    opacity: 0.1;
+  }
+  94% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes weather-snow-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  10% {
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(var(--w-sway, 16px), 48vh, 0);
+  }
+  90% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 102vh, 0);
+  }
+}
+
+@keyframes weather-snow-spin {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.82;
+  }
+  50% {
+    transform: translate3d(var(--w-sway, 18px), 48vh, 0) rotate(140deg);
+  }
+  90% {
+    opacity: 0.74;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 102vh, 0) rotate(280deg);
+  }
 }
 
 /* 天气开关按钮的激活态（沿用全屏/定时按钮的强调样式） */
@@ -6649,10 +7013,4 @@ body::after {
 .weather-chip.is-on:hover {
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 18%, var(--surface));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body::after {
-    transition: none;
-  }
 }

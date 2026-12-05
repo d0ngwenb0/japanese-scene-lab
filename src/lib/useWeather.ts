@@ -1,37 +1,46 @@
 import { useEffect, useState } from 'react';
 import { fetchWeather, type WeatherInfo } from './weather';
 
+export type WeatherStatus = 'idle' | 'loading' | 'ready' | 'error';
+
+export interface WeatherState {
+  info: WeatherInfo | null;
+  status: WeatherStatus;
+}
+
 /**
- * 在 App 顶层调用一次：启用时抓取当日天气并写到 <html data-weather="...">，
- * CSS 依据该属性渲染环境色温洗；关闭时移除属性并清空状态。
+ * 在 App 顶层调用一次：启用时获取当日天气与状态，供右上角和风屋檐挂件与边角氛围装饰使用；
+ * 关闭时取消请求并清空状态。
  */
-export function useWeather(enabled: boolean): WeatherInfo | null {
-  const [weather, setWeather] = useState<WeatherInfo | null>(null);
+export function useWeather(enabled: boolean): WeatherState {
+  const [state, setState] = useState<WeatherState>(() => ({
+    info: null,
+    status: enabled ? 'loading' : 'idle',
+  }));
 
   useEffect(() => {
     if (!enabled) {
-      document.documentElement.removeAttribute('data-weather');
-      setWeather(null);
+      setState({ info: null, status: 'idle' });
       return;
     }
 
-    let cancelled = false;
-    fetchWeather(AbortSignal.timeout(12_000))
+    const controller = new AbortController();
+    setState((prev) => ({ info: prev.info, status: 'loading' }));
+
+    fetchWeather(controller.signal)
       .then((info) => {
-        if (cancelled) return;
-        document.documentElement.dataset.weather = info.kind;
-        setWeather(info);
+        if (controller.signal.aborted) return;
+        setState({ info, status: 'ready' });
       })
       .catch(() => {
-        if (cancelled) return;
-        document.documentElement.removeAttribute('data-weather');
-        setWeather(null);
+        if (controller.signal.aborted) return;
+        setState({ info: null, status: 'error' });
       });
 
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, [enabled]);
 
-  return weather;
+  return state;
 }

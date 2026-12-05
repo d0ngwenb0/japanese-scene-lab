@@ -15,3 +15,4 @@ dist
 .gcp-*.json
 *service-account*.json
 gcp-key.json
+generated_images/

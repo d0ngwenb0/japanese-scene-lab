@@ -8,7 +8,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import type { Line, LoopMode, Scenario, Settings, ThemeMode } from '../types';
-import type { WeatherInfo } from '../lib/weather';
+import type { WeatherState } from '../lib/useWeather';
 import { Furigana } from '../lib/furigana';
 import { usePlayer } from '../lib/usePlayer';
 import { BackIcon, CopyIcon, LoopAllIcon, LoopOneIcon, LyricsIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, ReplayIcon, ShareIcon, ShuffleIcon, SparklesIcon, StarIcon } from './Icons';
@@ -58,7 +58,7 @@ interface Props {
   onConsumePendingAiAsk?: () => void;
   isFavorite: boolean;
   onToggleFavorite: () => void;
-  weather: WeatherInfo | null;
+  weatherState: WeatherState;
 }
 
 function PlayingMark() {
@@ -95,7 +95,7 @@ export function PlayerView({
   onConsumePendingAiAsk,
   isFavorite,
   onToggleFavorite,
-  weather,
+  weatherState,
 }: Props) {
   const [pausedByAi, setPausedByAi] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
@@ -434,7 +434,7 @@ export function PlayerView({
               onChange={(palette) => onSettingsChange({ palette })}
             />
             <WeatherChip
-              weather={weather}
+              weatherState={weatherState}
               enabled={settings.weather}
               onToggle={() => onSettingsChange({ weather: !settings.weather })}
             />
