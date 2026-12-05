@@ -6563,3 +6563,96 @@ dialog::backdrop {
     inset: -4px;
   }
 }
+
+/* ---------- 天气装饰（按当日天气的环境色温洗） ---------- */
+
+/* 叠加在 body::before 之上、内容之下的固定色温层；默认透明，仅识别到天气时显现 */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--weather-wash, none);
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+:root[data-weather] body::after {
+  opacity: 1;
+}
+
+:root[data-theme='dark'][data-weather] body::after {
+  opacity: 0.55;
+}
+
+:root[data-weather='clear'] {
+  --weather-wash:
+    radial-gradient(900px 560px at 12% -8%, rgba(255, 176, 64, 0.18), transparent 62%),
+    radial-gradient(760px 520px at 88% 110%, rgba(255, 138, 76, 0.1), transparent 60%);
+}
+
+:root[data-weather='partly'] {
+  --weather-wash:
+    radial-gradient(860px 500px at 10% -6%, rgba(255, 200, 120, 0.13), transparent 58%),
+    radial-gradient(820px 560px at 92% 108%, rgba(120, 144, 168, 0.12), transparent 60%);
+}
+
+:root[data-weather='cloudy'] {
+  --weather-wash: linear-gradient(
+    180deg,
+    rgba(120, 136, 156, 0.14),
+    rgba(120, 136, 156, 0.04) 60%,
+    transparent
+  );
+}
+
+:root[data-weather='fog'] {
+  --weather-wash: radial-gradient(1000px 620px at 50% 38%, rgba(226, 232, 240, 0.26), transparent 72%);
+}
+
+:root[data-weather='rain'] {
+  --weather-wash: linear-gradient(
+    180deg,
+    rgba(90, 124, 168, 0.18),
+    rgba(90, 124, 168, 0.07) 58%,
+    rgba(90, 124, 168, 0.05)
+  );
+}
+
+:root[data-weather='snow'] {
+  --weather-wash: linear-gradient(
+    180deg,
+    rgba(198, 218, 240, 0.22),
+    rgba(198, 218, 240, 0.08) 58%,
+    rgba(198, 218, 240, 0.05)
+  );
+}
+
+:root[data-weather='thunder'] {
+  --weather-wash: linear-gradient(
+    180deg,
+    rgba(68, 90, 128, 0.22),
+    rgba(68, 90, 128, 0.09) 58%,
+    rgba(68, 90, 128, 0.06)
+  );
+}
+
+/* 天气开关按钮的激活态（沿用全屏/定时按钮的强调样式） */
+.weather-chip.is-on {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.weather-chip.is-on:hover {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    transition: none;
+  }
+}

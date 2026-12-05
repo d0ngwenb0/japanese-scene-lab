@@ -103,4 +103,6 @@ export interface Settings {
   theme: ThemeMode;
   palette: PaletteMode;
   view: ViewMode;
+  /** 是否根据当日天气装饰页面背景（默认开启） */
+  weather: boolean;
 }

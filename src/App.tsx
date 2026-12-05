@@ -3,6 +3,7 @@ import scenariosData from './data/scenarios.json';
 import type { Scenario, Settings, ThemeMode } from './types';
 import { loadState, saveState } from './lib/storage';
 import { useFavorites } from './lib/favorites';
+import { useWeather } from './lib/useWeather';
 import { stripFurigana } from './lib/copy';
 import { ScenarioList } from './components/ScenarioList';
 import { PlayerView } from './components/PlayerView';
@@ -29,6 +30,8 @@ export default function App() {
   );
 
   const { settings } = state;
+
+  const weather = useWeather(settings.weather);
 
   useEffect(() => {
     const onHashChange = () => setRoute(readRoute());
@@ -232,6 +235,7 @@ export default function App() {
           onConsumePendingAiAsk={() => setPendingAiAsk(null)}
           isFavorite={isFavorite(active.id)}
           onToggleFavorite={() => toggleFavorite(active.id)}
+          weather={weather}
         />
       ) : (
         <ScenarioList
@@ -242,6 +246,7 @@ export default function App() {
           isFavorite={isFavorite}
           onToggleFavorite={toggleFavorite}
           favoriteCount={favoriteCount}
+          weather={weather}
         />
       )}
       <PullToRefresh />

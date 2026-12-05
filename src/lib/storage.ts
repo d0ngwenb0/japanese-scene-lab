@@ -16,6 +16,7 @@ export const defaultSettings: Settings = {
   theme: 'auto',
   palette: 'default',
   view: 'card',
+  weather: true,
 };
 
 const fallback: PersistedState = { version: VERSION, settings: defaultSettings };
@@ -62,6 +63,9 @@ export function loadState(): PersistedState {
     }
     if (!['default', 'sakura', 'matcha', 'ocean'].includes(settings.palette)) {
       settings.palette = 'default';
+    }
+    if (typeof settings.weather !== 'boolean') {
+      settings.weather = true;
     }
     if (cardDefaulting) {
       settings.view = 'card';

@@ -8,6 +8,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from 'react';
 import type { Line, LoopMode, Scenario, Settings, ThemeMode } from '../types';
+import type { WeatherInfo } from '../lib/weather';
 import { Furigana } from '../lib/furigana';
 import { usePlayer } from '../lib/usePlayer';
 import { BackIcon, CopyIcon, LoopAllIcon, LoopOneIcon, LyricsIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, ReplayIcon, ShareIcon, ShuffleIcon, SparklesIcon, StarIcon } from './Icons';
@@ -15,6 +16,7 @@ import { copyText, formatLine, formatScene, stripFurigana } from '../lib/copy';
 import { ThemeToggle } from './ThemeToggle';
 import { PlaybackTimer } from './PlaybackTimer';
 import { PaletteToggle } from './PaletteToggle';
+import { WeatherChip } from './WeatherChip';
 import { ForceRefreshButton } from './ForceRefreshButton';
 import { FullscreenToggle } from './FullscreenToggle';
 import { JlptStage } from './JlptStage';
@@ -56,6 +58,7 @@ interface Props {
   onConsumePendingAiAsk?: () => void;
   isFavorite: boolean;
   onToggleFavorite: () => void;
+  weather: WeatherInfo | null;
 }
 
 function PlayingMark() {
@@ -92,6 +95,7 @@ export function PlayerView({
   onConsumePendingAiAsk,
   isFavorite,
   onToggleFavorite,
+  weather,
 }: Props) {
   const [pausedByAi, setPausedByAi] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
@@ -429,6 +433,11 @@ export function PlayerView({
               palette={settings.palette}
               onChange={(palette) => onSettingsChange({ palette })}
             />
+            <WeatherChip
+              weather={weather}
+              enabled={settings.weather}
+              onToggle={() => onSettingsChange({ weather: !settings.weather })}
+            />
             <ForceRefreshButton />
             <FullscreenToggle />
           </div>
@@ -437,6 +446,8 @@ export function PlayerView({
             onThemeChange={onThemeChange}
             palette={settings.palette}
             onPaletteChange={(palette) => onSettingsChange({ palette })}
+            weatherEnabled={settings.weather}
+            onWeatherChange={(enabled) => onSettingsChange({ weather: enabled })}
             timerEndAt={timerEndAt}
             timerPreset={timerPreset}
             onTimerChange={onTimerChange}
