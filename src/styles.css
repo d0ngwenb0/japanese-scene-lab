@@ -6568,11 +6568,30 @@ dialog::backdrop {
 
 /* 挂件容器置于顶栏 (.topbar z-index: 20) 之下、主内容区视觉留白处，全程 pointer-events: none */
 .weather-decor {
+  --wd-thread: rgba(120, 113, 108, 0.56);
+  --wd-paper: #fffaf0;
+  --wd-ink: #475569;
+  --wd-accent: #d94f36;
+  --wd-shadow: rgba(15, 23, 42, 0.08);
   position: fixed;
   inset: 0;
   z-index: 15;
   pointer-events: none;
   overflow: hidden;
+}
+
+:root[data-theme='dark'] .weather-decor {
+  --wd-thread: rgba(203, 213, 225, 0.48);
+  --wd-paper: #f3ede2;
+  --wd-ink: #cbd5e1;
+  --wd-accent: #e06b53;
+  --wd-shadow: rgba(0, 0, 0, 0.28);
+}
+
+@media (forced-colors: active) {
+  .weather-decor {
+    display: none;
+  }
 }
 
 .weather-charm {
@@ -6584,13 +6603,13 @@ dialog::backdrop {
   align-items: center;
   transform-origin: top center;
   opacity: 0.92;
-  filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.08));
+  filter: drop-shadow(0 4px 10px var(--wd-shadow));
 }
 
 .weather-charm-thread {
   width: 1px;
   height: 10px;
-  background: linear-gradient(180deg, transparent, rgba(120, 113, 108, 0.48));
+  background: linear-gradient(180deg, transparent, var(--wd-thread));
 }
 
 .weather-charm-svg {
@@ -6598,7 +6617,11 @@ dialog::backdrop {
 }
 
 .weather-tanzaku {
-  transform-origin: 26px 49px;
+  transform-origin: 28px 50px;
+}
+
+.weather-tassel {
+  transform-origin: 25px 73px;
 }
 
 .weather-ambient {
@@ -6657,8 +6680,22 @@ dialog::backdrop {
   color: rgba(100, 116, 139, 0.2);
 }
 
+.weather-ambient--partly-night .weather-cloud {
+  color: rgba(148, 163, 184, 0.12);
+}
+
 :root[data-theme='dark'] .weather-cloud {
   color: rgba(203, 213, 225, 0.1);
+}
+
+.weather-sunbeam {
+  position: absolute;
+  top: calc(56px + var(--safe-top));
+  left: 3%;
+  width: 128px;
+  height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(251, 191, 36, 0.16), transparent 72%);
 }
 
 .weather-cloud--a {
@@ -6691,8 +6728,39 @@ dialog::backdrop {
   top: calc(130px + var(--safe-top));
 }
 
+.weather-mist--low {
+  left: -20px;
+  top: auto;
+  bottom: 42px;
+  width: 240px;
+  opacity: 0.6;
+}
+
 :root[data-theme='dark'] .weather-mist {
   background: radial-gradient(ellipse at center, rgba(203, 213, 225, 0.11), transparent 72%);
+}
+
+/* 绣球花与冬松边角剪影 */
+.weather-hydrangea {
+  position: absolute;
+  bottom: 18px;
+  left: 16px;
+  color: rgba(100, 132, 178, 0.18);
+}
+
+:root[data-theme='dark'] .weather-hydrangea {
+  color: rgba(147, 197, 253, 0.14);
+}
+
+.weather-pine {
+  position: absolute;
+  top: calc(56px + var(--safe-top));
+  left: 0;
+  color: rgba(92, 118, 136, 0.24);
+}
+
+:root[data-theme='dark'] .weather-pine {
+  color: rgba(186, 214, 236, 0.18);
 }
 
 /* 细雨 / 雷雨与底部水纹 */
@@ -6767,13 +6835,19 @@ dialog::backdrop {
   .weather-charm {
     right: 6px;
     top: calc(50px + var(--safe-top));
-    transform: scale(0.78);
+    scale: 0.76;
     opacity: 0.84;
   }
 
-  .komorebi-branch--left {
+  .komorebi-branch--left,
+  .weather-pine {
     transform: scale(0.76);
     transform-origin: top left;
+  }
+
+  .weather-hydrangea {
+    transform: scale(0.78);
+    transform-origin: bottom left;
   }
 
   .weather-cloud,
@@ -6791,7 +6865,12 @@ dialog::backdrop {
     animation: weather-tanzaku-sway 3.8s ease-in-out infinite;
   }
 
-  .komorebi-spot {
+  .weather-tassel {
+    animation: weather-tassel-sway 4.4s ease-in-out infinite;
+  }
+
+  .komorebi-spot,
+  .weather-sunbeam {
     animation: weather-breathe 6.2s ease-in-out infinite;
   }
 
@@ -6811,7 +6890,8 @@ dialog::backdrop {
     animation: weather-drift-x 34s ease-in-out infinite alternate-reverse;
   }
 
-  .weather-mist--left {
+  .weather-mist--left,
+  .weather-mist--low {
     animation: weather-drift-x 18s ease-in-out infinite alternate;
   }
 
@@ -6836,7 +6916,7 @@ dialog::backdrop {
   }
 
   .weather-lightning {
-    animation: weather-lightning-pulse 9.5s ease-out infinite;
+    animation: weather-lightning-pulse 11s ease-out infinite;
   }
 
   .weather-snowflake {
@@ -6851,20 +6931,30 @@ dialog::backdrop {
 @keyframes weather-sway {
   0%,
   100% {
-    transform: rotate(-2.4deg);
+    rotate: -2.2deg;
   }
   50% {
-    transform: rotate(2.4deg);
+    rotate: 2.2deg;
   }
 }
 
 @keyframes weather-tanzaku-sway {
   0%,
   100% {
-    transform: rotate(-4deg);
+    rotate: -4deg;
   }
   50% {
-    transform: rotate(5deg);
+    rotate: 5deg;
+  }
+}
+
+@keyframes weather-tassel-sway {
+  0%,
+  100% {
+    rotate: -3.2deg;
+  }
+  50% {
+    rotate: 3.6deg;
   }
 }
 
@@ -6948,18 +7038,15 @@ dialog::backdrop {
 
 @keyframes weather-lightning-pulse {
   0%,
-  89%,
+  86%,
   100% {
     opacity: 0;
   }
-  91% {
-    opacity: 0.5;
-  }
-  92.5% {
-    opacity: 0.1;
+  90% {
+    opacity: 0.42;
   }
   94% {
-    opacity: 0.65;
+    opacity: 0.1;
   }
 }
 

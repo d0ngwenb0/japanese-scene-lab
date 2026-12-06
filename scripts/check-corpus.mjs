@@ -99,9 +99,10 @@ const OKURIGANA_RULES = [
 const JUKUJIKUN_NO_SPLIT = new Set([
   '今日', '昨日', '明日', '今朝', '大人', '一人', '二人', '友達',
   '上手', '下手', '田舎', '土産', '風邪', '時計', '部屋', '眼鏡',
-  '二十歳', '大丈夫', '真面目', '冗談', '一昨日', '明後日',
+  '二十歳', '大丈夫', '真面目', '冗談', '一昨日', '明後日', '素敵',
 ]);
-const DIGIT_COUNTER_UNWRAPPED_RE = /[0-9０-９,]+\{(?:人|日|分|時|円|円玉|番|冊|枚|名|食|年)\|/;
+const DIGIT_COUNTER_UNWRAPPED_RE = /[0-9０-９,]+(?:つ|\{(?:人|日|分|時|円|円玉|番|冊|枚|名|食|年)\|)/;
+const removeFuriganaTags = (text) => text.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '');
 
 // E8：常见敬语误用、二重敬语与语体割裂红线（真实服务业高频的「〜になります」打工敬语已放开，不再拦截）
 const KEIGO_RULES = [
@@ -140,6 +141,15 @@ for (const scene of scenarios) {
   if (scene.jlpt?.questionZh && kana.test(removeQuotedJa(scene.jlpt.questionZh))) {
     errors.push(`E4 ${scene.id}/jlpt.questionZh: 中文里有未加「」的假名 → ${scene.jlpt.questionZh}`);
   }
+  if (scene.jlpt?.explanation) {
+    const cleanExpl = removeQuotedJa(scene.jlpt.explanation).replace(/・/g, '');
+    if (kana.test(cleanExpl)) {
+      errors.push(`E4 ${scene.id}/jlpt.explanation: 题目解析里有未加「」的假名 → ${scene.jlpt.explanation}`);
+    }
+    if (/[0-9０-９]\s*時|(?:月|火|水|木|金|土|日)曜日/.test(cleanExpl)) {
+      errors.push(`E4 ${scene.id}/jlpt.explanation: 题目解析里存在未加「」的日语时刻或星期写法 → ${scene.jlpt.explanation}`);
+    }
+  }
   for (const line of scene.lines) {
     const plain = strip(line.ja).trim();
     if (kana.test(removeQuotedJa(line.zh))) {
@@ -172,8 +182,20 @@ for (const scene of scenarios) {
         errors.push(`E8 ${where}: ${rule.reason} → ${plainText}`);
       }
     }
-    if (DIGIT_COUNTER_UNWRAPPED_RE.test(ja)) {
+    if (DIGIT_COUNTER_UNWRAPPED_RE.test(removeFuriganaTags(ja)) || /[0-9０-９,]+\{(?:人|日|分|時|円|円玉|番|冊|枚|名|食|年)\|/.test(ja)) {
       errors.push(`E9 ${where}: 数字与量词未整体包入注音花括号（如 2{人|ふたり} 应为 {2人|ふたり}） → ${ja}`);
+    }
+    if (plainText.includes('貸り')) {
+      errors.push(`E5 ${where}: 「貸り」为错别字（借入应用「借り」） → ${plainText}`);
+    }
+    if (/本日\{中\|([^}]+)\}/.test(ja) && RegExp.$1 !== 'じゅう') {
+      errors.push(`E5 ${where}: 本日中 应读 じゅう，实际标注 ${RegExp.$1}`);
+    }
+    if (/仕事\{帰\|([^}]+)\}り/.test(ja) && RegExp.$1 !== 'がえ') {
+      errors.push(`E5 ${where}: 仕事帰り 应连浊读 がえり，实际标注 ${RegExp.$1}`);
+    }
+    if (/管理\{会社\|([^}]+)\}/.test(ja) && RegExp.$1.replace(/\s+/g, '') !== 'がいしゃ') {
+      errors.push(`E5 ${where}: 管理会社 应连浊读 がいしゃ，实际标注 ${RegExp.$1}`);
     }
     for (const match of ja.matchAll(/\{([^{}|]+)\|([^{}|]+)\}([ぁ-んー]*)/g)) {
       const [, surface, reading, following] = match;

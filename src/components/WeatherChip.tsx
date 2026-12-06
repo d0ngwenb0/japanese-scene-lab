@@ -31,8 +31,14 @@ function WeatherIcon({ kind, isDay, size }: { kind: WeatherKind; isDay: boolean;
       )}
       {kind === 'partly' && (
         <>
-          <circle cx="8" cy="7.6" r="2.5" />
-          <path d="M8 3.4v1.6M3.6 7.6h1.6M4.9 4.5l1.1 1.1" />
+          {isDay ? (
+            <>
+              <circle cx="8" cy="7.6" r="2.5" />
+              <path d="M8 3.4v1.6M3.6 7.6h1.6M4.9 4.5l1.1 1.1" />
+            </>
+          ) : (
+            <path d="M9.6 4.4A3.8 3.8 0 0 0 6.1 9.8a3.8 3.8 0 0 0 5.3-1.9A3 3 0 0 1 9.6 4.4Z" />
+          )}
           {cloud}
         </>
       )}

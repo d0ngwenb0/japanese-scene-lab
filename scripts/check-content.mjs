@@ -149,6 +149,13 @@ for (const scene of Array.isArray(scenarios) ? scenarios : []) {
     }
     if (!scene.jlpt || !Array.isArray(scene.jlpt.options) || scene.jlpt.options.length < 3) {
       errors.push(`${where}: JLPT 听力必须提供 jlpt 题目与选项`);
+    } else {
+      checkMarkup(scene.jlpt.question, `${where}.jlpt.question`);
+      checkLineKanji(scene.jlpt.question ?? '', `${where}.jlpt.question`);
+      scene.jlpt.options.forEach((opt, idx) => {
+        checkMarkup(opt, `${where}.jlpt.options[${idx}]`);
+        checkLineKanji(opt ?? '', `${where}.jlpt.options[${idx}]`);
+      });
     }
   } else {
     if (scene.lines.length < 5 || scene.lines.length > 8) {

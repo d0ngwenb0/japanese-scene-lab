@@ -3,7 +3,7 @@
  *
  * - 定位：IP 地理（ipwho.is，城市级精度，无需授权、不弹权限框），超时或失败回退东京坐标。
  * - 天气：Open-Meteo 当前天气（免费、无 key、支持 CORS），含 30 分钟会话缓存。
- * - 支持 `?weather=clear|night|partly|cloudy|fog|rain|snow|thunder` 预览不同天气挂件效果。
+ * - 支持 `?weather=clear|night|partly|partly-night|cloudy|fog|rain|snow|thunder` 预览不同天气挂件效果。
  */
 
 export type WeatherKind =
@@ -66,6 +66,9 @@ function readWeatherPreviewOverride(): WeatherInfo | null {
     const mode = raw.trim().toLowerCase();
     if (mode === 'night' || mode === 'clear-night') {
       return { kind: 'clear', isDay: false, tempC: 16, city: 'Tokyo' };
+    }
+    if (mode === 'partly-night') {
+      return { kind: 'partly', isDay: false, tempC: 17, city: 'Tokyo' };
     }
     if (mode === 'clear' || mode === 'partly' || mode === 'cloudy' || mode === 'fog' || mode === 'rain' || mode === 'snow' || mode === 'thunder') {
       const sampleTemps: Record<WeatherKind, number> = {

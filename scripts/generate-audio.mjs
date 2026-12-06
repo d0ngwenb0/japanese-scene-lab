@@ -31,6 +31,7 @@ const passagesMode = process.argv.includes('--passages');
 
 const onlyArg = process.argv.find((a) => a.startsWith('--only='));
 const only = onlyArg ? onlyArg.slice('--only='.length) : null;
+const onlySet = only ? new Set(only.split(',').map((s) => s.trim()).filter(Boolean)) : null;
 const lineArg = process.argv.find((a) => a.startsWith('--line='));
 const onlyLine = lineArg ? lineArg.slice('--line='.length) : null;
 if (onlyLine && !/^[^/]+\/[^/]+$/.test(onlyLine)) {
@@ -189,6 +190,12 @@ function buildFinalLineAf(padDur = 0.16) {
 
 const COUNTER_OR_POLYPHONIC_RE =
   /^([0-9０-９一二三四五六七八九十百千万何幾]+[ヶか]?[階本枚円時分秒日月年人歳才番回個羽匹頭足通冊杯名台軒件週間度着]+|[階本枚円時分秒日月年人歳番回個羽匹頭足通])$/;
+
+function countApproxMora(text) {
+  const kana = text.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '$2');
+  const cleaned = kana.replace(/[\s。、？！…「」『』（）・ー\-〜～,.\u3000]/g, '');
+  return cleaned.replace(/[ゃゅょぁぃぅぇぉャュョァィゥェォ]/g, '').length;
+}
 
 function stripFurigana(text) {
   return text.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '$1').replace(/\s+/g, '');
@@ -730,14 +737,20 @@ async function detectBoundariesWithGemini(fullFile, scene, duration) {
     for (let attempt = 0; attempt < 2; attempt += 1) {
       try {
         const response = await vertexGenerateContent({
-          model: 'gemini-3.8-flash',
+          model: 'gemini-2.5-flash',
           body: requestBody,
           signal: AbortSignal.timeout(90_000),
         });
+        if (!response.ok) {
+          const detail = (await response.text().catch(() => '')).slice(0, 200);
+          console.warn(`  ⚠ ${scene.id}: AI 边界定位返回 HTTP ${response.status}: ${detail}`);
+          continue;
+        }
         const nums = await tryParseResponse(response);
         if (nums) return nums;
-      } catch {
-        // retry once
+        console.warn(`  ⚠ ${scene.id}: AI 边界定位返回格式异常，重试`);
+      } catch (err) {
+        console.warn(`  ⚠ ${scene.id}: AI 边界定位请求异常（${err?.message || err}）`);
       }
     }
     return null;
@@ -814,6 +827,13 @@ async function splitAudioByLines(fullFile, scene, workDir, duration) {
   }
 
   if (!boundaries) {
+    if (scene.speakers.length > 1) {
+      return {
+        ok: false,
+        silences: bestSilenceCount,
+        reason: 'AI 边界对齐失败，回退逐句合成',
+      };
+    }
     for (const silences of allSilences) {
       const found = pickBoundaries(silences, duration, scene.lines.map((line) => line.ja));
       if (found) {
@@ -858,14 +878,14 @@ async function splitAudioByLines(fullFile, scene, workDir, duration) {
         };
       }
       const segDuration = await probeDuration(temp);
-      const charLen = stripFurigana(scene.lines[i].ja).length;
-      const minDur = Math.max(0.35, charLen * 0.05);
-      const maxDur = Math.max(2.8, charLen * 0.45 + 1.5);
+      const moraLen = countApproxMora(scene.lines[i].ja);
+      const minDur = Math.max(0.45, moraLen / 11.0);
+      const maxDur = Math.max(3.2, moraLen / 3.2 + 0.8);
       if (segDuration < minDur || segDuration > maxDur) {
         return {
           ok: false,
           silences: bestSilenceCount,
-          reason: `第 ${i + 1} 句时长异常 (${segDuration.toFixed(2)}s / ${charLen}字)`,
+          reason: `第 ${i + 1} 句时长异常 (${segDuration.toFixed(2)}s / ${moraLen}拍)`,
         };
       }
     }
@@ -912,7 +932,7 @@ function recordSceneHashes(scene, manifest) {
 }
 
 async function generatePassages(scenarios, manifest) {
-  const targets = scenarios.filter((scene) => scene.kind === 'passage' && (!only || scene.id === only));
+  const targets = scenarios.filter((scene) => scene.kind === 'passage' && (!onlySet || onlySet.has(scene.id)));
   if (!targets.length) {
     console.log('没有匹配的短文场景。');
     return;
@@ -1067,7 +1087,7 @@ async function main() {
   }
 
   const dialogueTargets = scenarios.filter(
-    (scene) => (perLineMode && only ? scene.id === only : scene.kind !== 'passage' && (!only || scene.id === only)),
+    (scene) => (perLineMode && onlySet ? onlySet.has(scene.id) : scene.kind !== 'passage' && (!onlySet || onlySet.has(scene.id))),
   );
 
   // 决定哪些对话场景可以走整场多角色合成，哪些走逐句补齐/回退
