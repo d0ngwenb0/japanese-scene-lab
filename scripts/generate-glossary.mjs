@@ -353,7 +353,7 @@ function isFalseParticleSplit(sent, idx, end, surface, pos) {
   const ctx2 = sent.plain.slice(idx, idx + 2);
   const ctx3 = sent.plain.slice(idx, idx + 3);
   const ctx4 = sent.plain.slice(idx, idx + 4);
-  if (surface === 'で' && /^(?:です|でし|でき)/.test(ctx2)) return true;
+  if (surface === 'で' && (/^(?:です|でき)/.test(ctx2) || /^でし(?:た|ょう)/.test(ctx4))) return true;
   if (surface === 'はい' && (ctx3 === 'はいつ' || ctx4 === 'はいかが')) return true;
   if (surface === 'もし' && (ctx4 === 'もしやす' || sent.plain.slice(Math.max(0, idx - 1), idx + 5).includes('かもしれ'))) return true;
   if (pos === '助' && /^[、。？！…「」・\s]$/.test(surface)) return true;
