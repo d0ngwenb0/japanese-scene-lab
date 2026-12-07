@@ -43,7 +43,7 @@ export default defineConfig({
             urlPattern: ({ url }) => /\.(?:mp3|wav|ogg)$/i.test(url.pathname),
             handler: 'CacheFirst',
             options: {
-              cacheName: 'scene-lab-audio-v1',
+              cacheName: 'scene-lab-audio-v2',
               expiration: {
                 maxEntries: 300,
                 maxAgeSeconds: 60 * 60 * 24 * 90,
