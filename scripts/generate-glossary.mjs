@@ -119,17 +119,19 @@ function parseSentence(ja) {
 
 async function callGemini(prompt, keyOffset = 0) {
   let lastErr = null;
-  const body = {
+  const makeBody = (model) => ({
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
     generationConfig: {
       temperature: 0.2,
       maxOutputTokens: 16384,
       responseMimeType: 'application/json',
+      ...(/^gemini-2\.5-/.test(model) ? { thinkingConfig: { thinkingBudget: 512 } } : {}),
     },
-  };
+  });
 
   if (useVertex) {
     for (const model of MODELS) {
+      const body = makeBody(model);
       for (let attempt = 0; attempt < 3; attempt += 1) {
         try {
           const res = await vertexGenerateContent({
@@ -140,6 +142,7 @@ async function callGemini(prompt, keyOffset = 0) {
           if (!res.ok) {
             const detail = (await res.text().catch(() => '')).slice(0, 300);
             lastErr = new Error(`${model} ${res.status}: ${detail}`);
+            console.warn(`  ⚠ ${lastErr.message.slice(0, 140)}`);
             if (res.status === 429 || res.status >= 500) {
               await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
               continue;
@@ -160,6 +163,7 @@ async function callGemini(prompt, keyOffset = 0) {
   }
 
   for (const model of MODELS) {
+    const body = makeBody(model);
     for (let attempt = 0; attempt < apiKeys.length * 2; attempt += 1) {
       const key = apiKeys[(keyOffset + attempt) % apiKeys.length];
       try {
@@ -190,9 +194,16 @@ async function callGemini(prompt, keyOffset = 0) {
 
 const scenarios = JSON.parse(readFileSync(scenariosPath, 'utf8'));
 
-// 支持 `--only=id1,id2` 局部重跑
+// 支持 `--only=id1,id2` 局部重跑，或 `--missing` 仅增量生成 glossary.json 中缺失的新句/改写句
 const onlyArg = process.argv.find((a) => a.startsWith('--only='));
 const onlySet = onlyArg ? new Set(onlyArg.slice(7).split(',').map((s) => s.trim()).filter(Boolean)) : null;
+const missingOnly = process.argv.includes('--missing');
+const existingSnapshot =
+  (onlySet || missingOnly) && existsSync(glossaryPath)
+    ? JSON.parse(readFileSync(glossaryPath, 'utf8'))
+    : null;
+const existingSpansMap = existingSnapshot?.spans ?? {};
+const existingEntriesMap = existingSnapshot?.entries ?? {};
 
 // 按场景组织上下文，并追踪去重后的所有唯一句（plain -> sentMeta）
 const sentenceByPlain = new Map();
@@ -253,7 +264,8 @@ for (const scene of scenarios) {
     };
     if (!sentenceByPlain.has(parsed.plain)) {
       sentenceByPlain.set(parsed.plain, meta);
-      if (!onlySet || onlySet.has(scene.id)) {
+      const needsMissing = !missingOnly || !Array.isArray(existingSpansMap[parsed.plain]) || existingSpansMap[parsed.plain].length === 0;
+      if ((!onlySet || onlySet.has(scene.id)) && needsMissing) {
         sceneTargets.push(meta);
       }
     }
@@ -411,20 +423,17 @@ console.log(
 
 const alignedByPlain = new Map();
 
-// 若使用了 `--only=...`，先从既有 glossary.json 继承其他场景结果
-if (onlySet && existsSync(glossaryPath)) {
-  const existing = JSON.parse(readFileSync(glossaryPath, 'utf8'));
-  const existingSpans = existing?.spans ?? {};
-  const existingEntries = existing?.entries ?? {};
+// 若使用了 `--only=...` 或 `--missing`，先从既有 glossary.json 继承其他场景/未改动句结果
+if (existingSnapshot) {
   const targetPlains = new Set(targetSentences.map((s) => s.plain));
   for (const sent of allSentences) {
     if (targetPlains.has(sent.plain)) continue;
-    const spList = existingSpans[sent.plain];
+    const spList = existingSpansMap[sent.plain];
     if (!Array.isArray(spList) || spList.length === 0) continue;
     alignedByPlain.set(
       sent.plain,
       spList.map(([start, end, key]) => {
-        const entry = existingEntries[key] ?? { p: '名', z: '' };
+        const entry = existingEntriesMap[key] ?? { p: '名', z: '' };
         return {
           start,
           end,

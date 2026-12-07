@@ -99,7 +99,11 @@ const OKURIGANA_RULES = [
 const JUKUJIKUN_NO_SPLIT = new Set([
   '今日', '昨日', '明日', '今朝', '大人', '一人', '二人', '友達',
   '上手', '下手', '田舎', '土産', '風邪', '時計', '部屋', '眼鏡',
-  '二十歳', '大丈夫', '真面目', '冗談', '一昨日', '明後日', '素敵',
+  '二十歳', '大丈夫', '真面目', '冗談', '一昨日', '明後日', '素敵', '姉弟', '心地',
+]);
+const MISALIGNED_MONO_RUBY = new Map([
+  ['間違', 'まち が'],
+  ['芝居', 'し ばい'],
 ]);
 const DIGIT_COUNTER_UNWRAPPED_RE = /[0-9０-９,]+(?:つ|\{(?:人|日|分|時|円|円玉|番|冊|枚|名|食|年)\|)/;
 const removeFuriganaTags = (text) => text.replace(/\{([^{}|]+)\|([^{}|]+)\}/g, '');
@@ -205,6 +209,9 @@ for (const scene of scenarios) {
         (JUKUJIKUN_NO_SPLIT.has(surface) || (surface === '今年' && normalizedReading === 'ことし'))
       ) {
         errors.push(`E10 ${where}: 熟字训 ${surface} 不应按字拆分注音 → ${match[0]}`);
+      }
+      if (MISALIGNED_MONO_RUBY.get(surface) === reading.trim()) {
+        errors.push(`E10 ${where}: 逐字注音音节边界错位 → ${match[0]}`);
       }
       const expected = READING_RULES[surface];
       if (expected && normalizedReading !== expected) {
