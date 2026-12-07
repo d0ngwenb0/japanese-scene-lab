@@ -54,7 +54,7 @@ function resolveSaPath() {
  */
 export function getVertexConfig() {
   const location = envTrim('GCP_LOCATION', 'global');
-  const ttsModel = envTrim('GCP_TTS_MODEL', 'gemini-2.5-flash-tts');
+  const ttsModel = envTrim('GCP_TTS_MODEL', 'gemini-3.8-flash-tts');
 
   if (envTrim('USE_AI_STUDIO') === '1') {
     return {
