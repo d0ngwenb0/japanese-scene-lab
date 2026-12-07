@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import type { Scenario } from '../types';
 import { Furigana } from '../lib/furigana';
 import { getSpeakerColors } from '../lib/speakerColors';
+import { EyeIcon, EyeOffIcon } from './Icons';
 
 interface Props {
   scenario: Scenario;
@@ -120,7 +121,17 @@ export function JlptStage({
               aria-expanded={showTranscript}
               aria-controls={transcriptRegionId}
             >
-              {showTranscript ? '收起原文' : '开启原文'}
+              {showTranscript ? (
+                <>
+                  <EyeOffIcon width={14} height={14} />
+                  <span>收起原文</span>
+                </>
+              ) : (
+                <>
+                  <EyeIcon width={14} height={14} />
+                  <span>开启原文</span>
+                </>
+              )}
             </button>
           </div>
 

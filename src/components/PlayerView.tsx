@@ -497,13 +497,13 @@ export function PlayerView({
                   : 'tool-btn transcript-tool-btn'
               }
               onClick={toggleTranscript}
+              aria-label="显示原文"
               aria-pressed={showTranscript}
               aria-controls={transcriptRegionId}
               aria-keyshortcuts="T"
-              title={showTranscript ? '切换回盲听模式（T）' : '开启原文（T）'}
+              title={showTranscript ? '收起原文，返回盲听（T）' : '开启原文（T）'}
             >
-              {showTranscript ? <EyeIcon width={15} height={15} /> : <EyeOffIcon width={15} height={15} />}
-              <span>原文</span>
+              {showTranscript ? <EyeIcon width={16} height={16} /> : <EyeOffIcon width={16} height={16} />}
             </button>
             <button
               type="button"
