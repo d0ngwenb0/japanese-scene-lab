@@ -7,28 +7,32 @@ interface Props {
   scenario: Scenario;
   index: number;
   playing: boolean;
+  showTranscript: boolean;
+  transcriptRegionId: string;
   itemRefs: React.MutableRefObject<Array<HTMLElement | null>>;
   onSelect: (index: number) => void;
+  onToggleTranscript: () => void;
 }
 
 export function JlptStage({
   scenario,
   index,
   playing,
+  showTranscript,
+  transcriptRegionId,
   itemRefs,
   onSelect,
+  onToggleTranscript,
 }: Props) {
   const jlpt = scenario.jlpt;
   const [selected, setSelected] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
-  const [showTranscript, setShowTranscript] = useState(false);
 
   const speakerColors = getSpeakerColors(scenario.speakers);
 
   useEffect(() => {
     setSelected(null);
     setChecked(false);
-    setShowTranscript(false);
   }, [scenario.id]);
 
   return (
@@ -112,9 +116,11 @@ export function JlptStage({
             <button
               type="button"
               className="jlpt-transcript-toggle"
-              onClick={() => setShowTranscript((v) => !v)}
+              onClick={onToggleTranscript}
+              aria-expanded={showTranscript}
+              aria-controls={transcriptRegionId}
             >
-              {showTranscript ? '收起原文（盲听）' : '查看听力原文'}
+              {showTranscript ? '收起原文' : '开启原文'}
             </button>
           </div>
 
@@ -132,7 +138,7 @@ export function JlptStage({
       )}
 
       {showTranscript && (
-        <section className="jlpt-transcript" aria-label="听力原文">
+        <section id={transcriptRegionId} className="jlpt-transcript" aria-label="听力原文">
           {scenario.lines.map((item, i) => {
             const active = i === index;
             const speakerInfo = scenario.speakers.find((s) => s.id === item.speaker);

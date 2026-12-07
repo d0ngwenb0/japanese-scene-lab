@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -11,7 +12,7 @@ import type { Line, LoopMode, Scenario, Settings, ThemeMode } from '../types';
 import type { WeatherState } from '../lib/useWeather';
 import { Furigana } from '../lib/furigana';
 import { usePlayer } from '../lib/usePlayer';
-import { BackIcon, CopyIcon, LoopAllIcon, LoopOneIcon, LyricsIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, ReplayIcon, ShareIcon, ShuffleIcon, SparklesIcon, StarIcon } from './Icons';
+import { BackIcon, CopyIcon, EyeIcon, EyeOffIcon, LoopAllIcon, LoopOneIcon, LyricsIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, ReplayIcon, ShareIcon, ShuffleIcon, SparklesIcon, StarIcon } from './Icons';
 import { copyText, formatLine, formatScene, stripFurigana } from '../lib/copy';
 import { ThemeToggle } from './ThemeToggle';
 import { PlaybackTimer } from './PlaybackTimer';
@@ -20,6 +21,7 @@ import { WeatherChip } from './WeatherChip';
 import { ForceRefreshButton } from './ForceRefreshButton';
 import { FullscreenToggle } from './FullscreenToggle';
 import { JlptStage } from './JlptStage';
+import { BlindListeningStage } from './BlindListeningStage';
 import { SceneSwitcher } from './SceneSwitcher';
 import { MobileMoreMenu } from './MobileMoreMenu';
 import { AiChat } from './AiChat';
@@ -99,6 +101,12 @@ export function PlayerView({
 }: Props) {
   const [pausedByAi, setPausedByAi] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [showTranscript, setShowTranscript] = useState(false);
+  const transcriptRegionId = useId();
+
+  useEffect(() => {
+    setShowTranscript(false);
+  }, [scenario.id]);
 
   const initialIndex = useMemo(() => {
     if (!initialLineId) return 0;
@@ -194,6 +202,10 @@ export function PlayerView({
     toastTimer.current = window.setTimeout(() => setToast(''), 1800);
   }, []);
 
+  const toggleTranscript = useCallback(() => {
+    setShowTranscript((prev) => !prev);
+  }, []);
+
   const isPassage = scenario.kind === 'passage';
   const isJlpt = scenario.kind === 'jlpt';
   const level = sceneLevel(scenario);
@@ -266,6 +278,7 @@ export function PlayerView({
   );
 
   useEffect(() => {
+    if (!showTranscript) return;
     const el = itemRefs.current[index];
     const box = listRef.current;
     if (!el || !box) return;
@@ -276,7 +289,7 @@ export function PlayerView({
     if (top >= box.scrollTop && bottom <= box.scrollTop + box.clientHeight) return;
     const target = top - box.clientHeight / 2 + elRect.height / 2;
     box.scrollTo({ top: Math.max(target, 0), behavior: 'smooth' });
-  }, [index]);
+  }, [index, showTranscript]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -301,6 +314,14 @@ export function PlayerView({
         case 'r':
         case 'R':
           replay();
+          break;
+        case 't':
+        case 'T':
+          setShowTranscript((prev) => {
+            const nextOpen = !prev;
+            showToast(nextOpen ? '已开启原文' : '已切换为盲听模式');
+            return nextOpen;
+          });
           break;
         case 'l':
         case 'L':
@@ -329,7 +350,7 @@ export function PlayerView({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [next, prev, replay, toggle, onBack, onSettingsChange, settings.loop, settings.volume, aiOpen, closeAi, focusMode, onFocusModeChange]);
+  }, [next, prev, replay, toggle, onBack, onSettingsChange, settings.loop, settings.volume, aiOpen, closeAi, focusMode, onFocusModeChange, showToast]);
 
   const clampAiWidth = useCallback(
     (width: number) => {
@@ -470,6 +491,22 @@ export function PlayerView({
           <div className="list-tools-right">
             <button
               type="button"
+              className={
+                showTranscript
+                  ? 'tool-btn transcript-tool-btn is-active'
+                  : 'tool-btn transcript-tool-btn'
+              }
+              onClick={toggleTranscript}
+              aria-pressed={showTranscript}
+              aria-controls={transcriptRegionId}
+              aria-keyshortcuts="T"
+              title={showTranscript ? '切换回盲听模式（T）' : '开启原文（T）'}
+            >
+              {showTranscript ? <EyeIcon width={15} height={15} /> : <EyeOffIcon width={15} height={15} />}
+              <span>原文</span>
+            </button>
+            <button
+              type="button"
               className={isFavorite ? 'tool-btn fav-tool-btn is-active' : 'tool-btn fav-tool-btn'}
               onClick={() => {
                 const nextFav = !isFavorite;
@@ -533,120 +570,141 @@ export function PlayerView({
               scenario={scenario}
               index={index}
               playing={playing}
+              showTranscript={showTranscript}
+              transcriptRegionId={transcriptRegionId}
               itemRefs={itemRefs}
               onSelect={select}
+              onToggleTranscript={toggleTranscript}
             />
-          ) : isPassage ? (
-            <PassageList
+          ) : !showTranscript ? (
+            <BlindListeningStage
               scenario={scenario}
               index={index}
               playing={playing}
-              itemRefs={itemRefs}
+              isPassage={isPassage}
+              speakerColors={speakerColors}
+              transcriptRegionId={transcriptRegionId}
+              onTogglePlay={toggle}
               onSelect={select}
+              onRevealTranscript={() => setShowTranscript(true)}
             />
+          ) : isPassage ? (
+            <div id={transcriptRegionId}>
+              <PassageList
+                scenario={scenario}
+                index={index}
+                playing={playing}
+                itemRefs={itemRefs}
+                onSelect={select}
+              />
+            </div>
           ) : (
-            scenario.lines.map((item, i) => {
-              const active = i === index;
-              const speakerInfo = scenario.speakers.find((s) => s.id === item.speaker);
-              const spk = speakerInfo?.label ?? item.speaker;
-              const side = speakerInfo?.self ? 'right' : 'left';
-              return (
-                <div
-                  key={item.id}
-                  className={active ? `turn ${side} is-active` : `turn ${side}`}
-                  style={
-                    {
-                      '--speaker-color': speakerColors.get(item.speaker) ?? 'var(--accent)',
-                    } as CSSProperties
-                  }
-                >
+            <div id={transcriptRegionId}>
+              {scenario.lines.map((item, i) => {
+                const active = i === index;
+                const speakerInfo = scenario.speakers.find((s) => s.id === item.speaker);
+                const spk = speakerInfo?.label ?? item.speaker;
+                const side = speakerInfo?.self ? 'right' : 'left';
+                return (
                   <div
-                    role="button"
-                    tabIndex={0}
-                    ref={(node) => {
-                      itemRefs.current[i] = node;
-                    }}
-                    className={active ? (playing ? 'bubble is-active is-playing' : 'bubble is-active') : 'bubble'}
-                    onClick={(event) => {
-                      const selection = window.getSelection();
-                      if (
-                        selection &&
-                        !selection.isCollapsed &&
-                        selection.toString().trim() &&
-                        ((selection.anchorNode && event.currentTarget.contains(selection.anchorNode)) ||
-                          (selection.focusNode && event.currentTarget.contains(selection.focusNode)))
-                      ) {
-                        return;
-                      }
-                      select(i);
-                    }}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter') {
-                        event.preventDefault();
-                        select(i);
-                      } else if (event.key === ' ') {
-                        event.preventDefault();
-                      }
-                    }}
-                    onKeyUp={(event) => {
-                      if (event.key === ' ') {
-                        event.preventDefault();
-                        select(i);
-                      }
-                    }}
-                    aria-current={active ? 'true' : undefined}
+                    key={item.id}
+                    className={active ? `turn ${side} is-active` : `turn ${side}`}
+                    style={
+                      {
+                        '--speaker-color': speakerColors.get(item.speaker) ?? 'var(--accent)',
+                      } as CSSProperties
+                    }
                   >
-                    <span className="bubble-meta">
-                      <span className="bubble-avatar" aria-hidden="true">
-                        {spk.slice(0, 1)}
-                      </span>
-                      <span className="bubble-speaker" lang="ja">
-                        {spk}
-                      </span>
-                      <span className="bubble-index">{String(i + 1).padStart(2, '0')}</span>
-                      {active && playing ? <PlayingMark /> : null}
-                    </span>
-                    <span className="bubble-ja" lang="ja">
-                      <Furigana text={item.ja} glossary />
-                    </span>
-                    <span className="bubble-zh">{item.zh}</span>
-                  </div>
-                  <div className="bubble-actions">
-                    <button
-                      type="button"
-                      className="bubble-copy"
-                      onClick={() => copySentence(item)}
-                      aria-label={`复制第 ${i + 1} 句`}
-                      title="复制本句"
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      ref={(node) => {
+                        itemRefs.current[i] = node;
+                      }}
+                      className={active ? (playing ? 'bubble is-active is-playing' : 'bubble is-active') : 'bubble'}
+                      onClick={(event) => {
+                        const selection = window.getSelection();
+                        if (
+                          selection &&
+                          !selection.isCollapsed &&
+                          selection.toString().trim() &&
+                          ((selection.anchorNode && event.currentTarget.contains(selection.anchorNode)) ||
+                            (selection.focusNode && event.currentTarget.contains(selection.focusNode)))
+                        ) {
+                          return;
+                        }
+                        select(i);
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter') {
+                          event.preventDefault();
+                          select(i);
+                        } else if (event.key === ' ') {
+                          event.preventDefault();
+                        }
+                      }}
+                      onKeyUp={(event) => {
+                        if (event.key === ' ') {
+                          event.preventDefault();
+                          select(i);
+                        }
+                      }}
+                      aria-current={active ? 'true' : undefined}
                     >
-                      <CopyIcon width={16} height={16} strokeWidth={2} />
-                    </button>
+                      <span className="bubble-meta">
+                        <span className="bubble-avatar" aria-hidden="true">
+                          {spk.slice(0, 1)}
+                        </span>
+                        <span className="bubble-speaker" lang="ja">
+                          {spk}
+                        </span>
+                        <span className="bubble-index">{String(i + 1).padStart(2, '0')}</span>
+                        {active && playing ? <PlayingMark /> : null}
+                      </span>
+                      <span className="bubble-ja" lang="ja">
+                        <Furigana text={item.ja} glossary />
+                      </span>
+                      <span className="bubble-zh">{item.zh}</span>
+                    </div>
+                    <div className="bubble-actions">
+                      <button
+                        type="button"
+                        className="bubble-copy"
+                        onClick={() => copySentence(item)}
+                        aria-label={`复制第 ${i + 1} 句`}
+                        title="复制本句"
+                      >
+                        <CopyIcon width={16} height={16} strokeWidth={2} />
+                      </button>
+                    </div>
                   </div>
-                </div>
-              );
-            })
+                );
+              })}
+            </div>
           )}
         </div>
-        <div className="pos-legend" aria-label="词性背景图例">
-          <span className="pos-legend-item" data-pos="名">
-            名词
-          </span>
-          <span className="pos-legend-item" data-pos="動">
-            动词
-          </span>
-          <span className="pos-legend-item" data-pos="形">
-            形容词
-          </span>
-          <span className="pos-legend-item" data-pos="副">
-            副词
-          </span>
-          <span className="pos-legend-item" data-pos="助">
-            助词
-          </span>
-          <span className="pos-legend-item" data-pos="敬語">
-            敬语・表达
-          </span>
-        </div>
+        {(showTranscript || isJlpt) && (
+          <div className="pos-legend" aria-label="词性背景图例">
+            <span className="pos-legend-item" data-pos="名">
+              名词
+            </span>
+            <span className="pos-legend-item" data-pos="動">
+              动词
+            </span>
+            <span className="pos-legend-item" data-pos="形">
+              形容词
+            </span>
+            <span className="pos-legend-item" data-pos="副">
+              副词
+            </span>
+            <span className="pos-legend-item" data-pos="助">
+              助词
+            </span>
+            <span className="pos-legend-item" data-pos="敬語">
+              敬语・表达
+            </span>
+          </div>
+        )}
       </div>
 
       <div className="playbar" role="group" aria-label="播放控制">
