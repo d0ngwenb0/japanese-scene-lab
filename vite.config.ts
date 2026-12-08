@@ -67,6 +67,20 @@ export default defineConfig({
               },
             },
           },
+          {
+            urlPattern: ({ url }) => /\/media\/.*\.(?:webp|mp4)$/i.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'scene-lab-media-v1',
+              expiration: {
+                maxEntries: 120,
+                maxAgeSeconds: 60 * 60 * 24 * 90,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
         ],
       },
     }),
