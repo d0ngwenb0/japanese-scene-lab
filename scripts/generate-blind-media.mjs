@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
  * Generate blind-listening storyboard WebP frames (960x540) via Vertex AI
- * `gemini-2.5-flash-image` and seamless 16:9 ambient loop MP4 + poster WebP
- * via Vertex AI `veo-3.0-fast-generate-001` (100% GCP Free Credit).
+ * `gemini-2.5-flash-image` and seamless 16:9 per-frame ambient loop MP4s
+ * via Vertex AI `veo-3.1-fast-generate-001` (100% GCP Free Credit).
  *
  * Flags:
  *   --only=<id1,id2,...>   Only process specific scenario IDs
- *   --skip-frames          Skip storyboard frame generation
- *   --skip-video           Skip Veo ambient video generation
+ *   --skip-frames          Skip storyboard frame WebP generation
+ *   --skip-video           Skip per-frame Veo ambient video generation
  *   --force                Regenerate even if target outputs already exist
  */
 import { execFileSync } from 'node:child_process';
@@ -39,9 +39,6 @@ const NEGATIVE_PROMPT =
 
 export const CURATED_MEDIA_SPECS = {
   'rainy-day-kissaten': {
-    ambientFrame: 'f3',
-    ambientPrompt:
-      'Gentle seamless ambient animation of this exact watercolor Japanese kissaten window scene: tiny raindrops slowly sliding down the glass window, delicate wisps of warm steam rising softly from the cafe au lait cup, subtle warm interior lamp glow, completely locked static camera, no sudden cuts, no people entering, no text.',
     frames: [
       {
         id: 'f1',
@@ -49,6 +46,8 @@ export const CURATED_MEDIA_SPECS = {
         caption: '雨中推门',
         prompt:
           'A young Japanese woman in a soft grey-blue coat standing on the dry doorstep under the eaves of a vintage wooden Tokyo kissaten coffee shop during gentle afternoon rain, holding only one neatly closed folded navy umbrella down by her side while reaching out to open the heavy timber-and-glass shop door glowing warmly from within.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor Japanese kissaten entrance scene: delicate afternoon raindrops falling softly past the wooden eaves and rippling slightly on wet pavement, warm amber shop light glowing softly behind the glass door, subtle breathing stillness in the standing woman, completely locked static camera, no sudden movement or cuts, no text.',
       },
       {
         id: 'f2',
@@ -56,6 +55,8 @@ export const CURATED_MEDIA_SPECS = {
         caption: '暖灯咖啡香',
         prompt:
           'Full-bleed edge-to-edge view inside a cozy quiet Japanese kissaten cafe, warm amber pendant lamps casting golden light on polished dark oak counter and tables, gentle pour-over coffee steam curling upward, upright wooden piano silhouette in soft background shadow.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor Japanese kissaten interior scene: delicate translucent wisps of pour-over coffee steam curling upward above the wooden counter, warm amber pendant lamps glowing softly, peaceful quiet stillness, completely locked static camera, no sudden movement or cuts, no text.',
       },
       {
         id: 'f3',
@@ -63,6 +64,8 @@ export const CURATED_MEDIA_SPECS = {
         caption: '窗边雨滴',
         prompt:
           'Quiet window seat inside a vintage Japanese cafe overlooking rain-streaked glass panes, a warm handmade ceramic cup of cafe au lait with delicate rising steam on an oak table beside a small closed paperback book, soft raindrops outside.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor Japanese kissaten window scene: tiny raindrops slowly sliding down the glass window, delicate wisps of warm steam rising softly from the cafe au lait cup, subtle warm interior lamp glow, completely locked static camera, no sudden cuts, no people entering, no text.',
       },
       {
         id: 'f4',
@@ -70,13 +73,12 @@ export const CURATED_MEDIA_SPECS = {
         caption: '雨歇漫步',
         prompt:
           'Seen from behind, a young Japanese woman in a soft grey-blue coat walking peacefully away down a quiet damp stone-paved Tokyo residential alley just as afternoon rain clears into bright pastel dusk light, holding one closed umbrella down at her hand, shallow puddles reflecting soft amber window light from plain unlettered wooden houses, zero hanging lanterns or shop signs.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor clearing rain backstreet scene: shallow puddles shimmering softly along the damp stone pavement, faint golden dusk light warming the clouds, alley foliage barely stirring in a quiet breeze while the figure walks peacefully in subtle serene pace, completely locked static camera, no sudden movement or cuts, no text.',
       },
     ],
   },
   'late-night-bookstore-life-choices': {
-    ambientFrame: 'f1',
-    ambientPrompt:
-      'Gentle seamless ambient animation of this exact watercolor late-night Japanese bookshop scene: soft warm pendant lamp glow gently shimmering, tiny subtle dust motes drifting lazily in the warm light beams between tall wooden bookshelves, calm cozy late-night stillness, completely locked static camera, no sudden movement or cuts, no text.',
     frames: [
       {
         id: 'f1',
@@ -84,6 +86,8 @@ export const CURATED_MEDIA_SPECS = {
         caption: '深夜重逢',
         prompt:
           'Warmly lit independent Japanese bookshop at late night, tall cedar bookshelves packed with colorful blank book spines, two young Japanese friends in casual evening coats unexpectedly spotting each other in a cozy wooden aisle under soft pendant lights.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor late-night Japanese bookshop scene: soft warm pendant lamp glow gently shimmering, tiny subtle dust motes drifting lazily in the warm light beams between tall wooden bookshelves, calm cozy late-night stillness, completely locked static camera, no sudden movement or cuts, no text.',
       },
       {
         id: 'f2',
@@ -91,6 +95,8 @@ export const CURATED_MEDIA_SPECS = {
         caption: '坦白抉择',
         prompt:
           'Two young Japanese friends standing near a warm wooden reading table surrounded by tall bookshelves at night, earnest calm conversation under glowing warm pendant lamps, thoughtful gestures, cozy bookstore shadows.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor late-night bookshop conversation scene: spherical pendant lamps and small desk lamp glowing warmly with subtle ambient shimmer, fine dust motes floating lazily through the warm aisle light, calm earnest stillness between the two friends, completely locked static camera, no sudden movement or cuts, no text.',
       },
       {
         id: 'f3',
@@ -98,6 +104,8 @@ export const CURATED_MEDIA_SPECS = {
         caption: '灯下鼓劲',
         prompt:
           'Atmospheric medium-close view of glowing amber pendant lamps illuminating tall wooden bookshelves, neatly stacked blank-spine paperbacks, and a warm porcelain tea cup resting on a dark oak reading desk at late night.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor late-night bookstore reading desk scene: delicate wisps of warm steam rising softly from the porcelain tea cup on the oak desk, subtle dust motes drifting under warm glowing amber pendant lamps, calm stillness, completely locked static camera, no sudden movement or cuts, no text.',
       },
       {
         id: 'f4',
@@ -105,13 +113,12 @@ export const CURATED_MEDIA_SPECS = {
         caption: '挑选新书',
         prompt:
           'Two friends standing side by side browsing a warmly lit tall wooden bookshelf together late at night, one gently reaching toward a plain blank-spine book on the shelf under soft golden lamp light, clean unadorned cedar wall panels behind the bookshelves with zero framed signs or plaques, peaceful hopeful mood.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor late-night bookshop browsing scene: warm golden pendant lamp light softly shimmering across cedar bookshelves, subtle floating dust motes in the aisle air, peaceful hopeful stillness, completely locked static camera, no sudden movement or cuts, no text.',
       },
     ],
   },
   'onsen-ryokan-rules-checkin': {
-    ambientFrame: 'f3',
-    ambientPrompt:
-      'Gentle seamless ambient animation of this exact watercolor Japanese outdoor hot spring scene: soft white thermal steam rising lazily from the warm turquoise-indigo water, delicate ripples shimmering across the water surface, gentle breeze barely rustling autumn maple leaves, completely locked static camera, serene tranquil mood, no people, no sudden cuts, no text.',
     frames: [
       {
         id: 'f1',
@@ -119,6 +126,8 @@ export const CURATED_MEDIA_SPECS = {
         caption: '旅馆玄关',
         prompt:
           'Traditional Japanese onsen ryokan entrance hall with warm cedar wood pillars, glowing soft washi paper floor lanterns, neat tatami alcove with seasonal ikebana flowers, a traveler with a small overnight bag standing calmly at the welcoming reception counter.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor Japanese ryokan entrance scene: warm washi floor lanterns softly glowing against cedar wood floor reflections, a faint breeze barely stirring the background indigo noren doorway curtain, tranquil unhurried stillness, completely locked static camera, no sudden movement or cuts, no text.',
       },
       {
         id: 'f2',
@@ -126,6 +135,8 @@ export const CURATED_MEDIA_SPECS = {
         caption: '前台说明',
         prompt:
           'Across a polished cedar ryokan reception counter, serene kimono-clad Japanese inn staff gently gesturing toward a minimal illustrated courtyard garden layout without any text on decorative washi paper, warm ambient lantern light.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor ryokan reception scene: soft amber ceiling and floor lantern light shimmering gently across the polished cedar counter and wood floor, delicate tranquil stillness as the innkeeper speaks calmly, completely locked static camera, no sudden movement or cuts, no text.',
       },
       {
         id: 'f3',
@@ -133,6 +144,8 @@ export const CURATED_MEDIA_SPECS = {
         caption: '露天风吕意境',
         prompt:
           'Peaceful misty Japanese outdoor hot spring rotenburo bath surrounded by mossy volcanic stones, weathered bamboo privacy fence, soft red and green maple foliage, delicate white steam rising from calm turquoise water in quiet dusk light, completely empty serene bath.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor Japanese outdoor hot spring scene: soft white thermal steam rising lazily from the warm turquoise-indigo water, delicate ripples shimmering across the water surface, gentle breeze barely rustling autumn maple leaves, completely locked static camera, serene tranquil mood, no people, no sudden cuts, no text.',
       },
       {
         id: 'f4',
@@ -140,19 +153,23 @@ export const CURATED_MEDIA_SPECS = {
         caption: '静谧和廊',
         prompt:
           'Quiet lantern-lit polished wooden corridor inside a traditional Japanese ryokan leading past sliding shoji paper doors that overlook a misty evening moss courtyard garden.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor ryokan wooden corridor scene: thin evening mist drifting slowly across the mossy courtyard garden outside the open shoji doors, warm washi lanterns glowing softly along the polished wooden hallway, deep tranquil stillness, completely locked static camera, no sudden movement or cuts, no text.',
       },
     ],
   },
 };
 
 function parseArgs(argv) {
-  const opts = { only: null, skipFrames: false, skipVideo: false, force: false };
+  const opts = { only: null, skipFrames: false, skipVideo: false, force: false, concurrency: 3 };
   for (const arg of argv) {
     if (arg === '--force') opts.force = true;
     else if (arg === '--skip-frames') opts.skipFrames = true;
     else if (arg === '--skip-video') opts.skipVideo = true;
     else if (arg.startsWith('--only=')) {
       opts.only = new Set(arg.slice(7).split(',').map((s) => s.trim()).filter(Boolean));
+    } else if (arg.startsWith('--concurrency=')) {
+      opts.concurrency = Math.max(1, Math.min(4, Number(arg.slice(14)) || 3));
     }
   }
   return opts;
@@ -177,7 +194,7 @@ async function getVertexBearerToken() {
 }
 
 function webpToPngBuffer(webpPath) {
-  const tmpPng = join(tmpdir(), `ref-${process.pid}-${Date.now()}.png`);
+  const tmpPng = join(tmpdir(), `ref-${process.pid}-${Date.now()}-${Math.random().toString(16).slice(2, 6)}.png`);
   try {
     execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-i', webpPath, '-frames:v', '1', tmpPng]);
     return readFileSync(tmpPng);
@@ -286,7 +303,7 @@ function probeDuration(videoPath) {
   return dur;
 }
 
-async function generateAmbientLoop(sceneId, spec, heroWebpPath, outMp4, outPoster) {
+async function generateFrameLoop(sceneId, frame, heroWebpPath, outMp4) {
   const cfg = getVertexConfig();
   const projectId = cfg.projectId || 'gen-lang-client-0449214252';
   const baseEndpoint = `https://${VEO_LOCATION}-aiplatform.googleapis.com/v1/projects/${encodeURIComponent(projectId)}/locations/${VEO_LOCATION}/publishers/google/models/${VEO_MODEL}`;
@@ -298,47 +315,54 @@ async function generateAmbientLoop(sceneId, spec, heroWebpPath, outMp4, outPoste
   let lastStartErr = null;
 
   for (const durationSeconds of durationAttempts) {
-    const res = await fetch(`${baseEndpoint}:predictLongRunning`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        instances: [
-          {
-            prompt: spec.ambientPrompt,
-            image: { bytesBase64Encoded: heroPngB64, mimeType: 'image/png' },
-          },
-        ],
-        parameters: {
-          aspectRatio: '16:9',
-          durationSeconds,
-          sampleCount: 1,
-          generateAudio: false,
+    for (let retry = 0; retry < 3; retry++) {
+      const res = await fetch(`${baseEndpoint}:predictLongRunning`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
         },
-      }),
-      signal: AbortSignal.timeout(60_000),
-    });
+        body: JSON.stringify({
+          instances: [
+            {
+              prompt: frame.motionPrompt,
+              image: { bytesBase64Encoded: heroPngB64, mimeType: 'image/png' },
+            },
+          ],
+          parameters: {
+            aspectRatio: '16:9',
+            durationSeconds,
+            sampleCount: 1,
+            generateAudio: false,
+          },
+        }),
+        signal: AbortSignal.timeout(60_000),
+      });
 
-    if (res.ok) {
-      const json = await res.json();
-      if (!json?.name) {
-        throw new Error(`Veo predictLongRunning missing operation name: ${JSON.stringify(json).slice(0, 240)}`);
+      if (res.ok) {
+        const json = await res.json();
+        if (!json?.name) {
+          throw new Error(`Veo predictLongRunning missing operation name: ${JSON.stringify(json).slice(0, 240)}`);
+        }
+        operationName = json.name;
+        console.log(`  ⏳ ${sceneId}/${frame.id}: Veo started (${durationSeconds}s) -> ${operationName.split('/').pop()}`);
+        break;
       }
-      operationName = json.name;
-      console.log(`  ⏳ ${sceneId}: Veo operation started (${durationSeconds}s) -> ${operationName.split('/').pop()}`);
-      break;
-    }
 
-    const detail = (await res.text().catch(() => '')).slice(0, 350);
-    lastStartErr = new Error(`Veo HTTP ${res.status}: ${detail}`);
-    if (res.status !== 400) break;
-    console.warn(`  ⚠ ${sceneId}: Veo ${durationSeconds}s 参数被拒（${detail.slice(0, 120)}），尝试下一档`);
+      const detail = (await res.text().catch(() => '')).slice(0, 350);
+      lastStartErr = new Error(`Veo HTTP ${res.status}: ${detail}`);
+      if (res.status === 429 || res.status >= 500) {
+        await sleep((retry + 1) * 8000 + Math.random() * 2000);
+        continue;
+      }
+      if (res.status === 400) break;
+      throw lastStartErr;
+    }
+    if (operationName) break;
   }
 
   if (!operationName) {
-    throw lastStartErr ?? new Error('Failed to start Veo operation');
+    throw lastStartErr ?? new Error(`Failed to start Veo operation for ${sceneId}/${frame.id}`);
   }
 
   const deadline = Date.now() + 240_000;
@@ -357,6 +381,7 @@ async function generateAmbientLoop(sceneId, spec, heroWebpPath, outMp4, outPoste
     });
     if (!pollRes.ok) {
       const detail = (await pollRes.text().catch(() => '')).slice(0, 200);
+      if (pollRes.status === 429 || pollRes.status >= 500) continue;
       throw new Error(`Veo poll HTTP ${pollRes.status}: ${detail}`);
     }
     const pollJson = await pollRes.json();
@@ -370,7 +395,7 @@ async function generateAmbientLoop(sceneId, spec, heroWebpPath, outMp4, outPoste
   }
 
   if (!opResult) {
-    throw new Error(`Veo operation timed out after 240s (${operationName})`);
+    throw new Error(`Veo operation timed out after 240s (${sceneId}/${frame.id})`);
   }
 
   const videoEntry = opResult?.response?.videos?.[0];
@@ -378,8 +403,7 @@ async function generateAmbientLoop(sceneId, spec, heroWebpPath, outMp4, outPoste
     throw new Error(`Veo response did not return inline bytesBase64Encoded: ${JSON.stringify(opResult?.response).slice(0, 350)}`);
   }
 
-  const tmpRawMp4 = join(tmpdir(), `veo-raw-${process.pid}-${sceneId}.mp4`);
-  const tmpPosterPng = join(tmpdir(), `veo-poster-${process.pid}-${sceneId}.png`);
+  const tmpRawMp4 = join(tmpdir(), `veo-raw-${process.pid}-${sceneId}-${frame.id}.mp4`);
   try {
     writeFileSync(tmpRawMp4, Buffer.from(videoEntry.bytesBase64Encoded, 'base64'));
     const rawDur = probeDuration(tmpRawMp4);
@@ -424,20 +448,15 @@ async function generateAmbientLoop(sceneId, spec, heroWebpPath, outMp4, outPoste
       outMp4,
     ]);
 
-    execFileSync(FFMPEG, ['-y', '-loglevel', 'error', '-i', outMp4, '-frames:v', '1', tmpPosterPng]);
-    execFileSync(CWEBP, ['-quiet', '-q', '80', tmpPosterPng, '-o', outPoster]);
-
     const loopDur = probeDuration(outMp4);
     console.log(
-      `  ✓ ${sceneId}/ambient.mp4 (${(statSync(outMp4).size / 1024).toFixed(0)} KB, ${loopDur.toFixed(2)}s seamless forward loop)`,
+      `  ✓ ${sceneId}/${frame.id}.mp4 (${(statSync(outMp4).size / 1024).toFixed(0)} KB, ${loopDur.toFixed(2)}s seamless forward loop)`,
     );
   } finally {
-    for (const f of [tmpRawMp4, tmpPosterPng]) {
-      try {
-        if (existsSync(f)) unlinkSync(f);
-      } catch {
-        // ignore
-      }
+    try {
+      if (existsSync(tmpRawMp4)) unlinkSync(tmpRawMp4);
+    } catch {
+      // ignore
     }
   }
 }
@@ -452,6 +471,7 @@ async function main() {
     return;
   }
 
+  const videoJobs = [];
   for (const sceneId of targetIds) {
     const scene = scenarios.find((s) => s.id === sceneId);
     if (!scene) throw new Error(`找不到场景：${sceneId}`);
@@ -459,8 +479,7 @@ async function main() {
     const sceneDir = join(MEDIA_ROOT, sceneId);
     mkdirSync(sceneDir, { recursive: true });
 
-    console.log(`\n=== 处理场景视觉资产：${sceneId} (${scene.titleZh}) ===`);
-
+    console.log(`\n=== 处理场景静态分镜：${sceneId} (${scene.titleZh}) ===`);
     const styleRefPath = join(sceneDir, `${spec.frames[0].id}.webp`);
     if (!opts.skipFrames) {
       for (let i = 0; i < spec.frames.length; i++) {
@@ -476,21 +495,43 @@ async function main() {
     }
 
     if (!opts.skipVideo) {
-      const outMp4 = join(sceneDir, 'ambient.mp4');
-      const outPoster = join(sceneDir, 'poster.webp');
-      if (!opts.force && isValidAsset(outMp4, 20_000) && isValidAsset(outPoster, 2048)) {
-        console.log(`  ⏭ 跳过已存在氛围视频 ambient.mp4`);
-      } else {
-        const heroWebpPath = join(sceneDir, `${spec.ambientFrame}.webp`);
-        if (!isValidAsset(heroWebpPath, 3072)) {
-          throw new Error(`缺少氛围主帧 ${heroWebpPath}`);
+      for (const frame of spec.frames) {
+        const heroWebpPath = join(sceneDir, `${frame.id}.webp`);
+        const outMp4 = join(sceneDir, `${frame.id}.mp4`);
+        if (!opts.force && isValidAsset(outMp4, 20_000)) {
+          console.log(`  ⏭ 跳过已存在动态分镜 ${sceneId}/${frame.id}.mp4`);
+          continue;
         }
-        await generateAmbientLoop(sceneId, spec, heroWebpPath, outMp4, outPoster);
+        if (!isValidAsset(heroWebpPath, 3072)) {
+          throw new Error(`缺少动态分镜起始帧 ${heroWebpPath}`);
+        }
+        videoJobs.push({ sceneId, frame, heroWebpPath, outMp4 });
       }
     }
   }
 
-  console.log('\n全部视觉试点资产处理完成。');
+  if (videoJobs.length) {
+    console.log(`\n开始并发生成 ${videoJobs.length} 段 Veo 3.1 动态分镜视频 (concurrency=${opts.concurrency})…`);
+    let cursor = 0;
+    const failures = [];
+    const workers = Array.from({ length: Math.min(opts.concurrency, videoJobs.length) }, async () => {
+      while (cursor < videoJobs.length) {
+        const job = videoJobs[cursor++];
+        try {
+          await generateFrameLoop(job.sceneId, job.frame, job.heroWebpPath, job.outMp4);
+        } catch (err) {
+          console.error(`✗ ${job.sceneId}/${job.frame.id}:`, err?.message ?? err);
+          failures.push(`${job.sceneId}/${job.frame.id}: ${err?.message ?? err}`);
+        }
+      }
+    });
+    await Promise.all(workers);
+    if (failures.length) {
+      throw new Error(`Veo 视频生成有 ${failures.length} 个失败:\n${failures.join('\n')}`);
+    }
+  }
+
+  console.log('\n全部动态分镜资产处理完成。');
 }
 
 const isCli = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);

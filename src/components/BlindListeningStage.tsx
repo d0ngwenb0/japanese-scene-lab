@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Scenario } from '../types';
 import { BLIND_SCENE_MEDIA, blindMediaUrl } from '../data/blindMedia';
-import { EyeIcon, HeadphonesIcon, PauseIcon, PlayIcon } from './Icons';
+import { EyeIcon, HeadphonesIcon } from './Icons';
 
 interface Props {
   scenario: Scenario;
@@ -15,9 +15,7 @@ interface Props {
   onRevealTranscript: () => void;
 }
 
-type VisualMode = 'ambient' | 'storyboard';
-
-function prefersReducedMotion(): boolean {
+function getPrefersReducedMotion(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
@@ -45,42 +43,42 @@ export function BlindListeningStage({
   const unit = isPassage ? '段' : '句';
 
   const media = BLIND_SCENE_MEDIA[scenario.id];
-  const [visualMode, setVisualMode] = useState<VisualMode>(() =>
-    prefersReducedMotion() ? 'storyboard' : 'ambient',
-  );
-  const [ambientPaused, setAmbientPaused] = useState(() => prefersReducedMotion());
-  const [manualFrameIndex, setManualFrameIndex] = useState<number | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [reducedMotion, setReducedMotion] = useState(getPrefersReducedMotion);
+  const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
 
-  // 切换场景或推进句号时恢复分镜与当前台词同步
   useEffect(() => {
-    setManualFrameIndex(null);
-  }, [scenario.id, index]);
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = () => setReducedMotion(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
-  // 同步视频元素播放/暂停状态
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || visualMode !== 'ambient') return;
-    if (ambientPaused) {
-      video.pause();
-    } else {
-      video.play().catch(() => {});
-    }
-  }, [ambientPaused, visualMode, scenario.id]);
-
-  let syncedFrameIndex = 0;
+  let activeFrameIndex = 0;
   if (media) {
     for (let i = 0; i < media.frames.length; i += 1) {
       if (media.frames[i].fromLine <= index) {
-        syncedFrameIndex = i;
+        activeFrameIndex = i;
       }
     }
   }
-  const activeFrameIndex =
-    media && manualFrameIndex !== null && manualFrameIndex < media.frames.length
-      ? manualFrameIndex
-      : syncedFrameIndex;
-  const activeFrame = media ? media.frames[activeFrameIndex] : null;
+
+  // 播放当前幕视频并在柔和交叉淡入完成后暂停其余幕以节省功耗
+  useEffect(() => {
+    if (!media || reducedMotion) return;
+    const activeVideo = videoRefs.current[activeFrameIndex];
+    if (activeVideo) {
+      activeVideo.play().catch(() => {});
+    }
+    const timer = window.setTimeout(() => {
+      videoRefs.current.forEach((v, i) => {
+        if (v && i !== activeFrameIndex) {
+          v.pause();
+        }
+      });
+    }, 950);
+    return () => window.clearTimeout(timer);
+  }, [media, scenario.id, activeFrameIndex, reducedMotion]);
 
   return (
     <div className="blind-stage">
@@ -99,29 +97,14 @@ export function BlindListeningStage({
         <div className={media ? 'blind-center has-media' : 'blind-center'}>
           {media ? (
             <div className="blind-visual-stage">
-              {visualMode === 'ambient' ? (
-                <video
-                  ref={videoRef}
-                  key={scenario.id}
-                  className="blind-visual-media"
-                  src={blindMediaUrl(scenario.id, media.ambientVideo)}
-                  poster={blindMediaUrl(scenario.id, media.ambientPoster)}
-                  autoPlay={!ambientPaused}
-                  loop
-                  muted
-                  playsInline
-                  preload="metadata"
-                  aria-label={media.ambientAlt}
-                />
-              ) : (
-                <div className="blind-storyboard-stack">
-                  {media.frames.map((frame, i) => {
+              {reducedMotion
+                ? media.frames.map((frame, i) => {
                     const isActive = i === activeFrameIndex;
                     return (
                       <img
-                        key={frame.id}
-                        className={isActive ? 'blind-visual-img is-active' : 'blind-visual-img'}
-                        src={blindMediaUrl(scenario.id, frame.file)}
+                        key={`${scenario.id}-${frame.id}`}
+                        className={isActive ? 'blind-visual-layer is-active' : 'blind-visual-layer'}
+                        src={blindMediaUrl(scenario.id, frame.poster)}
                         alt={frame.alt}
                         width={960}
                         height={540}
@@ -130,78 +113,28 @@ export function BlindListeningStage({
                         aria-hidden={!isActive}
                       />
                     );
+                  })
+                : media.frames.map((frame, i) => {
+                    const isActive = i === activeFrameIndex;
+                    return (
+                      <video
+                        key={`${scenario.id}-${frame.id}`}
+                        ref={(el) => {
+                          videoRefs.current[i] = el;
+                        }}
+                        className={isActive ? 'blind-visual-layer is-active' : 'blind-visual-layer'}
+                        src={blindMediaUrl(scenario.id, frame.video)}
+                        poster={blindMediaUrl(scenario.id, frame.poster)}
+                        autoPlay={isActive}
+                        loop
+                        muted
+                        playsInline
+                        preload={i === activeFrameIndex || i === activeFrameIndex + 1 ? 'auto' : 'metadata'}
+                        aria-label={frame.alt}
+                        aria-hidden={!isActive}
+                      />
+                    );
                   })}
-                </div>
-              )}
-
-              <div className="blind-visual-scrim" aria-hidden="true" />
-
-              <div className="blind-visual-controls">
-                {visualMode === 'ambient' ? (
-                  <button
-                    type="button"
-                    className="blind-motion-btn"
-                    onClick={() => setAmbientPaused((prev) => !prev)}
-                    aria-label={ambientPaused ? '播放氛围动画' : '暂停氛围动画'}
-                    title={ambientPaused ? '播放氛围动画' : '暂停氛围动画'}
-                  >
-                    {ambientPaused ? (
-                      <PlayIcon width={12} height={12} />
-                    ) : (
-                      <PauseIcon width={12} height={12} />
-                    )}
-                  </button>
-                ) : null}
-
-                <div className="blind-mode-switch" role="group" aria-label="画面模式">
-                  <button
-                    type="button"
-                    className={
-                      visualMode === 'ambient' ? 'blind-mode-btn is-active' : 'blind-mode-btn'
-                    }
-                    onClick={() => setVisualMode('ambient')}
-                    aria-pressed={visualMode === 'ambient'}
-                  >
-                    氛围
-                  </button>
-                  <button
-                    type="button"
-                    className={
-                      visualMode === 'storyboard' ? 'blind-mode-btn is-active' : 'blind-mode-btn'
-                    }
-                    onClick={() => setVisualMode('storyboard')}
-                    aria-pressed={visualMode === 'storyboard'}
-                  >
-                    分镜
-                  </button>
-                </div>
-              </div>
-
-              <div className="blind-visual-bar">
-                <span className="blind-visual-caption">
-                  {visualMode === 'storyboard' && activeFrame
-                    ? `${String(activeFrameIndex + 1).padStart(2, '0')}/${String(media.frames.length).padStart(2, '0')} · ${activeFrame.caption}`
-                    : `氛围循环 · ${media.ambientLabel}`}
-                </span>
-
-                {visualMode === 'storyboard' ? (
-                  <div className="blind-frame-dots" role="group" aria-label="切换分镜">
-                    {media.frames.map((frame, i) => {
-                      const active = i === activeFrameIndex;
-                      return (
-                        <button
-                          key={frame.id}
-                          type="button"
-                          className={active ? 'blind-frame-dot is-active' : 'blind-frame-dot'}
-                          onClick={() => setManualFrameIndex(i)}
-                          aria-label={`查看第 ${i + 1} 张分镜：${frame.caption}`}
-                          aria-current={active ? 'true' : undefined}
-                        />
-                      );
-                    })}
-                  </div>
-                ) : null}
-              </div>
             </div>
           ) : null}
 
