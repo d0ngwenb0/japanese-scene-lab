@@ -33,7 +33,7 @@ const VEO_LOCATION = 'us-central1';
 const MEDIA_ROOT = join(ROOT, 'public', 'media');
 
 const STYLE_BASE =
-  'Full-bleed edge-to-edge warm Japanese editorial watercolor and subtle gouache illustration filling the entire 16:9 widescreen canvas with no border or frame margin. Soft watercolor paper texture, warm ochre, muted indigo, sage green, and terracotta washes, delicate ink linework in modern Tokyo travel magazine illustration style.';
+  'Full-bleed edge-to-edge warm Japanese editorial watercolor and subtle gouache illustration filling the entire 16:9 widescreen canvas with no border or frame margin. Soft watercolor paper texture, warm ochre, muted indigo, sage green, and terracotta washes, delicate ink linework in modern Tokyo travel magazine illustration style. Paint, sky, interiors, or foliage must extend continuously off all four edges with zero white paper margin, zero floating vignette, and zero postcard frame.';
 const NEGATIVE_PROMPT =
   'STRICT NEGATIVE REQUIREMENTS: DO NOT include any text, words, letters, numbers, Japanese kanji, hiragana, katakana, hanging shop lanterns, signboards, banners, labels, speech bubbles, logos, UI icons, signatures, or watermarks anywhere in the image. Avoid surfaces that normally carry writing.';
 
@@ -635,6 +635,486 @@ export const CURATED_MEDIA_SPECS = {
           'Edge-to-edge full-bleed dusk view extending continuously to all four borders with zero white margin, zero border, and zero vignette: golden late-afternoon sunset clouds filling the upper sky, quiet dark-tiled Kamakura backstreet rooftops and glowing warm amber cafe windows flanking left and right edges along a gentle stone lane sloping down toward the shimmering Shonan sea horizon, strictly zero signs.',
         motionPrompt:
           'Gentle seamless ambient animation of this exact watercolor Kamakura golden dusk scene: warm amber sunset clouds softening across distant sea horizons while quiet cafe window glow shimmers gently along empty dusk rooftops, completely locked static camera, peaceful unhurried stillness, no sudden cuts, no text.',
+      },
+    ],
+  },
+  'seasonal-tourism-and-regional-economy': {
+    frames: [
+      {
+        id: 'f1',
+        fromLine: 0,
+        caption: '高原初夏',
+        prompt:
+          'Edge-to-edge full-bleed landscape extending off all four borders with zero white margin: crisp pale cerulean morning sky filling top edge, emerald green wildflower meadow filling bottom edge completely, sunlit Japanese highland wooden hot spring inns nestled amidst cedar groves and drifting valley mist beneath tall distant mountains.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor highland resort town scene: light early-summer valley mist drifting slowly above wooden lodge eaves while alpine meadow grasses sway softly beneath distant peaks, completely locked static camera, serene refreshing stillness, no sudden cuts, no text.',
+      },
+      {
+        id: 'f2',
+        fromLine: 1,
+        caption: '细意款待',
+        prompt:
+          'Warm sunlit cedar porch of a welcoming highland inn overlooking emerald pine gardens, attentive smiling Japanese inn attendant placing fresh seasonal mountain vegetable dishes and porcelain tea cups on a polished timber tray.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor highland inn hospitality scene: delicate translucent steam rising softly from warm tea cups on the polished cedar tray while pine garden shadows sway gently across veranda wood, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f3',
+        fromLine: 3,
+        caption: '风土之旅',
+        prompt:
+          'Unhurried sunlit stone path winding past moss gardens and a quiet rural cedar folk workshop in the highland valley, two relaxed travelers pausing peacefully to admire traditional hand-carved timber eaves and mountain greenery.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor highland cultural walk scene: dappled tree leaf shadows dancing lightly across mossy garden stones while mountain breeze stirs overhanging cedar branches in quiet harmony, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f4',
+        fromLine: 5,
+        caption: '长青之景',
+        prompt:
+          'Distinctly new golden late-afternoon composition filling every corner edge-to-edge with zero white margin (different viewpoint from a scenic wooden hillside overlook): sparkling clear highland mountain river winding smoothly down a forested emerald valley floor bathed in warm amber sunset sunbeams beneath soft apricot clouds.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor unspoiled highland vista: clear winding stream shimmering softly in warm late-afternoon light while distant hillside treetops sway gently beneath drifting pastel clouds, completely locked static camera, timeless tranquil mood, no sudden cuts, no text.',
+      },
+    ],
+  },
+  'city-cycling-commute-trend': {
+    frames: [
+      {
+        id: 'f1',
+        fromLine: 0,
+        caption: '晨光骑行道',
+        prompt:
+          'Fresh bright morning along a tidy modern Japanese city avenue lined with ginkgo trees, clean riverside bike lane stretching into the distance with neat sheltered bicycle parking racks beside urban buildings in crisp morning sun, zero street signs.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor morning city bike lane scene: bright morning sunbeams shimmering softly along smooth pavement and neat bike racks while ginkgo leaves tremble lightly in fresh morning air, completely locked static camera, energetic calm stillness, no sudden cuts, no text.',
+      },
+      {
+        id: 'f2',
+        fromLine: 2,
+        caption: '迎坡而上',
+        prompt:
+          'Gentle sunlit residential slope in a leafy Tokyo neighborhood at morning, a young Japanese commuter in smart casual coat and clean helmet pedaling steadily uphill on a classic olive-green city bicycle with warm sunlight catching the trees.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor sunlit uphill cycling scene: warm morning dappled sunlight filtering gently through leafy street trees while breeze ripples lightly through roadside greenery, completely locked static camera, steady uplifting stillness, no sudden cuts, no text.',
+      },
+      {
+        id: 'f3',
+        fromLine: 4,
+        caption: '川风拂面',
+        prompt:
+          'Wide joyful perspective along a sunny Japanese riverside cycling trail bordered by soft green embankments, shimmering blue river water, gentle blooming riverside grasses, and distant city skyline under breezy morning sky as commuters ride peacefully.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor riverside cycling path scene: sparkling turquoise river ripples flowing steadily beside swaying emerald embankment grasses and soft morning clouds drifting gently overhead, completely locked static camera, refreshing calm motion, no sudden cuts, no text.',
+      },
+      {
+        id: 'f4',
+        fromLine: 5,
+        caption: '都市骑韵',
+        prompt:
+          'Harmonious late-afternoon golden sunbeams spilling across a wide clean boulevard shared gracefully by pedestrians on stone sidewalks and cyclists gliding cleanly along tree-shaded dedicated bike lanes toward glowing city roofs.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor harmonious city boulevard scene: warm golden afternoon sunbeams glowing gently along tree-shaded bike lanes while golden street leaves sway subtly in calm urban breeze, completely locked static camera, no sudden cuts, no text.',
+      },
+    ],
+  },
+  'first-solo-living-lessons': {
+    frames: [
+      {
+        id: 'f1',
+        fromLine: 0,
+        caption: '独居新居',
+        prompt:
+          'Bright sunlit small Japanese one-room apartment in spring morning light, fresh cedar flooring, unpacked cardboard moving boxes resting neatly beside wide balcony glass overlooking cherry trees outside, fresh hopeful feeling.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor sunny first apartment scene: warm spring sunlight and faint cherry petal breezes drifting past wide open balcony glass across fresh timber floors, completely locked static camera, hopeful quiet stillness, no sudden cuts, no text.',
+      },
+      {
+        id: 'f2',
+        fromLine: 2,
+        caption: '月底算账',
+        prompt:
+          'Evening inside the cozy compact Japanese studio desk illuminated by a warm amber desk lamp, neat dark wooden notebook, small silver calculator, folded blank cream paper receipts, and a steaming ceramic mug of barley tea, strictly zero readable text or numbers.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor solo desk evening scene: delicate faint steam rising softly from the warm mug beside the glowing amber desk lamp while calm evening shadows hold cozy stillness, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f3',
+        fromLine: 3,
+        caption: '晒衣晨风',
+        prompt:
+          'Edge-to-edge full-bleed view extending continuously to all four borders with zero white margin: looking across a bright sunlit Tokyo apartment veranda filled corner-to-corner with pale azure morning sky above, crisp swaying white cotton towels and light pastel shirts on a laundry pole, and warm sunlit neighborhood tiled rooftops extending to every edge.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor sunny balcony laundry scene: crisp clean cotton towels and light shirts swaying smoothly in warm morning breeze above sunlit neighborhood rooftops, completely locked static camera, fresh comforting motion, no sudden cuts, no text.',
+      },
+      {
+        id: 'f4',
+        fromLine: 5,
+        caption: '温暖晚炊',
+        prompt:
+          'Cozy tiny Japanese studio kitchen counter glowing warmly at twilight dusk, simmering earthenware pot of homemade curry on a clean stove beside freshly sliced colorful vegetables on a hinoki cutting board and a set dinner tray.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor cozy studio dinner scene: delicate warm wisps of savory curry steam curling slowly up from the simmering pot beneath warm kitchen lamp glow, completely locked static camera, proud comforting stillness, no sudden cuts, no text.',
+      },
+    ],
+  },
+  'craft-coffee-brand-evolution': {
+    frames: [
+      {
+        id: 'f1',
+        fromLine: 0,
+        caption: '四十年老店',
+        prompt:
+          'Timeless corner brick-and-cedar specialty coffee shop in front of a quiet Japanese town square bathed in warm morning sun, polished oak facade, glowing warm interior amber lights visible through wide glass panes, zero signs or logos.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor heritage coffee shop exterior: warm morning sunlight shifting subtly across dark cedar paneling and reflecting softly in tall shop glass panes with unhurried stillness, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f2',
+        fromLine: 2,
+        caption: '甄选封存',
+        prompt:
+          'Edge-to-edge full-bleed cozy coffee shop interior reaching every corner with zero white margin: rich dark oak bar tabletop filling the lower half, glowing warm timber display shelves and tall sunlit mullioned shop glass filling the entire background behind freshly roasted coffee beans in a wooden scoop and textured unprinted cream and terracotta craft pouches.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor craft coffee bar still life: warm shop window sunbeams drifting gently across rich dark roasted coffee beans and textured blank linen pouches while fine air motes float calmly, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f3',
+        fromLine: 4,
+        caption: '自家烘焙',
+        prompt:
+          'Rich atmospheric interior of the vintage coffee roastery room, a gleaming cast-iron and brass drum coffee roaster glowing softly amidst dark timber shelves of burlap sacks while an artisan roaster watches bean color patiently.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor coffee roastery scene: subtle warm heat shimmer rising above the cast-iron brass roaster drum and fine golden dust motes drifting softly in warm amber studio light, completely locked static camera, focused stillness, no sudden cuts, no text.',
+      },
+      {
+        id: 'f4',
+        fromLine: 5,
+        caption: '常客温度',
+        prompt:
+          'Cozy amber-lit mahogany coffee counter where regular local customers sit comfortably chatting quietly as the veteran barista pours silky steaming hand-drip coffee from a copper gooseneck kettle into thick porcelain cups.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor coffee counter homecoming scene: delicate steaming hot pour-over coffee pouring smoothly under warm amber pendant lamps while regulars rest in quiet neighborhood warmth, completely locked static camera, no sudden cuts, no text.',
+      },
+    ],
+  },
+  'ramen-shop-custom-order': {
+    frames: [
+      {
+        id: 'f1',
+        fromLine: 0,
+        caption: '暖气面馆',
+        prompt:
+          'Cozy authentic wooden Japanese ramen shop counter bathed in warm amber pendant light, towering clouds of fragrant kitchen steam curling over gleaming brass soup pots behind the dark cypress counter while a cheerful chef greets at the kitchen edge, strictly zero hanging banners or text menus.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor ramen counter scene: fragrant translucent broth steam billowing softly behind the cypress bar beneath glowing warm amber lamps, completely locked static camera, appetizing cozy stillness, no sudden cuts, no text.',
+      },
+      {
+        id: 'f2',
+        fromLine: 1,
+        caption: '定制面汤',
+        prompt:
+          'Atmospheric close-up over a polished wooden ramen counter showing a master ramen chef in crisp black apron pouring rich creamy golden broth cleanly into a hand-thrown stoneware bowl over firm wavy noodles, strictly no green onions or scallions anywhere nearby.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor ramen kitchen craft scene: warm soup steam curling upward from the stoneware bowl under warm counter lamps while rich broth shimmers softly, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f3',
+        fromLine: 3,
+        caption: '溏心好蛋',
+        prompt:
+          'Mouthwatering close editorial view filling the warm oak ramen counter corner-to-corner: steaming ceramic bowl of clear rich golden-brown tonkotsu soy broth topped ONLY with golden wheat noodles, thick seared pink-brown chashu pork slices, tan bamboo shoots, black nori seaweed sheet, and a halved jammy amber soft-boiled egg (clean amber broth and tan toppings only, zero vegetables or herbs on top).',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor ajitama ramen bowl scene: delicate wisps of hot savory broth steam rising smoothly above the steaming stoneware bowl while glossy amber soup shimmers softly under warm lamp glow, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f4',
+        fromLine: 5,
+        caption: '贴心纸围裙',
+        prompt:
+          'Warm hospitable counter seat view at the wooden ramen shop extending to all four edges: steaming ceramic bowl filled solely with clear amber broth, wheat noodles, tan chashu pork slices, black nori sheet, and halved soft-boiled egg beside lacquered chopsticks, white porcelain spoon, cold water glass, and folded crisp white paper bib.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor counter dining scene: gentle warm wisps of steam rising softly from the noodle bowl beside crisp paper bib and shimmering chilled water glass in cozy lamp light, completely locked static camera, no sudden cuts, no text.',
+      },
+    ],
+  },
+  'gourmet-critic-izakaya-tasting': {
+    frames: [
+      {
+        id: 'f1',
+        fromLine: 0,
+        caption: '备前雅酌',
+        prompt:
+          'Intimate moody cypress counter inside a discreet back-alley traditional Tokyo izakaya, warm dark wood grain illuminated softly by amber sconces, rustic unglazed Bizen pottery sake carafe and matched cup beside a delicate seasonal ceramic appetizer dish on black lacquer, strictly zero menu slips or lanterns.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor intimate izakaya counter scene: subtle warm amber lamp highlights shimmering gently on clear sake surface and glossy ceramic glazes in serene unhurried twilight quiet, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f2',
+        fromLine: 2,
+        caption: '三十载刀工',
+        prompt:
+          'Across the softly lit hinoki wood counter, a dignified seasoned Japanese master chef in crisp dark samue silently slicing pristine seasonal silver fish sashimi with serene thirty-year precision while two appreciative guests watch in quiet admiration.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor master itamae counter scene: warm ambient overhead pendant lighting casting steady peaceful highlights across pale hinoki counter grain and gleaming steel knife blade in reverent quiet focus, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f3',
+        fromLine: 5,
+        caption: '砂锅收尾',
+        prompt:
+          'Luxurious rustic ceramic donabe earthen pot steaming gently on a dark wooden izakaya counter with its lid lifted beside glistening seasonal autumn rice topped with golden mushrooms, grilled fish fillets, and rustic stoneware bowls glowing in warm candlelight amber.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor steaming claypot rice feast: rich wisps of savory steam rising softly from the open earthen donabe pot under warm intimate amber dining lights, completely locked static camera, cozy epicurean stillness, no sudden cuts, no text.',
+      },
+      {
+        id: 'f4',
+        fromLine: 7,
+        caption: '秋酿再约',
+        prompt:
+          'Warm convivial night view across the dark cypress counter inside the traditional izakaya: two expressive smiling Japanese friends—a young man in charcoal jacket and a young woman in warm mustard sweater with clear cheerful eyes, smile, and facial features—gently clinking rustic pottery sake cups beside handmade stoneware plates and red autumn maple leaf garnish under glowing amber lights.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor late-evening sake toast scene: warm amber lamp reflections flickering softly across clear sake ripples and rustic Bizen pottery textures in cozy quiet camaraderie, completely locked static camera, no sudden cuts, no text.',
+      },
+    ],
+  },
+  'glamping-holiday-chat-friend': {
+    frames: [
+      {
+        id: 'f1',
+        fromLine: 0,
+        caption: '林间闲聊',
+        prompt:
+          'Bright sunny weekend neighborhood cafe patio under leafy green trees, two cheerful young Japanese friends chatting animatedly over wooden table coffees planning a holiday outdoor getaway, dappled noon sunshine.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor sunny patio chat scene: dappled green tree-leaf shadows swaying softly across the oak patio table while sunlit dust motes drift in cheerful outdoor warmth, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f2',
+        fromLine: 1,
+        caption: '溪畔营地',
+        prompt:
+          'Idyllic sunny cedar forest glamping sanctuary beside a clear sparkling mountain stream, cream canvas bell tents pitched neatly on raised timber decks framed by lush green pines and gentle morning mist drifting across clear creek shallows.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor forest glamping sanctuary: crystal clear creek ripples sparkling peacefully beside tall pines while warm morning sunbeams drift across canvas tents and timber decks, completely locked static camera, serene vacation stillness, no sudden cuts, no text.',
+      },
+      {
+        id: 'f3',
+        fromLine: 3,
+        caption: '奢享烧烤',
+        prompt:
+          'Inviting wooden glamping terrace deck bathed in warm golden afternoon light, ready-to-cook charcoal tabletop grill with glowing embers, fresh colorful vegetables and skewers on stoneware platters, canvas director chairs, and lantern glow with zero effort needed.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor glamping barbecue terrace: faint aromatic wisps of warm charcoal smoke rising gracefully above glowing embers while soft dappled forest light shimmers over timber decking, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f4',
+        fromLine: 5,
+        caption: '营火夜盼',
+        prompt:
+          'Magical indigo twilight around cozy glowing canvas glamping tents strung with warm bare Edison fairy bulbs beneath dark starry pines, glowing amber tent interiors and quiet riverside campfire embers promising an excited early-morning fishing trip.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor twilight glamping camp: warm string bulbs and golden canvas tent interiors glowing gently while tiny warm campfire sparks drift softly upward into deep starry twilight air, completely locked static camera, no sudden cuts, no text.',
+      },
+    ],
+  },
+  'bakery-cafe-fresh-bread-order': {
+    frames: [
+      {
+        id: 'f1',
+        fromLine: 0,
+        caption: '可颂出炉',
+        prompt:
+          'Warm sunlit artisan Japanese neighborhood bakery cafe counter at morning, friendly aproned baker carrying an iron baking tray heaped with gleaming golden flaky croissants steaming faintly out from warm brick ovens behind oak glass cases, strictly zero price cards or labels.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor morning bakery croissant scene: delicate faint golden warmth and steam rising softly off freshly baked flaky croissants beneath warm shop morning rays, completely locked static camera, appetizing stillness, no sudden cuts, no text.',
+      },
+      {
+        id: 'f2',
+        fromLine: 2,
+        caption: '咖啡配包',
+        prompt:
+          'Cozy sun-dappled oak cafe table inside the corner bakery overlooking street greenery through bright glass panes, a flaky golden croissant on a matte cream ceramic plate beside a steaming porcelain mug of black coffee.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor bakery cafe breakfast scene: gentle warm wisps of coffee steam curling upward beside golden dappled sunlight shifting softly across flaky croissant layers, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f3',
+        fromLine: 5,
+        caption: '烤箱复脆',
+        prompt:
+          'Warm cozy home morning kitchen counter scene bathed in gentle sunshine, a sleek retro cream-and-wood mini toaster oven glowing softly amber inside as a flaky golden croissant warms to crisp perfection on the wire rack beside a small linen cloth.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor home toaster oven scene: warm amber heating element glow flickering gently inside the mini glass oven door while sunlit kitchen motes drift peacefully through morning light, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f4',
+        fromLine: 6,
+        caption: '红豆包出炉',
+        prompt:
+          'Warm mid-morning sunlight flooding the bakery timber rack packed with plump round golden-glazed anpan sweet buns dusted delicately with black sesame on fresh linen parchment, unlettered plain kraft gift paper bag waiting beside oak tongs.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor freshly baked anpan scene: faint gentle baking warmth rising softly off gleaming golden-crust sweet buns in sunlit oak rack shelves with tranquil morning calm, completely locked static camera, no sudden cuts, no text.',
+      },
+    ],
+  },
+  'stage-actor-backstage-rehearsal': {
+    frames: [
+      {
+        id: 'f1',
+        fromLine: 0,
+        caption: '后台开嗓',
+        prompt:
+          'Intimate moody small-theater backstage dressing room glowing with warm round tungsten mirror bulbs, two young Japanese stage actors in period rehearsal attire beside hanging velvet costumes and wooden makeup shelves, one smiling warmly while the other practices vocal expressions.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor theater dressing room scene: warm round dressing mirror bulbs glowing softly across dark timber shelves and hanging costumes while fine dust motes float calmly in backstage air, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f2',
+        fromLine: 2,
+        caption: '对词凝神',
+        prompt:
+          'Compact quiet backstage wing corridor dimly lit in warm blue-and-amber work lights, both actors standing earnestly side by side holding plain blank cream paper scripts calmly rehearsing eye contact and final cues before curtain.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor backstage cue rehearsal scene: subtle warm amber corridor lamp shimmer across blank cream script pages and dramatic deep theater wing shadows in tense focused stillness, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f3',
+        fromLine: 4,
+        caption: '灯光亮起',
+        prompt:
+          'Edge-to-edge full-bleed theatrical stage perspective filling every pixel to all four borders with zero white outer margin: heavy deep crimson velvet stage curtains filling left, right, and top outer edges completely, warm golden oak stage planks extending off the bottom edge, and bright overhead spotlight beams glowing dramatically through dark smoky stage air.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor theater stage lighting moment: ethereal dust motes swirling slowly inside glowing golden volumetric spotlight beams above dark oak floorboards beside heavy crimson curtains, completely locked static camera, breathtaking anticipation, no text.',
+      },
+      {
+        id: 'f4',
+        fromLine: 7,
+        caption: '铃响登台',
+        prompt:
+          'Inspirational medium view at the glowing theater curtain threshold: two resolute actors exchanging an encouraging fist bump in warm amber wing glow as brilliant golden stage lights shine brightly ahead just as opening bell time arrives.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor curtain call threshold scene: brilliant golden stage spotlights shimmering eagerly beyond the curtain edge while subtle dust motes drift across the determined silhouettes, completely locked static camera, inspiring stillness, no sudden cuts, no text.',
+      },
+    ],
+  },
+  'vet-clinic-dog-checkup-vaccine': {
+    frames: [
+      {
+        id: 'f1',
+        fromLine: 0,
+        caption: '温柔接诊',
+        prompt:
+          'Bright airy sunlit neighborhood Japanese veterinary clinic examination room with pale wood paneling and soft sage walls, a smiling gentle veterinarian in clean sage scrubs greeting an owner holding a calm fluffy ginger-and-cream Shiba Inu dog perched neatly on the exam table, strictly zero wall charts or text.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor vet clinic greeting scene: soft warm window sunlight streaming across pale timber walls while the adorable Shiba Inu blinks calmly and tiny sunlit dust motes drift gently, completely locked static camera, reassuring calm stillness, no text.',
+      },
+      {
+        id: 'f2',
+        fromLine: 2,
+        caption: '细心查耳',
+        prompt:
+          'Tender close interaction at the sunlit veterinary exam table: compassionate veterinarian delicately examining a cooperative ginger Shiba Inu’s upright ear with a smooth chrome otoscope while the owner softly comforts the calm dog.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor gentle dog ear checkup: soft dappled morning sunlight gleaming gently on smooth chrome instruments and warm Shiba coat fur with calm unhurried breathing stillness, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f3',
+        fromLine: 4,
+        caption: '安心备药',
+        prompt:
+          'Warm tidy light-oak clinic counter bathed in morning sunbeams showing a small amber glass ear-drop dropper bottle with blank white collar, tiny pastel chew tablet blister tray without printing, and a warm wooden greeting dish beside softly potted greenery.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor clinic pharmacy counter still life: gentle morning sunbeams shifting slowly across amber glass bottle reflections and trembling potted leaves in calm tidy light, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f4',
+        fromLine: 5,
+        caption: '归家静休',
+        prompt:
+          'Cozy afternoon sunlit tatami-and-oak Japanese living room corner where the vaccinated ginger Shiba Inu curls up peacefully sleeping on a soft indigo woven cotton dog cushion bathed in warm golden afternoon sunbeams beside a clean water bowl.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor peaceful Shiba nap scene: warm golden afternoon window shadows swaying gently across the tatami floor and sleeping Shiba Inu cushion in deep cozy tranquility, completely locked static camera, no sudden cuts, no text.',
+      },
+    ],
+  },
+  'cooking-class-trial-with-friend': {
+    frames: [
+      {
+        id: 'f1',
+        fromLine: 0,
+        caption: '面粉趣事',
+        prompt:
+          'Cheerful sunlit neighborhood cooking studio kitchen with spacious light wood island, two smiling young Japanese friends wearing linen aprons dusted playfully with puffs of white flour around mixing bowls, whisks, and egg cartons in warm daylight.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor cooking class studio scene: delicate puffs of sunlit flour dust drifting slowly through bright studio window rays above mixing bowls and linen aprons, completely locked static camera, joyful playful stillness, no sudden cuts, no text.',
+      },
+      {
+        id: 'f2',
+        fromLine: 2,
+        caption: '试尝松饼',
+        prompt:
+          'Warm appetizing close-up across the wooden cooking island: two smiling friends leaning eagerly over a matte ceramic plate stacked with fluffy golden pan-fried soufflé pancakes dusted softly with powdered sugar, butter pat melting, and tiny fresh berries.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor fluffy pancake tasting scene: soft warm culinary steam rising gently off golden pancakes as golden maple shine glistens warmly under sunlit kitchen rays, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f3',
+        fromLine: 5,
+        caption: '利落身手',
+        prompt:
+          'Warmly lit wooden studio cooking counter showcasing neat effortless teamwork: skilled friend cleanly lifting a golden pancake with a wooden spatula from an iron skillet while tidy ceramic bowls, butter dish, and whisk gleam neatly beside sunlit herbs.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor skilled cooking demo scene: faint savory skillet warmth rising smoothly in bright window sunbeams across gleaming utensils and fresh basil leaves, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f4',
+        fromLine: 7,
+        caption: '相约下课',
+        prompt:
+          'Warm golden late-afternoon sunlight spilling across the tidy clean kitchen studio island beside two happy friends wiping down spotless indigo-and-cream linen aprons with rustic bundles of fresh dry pasta ribbons resting beside sunlit glass jars hinting at their next class.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor late-afternoon studio wrap-up scene: warm amber sunlight glowing peacefully across spotless wood worktops, glass jars, and dry golden pasta strands swaying softly in calm air, completely locked static camera, no sudden cuts, no text.',
+      },
+    ],
+  },
+  'hotel-checkin-luggage': {
+    frames: [
+      {
+        id: 'f1',
+        fromLine: 0,
+        caption: '旅店迎宾',
+        prompt:
+          'Bright welcoming boutique Japanese city hotel lobby with natural oak reception desk, warm indirect architectural lighting, seasonal ikebana branch arrangement in ceramic vessel, and a traveler pulling a neat navy rolling suitcase stepping calmly up to greet polite staff, strictly zero hotel logos or signs.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor boutique hotel lobby scene: warm indirect amber lobby lighting shimmering gently across smooth stone floors and pale oak woodwork while sunlit lobby glass glows peacefully, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f2',
+        fromLine: 2,
+        caption: '寄存行李',
+        prompt:
+          'Neat tranquil boutique hotel concierge corner beside the oak counter: polite hotel attendant attaching a crisp blank cream luggage tag onto a navy rolling hardshell suitcase set beside a tidy wooden luggage rack.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor luggage check corner scene: soft daylight reflections glimmering gently across polished oak paneling and dark terrazzo floor tiles in calm unhurried hospitality stillness, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f3',
+        fromLine: 4,
+        caption: '轻装漫游',
+        prompt:
+          'Edge-to-edge full-bleed sunny street scene filling every corner continuously to all four borders with zero white paper margin and zero rectangular card frame: sunny pastel sky filling the top edge, stone-paved promenade extending off bottom edge, quiet unadorned cedar townhouses without any fabric curtains or signs flanking left and right edges as cheerful hands-free travelers with light daypacks stroll through dappled afternoon light.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor afternoon sightseeing stroll scene: gentle sunlit tree-leaf shadows dancing softly across stone pavers while crisp breeze rustles roadside greenery in cheerful vacation stillness, completely locked static camera, no sudden cuts, no text.',
+      },
+      {
+        id: 'f4',
+        fromLine: 5,
+        caption: '二楼晨餐',
+        prompt:
+          'Bright serene morning inside the second-floor boutique hotel dining room filled with crisp early sunbeams through wide city-view windows, neatly set oak tables displaying warm croissants, steaming pour-over coffee, colorful fruit bowls, and Japanese breakfast trays.',
+        motionPrompt:
+          'Gentle seamless ambient animation of this exact watercolor morning hotel breakfast room: warm delicate wisps of coffee and soup steam curling softly into bright sunlit window rays overlooking misty city treetops, completely locked static camera, inviting peaceful stillness, no sudden cuts, no text.',
       },
     ],
   },
