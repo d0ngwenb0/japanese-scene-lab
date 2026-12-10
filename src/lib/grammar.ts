@@ -2,7 +2,7 @@ export interface GrammarPoint {
   level: string;
   num: number;
   jp: string;
-  en: string;
+  zh: string;
 }
 
 type GrammarPayload = Record<string, GrammarPoint[]>;

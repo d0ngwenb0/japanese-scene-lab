@@ -161,7 +161,7 @@ export function ScenePrintNotes({ scenario, autoFit = false, scale = 1, onScaleC
                       <span className="print-grammar-jp" lang="ja">
                         {point.jp}
                       </span>
-                      <span className="print-grammar-en">{point.en}</span>
+                      <span className="print-grammar-zh">{point.zh}</span>
                     </div>
                   ))}
                 </div>

@@ -8202,7 +8202,7 @@ dialog::backdrop {
   color: #18181b;
 }
 
-.print-grammar-en {
+.print-grammar-zh {
   font-size: calc(8pt * var(--ps));
   line-height: 1.42;
   color: #52525b;

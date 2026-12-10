@@ -397,7 +397,14 @@ export function buildMatchers(grammarData) {
     for (const item of grammarData[level]) {
       const key = `${level}#${item.num}`;
       const re = SAFE_OVERRIDES[key] || CUSTOM_MATCHERS[key] || defaultRegex(item.jp);
-      matchers.push({ level: level.toUpperCase(), num: item.num, jp: item.jp, en: item.en, re });
+      matchers.push({
+        level: level.toUpperCase(),
+        num: item.num,
+        jp: item.jp,
+        en: item.en,
+        zh: item.zh,
+        re,
+      });
     }
   }
   return matchers;
