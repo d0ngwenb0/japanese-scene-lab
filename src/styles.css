@@ -7711,8 +7711,41 @@ dialog::backdrop {
 }
 
 .print-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(10pt * var(--ps));
   padding-bottom: calc(7pt * var(--ps));
   border-bottom: 1.2pt solid #27272a;
+}
+
+.print-head-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.print-head-qr {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(2pt * var(--ps));
+}
+
+.print-qr-svg {
+  width: clamp(38pt, calc(46pt * var(--ps)), 50pt);
+  height: clamp(38pt, calc(46pt * var(--ps)), 50pt);
+  display: block;
+  border: 0.5pt solid #e4e4e7;
+  border-radius: 2pt;
+  background: #ffffff;
+}
+
+.print-qr-caption {
+  font-size: calc(6.8pt * var(--ps));
+  line-height: 1.2;
+  color: #52525b;
+  white-space: nowrap;
 }
 
 .print-meta {

@@ -22,6 +22,7 @@ export function PrintDialog({ scenario, open, onClose }: Props) {
     furigana: true,
     translation: true,
     jlptAnswer: true,
+    qrCode: true,
   });
   const [previewMode, setPreviewMode] = useState<'width' | 'page'>('width');
   const [fittedScale, setFittedScale] = useState(1);
@@ -152,6 +153,14 @@ export function PrintDialog({ scenario, open, onClose }: Props) {
               onClick={() => setOptions((prev) => ({ ...prev, translation: !prev.translation }))}
             >
               中文译文
+            </button>
+            <button
+              type="button"
+              className={options.qrCode ? 'pill is-on' : 'pill'}
+              aria-pressed={options.qrCode}
+              onClick={() => setOptions((prev) => ({ ...prev, qrCode: !prev.qrCode }))}
+            >
+              网页二维码
             </button>
             {isJlpt && (
               <button

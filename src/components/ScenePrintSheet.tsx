@@ -1,13 +1,16 @@
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { Scenario } from '../types';
 import { stripFurigana } from '../lib/copy';
 import { sceneLevel } from '../lib/jlptLevels';
 import { categoryLabel, sceneCategory } from '../lib/sceneCategories';
+import { buildShareUrl } from '../lib/share';
+import { buildQrSvgPath } from '../lib/qr';
 
 export interface PrintOptions {
   furigana: boolean;
   translation: boolean;
   jlptAnswer: boolean;
+  qrCode: boolean;
 }
 
 const RUBY_TOKEN = /\{([^{}|]+)\|([^{}|]+)\}/g;
@@ -203,12 +206,18 @@ export function ScenePrintSheet({
   const speakerMap = new Map(scenario.speakers.map((s) => [s.id, stripFurigana(s.label)]));
   const { sideBySpeaker, isMonologue } = resolveTurnSides(scenario);
 
-  const keyDeps = `${scenario.id}|${options.furigana}|${options.translation}|${options.jlptAnswer}`;
+  const keyDeps = `${scenario.id}|${options.furigana}|${options.translation}|${options.jlptAnswer}|${options.qrCode}`;
   const fittedScale = useFitA4Scale(sheetRef, contentRef, footRef, {
     enabled: autoFit,
     keyDeps,
     onScaleChange,
   });
+
+  const pageUrl = useMemo(
+    () => (options.qrCode && typeof window !== 'undefined' ? buildShareUrl(scenario.id) : ''),
+    [options.qrCode, scenario.id],
+  );
+  const qrData = useMemo(() => (pageUrl ? buildQrSvgPath(pageUrl) : null), [pageUrl]);
 
   const appliedScale = autoFit ? fittedScale : scale;
 
@@ -222,24 +231,41 @@ export function ScenePrintSheet({
     >
       <div className="print-sheet-content" ref={contentRef}>
         <header className="print-head">
-          <div className="print-meta">
-            <span className="print-badge">{sceneLevel(scenario)}</span>
-            <span className="print-meta-text">{categoryLabel(sceneCategory(scenario))}</span>
-            <span className="print-meta-sep" aria-hidden="true">
-              ·
-            </span>
-            <span className="print-meta-text">{sceneKindLabel(scenario)}</span>
-            <span className="print-meta-sep" aria-hidden="true">
-              ·
-            </span>
-            <span className="print-meta-text">
-              共 {scenario.lines.length} {unit}
-            </span>
+          <div className="print-head-main">
+            <div className="print-meta">
+              <span className="print-badge">{sceneLevel(scenario)}</span>
+              <span className="print-meta-text">{categoryLabel(sceneCategory(scenario))}</span>
+              <span className="print-meta-sep" aria-hidden="true">
+                ·
+              </span>
+              <span className="print-meta-text">{sceneKindLabel(scenario)}</span>
+              <span className="print-meta-sep" aria-hidden="true">
+                ·
+              </span>
+              <span className="print-meta-text">
+                共 {scenario.lines.length} {unit}
+              </span>
+            </div>
+            <h1 className="print-title" lang="ja">
+              <PrintFurigana text={scenario.title} showFurigana={options.furigana} />
+            </h1>
+            {options.translation && <p className="print-title-zh">{scenario.titleZh}</p>}
           </div>
-          <h1 className="print-title" lang="ja">
-            <PrintFurigana text={scenario.title} showFurigana={options.furigana} />
-          </h1>
-          {options.translation && <p className="print-title-zh">{scenario.titleZh}</p>}
+          {options.qrCode && qrData && (
+            <div className="print-head-qr">
+              <svg
+                className="print-qr-svg"
+                viewBox={`0 0 ${qrData.size} ${qrData.size}`}
+                shapeRendering="crispEdges"
+                role="img"
+                aria-label="本场景网页二维码"
+              >
+                <rect width="100%" height="100%" fill="#ffffff" />
+                <path d={qrData.path} fill="#09090b" />
+              </svg>
+              <span className="print-qr-caption">扫码精听</span>
+            </div>
+          )}
         </header>
 
         <section className="print-body" aria-label="场景正文">
