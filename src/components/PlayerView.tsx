@@ -12,7 +12,7 @@ import type { Line, LoopMode, Scenario, Settings, ThemeMode } from '../types';
 import type { WeatherState } from '../lib/useWeather';
 import { Furigana } from '../lib/furigana';
 import { usePlayer } from '../lib/usePlayer';
-import { BackIcon, CopyIcon, EyeIcon, EyeOffIcon, LoopAllIcon, LoopOneIcon, LyricsIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, ReplayIcon, ShareIcon, ShuffleIcon, SparklesIcon, StarIcon } from './Icons';
+import { BackIcon, CopyIcon, EyeIcon, EyeOffIcon, LoopAllIcon, LoopOneIcon, LyricsIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, PrintIcon, ReplayIcon, ShareIcon, ShuffleIcon, SparklesIcon, StarIcon } from './Icons';
 import { copyText, formatLine, formatScene, stripFurigana } from '../lib/copy';
 import { ThemeToggle } from './ThemeToggle';
 import { PlaybackTimer } from './PlaybackTimer';
@@ -26,6 +26,7 @@ import { SceneSwitcher } from './SceneSwitcher';
 import { MobileMoreMenu } from './MobileMoreMenu';
 import { AiChat } from './AiChat';
 import { ShareDialog } from './ShareDialog';
+import { PrintDialog } from './PrintDialog';
 import { PassageList } from './PassageList';
 import { FocusLyricsOverlay } from './FocusLyricsOverlay';
 import { SceneTimePill } from './SceneTimePill';
@@ -101,11 +102,13 @@ export function PlayerView({
 }: Props) {
   const [pausedByAi, setPausedByAi] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [printOpen, setPrintOpen] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
   const transcriptRegionId = useId();
 
   useEffect(() => {
     setShowTranscript(false);
+    setPrintOpen(false);
   }, [scenario.id]);
 
   const initialIndex = useMemo(() => {
@@ -551,6 +554,15 @@ export function PlayerView({
             <button
               type="button"
               className="tool-btn"
+              onClick={() => setPrintOpen(true)}
+              aria-label="打印场景讲义（A4 单页）"
+              title="打印为 1 页 A4"
+            >
+              <PrintIcon width={16} height={16} />
+            </button>
+            <button
+              type="button"
+              className="tool-btn"
               onClick={() => setShareOpen(true)}
               aria-label="分享场景"
               title="分享场景"
@@ -859,6 +871,12 @@ export function PlayerView({
         currentLine={line}
         currentLineIndex={index}
         onClose={() => setShareOpen(false)}
+      />
+
+      <PrintDialog
+        scenario={scenario}
+        open={printOpen}
+        onClose={() => setPrintOpen(false)}
       />
 
       {focusMode && (

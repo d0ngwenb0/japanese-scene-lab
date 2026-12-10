@@ -426,3 +426,13 @@ export function HeadphonesIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function PrintIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M6 9V4h12v5" />
+      <rect x="4" y="9" width="16" height="8" rx="2" />
+      <path d="M7 15h10v5H7z" />
+    </svg>
+  );
+}
