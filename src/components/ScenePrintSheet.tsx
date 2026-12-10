@@ -11,6 +11,8 @@ export interface PrintOptions {
   translation: boolean;
   jlptAnswer: boolean;
   qrCode: boolean;
+  /** 第二页：单词 + 语法讲义 */
+  notes: boolean;
 }
 
 const RUBY_TOKEN = /\{([^{}|]+)\|([^{}|]+)\}/g;
@@ -72,7 +74,7 @@ interface FitOptions {
  * 通过 8 步二分查找自动计算 `--print-scale`，
  * 确保从最短 6 句到最长 N1 JLPT（1,333 字）的所有场景均恰好适配在单页 A4 内。
  */
-function useFitA4Scale(
+export function useFitA4Scale(
   sheetRef: React.RefObject<HTMLElement | null>,
   contentRef: React.RefObject<HTMLDivElement | null>,
   footRef: React.RefObject<HTMLElement | null>,
@@ -186,6 +188,8 @@ interface Props {
   autoFit?: boolean;
   scale?: number;
   onScaleChange?: (scale: number) => void;
+  /** 页脚页码标签，例如「A4 · 1 / 2」 */
+  pageLabel?: string;
 }
 
 export function ScenePrintSheet({
@@ -194,6 +198,7 @@ export function ScenePrintSheet({
   autoFit = false,
   scale = 1,
   onScaleChange,
+  pageLabel = 'A4 · 1 / 1',
 }: Props) {
   const sheetRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -370,7 +375,7 @@ export function ScenePrintSheet({
 
       <footer className="print-foot" ref={footRef}>
         <span>Scene Lab · 场景日语精听讲义</span>
-        <span>A4 · 1 / 1</span>
+        <span>{pageLabel}</span>
       </footer>
     </article>
   );

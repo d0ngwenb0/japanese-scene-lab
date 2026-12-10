@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import type { Scenario } from '../types';
 import { CloseIcon, PrintIcon } from './Icons';
 import { ScenePrintSheet, type PrintOptions } from './ScenePrintSheet';
+import { ScenePrintNotes } from './ScenePrintNotes';
 
 interface Props {
   scenario: Scenario;
@@ -23,9 +24,11 @@ export function PrintDialog({ scenario, open, onClose }: Props) {
     translation: true,
     jlptAnswer: true,
     qrCode: true,
+    notes: true,
   });
   const [previewMode, setPreviewMode] = useState<'width' | 'page'>('width');
   const [fittedScale, setFittedScale] = useState(1);
+  const [fittedScaleNotes, setFittedScaleNotes] = useState(1);
   const [previewZoom, setPreviewZoom] = useState(0.9);
 
   useEffect(() => {
@@ -77,6 +80,7 @@ export function PrintDialog({ scenario, open, onClose }: Props) {
     const stage = stageRef.current;
     if (!stage) return;
 
+    const pageCount = options.notes ? 2 : 1;
     const updateZoom = () => {
       if (previewMode === 'width') {
         const w = Math.max(180, stage.clientWidth - 36);
@@ -84,7 +88,7 @@ export function PrintDialog({ scenario, open, onClose }: Props) {
       } else {
         const w = Math.max(120, stage.clientWidth - 24);
         const h = Math.max(160, stage.clientHeight - 24);
-        setPreviewZoom(Math.max(0.2, Math.min(w / A4_PX_W, h / A4_PX_H, 0.95)));
+        setPreviewZoom(Math.max(0.2, Math.min(w / A4_PX_W, h / (A4_PX_H * pageCount), 0.95)));
       }
     };
 
@@ -92,10 +96,22 @@ export function PrintDialog({ scenario, open, onClose }: Props) {
     const ro = new ResizeObserver(updateZoom);
     ro.observe(stage);
     return () => ro.disconnect();
-  }, [open, previewMode]);
+  }, [open, previewMode, options.notes]);
 
   const isJlpt = scenario.kind === 'jlpt' && Boolean(scenario.jlpt);
   const scalePct = Math.round(fittedScale * 100);
+  const page1Label = options.notes ? 'A4 · 1 / 2' : 'A4 · 1 / 1';
+
+  const renderPage1 = (autoFit: boolean, scale: number, onScale?: (s: number) => void) => (
+    <ScenePrintSheet
+      scenario={scenario}
+      options={options}
+      autoFit={autoFit}
+      scale={scale}
+      onScaleChange={onScale}
+      pageLabel={page1Label}
+    />
+  );
 
   return (
     <>
@@ -105,12 +121,10 @@ export function PrintDialog({ scenario, open, onClose }: Props) {
           aria-hidden="true"
           {...({ inert: '' } as Record<string, string>)}
         >
-          <ScenePrintSheet
-            scenario={scenario}
-            options={options}
-            autoFit
-            onScaleChange={setFittedScale}
-          />
+          {renderPage1(true, fittedScale, setFittedScale)}
+          {options.notes && (
+            <ScenePrintNotes scenario={scenario} autoFit onScaleChange={setFittedScaleNotes} />
+          )}
         </div>,
         document.body,
       )}
@@ -125,7 +139,7 @@ export function PrintDialog({ scenario, open, onClose }: Props) {
         <div className="print-dialog-inner">
           <div className="print-dialog-head">
             <h1 className="print-dialog-title" id={titleId}>
-              打印为 1 页 A4 讲义
+              打印为 A4 讲义
             </h1>
             <button
               type="button"
@@ -153,6 +167,14 @@ export function PrintDialog({ scenario, open, onClose }: Props) {
               onClick={() => setOptions((prev) => ({ ...prev, translation: !prev.translation }))}
             >
               中文译文
+            </button>
+            <button
+              type="button"
+              className={options.notes ? 'pill is-on' : 'pill'}
+              aria-pressed={options.notes}
+              onClick={() => setOptions((prev) => ({ ...prev, notes: !prev.notes }))}
+            >
+              单词与语法
             </button>
             <button
               type="button"
@@ -197,29 +219,37 @@ export function PrintDialog({ scenario, open, onClose }: Props) {
             ref={stageRef}
             data-preview-mode={previewMode}
           >
-            <div
-              className="print-preview-frame"
-              style={{
-                width: `${Math.round(A4_PX_W * previewZoom)}px`,
-                height: `${Math.round(A4_PX_H * previewZoom)}px`,
-              }}
-            >
+            <div className="print-preview-pages">
               <div
-                className="print-preview-paper"
-                style={{ transform: `scale(${previewZoom})` }}
+                className="print-preview-frame"
+                style={{
+                  width: `${Math.round(A4_PX_W * previewZoom)}px`,
+                  height: `${Math.round(A4_PX_H * previewZoom)}px`,
+                }}
               >
-                <ScenePrintSheet
-                  scenario={scenario}
-                  options={options}
-                  scale={fittedScale}
-                />
+                <div className="print-preview-paper" style={{ transform: `scale(${previewZoom})` }}>
+                  {renderPage1(false, fittedScale)}
+                </div>
               </div>
+              {options.notes && (
+                <div
+                  className="print-preview-frame"
+                  style={{
+                    width: `${Math.round(A4_PX_W * previewZoom)}px`,
+                    height: `${Math.round(A4_PX_H * previewZoom)}px`,
+                  }}
+                >
+                  <div className="print-preview-paper" style={{ transform: `scale(${previewZoom})` }}>
+                    <ScenePrintNotes scenario={scenario} scale={fittedScaleNotes} />
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
           <div className="print-dialog-foot">
             <span className="print-fit-status">
-              已自动适配 1 页 A4 · 字号比例 {scalePct}%
+              已自动适配 · 第 1 页字号比例 {scalePct}%{options.notes ? ' · 共 2 页' : ''}
             </span>
             <div className="print-dialog-actions">
               <button

@@ -7546,7 +7546,7 @@ dialog::backdrop {
   left: -10000px;
   top: 0;
   width: 184mm;
-  height: 274mm;
+  height: auto;
   visibility: hidden;
   pointer-events: none;
   z-index: -1;
@@ -7663,6 +7663,13 @@ dialog::backdrop {
   color: #18181b;
 }
 
+.print-preview-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
 .print-dialog-foot {
   display: flex;
   flex-wrap: wrap;
@@ -7733,8 +7740,8 @@ dialog::backdrop {
 }
 
 .print-qr-svg {
-  width: clamp(38pt, calc(46pt * var(--ps)), 50pt);
-  height: clamp(38pt, calc(46pt * var(--ps)), 50pt);
+  width: clamp(54pt, calc(64pt * var(--ps)), 68pt);
+  height: clamp(54pt, calc(64pt * var(--ps)), 68pt);
   display: block;
   border: 0.5pt solid #e4e4e7;
   border-radius: 2pt;
@@ -8074,6 +8081,139 @@ dialog::backdrop {
   color: #71717a;
 }
 
+/* ---------- 第二页：单词与语法讲义 ---------- */
+.print-notes-head {
+  display: flex;
+  flex-direction: column;
+  gap: calc(3pt * var(--ps));
+  padding-bottom: calc(7pt * var(--ps));
+  border-bottom: 1.2pt solid #27272a;
+}
+
+.print-notes-title {
+  margin: 0;
+  font-size: calc(13.5pt * var(--ps));
+  font-weight: 700;
+  line-height: 1.45;
+  color: #09090b;
+}
+
+.print-notes-section {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4pt * var(--ps));
+}
+
+.print-notes-h {
+  margin: 0;
+  padding-left: calc(6pt * var(--ps));
+  border-left: 2.4pt solid #27272a;
+  font-size: calc(9.6pt * var(--ps));
+  font-weight: 700;
+  line-height: 1.3;
+  color: #18181b;
+}
+
+.print-vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(3.5pt * var(--ps)) calc(9pt * var(--ps));
+}
+
+.print-vocab-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.5pt * var(--ps));
+  padding: calc(2.5pt * var(--ps)) 0;
+  border-bottom: 0.5pt dashed #e4e4e7;
+}
+
+.print-vocab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(3pt * var(--ps));
+}
+
+.print-vocab-term {
+  font-size: calc(10pt * var(--ps));
+  font-weight: 700;
+  line-height: 1.4;
+  color: #18181b;
+}
+
+.print-vocab-reading {
+  font-size: calc(7.6pt * var(--ps));
+  color: #52525b;
+}
+
+.print-vocab-pos {
+  padding: calc(0.5pt * var(--ps)) calc(3.5pt * var(--ps));
+  border: 0.6pt solid #d98a73;
+  border-radius: 2pt;
+  background: #fdf4f0;
+  font-size: calc(6.8pt * var(--ps));
+  line-height: 1.3;
+  color: #9a3412;
+}
+
+.print-vocab-meaning {
+  font-size: calc(8.2pt * var(--ps));
+  line-height: 1.42;
+  color: #3f3f46;
+}
+
+.print-vocab-lemma {
+  color: #71717a;
+}
+
+.print-grammar-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2.5pt * var(--ps));
+}
+
+.print-grammar-item {
+  display: grid;
+  grid-template-columns: calc(22pt * var(--ps)) minmax(0, 1.4fr) minmax(0, 2fr);
+  gap: calc(6pt * var(--ps));
+  align-items: baseline;
+  padding: calc(2pt * var(--ps)) 0;
+  border-bottom: 0.5pt dashed #e4e4e7;
+}
+
+.print-grammar-level {
+  padding: calc(0.5pt * var(--ps)) calc(3.5pt * var(--ps));
+  border: 0.75pt solid #27272a;
+  border-radius: 2pt;
+  background: #f4f4f5;
+  font-size: calc(7.4pt * var(--ps));
+  font-weight: 700;
+  line-height: 1.3;
+  color: #18181b;
+  text-align: center;
+}
+
+.print-grammar-jp {
+  font-size: calc(9.2pt * var(--ps));
+  font-weight: 700;
+  line-height: 1.4;
+  color: #18181b;
+}
+
+.print-grammar-en {
+  font-size: calc(8pt * var(--ps));
+  line-height: 1.42;
+  color: #52525b;
+}
+
+.print-notes-empty {
+  margin: 0;
+  font-size: calc(8.6pt * var(--ps));
+  color: #71717a;
+}
+
 @page {
   size: A4 portrait;
   margin: 11mm 13mm;
@@ -8114,16 +8254,22 @@ dialog::backdrop {
     left: auto !important;
     top: auto !important;
     width: 184mm !important;
-    height: 274mm !important;
-    max-height: 274mm !important;
-    overflow: hidden !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
     visibility: visible !important;
     pointer-events: auto !important;
     z-index: 1 !important;
     margin: 0 auto !important;
-    break-inside: avoid;
-    page-break-inside: avoid;
-    break-after: avoid;
-    page-break-after: avoid;
+  }
+
+  .print-portal .print-sheet {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-portal .print-sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
   }
 }
