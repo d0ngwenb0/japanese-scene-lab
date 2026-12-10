@@ -88,11 +88,11 @@ function useFitA4Scale(
     const footHeight = footRef.current?.offsetHeight ?? 24;
     const targetHeight = Math.max(100, (totalHeight - footHeight - 6) * 0.985);
 
-    let lo = 0.56;
+    let lo = 0.50;
     let hi = 1.18;
     let best = lo;
 
-    for (let step = 0; step < 8; step += 1) {
+    for (let step = 0; step < 9; step += 1) {
       const mid = (lo + hi) / 2;
       sheet.style.setProperty('--print-scale', mid.toFixed(4));
       if (content.scrollHeight <= targetHeight) {
@@ -136,6 +136,47 @@ function sceneKindLabel(scenario: Scenario): string {
   return '情景对话';
 }
 
+type TurnRole = 'left' | 'right' | 'narrator';
+
+function resolveTurnSides(scenario: Scenario): {
+  sideBySpeaker: Map<string, TurnRole>;
+  isMonologue: boolean;
+} {
+  const sideBySpeaker = new Map<string, TurnRole>();
+  const hasExplicitSelf = scenario.speakers.some((s) => s.self);
+  if (hasExplicitSelf) {
+    for (const s of scenario.speakers) {
+      sideBySpeaker.set(s.id, s.self ? 'right' : 'left');
+    }
+    return { sideBySpeaker, isMonologue: false };
+  }
+
+  const narratorIds = new Set<string>();
+  for (const s of scenario.speakers) {
+    if (s.id === 'narrator' || stripFurigana(s.label).includes('ナレーター')) {
+      narratorIds.add(s.id);
+      sideBySpeaker.set(s.id, 'narrator');
+    }
+  }
+
+  const nonNarratorOrder: string[] = [];
+  for (const line of scenario.lines) {
+    if (narratorIds.has(line.speaker)) continue;
+    if (!nonNarratorOrder.includes(line.speaker)) {
+      nonNarratorOrder.push(line.speaker);
+    }
+  }
+
+  nonNarratorOrder.forEach((speakerId, idx) => {
+    sideBySpeaker.set(speakerId, idx % 2 === 1 ? 'right' : 'left');
+  });
+
+  return {
+    sideBySpeaker,
+    isMonologue: nonNarratorOrder.length <= 1,
+  };
+}
+
 interface Props {
   scenario: Scenario;
   options: PrintOptions;
@@ -159,7 +200,8 @@ export function ScenePrintSheet({
   const isPassage = kind === 'passage';
   const isJlpt = kind === 'jlpt' && Boolean(scenario.jlpt);
   const unit = isPassage ? '段' : '句';
-  const speakerMap = new Map(scenario.speakers.map((s) => [s.id, s.label]));
+  const speakerMap = new Map(scenario.speakers.map((s) => [s.id, stripFurigana(s.label)]));
+  const { sideBySpeaker, isMonologue } = resolveTurnSides(scenario);
 
   const keyDeps = `${scenario.id}|${options.furigana}|${options.translation}|${options.jlptAnswer}`;
   const fittedScale = useFitA4Scale(sheetRef, contentRef, footRef, {
@@ -216,18 +258,41 @@ export function ScenePrintSheet({
               ))}
             </div>
           ) : (
-            <div className="print-dialogue-list">
+            <div className={isMonologue ? 'print-dialogue-list is-monologue' : 'print-dialogue-list'}>
               {scenario.lines.map((item, i) => {
-                const speakerLabel = speakerMap.get(item.speaker) ?? item.speaker;
-                return (
-                  <div key={item.id} className="print-line-row">
-                    <div className="print-line-gutter">
-                      <span className="print-index">{String(i + 1).padStart(2, '0')}</span>
-                      <span className="print-speaker" lang="ja">
-                        {speakerLabel}
-                      </span>
+                const speakerLabel = speakerMap.get(item.speaker) ?? stripFurigana(item.speaker);
+                const role = sideBySpeaker.get(item.speaker) ?? 'left';
+                const num = String(i + 1).padStart(2, '0');
+                if (role === 'narrator') {
+                  return (
+                    <div key={item.id} className="print-turn is-narrator">
+                      <div className="print-narrator-box">
+                        <div className="print-bubble-meta">
+                          <span className="print-index">{num}</span>
+                          <span className="print-speaker" lang="ja">
+                            {speakerLabel}
+                          </span>
+                        </div>
+                        <p className="print-ja" lang="ja">
+                          <PrintFurigana text={item.ja} showFurigana={options.furigana} />
+                        </p>
+                        {options.translation && <p className="print-zh">{item.zh}</p>}
+                      </div>
                     </div>
-                    <div className="print-text-col">
+                  );
+                }
+                return (
+                  <div key={item.id} className={`print-turn is-${role}`}>
+                    <div className="print-bubble">
+                      <div className="print-bubble-meta">
+                        <span className="print-avatar" aria-hidden="true">
+                          {speakerLabel.slice(0, 1)}
+                        </span>
+                        <span className="print-speaker" lang="ja">
+                          {speakerLabel}
+                        </span>
+                        <span className="print-index">{num}</span>
+                      </div>
                       <p className="print-ja" lang="ja">
                         <PrintFurigana text={item.ja} showFurigana={options.furigana} />
                       </p>

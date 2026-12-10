@@ -23,8 +23,9 @@ export function PrintDialog({ scenario, open, onClose }: Props) {
     translation: true,
     jlptAnswer: true,
   });
+  const [previewMode, setPreviewMode] = useState<'width' | 'page'>('width');
   const [fittedScale, setFittedScale] = useState(1);
-  const [previewZoom, setPreviewZoom] = useState(0.42);
+  const [previewZoom, setPreviewZoom] = useState(0.9);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -76,17 +77,21 @@ export function PrintDialog({ scenario, open, onClose }: Props) {
     if (!stage) return;
 
     const updateZoom = () => {
-      const w = Math.max(120, stage.clientWidth - 20);
-      const h = Math.max(160, stage.clientHeight - 20);
-      const next = Math.min(w / A4_PX_W, h / A4_PX_H, 0.85);
-      setPreviewZoom(Math.max(0.2, next));
+      if (previewMode === 'width') {
+        const w = Math.max(180, stage.clientWidth - 36);
+        setPreviewZoom(Math.max(0.35, Math.min(w / A4_PX_W, 1.05)));
+      } else {
+        const w = Math.max(120, stage.clientWidth - 24);
+        const h = Math.max(160, stage.clientHeight - 24);
+        setPreviewZoom(Math.max(0.2, Math.min(w / A4_PX_W, h / A4_PX_H, 0.95)));
+      }
     };
 
     updateZoom();
     const ro = new ResizeObserver(updateZoom);
     ro.observe(stage);
     return () => ro.disconnect();
-  }, [open]);
+  }, [open, previewMode]);
 
   const isJlpt = scenario.kind === 'jlpt' && Boolean(scenario.jlpt);
   const scalePct = Math.round(fittedScale * 100);
@@ -158,9 +163,31 @@ export function PrintDialog({ scenario, open, onClose }: Props) {
                 答案与解析
               </button>
             )}
+            <div className="print-mode-switch" role="group" aria-label="预览缩放">
+              <button
+                type="button"
+                className={previewMode === 'width' ? 'pill is-on' : 'pill'}
+                aria-pressed={previewMode === 'width'}
+                onClick={() => setPreviewMode('width')}
+              >
+                适合宽度
+              </button>
+              <button
+                type="button"
+                className={previewMode === 'page' ? 'pill is-on' : 'pill'}
+                aria-pressed={previewMode === 'page'}
+                onClick={() => setPreviewMode('page')}
+              >
+                整页全览
+              </button>
+            </div>
           </div>
 
-          <div className="print-preview-stage" ref={stageRef}>
+          <div
+            className="print-preview-stage"
+            ref={stageRef}
+            data-preview-mode={previewMode}
+          >
             <div
               className="print-preview-frame"
               style={{
