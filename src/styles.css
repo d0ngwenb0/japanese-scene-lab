@@ -8312,13 +8312,13 @@ body::before {
     radial-gradient(840px 740px at 8% 66%, color-mix(in srgb, var(--peer) 15%, transparent), transparent 66%);
 }
 
-/* —— 悬浮/粘性层：强模糊玻璃 —— */
+/* —— 悬浮/粘性层 ——
+ * 顶部粘性栏用实色：backdrop-filter 在 position:sticky 上会在顶端留出空隙/发白，
+ * 故顶栏不参与磨砂，保持原始实色表面，其它玻璃部位不受影响。 */
 .topbar,
 .player-bar {
-  background-color: var(--glass-chrome);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border-bottom-color: var(--glass-border);
+  background-color: var(--surface);
+  border-bottom-color: var(--border);
 }
 
 .ai-pane {
@@ -8328,7 +8328,7 @@ body::before {
 }
 
 .playbar {
-  background-color: var(--glass-chrome);
+  background-color: var(--glass-tint-strong);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border-color: var(--glass-border);
