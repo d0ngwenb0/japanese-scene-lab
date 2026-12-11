@@ -13,9 +13,12 @@
     "scene:new": "node scripts/generate-scene.mjs",
     "glossary:gen": "node scripts/generate-glossary.mjs",
     "grammar:gen": "node scripts/generate-grammar.mjs",
+    "typecheck": "tsc --noEmit",
     "check": "node scripts/check-content.mjs",
     "prebuild": "npm run check",
-    "corpus:check": "node scripts/check-corpus.mjs"
+    "corpus:check": "node scripts/check-corpus.mjs",
+    "check-corpus": "node scripts/check-corpus.mjs",
+    "grammar:check": "node scripts/check-grammar-coverage.mjs"
   },
   "dependencies": {
     "qrcode": "^1.5.4",

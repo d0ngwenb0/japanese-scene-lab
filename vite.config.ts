@@ -37,8 +37,24 @@ export default defineConfig({
       workbox: {
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html}'],
+        // 2.5MB 词库 / 语法大 chunk 不放进预缓存，首次用到时再缓存，避免每个访客都下载。
+        globIgnores: ['**/glossary-*.js', '**/grammar-*.js'],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
+          {
+            urlPattern: /\/assets\/(?:glossary|grammar)-.*\.js$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'scene-lab-data-v1',
+              expiration: {
+                maxEntries: 4,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
           {
             urlPattern: ({ url }) => /\.(?:mp3|wav|ogg)$/i.test(url.pathname),
             handler: 'CacheFirst',

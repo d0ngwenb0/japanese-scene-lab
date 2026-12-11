@@ -82,21 +82,8 @@ export default function App() {
   }, [resolvedTheme, settings.palette, active]);
 
   useEffect(() => {
-    if (active) {
-      void ensureGlossaryLoaded();
-      return;
-    }
-    const ric = (window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    }).requestIdleCallback;
-    const cic = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
-    if (typeof ric === 'function') {
-      const id = ric(() => void ensureGlossaryLoaded(), { timeout: 1200 });
-      return () => cic?.(id);
-    }
-    const timer = window.setTimeout(() => void ensureGlossaryLoaded(), 300);
-    return () => window.clearTimeout(timer);
+    // 只在真正打开场景时按需加载词库；列表页不再无条件预取 2.5MB。
+    if (active) void ensureGlossaryLoaded();
   }, [active]);
 
   const [autoPlayNext, setAutoPlayNext] = useState(false);
