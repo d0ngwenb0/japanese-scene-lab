@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import scenariosData from './data/scenarios.json';
 import type { Scenario, Settings, ThemeMode } from './types';
+import { loadScenarios } from './lib/scenarios';
 import { loadState, saveState } from './lib/storage';
 import { useFavorites } from './lib/favorites';
 import { useWeather } from './lib/useWeather';
@@ -13,9 +13,6 @@ import { PullToRefresh } from './components/PullToRefresh';
 import { GlossaryTooltip, type GlossaryAskPayload } from './components/GlossaryTooltip';
 import { ensureGlossaryLoaded } from './lib/glossary';
 
-// scenarios.json 按新增时间顺序追加，前端展示按最新优先倒序排列。
-const scenarios = [...(scenariosData as Scenario[])].reverse();
-
 function readRoute(): { sceneId: string | null; lineId?: string } {
   const match = window.location.hash.match(/^#\/s\/([a-z0-9-]+)(?:\?([^#]*))?/i);
   if (!match) return { sceneId: null };
@@ -25,12 +22,26 @@ function readRoute(): { sceneId: string | null; lineId?: string } {
 
 export default function App() {
   const [state, setState] = useState(loadState);
+  const [scenarios, setScenarios] = useState<Scenario[]>([]);
+  const [scenesLoaded, setScenesLoaded] = useState(false);
   const [route, setRoute] = useState(readRoute);
   const [systemDark, setSystemDark] = useState(
     () => window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false,
   );
 
   const { settings } = state;
+
+  useEffect(() => {
+    let alive = true;
+    void loadScenarios().then((list) => {
+      if (!alive) return;
+      setScenarios(list);
+      setScenesLoaded(true);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const weatherState = useWeather(settings.weather);
 
@@ -56,7 +67,7 @@ export default function App() {
 
   const active = useMemo(
     () => scenarios.find((scene) => scene.id === route.sceneId) ?? null,
-    [route.sceneId],
+    [scenarios, route.sceneId],
   );
 
   const edgeRef = useRef<HTMLDivElement>(null);
@@ -146,7 +157,7 @@ export default function App() {
     } else {
       window.location.hash = `#/s/${next.id}`;
     }
-  }, [active]);
+  }, [active, scenarios]);
 
   const updateSettings = useCallback((patch: Partial<Settings>) => {
     setState((prev) => ({ ...prev, settings: { ...prev.settings, ...patch } }));
@@ -193,6 +204,17 @@ export default function App() {
     },
     [updateSettings],
   );
+
+  if (!scenesLoaded) {
+    return (
+      <div className="app" aria-busy="true">
+        <div className="app-boot">
+          <div className="app-boot-ring" />
+          <span className="app-boot-text">加载中…</span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="app">
