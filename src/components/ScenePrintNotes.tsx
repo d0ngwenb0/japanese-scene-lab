@@ -159,7 +159,7 @@ export function ScenePrintNotes({ scenario, autoFit = false, scale = 1, onScaleC
                     <div key={`${point.level}-${point.num}`} className="print-grammar-item">
                       <span className="print-grammar-level">{point.level}</span>
                       <span className="print-grammar-jp" lang="ja">
-                        {point.jp}
+                        {point.label}
                       </span>
                       <span className="print-grammar-zh">{point.zh}</span>
                     </div>

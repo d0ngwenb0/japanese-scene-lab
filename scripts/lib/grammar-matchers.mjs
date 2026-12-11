@@ -403,6 +403,7 @@ export function buildMatchers(grammarData) {
         jp: item.jp,
         en: item.en,
         zh: item.zh,
+        label: item.label,
         re,
       });
     }

@@ -5,7 +5,7 @@
  * 过滤：仅保留清洗后长度 ≥ 3 字（剔除で/か/が/から 等单字助词与基本助动词），
  *       并排除だ/です・お/ご・でしょう・だろう 等几乎每句都命中的套话。
  * 排序：先场景本级，再等级升序，同级内更长的（更具体）优先；每场景最多 14 条。
- * 输出：{ "<sceneId>": [{ "level","num","jp","zh" }] }
+ * 输出：{ "<sceneId>": [{ "level","num","label","zh" }] }
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -38,7 +38,7 @@ for (const sc of scenarios) {
   for (const m of matchers) {
     if (clean(m.jp).length < 3 || TRIVIAL.has(m.jp)) continue;
     if (texts.some((t) => m.re.test(t))) {
-      hits.push({ level: m.level, num: m.num, jp: m.jp, zh: m.zh });
+      hits.push({ level: m.level, num: m.num, label: m.label, zh: m.zh });
     }
   }
   hits.sort((a, b) => {
@@ -48,7 +48,7 @@ for (const sc of scenarios) {
     if (LEVEL_ORDER[a.level] !== LEVEL_ORDER[b.level]) {
       return LEVEL_ORDER[a.level] - LEVEL_ORDER[b.level];
     }
-    return clean(b.jp).length - clean(a.jp).length;
+    return clean(b.label).length - clean(a.label).length;
   });
   out[sc.id] = hits.slice(0, MAX_PER_SCENE);
   total += out[sc.id].length;

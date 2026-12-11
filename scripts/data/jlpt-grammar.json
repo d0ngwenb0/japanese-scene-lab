@@ -5,588 +5,672 @@
       "jp": "ちゃいけない・じゃいけない",
       "romaji": "cha ikenai / ja ikenai",
       "en": "must not do (spoken Japanese)",
-      "zh": "不许做；不可以（口语）"
+      "zh": "不能做～，不可以～（口语）",
+      "label": "ちゃいけない・じゃいけない"
     },
     {
       "num": 2,
       "jp": "だ / です",
       "romaji": "da / desu",
       "en": "to be (am, is, are, were, used to)",
-      "zh": "是（肯定判断）"
+      "zh": "是～（表示断定，简体/敬体）",
+      "label": "だ・です"
     },
     {
       "num": 3,
       "jp": "だけ",
       "romaji": "dake",
       "en": "only; just; as much as ~",
-      "zh": "仅仅；只有；尽～"
+      "zh": "只～，仅仅～（限定范围）",
+      "label": "だけ"
     },
     {
       "num": 4,
       "jp": "だろう",
       "romaji": "darou",
       "en": "I think; it seems; probably; right?",
-      "zh": "吧；大概；我想（简体）"
+      "zh": "大概～吧，～吧（推测，简体）",
+      "label": "だろう"
     },
     {
       "num": 5,
       "jp": "で",
       "romaji": "de",
       "en": "in; at; on; by; with; via ~",
-      "zh": "在（场所）；用（方式）"
+      "zh": "在～（场所），用～（手段或材料）",
+      "label": "で"
     },
     {
       "num": 6,
       "jp": "でも",
       "romaji": "demo",
       "en": "but; however; though ~",
-      "zh": "但是；不过；即使～"
+      "zh": "但是，不过；哪怕～也～",
+      "label": "でも"
     },
     {
       "num": 7,
       "jp": "でしょう",
       "romaji": "deshou",
       "en": "I think; it seems; probably; right?",
-      "zh": "吧；大概；我想（礼貌）"
+      "zh": "大概～吧，～吧（推测或确认，敬体）",
+      "label": "でしょう"
     },
     {
       "num": 8,
       "jp": "どんな",
       "romaji": "donna",
       "en": "what kind of; what sort of",
-      "zh": "什么样的；怎样的"
+      "zh": "什么样的～（询问性质）",
+      "label": "どんな"
     },
     {
       "num": 9,
       "jp": "どうして",
       "romaji": "doushite",
       "en": "why; for what reason; how",
-      "zh": "为什么；怎么"
+      "zh": "为什么，怎么（询问原因）",
+      "label": "どうして"
     },
     {
       "num": 10,
       "jp": "どうやって",
       "romaji": "douyatte",
       "en": "how; in what way; by what means​",
-      "zh": "怎样；如何；用什么方法"
+      "zh": "怎么，如何（询问方式方法）",
+      "label": "どうやって"
     },
     {
       "num": 11,
       "jp": "が",
       "romaji": "ga",
       "en": "subject marker; however; but ~",
-      "zh": "主语助词；但是～"
+      "zh": "提示主语；但是，然而（表转折）",
+      "label": "が"
     },
     {
       "num": 12,
       "jp": "があります",
       "romaji": "ga arimasu",
       "en": "there is; is (non-living things)",
-      "zh": "有；存在（无生命）"
+      "zh": "有～，在～（用于无生命事物）",
+      "label": "があります"
     },
     {
       "num": 13,
       "jp": "がほしい",
       "romaji": "ga hoshii",
       "en": "to want something",
-      "zh": "想要（某物）"
+      "zh": "想要～（表达愿望）",
+      "label": "がほしい"
     },
     {
       "num": 14,
       "jp": "がいます",
       "romaji": "ga imasu",
       "en": "there is; to be; is (living things)",
-      "zh": "有；存在（有生命）"
+      "zh": "有～，在～（用于人或动物）",
+      "label": "がいます"
     },
     {
       "num": 15,
       "jp": "ほうがいい",
       "romaji": "hou ga ii",
       "en": "had better; it'd be better to; should ~",
-      "zh": "最好～；应该～"
+      "zh": "还是～比较好（用于提出建议）",
+      "label": "ほうがいい"
     },
     {
       "num": 16,
       "jp": "い-adjectives",
       "romaji": "i-adjectives",
       "en": "i-adjectives",
-      "zh": "い形容词（一类形容词）"
+      "zh": "以“い”结尾的一类形容词",
+      "label": "い形容詞"
     },
     {
       "num": 17,
       "jp": "一番（いちばん）",
       "romaji": "ichiban",
       "en": "the most; the best",
-      "zh": "最；第一"
+      "zh": "最～，第一（表示最高程度）",
+      "label": "一番"
     },
     {
       "num": 18,
       "jp": "一緒に（いっしょに）",
       "romaji": "issho ni",
       "en": "together",
-      "zh": "一起；一同"
+      "zh": "一起，一同～",
+      "label": "一緒に"
     },
     {
       "num": 19,
       "jp": "いつも",
       "romaji": "itsumo",
       "en": "always; usually; habitually",
-      "zh": "总是；经常；平时"
+      "zh": "总是，经常，一向",
+      "label": "いつも"
     },
     {
       "num": 20,
       "jp": "じゃない・ではない",
       "romaji": "janai / dewa nai",
       "en": "to not be (am not; is not; are not)",
-      "zh": "不是（否定判断）"
+      "zh": "不是～（名词或二类形容词否定）",
+      "label": "じゃない・ではない"
     },
     {
       "num": 21,
       "jp": "か",
       "romaji": "ka",
       "en": "question particle",
-      "zh": "疑问终助词（吗）"
+      "zh": "～吗（句末表疑问）；或者",
+      "label": "か"
     },
     {
       "num": 22,
       "jp": "か～か",
       "romaji": "ka~ka",
       "en": "or",
-      "zh": "或者；～还是～"
+      "zh": "～还是～，或者～（表示选择）",
+      "label": "か～か"
     },
     {
       "num": 23,
       "jp": "から",
       "romaji": "kara",
       "en": "because; since; from",
-      "zh": "因为；从～（起点）"
+      "zh": "因为～（表原因）；从～（表起点）",
+      "label": "から"
     },
     {
       "num": 24,
       "jp": "方（かた）",
       "romaji": "kata",
       "en": "the way of doing something; how to do ~",
-      "zh": "～的方法；做法"
+      "zh": "～的方法，～的方式（接动词）",
+      "label": "方"
     },
     {
       "num": 25,
       "jp": "けど",
       "romaji": "kedo",
       "en": "but; however; although ~",
-      "zh": "但是；虽然～（口语）"
+      "zh": "虽然～但是～（口语，转折或铺垫）",
+      "label": "けど"
     },
     {
       "num": 26,
       "jp": "けれども",
       "romaji": "keredo mo",
       "en": "but; however; although ~",
-      "zh": "但是；不过；虽然～"
+      "zh": "虽然～但是～（较礼貌，表转折）",
+      "label": "けれども"
     },
     {
       "num": 27,
       "jp": "まだ",
       "romaji": "mada",
       "en": "still; not yet",
-      "zh": "还；仍；尚未"
+      "zh": "还，仍然；尚未（常配否定）",
+      "label": "まだ"
     },
     {
       "num": 28,
       "jp": "まだ～ていません",
       "romaji": "mada ~te imasen",
       "en": "have not yet ~",
-      "zh": "还没有～"
+      "zh": "还没有～（动作尚未完成）",
+      "label": "まだ～ていません"
     },
     {
       "num": 29,
       "jp": "まで",
       "romaji": "made",
       "en": "until; as far as; to (an extent); even ~",
-      "zh": "直到；到～为止；甚至～"
+      "zh": "直到～，到～为止（终点）",
+      "label": "まで"
     },
     {
       "num": 30,
       "jp": "前に（まえに）",
       "romaji": "mae ni",
       "en": "before; in front of ~",
-      "zh": "在～之前；在～前面"
+      "zh": "在～之前；在～的前面",
+      "label": "前に"
     },
     {
       "num": 31,
       "jp": "ませんか",
       "romaji": "masen ka",
       "en": "would you; do you want to; shall we ~",
-      "zh": "要不要～；一起～好吗"
+      "zh": "要不要一起～呢（委婉邀请）",
+      "label": "ませんか"
     },
     {
       "num": 32,
       "jp": "ましょう",
       "romaji": "mashou",
       "en": "let's ~; shall we ~",
-      "zh": "～吧（提议或邀请）"
+      "zh": "～吧（提议或邀约，敬体）",
+      "label": "ましょう"
     },
     {
       "num": 33,
       "jp": "ましょうか",
       "romaji": "mashouka",
       "en": "shall I ~; used to offer help to the listener",
-      "zh": "我来～吧；我们～吧"
+      "zh": "我来～吧；一起～吧（主动提议）",
+      "label": "ましょうか"
     },
     {
       "num": 34,
       "jp": "も",
       "romaji": "mo",
       "en": "too; also; as well",
-      "zh": "也；连～都"
+      "zh": "也～，连～都～（表类同或强调）",
+      "label": "も"
     },
     {
       "num": 35,
       "jp": "もう",
       "romaji": "mou",
       "en": "already; anymore; again; other",
-      "zh": "已经；不再；再；另外"
+      "zh": "已经～；不再～；再～（表追加）",
+      "label": "もう"
     },
     {
       "num": 36,
       "jp": "な-adjectives",
       "romaji": "na-adjectives",
       "en": "na-adjectives",
-      "zh": "な形容词（二类形容词）"
+      "zh": "接名词时加“な”的二类形容词",
+      "label": "な形容詞"
     },
     {
       "num": 37,
       "jp": "なあ",
       "romaji": "naa",
       "en": "sentence ending particle; confirmation; admiration, etc",
-      "zh": "感叹或确认终助词（啊）"
+      "zh": "～啊（句末表感叹、确认或自语）",
+      "label": "なあ"
     },
     {
       "num": 38,
       "jp": "ないで",
       "romaji": "naide",
       "en": "without doing ~; to do [B] without doing [A]",
-      "zh": "不做[A]而做[B]"
+      "zh": "不～就～，别～（表伴随或请求）",
+      "label": "ないで"
     },
     {
       "num": 39,
       "jp": "ないでください",
       "romaji": "naide kudasai",
       "en": "please don't do ~",
-      "zh": "请不要～"
+      "zh": "请不要～（礼貌地请求或禁止）",
+      "label": "ないでください"
     },
     {
       "num": 40,
       "jp": "ないといけない",
       "romaji": "naito ikenai",
       "en": "must do; have an obligation to do ~",
-      "zh": "必须做～；不得不做～"
+      "zh": "必须～，不得不～（口语常用）",
+      "label": "ないといけない"
     },
     {
       "num": 41,
       "jp": "なくてもいい",
       "romaji": "naku temo ii",
       "en": "don't have to",
-      "zh": "不必；不～也可以"
+      "zh": "不～也可以，不必～",
+      "label": "なくてもいい"
     },
     {
       "num": 42,
       "jp": "なくちゃ",
       "romaji": "nakucha",
       "en": "must do; need to; gotta do ~",
-      "zh": "必须做～；得～（口语）"
+      "zh": "必须～，得～（口语缩略表达）",
+      "label": "なくちゃ"
     },
     {
       "num": 43,
       "jp": "なくてはいけない",
       "romaji": "nakute wa ikenai",
       "en": "must do; need to do",
-      "zh": "必须做；非～不可"
+      "zh": "必须～，一定要～（表义务或必要）",
+      "label": "なくてはいけない"
     },
     {
       "num": 44,
       "jp": "なくてはならない",
       "romaji": "nakute wa naranai",
       "en": "must do; need to do ~",
-      "zh": "必须做～；应当～"
+      "zh": "必须～，应当～（偏正式，表义务）",
+      "label": "なくてはならない"
     },
     {
       "num": 45,
       "jp": "なる",
       "romaji": "naru",
       "en": "to become",
-      "zh": "变成；成为"
+      "zh": "变成～，变得～（表示状态变化）",
+      "label": "なる"
     },
     {
       "num": 46,
       "jp": "んです",
       "romaji": "ndesu",
       "en": "to explain something; show emphasis",
-      "zh": "说明原因；强调（口语）"
+      "zh": "是～（口语，用于解释、强调或确认）",
+      "label": "んです"
     },
     {
       "num": 47,
       "jp": "ね",
       "romaji": "ne",
       "en": "isn't it? right? eh?",
-      "zh": "吧；对吧；啊（确认）"
+      "zh": "～吧，～呀（句末表征求认同或感叹）",
+      "label": "ね"
     },
     {
       "num": 48,
       "jp": "に",
       "romaji": "ni",
       "en": "destination particle; in; at; on; to",
-      "zh": "目的地；场所时间；向"
+      "zh": "在～（时间、存在地点）；向～，给～",
+      "label": "に"
     },
     {
       "num": 49,
       "jp": "に行く（にいく）",
       "romaji": "ni iku",
       "en": "go to do ~",
-      "zh": "去做～"
+      "zh": "去做～，去某地（表示移动目的）",
+      "label": "に行く"
     },
     {
       "num": 50,
       "jp": "にする",
       "romaji": "ni suru",
       "en": "to decide on",
-      "zh": "决定选择（某物或某事）"
+      "zh": "决定选～，把～变成～",
+      "label": "にする"
     },
     {
       "num": 51,
       "jp": "に/へ",
       "romaji": "ni/e",
       "en": "to (indicates direction / destination)",
-      "zh": "往；向；到（方向）"
+      "zh": "往～，向～（表示移动方向或目的地）",
+      "label": "に・へ"
     },
     {
       "num": 52,
       "jp": "の",
       "romaji": "no",
       "en": "possessive particle",
-      "zh": "的（领属助词）"
+      "zh": "～的（表所属）；～的事（名词化）",
+      "label": "の"
     },
     {
       "num": 53,
       "jp": "のです",
       "romaji": "no desu",
       "en": "to explain something; show emphasis",
-      "zh": "说明原因；强调语气"
+      "zh": "是～（用于说明理由、解释或强调）",
+      "label": "のです"
     },
     {
       "num": 54,
       "jp": "のが下手（のがへた）",
       "romaji": "no ga heta",
       "en": "to be bad at doing something",
-      "zh": "不擅长做某事"
+      "zh": "不擅长做～，做～很笨拙",
+      "label": "のが下手"
     },
     {
       "num": 55,
       "jp": "のが上手（のがじょうず）",
       "romaji": "no ga jouzu",
       "en": "to be good at",
-      "zh": "擅长做某事"
+      "zh": "擅长做～，做～很拿手",
+      "label": "のが上手"
     },
     {
       "num": 56,
       "jp": "のが好き（のがすき）",
       "romaji": "no ga suki",
       "en": "to like doing something",
-      "zh": "喜欢做某事"
+      "zh": "喜欢做～（用于动词名词化）",
+      "label": "のが好き"
     },
     {
       "num": 57,
       "jp": "の中で[A]が一番（のなかで[A]がいちばん）",
       "romaji": "no naka de [A] ga ichiban",
       "en": "out of this group, [A] is best",
-      "zh": "在其中[A]最～"
+      "zh": "在～之中，～是最～的",
+      "label": "の中で～が一番"
     },
     {
       "num": 58,
       "jp": "ので",
       "romaji": "node",
       "en": "because of; given that; since ~",
-      "zh": "因为；由于～"
+      "zh": "因为～所以～（客观原因，较礼貌）",
+      "label": "ので"
     },
     {
       "num": 59,
       "jp": "お / ご",
       "romaji": "o / go",
       "en": "polite marker; honorific prefix particle",
-      "zh": "礼貌前缀；敬语接头词"
+      "zh": "接名词前表礼貌或尊敬的接头词",
+      "label": "お・ご"
     },
     {
       "num": 60,
       "jp": "を",
       "romaji": "o / wo",
       "en": "object marker particle",
-      "zh": "宾语助词"
+      "zh": "提示动作的对象或经过的场所",
+      "label": "を"
     },
     {
       "num": 61,
       "jp": "をください",
       "romaji": "o kudasai",
       "en": "please give me ~",
-      "zh": "请给我～"
+      "zh": "请给我～（请求某物）",
+      "label": "をください"
     },
     {
       "num": 62,
       "jp": "しかし",
       "romaji": "shikashi",
       "en": "but; however ~",
-      "zh": "但是；然而～"
+      "zh": "但是、然而（表转折）",
+      "label": "しかし"
     },
     {
       "num": 63,
       "jp": "それから",
       "romaji": "sore kara",
       "en": "and; and then; after that; since then",
-      "zh": "然后；接着；从那以后"
+      "zh": "然后、之后；还有",
+      "label": "それから"
     },
     {
       "num": 64,
       "jp": "そして",
       "romaji": "soshite",
       "en": "and; and then; thus; and now ~",
-      "zh": "而且；于是；然后～"
+      "zh": "而且、于是、接着",
+      "label": "そして"
     },
     {
       "num": 65,
       "jp": "すぎる",
       "romaji": "sugiru",
       "en": "too much",
-      "zh": "过于；太～"
+      "zh": "太～、过于～（程度过头）",
+      "label": "すぎる"
     },
     {
       "num": 66,
       "jp": "たことがある",
       "romaji": "ta koto ga aru",
       "en": "to have done something before",
-      "zh": "曾经做过某事"
+      "zh": "曾经～过（表经历）",
+      "label": "たことがある"
     },
     {
       "num": 67,
       "jp": "たい",
       "romaji": "tai",
       "en": "want to do something",
-      "zh": "想做某事"
+      "zh": "想做～（表达自身愿望）",
+      "label": "たい"
     },
     {
       "num": 68,
       "jp": "たり～たり",
       "romaji": "tari~tari",
       "en": "do such things as A and B",
-      "zh": "又～又～；做A和B等事"
+      "zh": "又～又～（列举动作）",
+      "label": "たり～たり"
     },
     {
       "num": 69,
       "jp": "てある",
       "romaji": "te aru",
       "en": "is/has been done (resulting state)",
-      "zh": "已经做好（结果状态）"
+      "zh": "～着（人为结果的存续）",
+      "label": "てある"
     },
     {
       "num": 70,
       "jp": "ている",
       "romaji": "te iru",
       "en": "ongoing action or current state",
-      "zh": "正在进行或持续状态"
+      "zh": "正在～、～着（进行或状态）",
+      "label": "ている"
     },
     {
       "num": 71,
       "jp": "てから",
       "romaji": "te kara",
       "en": "after doing ~",
-      "zh": "做完～之后"
+      "zh": "～之后（动作先后顺序）",
+      "label": "てから"
     },
     {
       "num": 72,
       "jp": "てください",
       "romaji": "te kudasai",
       "en": "please do",
-      "zh": "请做（某事）"
+      "zh": "请～（礼貌请求）",
+      "label": "てください"
     },
     {
       "num": 73,
       "jp": "てはいけない",
       "romaji": "te wa ikenai",
       "en": "must not; may not; cannot",
-      "zh": "不许；不可以；禁止"
+      "zh": "不可以～、禁止～",
+      "label": "てはいけない"
     },
     {
       "num": 74,
       "jp": "てもいいです",
       "romaji": "temo ii desu",
       "en": "is OK to ~; is alright to ~; may I ~?",
-      "zh": "可以～；～也行"
+      "zh": "可以～（表许可或询问）",
+      "label": "てもいいです"
     },
     {
       "num": 75,
       "jp": "と",
       "romaji": "to",
       "en": "and; with; as; connecting particle",
-      "zh": "和；与；跟（连接助词）"
+      "zh": "和～；一～就～",
+      "label": "と"
     },
     {
       "num": 76,
       "jp": "とき",
       "romaji": "toki",
       "en": "when; at this time",
-      "zh": "～的时候"
+      "zh": "～的时候（时间节点）",
+      "label": "とき"
     },
     {
       "num": 77,
       "jp": "とても",
       "romaji": "totemo",
       "en": "very; awfully; exceedingly​",
-      "zh": "非常；很；极其"
+      "zh": "非常、很（程度副词）",
+      "label": "とても"
     },
     {
       "num": 78,
       "jp": "つもり",
       "romaji": "tsumori",
       "en": "plan to ~; intend to ~",
-      "zh": "打算～；计划～"
+      "zh": "打算～、计划～",
+      "label": "つもり"
     },
     {
       "num": 79,
       "jp": "は",
       "romaji": "wa - topic marker",
       "en": "topic marker",
-      "zh": "主题助词"
+      "zh": "提示主题（主题助词）",
+      "label": "は"
     },
     {
       "num": 80,
       "jp": "は〜より・・・です",
       "romaji": "wa ~yori... desu",
       "en": "[Noun-1] is more ~ than [Noun-2]",
-      "zh": "[名词1]比[名词2]更～"
+      "zh": "～比～更…（表比较）",
+      "label": "は〜より・・・です"
     },
     {
       "num": 81,
       "jp": "はどうですか",
       "romaji": "wa dou desu ka",
       "en": "how about; how is",
-      "zh": "……怎么样；……如何"
+      "zh": "～怎么样？（征询意见）",
+      "label": "はどうですか"
     },
     {
       "num": 82,
       "jp": "や",
       "romaji": "ya",
       "en": "and; or; connecting particle",
-      "zh": "……和……（不完全列举助词）"
+      "zh": "～和～等（不完全列举）",
+      "label": "や"
     },
     {
       "num": 83,
       "jp": "よ",
       "romaji": "yo",
       "en": "you know; emphasis (ending particle)",
-      "zh": "表示强调或告知（终助词）"
+      "zh": "～哦、～啊（句尾提醒）",
+      "label": "よ"
     },
     {
       "num": 84,
       "jp": "より～ほうが",
       "romaji": "yori ~hou ga",
       "en": "[2] is more than [1]",
-      "zh": "比起[1]，[2]更……"
+      "zh": "比起～，～更…（表比较）",
+      "label": "より～ほうが"
     }
   ],
   "n4": [
@@ -595,924 +679,1056 @@
       "jp": "間（あいだ）",
       "romaji": "aida",
       "en": "while; during; between ~",
-      "zh": "在～期间；在～的时候"
+      "zh": "在～期间（持续时段）",
+      "label": "間"
     },
     {
       "num": 2,
       "jp": "間に（あいだに）",
       "romaji": "aida ni",
       "en": "while; during~ something happened",
-      "zh": "在～期间（发生了某事）"
+      "zh": "在～期间（某时段内发生）",
+      "label": "間に"
     },
     {
       "num": 3,
       "jp": "あまり～ない",
       "romaji": "amari~nai",
       "en": "not very, not much ~",
-      "zh": "不太～；不怎么～"
+      "zh": "不太～、不怎么～",
+      "label": "あまり～ない"
     },
     {
       "num": 4,
       "jp": "後で（あとで）",
       "romaji": "ato de",
       "en": "after~; later",
-      "zh": "在～之后；以后"
+      "zh": "在～之后、过后",
+      "label": "後で"
     },
     {
       "num": 5,
       "jp": "ば",
       "romaji": "ba",
       "en": "conditional form; If [A] then [B]",
-      "zh": "如果[A]就[B]（条件形）"
+      "zh": "如果～就～（假定条件）",
+      "label": "ば"
     },
     {
       "num": 6,
       "jp": "場合は（ばあいは）",
       "romaji": "baai wa",
       "en": "in the event of; in the case that ~",
-      "zh": "在～的情况下；万一～的话"
+      "zh": "如果～、在～的情况下",
+      "label": "場合は"
     },
     {
       "num": 7,
       "jp": "ばかり",
       "romaji": "bakari",
       "en": "only; nothing but ~",
-      "zh": "净是～；光～；只～"
+      "zh": "净是～、光～；刚～",
+      "label": "ばかり"
     },
     {
       "num": 8,
       "jp": "だけで",
       "romaji": "dake de",
       "en": "just by; just by doing",
-      "zh": "仅仅通过……；只要……就"
+      "zh": "仅仅～就…、只靠～",
+      "label": "だけで"
     },
     {
       "num": 9,
       "jp": "出す（だす）",
       "romaji": "dasu",
       "en": "to begin to; to start to; to burst into; ... out (e.g. to jump out, to carry out)​",
-      "zh": "开始～；突然～起来；……出"
+      "zh": "突然开始～；～出来",
+      "label": "出す"
     },
     {
       "num": 10,
       "jp": "でございます",
       "romaji": "de gozaimasu",
       "en": "to be (honorific)",
-      "zh": "是……（敬语）"
+      "zh": "是～（郑重语）",
+      "label": "でございます"
     },
     {
       "num": 11,
       "jp": "でも",
       "romaji": "demo",
       "en": "... or something; how about~",
-      "zh": "……之类的；～怎么样"
+      "zh": "～之类的（举出示例）",
+      "label": "でも"
     },
     {
       "num": 12,
       "jp": "ではないか",
       "romaji": "dewa nai ka",
       "en": "right?; isn't it?",
-      "zh": "不是吗？；……吧？"
+      "zh": "不是～吗？（确认或反问）",
+      "label": "ではないか"
     },
     {
       "num": 13,
       "jp": "が必要（がひつよう）",
       "romaji": "ga hitsuyou",
       "en": "need; necessary",
-      "zh": "需要……；……是必要的"
+      "zh": "需要～（前接名词）",
+      "label": "が必要"
     },
     {
       "num": 14,
       "jp": "がする",
       "romaji": "ga suru",
       "en": "to smell; hear; taste",
-      "zh": "感觉到（气味、声音、味道等）"
+      "zh": "感觉到～（声音、气味等）",
+      "label": "がする"
     },
     {
       "num": 15,
       "jp": "がり",
       "romaji": "gari",
       "en": "personality (someone tends to; has a tendency to; has a sensitivity to ~)",
-      "zh": "容易～；爱～（性格倾向）"
+      "zh": "容易～的人、怕～的人",
+      "label": "がり"
     },
     {
       "num": 16,
       "jp": "がる / がっている",
       "romaji": "garu / gatteiru",
       "en": "to show signs of; to appear; to feel, to think ~",
-      "zh": "显得～；表现出觉得～的样子"
+      "zh": "显得～（第三人称情感）",
+      "label": "がる / がっている"
     },
     {
       "num": 17,
       "jp": "ございます",
       "romaji": "gozaimasu",
       "en": "to be, to exist (the polite form of いる/ある)",
-      "zh": "有；在（いる/ある的礼貌语）"
+      "zh": "有、在（郑重语）",
+      "label": "ございます"
     },
     {
       "num": 18,
       "jp": "始める（はじめる）",
       "romaji": "hajimeru",
       "en": "to start; to begin to ~",
-      "zh": "开始做～；着手～"
+      "zh": "开始～（动作或变化开端）",
+      "label": "始める"
     },
     {
       "num": 19,
       "jp": "はずだ",
       "romaji": "hazu da",
       "en": "it must be; it should be (expectation)",
-      "zh": "应该……；按理说……（推测）"
+      "zh": "应该～（按理推测）",
+      "label": "はずだ"
     },
     {
       "num": 20,
       "jp": "はずがない",
       "romaji": "hazu ga nai",
       "en": "cannot be (impossible)",
-      "zh": "不可能……；绝不会……"
+      "zh": "不可能～（否定推测）",
+      "label": "はずがない"
     },
     {
       "num": 21,
       "jp": "必要がある（ひつようがある）",
       "romaji": "hitsuyou ga aru",
       "en": "need to; it is necessary to",
-      "zh": "有必要……；需要……"
+      "zh": "有必要～、需要～",
+      "label": "必要がある"
     },
     {
       "num": 22,
       "jp": "意向形 （いこうけい）",
       "romaji": "ikou kei - volitional form",
       "en": "volitional form​; let's do ~",
-      "zh": "意志形；一起～吧"
+      "zh": "～吧、打算～（邀约或意志）",
+      "label": "意志形"
     },
     {
       "num": 23,
       "jp": "いらっしゃる",
       "romaji": "irassharu",
       "en": "to be; to come; to go (polite version)",
-      "zh": "在；来；去（尊敬语）"
+      "zh": "在、来、去（尊他语）",
+      "label": "いらっしゃる"
     },
     {
       "num": 24,
       "jp": "いたします",
       "romaji": "itashimasu",
       "en": "to do (polite form of する)",
-      "zh": "做（する的自谦语/礼貌语）"
+      "zh": "做～（自谦语）",
+      "label": "いたします"
     },
     {
       "num": 25,
       "jp": "じゃないか",
       "romaji": "janai ka",
       "en": "right? isn't it? let's~; confirmation",
-      "zh": "不是吗？；～吧（确认或提议）"
+      "zh": "不是～吗？；～吧（口语）",
+      "label": "じゃないか"
     },
     {
       "num": 26,
       "jp": "かどうか",
       "romaji": "ka dou ka",
       "en": "whether or not ~",
-      "zh": "是否～"
+      "zh": "是否～（内嵌疑问）",
+      "label": "かどうか"
     },
     {
       "num": 27,
       "jp": "かしら",
       "romaji": "ka shira",
       "en": "I wonder (feminine)",
-      "zh": "……呢；不知……（女性用语）"
+      "zh": "不知是否～（偏女性委婉）",
+      "label": "かしら"
     },
     {
       "num": 28,
       "jp": "かい",
       "romaji": "kai",
       "en": "turns a sentence into a yes/no question",
-      "zh": "……吗（构成一般疑问句）"
+      "zh": "～吗？（偏男性口语疑问）",
+      "label": "かい"
     },
     {
       "num": 29,
       "jp": "かもしれない",
       "romaji": "kamo shirenai",
       "en": "might; perhaps; indicates possibility",
-      "zh": "也许……；说不定……（可能性）"
+      "zh": "也许～、可能～（表推测）",
+      "label": "かもしれない"
     },
     {
       "num": 30,
       "jp": "かな",
       "romaji": "kana",
       "en": "I wonder; should I?",
-      "zh": "……呢；是不是……呢（自问）"
+      "zh": "～吧、不知是否～（自问）",
+      "label": "かな"
     },
     {
       "num": 31,
       "jp": "から作る（からつくる）",
       "romaji": "kara tsukuru",
       "en": "made from; made with",
-      "zh": "用……制成；由……制造"
+      "zh": "用～制作（看不出原料）",
+      "label": "から作る"
     },
     {
       "num": 32,
       "jp": "きっと",
       "romaji": "kitto",
       "en": "surely; undoubtedly; almost certainly; most likely",
-      "zh": "一定；肯定；八成"
+      "zh": "一定、肯定（主观确信）",
+      "label": "きっと"
     },
     {
       "num": 33,
       "jp": "頃（ころ / ごろ）",
       "romaji": "koro / goro",
       "en": "around; about; when",
-      "zh": "……左右；……前后；……的时候"
+      "zh": "～左右、～时候（大致时间）",
+      "label": "頃"
     },
     {
       "num": 34,
       "jp": "こと",
       "romaji": "koto",
       "en": "Verb nominalizer",
-      "zh": "……的事（动词名词化）"
+      "zh": "使动词或小句名词化",
+      "label": "こと"
     },
     {
       "num": 35,
       "jp": "ことがある",
       "romaji": "koto ga aru",
       "en": "there are times when",
-      "zh": "有时会……"
+      "zh": "有时会～（接基本形）",
+      "label": "ことがある"
     },
     {
       "num": 36,
       "jp": "ことができる",
       "romaji": "koto ga dekiru",
       "en": "can; able to",
-      "zh": "能够……；会……"
+      "zh": "能够～、会～（表能力）",
+      "label": "ことができる"
     },
     {
       "num": 37,
       "jp": "ことになる",
       "romaji": "koto ni naru",
       "en": "It has been decided that..; it turns out that..",
-      "zh": "决定……；结果变成……"
+      "zh": "（客观）决定～；结果变成～",
+      "label": "ことになる"
     },
     {
       "num": 38,
       "jp": "ことにする",
       "romaji": "koto ni suru",
       "en": "to decide on",
-      "zh": "决定……（个人意志）"
+      "zh": "（主观）决定做～",
+      "label": "ことにする"
     },
     {
       "num": 39,
       "jp": "くする",
       "romaji": "ku suru",
       "en": "to make something ~",
-      "zh": "使某物变得～"
+      "zh": "使变得～（接い形容词）",
+      "label": "くする"
     },
     {
       "num": 40,
       "jp": "急に（きゅうに）",
       "romaji": "kyuu ni",
       "en": "quickly; immediately; hastily; suddenly; abruptly; unexpectedly ~",
-      "zh": "突然～；忽然～；急忙～"
+      "zh": "突然；忽然；急忙",
+      "label": "急に"
     },
     {
       "num": 41,
       "jp": "までに",
       "romaji": "made ni",
       "en": "by; by the time; indicates time limit",
-      "zh": "在……之前（时间期限）"
+      "zh": "到～为止（表期限）",
+      "label": "までに"
     },
     {
       "num": 42,
       "jp": "まま",
       "romaji": "mama",
       "en": "as it is; current state; without changing",
-      "zh": "保持原样；照旧；就那样"
+      "zh": "保持～状态不变",
+      "label": "まま"
     },
     {
       "num": 43,
       "jp": "または",
       "romaji": "matawa",
       "en": "both; or; otherwise​; choice between [A] or [B]",
-      "zh": "或者；亦或（[A]或[B]二选一）"
+      "zh": "或者；要么（书面语）",
+      "label": "または"
     },
     {
       "num": 44,
       "jp": "みたいだ",
       "romaji": "mitai da",
       "en": "like; similar to; resembling ~",
-      "zh": "好像～；就像～一样"
+      "zh": "好像～；像～一样（口语）",
+      "label": "みたいだ"
     },
     {
       "num": 45,
       "jp": "みたいな",
       "romaji": "mitai na",
       "en": "like, similar to ~",
-      "zh": "像～一样的（修饰名词）"
+      "zh": "像～一样的（接名词）",
+      "label": "みたいな"
     },
     {
       "num": 46,
       "jp": "みたいに",
       "romaji": "mitai ni",
       "en": "like; similar to ~",
-      "zh": "像～一样地（修饰动词等）"
+      "zh": "像～一样地（修饰谓语）",
+      "label": "みたいに"
     },
     {
       "num": 47,
       "jp": "も",
       "romaji": "mo",
       "en": "as many as; as much as; up to; nearly ~",
-      "zh": "多达～；竟然有～"
+      "zh": "多达～；竟然有～（表数量多）",
+      "label": "も"
     },
     {
       "num": 48,
       "jp": "な",
       "romaji": "na",
       "en": "don’t ~ (order somebody to not do something)",
-      "zh": "不要～；别～（禁止命令）"
+      "zh": "不准～；别～（禁止，语气强）",
+      "label": "な"
     },
     {
       "num": 49,
       "jp": "など",
       "romaji": "nado",
       "en": "such as; things like ~",
-      "zh": "～等等；诸如此类"
+      "zh": "～等等（举例子）",
+      "label": "など"
     },
     {
       "num": 50,
       "jp": "ながら",
       "romaji": "nagara",
       "en": "while; during; as; simultaneously",
-      "zh": "一边……一边……（同时进行）"
+      "zh": "一边～一边～（同时进行）",
+      "label": "ながら"
     },
     {
       "num": 51,
       "jp": "なかなか～ない",
       "romaji": "nakanaka~nai",
       "en": "not easy to; struggling to; not able to ~",
-      "zh": "怎么也无法～；不容易～"
+      "zh": "怎么也～不；难以～",
+      "label": "なかなか～ない"
     },
     {
       "num": 52,
       "jp": "なければいけない",
       "romaji": "nakereba ikenai",
       "en": "must do something; have to do something",
-      "zh": "必须做……；不得不做……"
+      "zh": "必须～；不得不～（偏口语）",
+      "label": "なければいけない"
     },
     {
       "num": 53,
       "jp": "なければならない",
       "romaji": "nakereba naranai",
       "en": "must do something; have to do something",
-      "zh": "必须做……；不得不做……"
+      "zh": "必须～；应当～（偏书面）",
+      "label": "なければならない"
     },
     {
       "num": 54,
       "jp": "なら",
       "romaji": "nara",
       "en": "if; in the case that ~",
-      "zh": "如果～；要是～的话"
+      "zh": "如果～的话；要是～",
+      "label": "なら"
     },
     {
       "num": 55,
       "jp": "なさい",
       "romaji": "nasai",
       "en": "do this (soft/firm command)",
-      "zh": "请做……；快做……（轻微命令）"
+      "zh": "请～（长辈对晚辈命令）",
+      "label": "なさい"
     },
     {
       "num": 56,
       "jp": "なさる",
       "romaji": "nasaru",
       "en": "to do (honorific)",
-      "zh": "做（する的尊敬语）"
+      "zh": "做～（する的尊他语）",
+      "label": "なさる"
     },
     {
       "num": 57,
       "jp": "に気がつく（にきがつく）",
       "romaji": "ni ki ga tsuku",
       "en": "to notice; to realize",
-      "zh": "注意到……；意识到……"
+      "zh": "注意到～；察觉到～",
+      "label": "に気がつく"
     },
     {
       "num": 58,
       "jp": "に見える（にみえる）",
       "romaji": "ni mieru",
       "en": "to look; to seem; to appear",
-      "zh": "看起来像……；显得……"
+      "zh": "看起来像～；看上去～",
+      "label": "に見える"
     },
     {
       "num": 59,
       "jp": "にする",
       "romaji": "ni suru",
       "en": "to make something ~",
-      "zh": "使某物变成～"
+      "zh": "使变成～；决定选～",
+      "label": "にする"
     },
     {
       "num": 60,
       "jp": "にくい",
       "romaji": "nikui",
       "en": "difficult to do ~",
-      "zh": "难以～；不容易～"
+      "zh": "难以～；不容易～",
+      "label": "にくい"
     },
     {
       "num": 61,
       "jp": "の中で（のなかで）",
       "romaji": "no naka de",
       "en": "in; among ~",
-      "zh": "在～之中；在～里面"
+      "zh": "在～之中；在～里面",
+      "label": "の中で"
     },
     {
       "num": 62,
       "jp": "のに",
       "romaji": "noni",
       "en": "although, in spite of, even though ~",
-      "zh": "尽管～却；明明～却"
+      "zh": "明明～却～（表转折遗憾）",
+      "label": "のに"
     },
     {
       "num": 63,
       "jp": "のに",
       "romaji": "noni",
       "en": "to (do something); in order to ~",
-      "zh": "为了～；用于～"
+      "zh": "为了～；用于做～",
+      "label": "のに"
     },
     {
       "num": 64,
       "jp": "のは〜だ",
       "romaji": "nowa~da",
       "en": "[A] is [B]; the reason for [A] is [B]",
-      "zh": "[A]是[B]；[A]的原因是[B]"
+      "zh": "～的是…（强调句）",
+      "label": "のは〜だ"
     },
     {
       "num": 65,
       "jp": "お～ください",
       "romaji": "o~kudasai",
       "en": "please do ~ (honorific)",
-      "zh": "请～（尊敬语）"
+      "zh": "请～（敬语请求）",
+      "label": "お～ください"
     },
     {
       "num": 66,
       "jp": "お～になる",
       "romaji": "o~ni naru",
       "en": "to do (honorific)",
-      "zh": "做～；您～（尊敬语）"
+      "zh": "（您）做～（尊他语）",
+      "label": "お～になる"
     },
     {
       "num": 67,
       "jp": "おきに",
       "romaji": "oki ni",
       "en": "repeated at intervals, every ~",
-      "zh": "每隔～；每～一次"
+      "zh": "每隔～（时间或距离）",
+      "label": "おきに"
     },
     {
       "num": 68,
       "jp": "終わる（おわる）",
       "romaji": "owaru",
       "en": "to finish; to end~",
-      "zh": "～完；结束～"
+      "zh": "～完；结束～（复合动词）",
+      "label": "終わる"
     },
     {
       "num": 69,
       "jp": "られる",
       "romaji": "rareru",
       "en": "potential form; ability or inability to do something",
-      "zh": "能够……（可能形）"
+      "zh": "能～（一段动词可能态）",
+      "label": "られる"
     },
     {
       "num": 70,
       "jp": "らしい",
       "romaji": "rashii",
       "en": "it seems like; I heard; apparently ~",
-      "zh": "好像～；听说～（传闻或推测）"
+      "zh": "好像～（有根据的推测）",
+      "label": "らしい"
     },
     {
       "num": 71,
       "jp": "さ",
       "romaji": "sa",
       "en": "-ness​ ; nominalizer for adjective",
-      "zh": "……度；……性（形容词名词化）"
+      "zh": "～度；～性（形容词名词化）",
+      "label": "さ"
     },
     {
       "num": 72,
       "jp": "さっき",
       "romaji": "sakki",
       "en": "some time ago; just now",
-      "zh": "刚才；不久前"
+      "zh": "刚才；方才（口语）",
+      "label": "さっき"
     },
     {
       "num": 73,
       "jp": "させられる",
       "romaji": "saserareru",
       "en": "causative-passive; to be made to do something",
-      "zh": "被迫做……（使役被动形）"
+      "zh": "被迫做～（使役被动形）",
+      "label": "させられる"
     },
     {
       "num": 74,
       "jp": "させる",
       "romaji": "saseru",
       "en": "causative form; to make/let somebody do something",
-      "zh": "让/使某人做……（使役形）"
+      "zh": "让或使某人做～（使役形）",
+      "label": "させる"
     },
     {
       "num": 75,
       "jp": "させてください",
       "romaji": "sasete kudasai",
       "en": "please let me do",
-      "zh": "请让我做……"
+      "zh": "请让我～（礼貌请求许可）",
+      "label": "させてください"
     },
     {
       "num": 76,
       "jp": "さすが",
       "romaji": "sasuga",
       "en": "as one would expect; as is to be expected; even ~",
-      "zh": "不愧是～；就连～也"
+      "zh": "不愧是～；果然～",
+      "label": "さすが"
     },
     {
       "num": 77,
       "jp": "し",
       "romaji": "shi",
       "en": "and; and what’s more ~ (emphasis)",
-      "zh": "而且；并且～（强调）"
+      "zh": "既～又～；而且～（列举理由）",
+      "label": "し"
     },
     {
       "num": 78,
       "jp": "そんなに",
       "romaji": "sonna ni",
       "en": "so much; so; like that",
-      "zh": "那么；那样；如此"
+      "zh": "那么～；那样～（常接否定）",
+      "label": "そんなに"
     },
     {
       "num": 79,
       "jp": "それでも",
       "romaji": "sore demo",
       "en": "but still; and yet; even so ~",
-      "zh": "尽管如此；即便那样～"
+      "zh": "尽管如此；即便那样也～",
+      "label": "それでも"
     },
     {
       "num": 80,
       "jp": "それに",
       "romaji": "sore ni",
       "en": "besides; in addition; also; moreover ~",
-      "zh": "而且；此外；况且～"
+      "zh": "而且；再加上～",
+      "label": "それに"
     },
     {
       "num": 81,
       "jp": "そうだ",
       "romaji": "sou da [1]",
       "en": "I heard that; it is said that ~",
-      "zh": "听说～；据说～（传闻）"
+      "zh": "听说～（表传闻）",
+      "label": "そうだ"
     },
     {
       "num": 82,
       "jp": "そうだ",
       "romaji": "sou da [2]",
       "en": "looks like; appears like; seeming ~",
-      "zh": "看起来像～；似乎～（样态）"
+      "zh": "看上去～；快要～（表样态）",
+      "label": "そうだ"
     },
     {
       "num": 83,
       "jp": "そうに / そうな",
       "romaji": "sou ni / sou na",
       "en": "seems like; looks like ~",
-      "zh": "看起来像～；似乎～"
+      "zh": "好像～地或的（样态修饰）",
+      "label": "そうに・そうな"
     },
     {
       "num": 84,
       "jp": "たばかり",
       "romaji": "ta bakari",
       "en": "just finished; something just occurred",
-      "zh": "刚刚做完；刚发生不久"
+      "zh": "刚刚～（主观感觉刚不久）",
+      "label": "たばかり"
     },
     {
       "num": 85,
       "jp": "たところ",
       "romaji": "ta tokoro",
       "en": "just finished doing, was just doing",
-      "zh": "刚刚做完；刚才正在做"
+      "zh": "刚刚～完（客观时间点）",
+      "label": "たところ"
     },
     {
       "num": 86,
       "jp": "他動詞 & 自動詞（たどうし & じどうし）",
       "romaji": "tadoushi & jidoushi",
       "en": "Transitive & Intransitive Verbs",
-      "zh": "他动词与自动词"
+      "zh": "及物动词与不及物动词",
+      "label": "他動詞・自動詞"
     },
     {
       "num": 87,
       "jp": "たがる",
       "romaji": "tagaru",
       "en": "wants to do ~ (third person)",
-      "zh": "想要做～（第三人称）"
+      "zh": "想做～（表第三人称愿望）",
+      "label": "たがる"
     },
     {
       "num": 88,
       "jp": "たら",
       "romaji": "tara",
       "en": "if; after; when ~",
-      "zh": "如果～；～之后；当～时"
+      "zh": "如果～；～之后；要是～",
+      "label": "たら"
     },
     {
       "num": 89,
       "jp": "たらどう",
       "romaji": "tara dou",
       "en": "why don't you; how about ~ (used to give advice)",
-      "zh": "何不～；～怎么样（提建议）"
+      "zh": "～怎么样？（提议或建议）",
+      "label": "たらどう"
     },
     {
       "num": 90,
       "jp": "たらいいですか",
       "romaji": "tara ii desu ka",
       "en": "what should I do?; speaker seeking instructions from listener",
-      "zh": "该怎么做才好（寻求指示）"
+      "zh": "～才好呢？（征求意见）",
+      "label": "たらいいですか"
     },
     {
       "num": 91,
       "jp": "て / で",
       "romaji": "te / de",
       "en": "conjunctive particle; so; because of [A], [B]...",
-      "zh": "连接助词；因为[A]所以[B]"
+      "zh": "因为～所以～；～之后～",
+      "label": "て・で"
     },
     {
       "num": 92,
       "jp": "てあげる",
       "romaji": "te ageru",
       "en": "to do for; to do a favor",
-      "zh": "为（别人）做；帮某人做"
+      "zh": "为别人做～（施恩或帮助）",
+      "label": "てあげる"
     },
     {
       "num": 93,
       "jp": "てほしい",
       "romaji": "te hoshii",
       "en": "I want you to; need you to ~",
-      "zh": "希望你～；需要你～"
+      "zh": "希望（别人）做～",
+      "label": "てほしい"
     },
     {
       "num": 94,
       "jp": "ていく",
       "romaji": "te iku",
       "en": "to start; to continue; to go on",
-      "zh": "开始～；继续下去"
+      "zh": "～下去；逐渐～（由近及远）",
+      "label": "ていく"
     },
     {
       "num": 95,
       "jp": "ていた",
       "romaji": "te ita",
       "en": "was doing something (past continuous)",
-      "zh": "过去正在做某事（过去进行）"
+      "zh": "当时正在～（过去持续）",
+      "label": "ていた"
     },
     {
       "num": 96,
       "jp": "ていただけませんか",
       "romaji": "te itadakemasen ka",
       "en": "could you please ~",
-      "zh": "请问您能～吗（礼貌请求）"
+      "zh": "能请您～吗？（礼貌请求）",
+      "label": "ていただけませんか"
     },
     {
       "num": 97,
       "jp": "てくれる",
       "romaji": "te kureru",
       "en": "to do a favor; do something for someone",
-      "zh": "帮（我/己方）做某事"
+      "zh": "（他人）为我或我方做某事",
+      "label": "てくれる"
     },
     {
       "num": 98,
       "jp": "てくる",
       "romaji": "te kuru",
       "en": "to do… and come back; to become; to continue; to start ~",
-      "zh": "做了再来；变得～；开始～"
+      "zh": "做…后回来；变得；持续到如今",
+      "label": "てくる"
     },
     {
       "num": 99,
       "jp": "てみる",
       "romaji": "te miru",
       "en": "try doing",
-      "zh": "试着做；尝试做某事"
+      "zh": "尝试做某事；试着做～",
+      "label": "てみる"
     },
     {
       "num": 100,
       "jp": "てもらう",
       "romaji": "te morau",
       "en": "to get somebody to do something",
-      "zh": "请某人做某事；让某人做"
+      "zh": "请某人为自己做某事",
+      "label": "てもらう"
     },
     {
       "num": 101,
       "jp": "ておく",
       "romaji": "te oku",
       "en": "to do something in advance",
-      "zh": "提前做好；事先做某事"
+      "zh": "事先做好～；保持某种状态",
+      "label": "ておく"
     },
     {
       "num": 102,
       "jp": "てしまう / ちゃう",
       "romaji": "te shimau / chau",
       "en": "to do something by accident, to finish completely",
-      "zh": "不小心做了；彻底做完"
+      "zh": "做完～；不小心做了～（含遗憾）",
+      "label": "てしまう / ちゃう"
     },
     {
       "num": 103,
       "jp": "てすみません",
       "romaji": "te sumimasen",
       "en": "I’m sorry for",
-      "zh": "很抱歉做了（某事）"
+      "zh": "因做了～而感到抱歉",
+      "label": "てすみません"
     },
     {
       "num": 104,
       "jp": "てやる",
       "romaji": "te yaru",
       "en": "to do for; to do a favor (casual)",
-      "zh": "为某人做；帮忙做（口语）"
+      "zh": "为晚辈或动植物做～（口语）",
+      "label": "てやる"
     },
     {
       "num": 105,
       "jp": "てよかった",
       "romaji": "te yokatta",
       "en": "I’m glad that ~",
-      "zh": "幸好～；太好了～"
+      "zh": "做了～真是太好了",
+      "label": "てよかった"
     },
     {
       "num": 106,
       "jp": "ているところ",
       "romaji": "teiru tokoro",
       "en": "in the process of doing",
-      "zh": "正在做某事的过程中"
+      "zh": "正在做～的时候",
+      "label": "ているところ"
     },
     {
       "num": 107,
       "jp": "ても",
       "romaji": "temo",
       "en": "even; even if; even though ~",
-      "zh": "即使～；哪怕～也"
+      "zh": "即使～也…；哪怕～",
+      "label": "ても"
     },
     {
       "num": 108,
       "jp": "と",
       "romaji": "to",
       "en": "whenever [A] happens, [B] also happens",
-      "zh": "每当[A]发生，[B]随之发生"
+      "zh": "一～就…（必然或自然结果）",
+      "label": "と"
     },
     {
       "num": 109,
       "jp": "と言ってもいい（といってもいい）",
       "romaji": "to ittemo ii",
       "en": "you could say; one might say; I'd say ~",
-      "zh": "可以说～；不妨说～"
+      "zh": "可以说～；简直就是～",
+      "label": "と言ってもいい"
     },
     {
       "num": 110,
       "jp": "という",
       "romaji": "to iu",
       "en": "called; named; that ~",
-      "zh": "叫做～；被称为～；所谓的～"
+      "zh": "叫做～的；所谓的～",
+      "label": "という"
     },
     {
       "num": 111,
       "jp": "ということ",
       "romaji": "to iu koto",
       "en": "convert phrase into noun",
-      "zh": "将短语名词化（……的事）"
+      "zh": "～这件事（使句子名词化）",
+      "label": "ということ"
     },
     {
       "num": 112,
       "jp": "と言われている（といわれている）",
       "romaji": "to iwarete iru",
       "en": "it is said that ~",
-      "zh": "据说～；人们常说～"
+      "zh": "据说～；人们常说～",
+      "label": "と言われている"
     },
     {
       "num": 113,
       "jp": "と聞いた（ときいた）",
       "romaji": "to kiita",
       "en": "I heard...",
-      "zh": "听说……；我听说……"
+      "zh": "听说～（转述消息）",
+      "label": "と聞いた"
     },
     {
       "num": 114,
       "jp": "と思う（とおもう）",
       "romaji": "to omou",
       "en": "to think…; I think…; you think…",
-      "zh": "认为……；我觉得……"
+      "zh": "认为～；觉得～",
+      "label": "と思う"
     },
     {
       "num": 115,
       "jp": "とか～とか",
       "romaji": "toka~toka",
       "en": "among other things; such as; like ~",
-      "zh": "～啦～啦；比如～之类"
+      "zh": "～啦～啦（列举代表性事物）",
+      "label": "とか～とか"
     },
     {
       "num": 116,
       "jp": "ところ",
       "romaji": "tokoro",
       "en": "just about to; on the verge of doing something",
-      "zh": "正要做；即将做某事"
+      "zh": "正要做～的时候（时间节点）",
+      "label": "ところ"
     },
     {
       "num": 117,
       "jp": "続ける（つづける）",
       "romaji": "tsuzukeru",
       "en": "continue to; keen on ~",
-      "zh": "继续做～；持续进行～"
+      "zh": "持续做～；继续～",
+      "label": "続ける"
     },
     {
       "num": 118,
       "jp": "って",
       "romaji": "tte",
       "en": "named; called ~",
-      "zh": "叫做～；被称为～（口语）"
+      "zh": "听说～；叫做～（口语引用）",
+      "label": "って"
     },
     {
       "num": 119,
       "jp": "受身形（うけみけい）",
       "romaji": "ukemi kei",
       "en": "passive form; passive voice",
-      "zh": "被动形；被动态"
+      "zh": "被～；表示被动或受害语气",
+      "label": "受身形"
     },
     {
       "num": 120,
       "jp": "は〜が… は",
       "romaji": "wa~ga... wa",
       "en": "[A] but [B]; however; comparison",
-      "zh": "[A]但是[B]；然而（对比）"
+      "zh": "虽然～但是…（对比两个事物）",
+      "label": "は〜が…は"
     },
     {
       "num": 121,
       "jp": "やすい",
       "romaji": "yasui",
       "en": "easy to; likely to; prone to; have a tendency to ~",
-      "zh": "容易～；倾向于～"
+      "zh": "容易做～；具有～倾向",
+      "label": "やすい"
     },
     {
       "num": 122,
       "jp": "やっと",
       "romaji": "yatto",
       "en": "at last; finally; barely; narrowly ~",
-      "zh": "终于；好不容易才～"
+      "zh": "好不容易才～；终于～",
+      "label": "やっと"
     },
     {
       "num": 123,
       "jp": "より",
       "romaji": "yori",
       "en": "than; rather than; more than ~",
-      "zh": "比～；与其～不如～"
+      "zh": "比～更…（表示比较基准）",
+      "label": "より"
     },
     {
       "num": 124,
       "jp": "予定だ（よていだ）",
       "romaji": "yotei da",
       "en": "plan to, intend to",
-      "zh": "计划做；打算做某事"
+      "zh": "预定～；计划做～",
+      "label": "予定だ"
     },
     {
       "num": 125,
       "jp": "ようだ",
       "romaji": "you da",
       "en": "appears; seems; looks as if ~",
-      "zh": "好像～；似乎～"
+      "zh": "好像～；似乎～（主观推测）",
+      "label": "ようだ"
     },
     {
       "num": 126,
       "jp": "ように / ような",
       "romaji": "you ni / you na",
       "en": "like; as; similar to ~",
-      "zh": "像～一样；如同～"
+      "zh": "像～一样地；如同～般的",
+      "label": "ように / ような"
     },
     {
       "num": 127,
       "jp": "ようになる",
       "romaji": "you ni naru",
       "en": "to reach the point that; to come to be that; to turn into ~",
-      "zh": "变得能够～；逐渐变得～"
+      "zh": "变得会～；逐渐能够～",
+      "label": "ようになる"
     },
     {
       "num": 128,
       "jp": "ようにする",
       "romaji": "you ni suru",
       "en": "to try to; to make sure that ~",
-      "zh": "努力做到～；注意去～"
+      "zh": "尽量做到～；注意去～",
+      "label": "ようにする"
     },
     {
       "num": 129,
       "jp": "ようと思う（ようとおもう）",
       "romaji": "you to omou",
       "en": "thinking of doing; planning to ~",
-      "zh": "打算做～；想要做～"
+      "zh": "打算做～；想要～",
+      "label": "ようと思う"
     },
     {
       "num": 130,
       "jp": "ぜひ",
       "romaji": "zehi",
       "en": "by all means; certainly; definitely ~",
-      "zh": "务必；无论如何一定要～"
+      "zh": "务必～；无论如何都要～",
+      "label": "ぜひ"
     },
     {
       "num": 131,
       "jp": "全然～ない（ぜんぜん～ない）",
       "romaji": "zenzen~nai",
       "en": "(not) at all",
-      "zh": "（完全）不；根本不"
+      "zh": "完全不～；一点也不～",
+      "label": "全然～ない"
     },
     {
       "num": 132,
       "jp": "づらい",
       "romaji": "zurai",
       "en": "difficult to do ~",
-      "zh": "难以做～；不好做～"
+      "zh": "难以做～（心理或生理上）",
+      "label": "づらい"
     }
   ],
   "n3": [
@@ -1521,1274 +1737,1456 @@
       "jp": "上げる（あげる）",
       "romaji": "ageru",
       "en": "to finish doing ~",
-      "zh": "做完～；完成～"
+      "zh": "彻底完成～（接动词连用形）",
+      "label": "上げる"
     },
     {
       "num": 2,
       "jp": "あまり",
       "romaji": "amari",
       "en": "so much… that",
-      "zh": "过于……以至于；太……而"
+      "zh": "因过于～而…；太～以至于",
+      "label": "あまり"
     },
     {
       "num": 3,
       "jp": "あまりにも",
       "romaji": "amari ni mo",
       "en": "too much; so much… that; excessively ~",
-      "zh": "太过于～；实在太～"
+      "zh": "实在太～；过于～（强调程度）",
+      "label": "あまりにも"
     },
     {
       "num": 4,
       "jp": "合う（あう）",
       "romaji": "au",
       "en": "do something together",
-      "zh": "共同做某事；互相做"
+      "zh": "互相做～；共同做～",
+      "label": "合う"
     },
     {
       "num": 5,
       "jp": "ばいい",
       "romaji": "ba ii",
       "en": "should; can; it’d be good if ~",
-      "zh": "应该～；要是～就好了"
+      "zh": "只要～就好了；可以～（建议）",
+      "label": "ばいい"
     },
     {
       "num": 6,
       "jp": "ばよかった",
       "romaji": "ba yokatta",
       "en": "should have; would have been better if ~",
-      "zh": "本该～；当初要是～就好了"
+      "zh": "要是当时～就好了（后悔）",
+      "label": "ばよかった"
     },
     {
       "num": 7,
       "jp": "ば～ほど",
       "romaji": "ba~hodo",
       "en": "the more… the more ~",
-      "zh": "越是……就越～"
+      "zh": "越～越…（程度递进）",
+      "label": "ば～ほど"
     },
     {
       "num": 8,
       "jp": "ば～のに",
       "romaji": "ba~noni",
       "en": "would have; should have; if only ~",
-      "zh": "本该～；要是～该多好（遗憾）"
+      "zh": "要是～的话明明就…（遗憾）",
+      "label": "ば～のに"
     },
     {
       "num": 9,
       "jp": "ばかりで",
       "romaji": "bakari de",
       "en": "only; just ~ (negative description)",
-      "zh": "光～；净～（消极描述）"
+      "zh": "光～；净是～（含消极评价）",
+      "label": "ばかりで"
     },
     {
       "num": 10,
       "jp": "ばかりでなく",
       "romaji": "bakari denaku",
       "en": "not only... but also; as well as ~",
-      "zh": "不仅……而且～"
+      "zh": "不仅～而且…",
+      "label": "ばかりでなく"
     },
     {
       "num": 11,
       "jp": "べきだ",
       "romaji": "beki da",
       "en": "should do; must do ~",
-      "zh": "应该做～；必须做～"
+      "zh": "应该做～；必须～（道义要求）",
+      "label": "べきだ"
     },
     {
       "num": 12,
       "jp": "べきではない",
       "romaji": "beki dewa nai",
       "en": "should not do; must not do ~",
-      "zh": "不应该做～；不可做～"
+      "zh": "不应该做～；不该～",
+      "label": "べきではない"
     },
     {
       "num": 13,
       "jp": "別に～ない（べつに～ない）",
       "romaji": "betsu ni~nai",
       "en": "not really, not particularly",
-      "zh": "并不是；并不怎么"
+      "zh": "并不特别～；谈不上～",
+      "label": "別に～ない"
     },
     {
       "num": 14,
       "jp": "ぶりに",
       "romaji": "buri ni",
       "en": "for the first time in (period of time)",
-      "zh": "时隔（一段时间）再次"
+      "zh": "时隔～再次做某事",
+      "label": "ぶりに"
     },
     {
       "num": 15,
       "jp": "中（ちゅう）",
       "romaji": "chuu / juu",
       "en": "currently; during; at some point; throughout; before the end of ~",
-      "zh": "正在～中；在～期间"
+      "zh": "正在～之中；在～期间内",
+      "label": "中"
     },
     {
       "num": 16,
       "jp": "だけ",
       "romaji": "dake",
       "en": "as much as ~",
-      "zh": "尽～；尽可能多地～"
+      "zh": "尽量～；尽～所能",
+      "label": "だけ"
     },
     {
       "num": 17,
       "jp": "だけでなく",
       "romaji": "dake de naku",
       "en": "not only… but also ~",
-      "zh": "不仅……而且～"
+      "zh": "不仅～而且…；不只是～",
+      "label": "だけでなく"
     },
     {
       "num": 18,
       "jp": "だけど",
       "romaji": "dakedo",
       "en": "but; however; although; regarding ~",
-      "zh": "但是；不过；关于～"
+      "zh": "虽然～但是…；不过～（口语）",
+      "label": "だけど"
     },
     {
       "num": 19,
       "jp": "だらけ",
       "romaji": "darake",
       "en": "full of; covered with; a lot of (something undesirable)",
-      "zh": "满是；净是（多指消极事物）"
+      "zh": "满是～；尽是～（多用于负面）",
+      "label": "だらけ"
     },
     {
       "num": 20,
       "jp": "どんなに～ても",
       "romaji": "donna ni~temo",
       "en": "no matter how (much)",
-      "zh": "无论多么（怎么）也"
+      "zh": "无论多么～也…",
+      "label": "どんなに～ても"
     },
     {
       "num": 21,
       "jp": "どうしても",
       "romaji": "doushitemo",
       "en": "no matter what; at any cost; after all ~",
-      "zh": "无论如何；无论怎样也～"
+      "zh": "无论如何都～；怎么也（不）～",
+      "label": "どうしても"
     },
     {
       "num": 22,
       "jp": "ふりをする",
       "romaji": "furi o suru",
       "en": "to pretend; to act as if ~",
-      "zh": "假装～；装作～的样子"
+      "zh": "假装～；装作～的样子",
+      "label": "ふりをする"
     },
     {
       "num": 23,
       "jp": "ふと",
       "romaji": "futo",
       "en": "suddenly; accidentally; unexpectedly; unintentionally ~",
-      "zh": "突然；不经意间；偶然～"
+      "zh": "突然～；不经意间～",
+      "label": "ふと"
     },
     {
       "num": 24,
       "jp": "がち",
       "romaji": "gachi",
       "en": "tend to; tendency to; frequently; often; to do something easily",
-      "zh": "容易～；往往～；经常～"
+      "zh": "容易～；动不动就～（多指消极）",
+      "label": "がち"
     },
     {
       "num": 25,
       "jp": "がたい",
       "romaji": "gatai",
       "en": "very difficult to; hard to ~",
-      "zh": "很难～；难以～"
+      "zh": "难以～，很难～（多接认知/情感动词）",
+      "label": "がたい"
     },
     {
       "num": 26,
       "jp": "気味（ぎみ）",
       "romaji": "gimi",
       "en": "-like; -looking; -looked; tending to ~",
-      "zh": "有点～；略带～倾向"
+      "zh": "有点～，稍微带有～倾向",
+      "label": "気味"
     },
     {
       "num": 27,
       "jp": "ごとに",
       "romaji": "goto ni",
       "en": "each; every; at intervals of ~",
-      "zh": "每～；每隔一段时间～"
+      "zh": "每～，每隔～",
+      "label": "ごとに"
     },
     {
       "num": 28,
       "jp": "ほど",
       "romaji": "hodo",
       "en": "degree; extent; bounds; upper limit",
-      "zh": "表示程度、范围或上限"
+      "zh": "达到～的程度，像～那样",
+      "label": "ほど"
     },
     {
       "num": 29,
       "jp": "ほど～ない",
       "romaji": "hodo~nai",
       "en": "is not as… as ~",
-      "zh": "不如～；不像～那样"
+      "zh": "不如～，没有～那么～",
+      "label": "ほど～ない"
     },
     {
       "num": 30,
       "jp": "一度に（いちどに）",
       "romaji": "ichido ni",
       "en": "all at once",
-      "zh": "一下子；同时全部"
+      "zh": "一下子，一口气，同时",
+      "label": "一度に"
     },
     {
       "num": 31,
       "jp": "いくら～ても",
       "romaji": "ikura~temo",
       "en": "no matter how ~",
-      "zh": "无论多么～也"
+      "zh": "无论怎么～也～",
+      "label": "いくら～ても"
     },
     {
       "num": 32,
       "jp": "一方だ（いっぽうだ）",
       "romaji": "ippou da",
       "en": "more and more; continue to ~",
-      "zh": "越来越～；持续～"
+      "zh": "越来越～，不断向～发展",
+      "label": "一方だ"
     },
     {
       "num": 33,
       "jp": "一体（いったい）",
       "romaji": "ittai",
       "en": "emphasis; what on earth; what in the world",
-      "zh": "到底；究竟（表强调）"
+      "zh": "究竟，到底（加强疑问语气）",
+      "label": "一体"
     },
     {
       "num": 34,
       "jp": "じゃない",
       "romaji": "janai",
       "en": "maybe; most likely; confirmation of information; express surprise towards listener",
-      "zh": "大概；确认信息；表惊讶"
+      "zh": "不是～吗（表确认、推测或惊讶，口语）",
+      "label": "じゃない"
     },
     {
       "num": 35,
       "jp": "か何か（かなにか）",
       "romaji": "ka nani ka",
       "en": "or something ~",
-      "zh": "～之类的；～什么的"
+      "zh": "～什么的，～之类的",
+      "label": "か何か"
     },
     {
       "num": 36,
       "jp": "かける",
       "romaji": "kakeru",
       "en": "half-; not yet finished; in the middle of~",
-      "zh": "做到一半；刚要～"
+      "zh": "刚～，做到一半，差点～",
+      "label": "かける"
     },
     {
       "num": 37,
       "jp": "から〜にかけて",
       "romaji": "kara~ni kakete",
       "en": "through; from [A] to [B]",
-      "zh": "贯穿；从[A]到[B]"
+      "zh": "从～到～（表时间或空间范围）",
+      "label": "から〜にかけて"
     },
     {
       "num": 38,
       "jp": "代わりに（かわりに）",
       "romaji": "kawari ni",
       "en": "instead of; as a substitute for​; in exchange for; in return for",
-      "zh": "代替；作为交换；补偿"
+      "zh": "代替～，作为～的交换",
+      "label": "代わりに"
     },
     {
       "num": 39,
       "jp": "結果（けっか）",
       "romaji": "kekka",
       "en": "as a result of; after ~",
-      "zh": "作为～的结果；～之后"
+      "zh": "～的结果，最终～",
+      "label": "結果"
     },
     {
       "num": 40,
       "jp": "結局（けっきょく）",
       "romaji": "kekkyoku",
       "en": "after all; eventually; in the end ~",
-      "zh": "归根结底；最终～"
+      "zh": "归根结底，最终还是",
+      "label": "結局"
     },
     {
       "num": 41,
       "jp": "決して～ない（けっして～ない）",
       "romaji": "kesshite~nai",
       "en": "never; by no means ~",
-      "zh": "决不～；绝不～"
+      "zh": "绝不～，怎么也不～",
+      "label": "決して～ない"
     },
     {
       "num": 42,
       "jp": "切れない（きれない）",
       "romaji": "kirenai",
       "en": "unable to do; too much to finish/complete",
-      "zh": "无法完成；多得做不完"
+      "zh": "～不完，无法完全～",
+      "label": "切れない"
     },
     {
       "num": 43,
       "jp": "きり",
       "romaji": "kiri",
       "en": "only; just; since; after ~",
-      "zh": "仅仅；自从～之后"
+      "zh": "仅仅～；自～以后就再没",
+      "label": "きり"
     },
     {
       "num": 44,
       "jp": "切る（きる）",
       "romaji": "kiru",
       "en": "to do something completely to the end",
-      "zh": "完全做到底；彻底完成"
+      "zh": "完全～，彻底～",
+      "label": "切る"
     },
     {
       "num": 45,
       "jp": "っけ",
       "romaji": "kke",
       "en": "a casual suffix to confirm something you are trying to remember",
-      "zh": "试图回忆确认（口语）"
+      "zh": "来着（回忆并确认，口语）",
+      "label": "っけ"
     },
     {
       "num": 46,
       "jp": "込む（こむ）",
       "romaji": "komu",
       "en": "to do something for a long time or to move something inside",
-      "zh": "深入；长时间持续做某事"
+      "zh": "进入～；深入、长时间做～",
+      "label": "込む"
     },
     {
       "num": 47,
       "jp": "こそ",
       "romaji": "koso",
       "en": "for sure (emphasize preceding word); precisely; definitely ~",
-      "zh": "正是～；唯独～（强调）"
+      "zh": "正是～，才～（强调前项）",
+      "label": "こそ"
     },
     {
       "num": 48,
       "jp": "こと",
       "romaji": "koto",
       "en": "(must) do",
-      "zh": "必须做；应该（表规定）"
+      "zh": "必须～，应当～（书面规定）",
+      "label": "こと"
     },
     {
       "num": 49,
       "jp": "ことから",
       "romaji": "koto kara",
       "en": "from the fact that ~",
-      "zh": "从～这一事实来看"
+      "zh": "从～来看，因为～（表依据）",
+      "label": "ことから"
     },
     {
       "num": 50,
       "jp": "ことになっている",
       "romaji": "koto ni natteiru",
       "en": "expresses a standard, rule or expectation",
-      "zh": "规定；按惯例或预料"
+      "zh": "规定～，按惯例～",
+      "label": "ことになっている"
     },
     {
       "num": 51,
       "jp": "ことはない",
       "romaji": "koto wa nai",
       "en": "there is no need to; (something) never happens; there is no possibility that ~",
-      "zh": "没必要～；绝不会～"
+      "zh": "没必要～；绝不会～",
+      "label": "ことはない"
     },
     {
       "num": 52,
       "jp": "ことは～が",
       "romaji": "koto wa~ga",
       "en": "although; but ~",
-      "zh": "虽然～但是～"
+      "zh": "虽然～但是～（先肯定后转折）",
+      "label": "ことは～が"
     },
     {
       "num": 53,
       "jp": "くらい / ぐらい",
       "romaji": "kurai / gurai",
       "en": "approximately; about; around; to the extent ~",
-      "zh": "大约；左右；到～程度"
+      "zh": "大约～；到～的程度",
+      "label": "くらい / ぐらい"
     },
     {
       "num": 54,
       "jp": "くせに",
       "romaji": "kuse ni",
       "en": "and yet; though; in spite of; despite ~",
-      "zh": "明明～却；尽管～还"
+      "zh": "明明～却～（含责备不满，口语）",
+      "label": "くせに"
     },
     {
       "num": 55,
       "jp": "まるで",
       "romaji": "maru de",
       "en": "as if; as though; just like ~",
-      "zh": "仿佛～；简直就像～"
+      "zh": "简直像～，宛如～",
+      "label": "まるで"
     },
     {
       "num": 56,
       "jp": "まさか",
       "romaji": "masaka",
       "en": "there's no way; that's impossible; you must be joking",
-      "zh": "绝不可能；难道说（惊讶）"
+      "zh": "难道，怎么可能（表惊愕或否定）",
+      "label": "まさか"
     },
     {
       "num": 57,
       "jp": "めったに～ない",
       "romaji": "metta ni~nai",
       "en": "hardly; rarely; seldom",
-      "zh": "几乎不；很少（接否定）"
+      "zh": "几乎不～，极少～",
+      "label": "めったに～ない"
     },
     {
       "num": 58,
       "jp": "も～ば～も",
       "romaji": "mo~ba~mo",
       "en": "and; also; as well; either/or; neither/nor",
-      "zh": "既～又～；也～也～"
+      "zh": "既～又～，～也～也",
+      "label": "も～ば～も"
     },
     {
       "num": 59,
       "jp": "もしかしたら",
       "romaji": "moshika shitara",
       "en": "perhaps; maybe; perchance; by any chance ~",
-      "zh": "说不定；或许；也许～"
+      "zh": "说不定，也许，弄不好",
+      "label": "もしかしたら"
     },
     {
       "num": 60,
       "jp": "もしも〜たら",
       "romaji": "moshimo~tara",
       "en": "if; in the case; supposing ~",
-      "zh": "如果～的话；假如～"
+      "zh": "如果～的话，万一～",
+      "label": "もしも〜たら"
     },
     {
       "num": 61,
       "jp": "向け（むけ）",
       "romaji": "muke",
       "en": "intended for; aimed at ~",
-      "zh": "面向～；专为～设计的"
+      "zh": "面向～的，专为～的",
+      "label": "向け"
     },
     {
       "num": 62,
       "jp": "向き（むき）",
       "romaji": "muki",
       "en": "suitable for ~",
-      "zh": "适合～的；适用于～"
+      "zh": "适合～的",
+      "label": "向き"
     },
     {
       "num": 63,
       "jp": "むしろ",
       "romaji": "mushiro",
       "en": "rather; instead; better ~",
-      "zh": "与其…不如～；倒不如"
+      "zh": "倒不如说，宁可",
+      "label": "むしろ"
     },
     {
       "num": 64,
       "jp": "ながらも",
       "romaji": "nagara mo",
       "en": "but; although; despite ~",
-      "zh": "虽然～但是；尽管～"
+      "zh": "虽然～但是～（同主语转折）",
+      "label": "ながらも"
     },
     {
       "num": 65,
       "jp": "ないことはない",
       "romaji": "nai koto wa nai",
       "en": "can do; is not impossible to ~",
-      "zh": "并非不能～；也不是不～"
+      "zh": "并非不能～，也不是不～",
+      "label": "ないことはない"
     },
     {
       "num": 66,
       "jp": "ないと",
       "romaji": "naito",
       "en": "must do; unless/if you don't ~",
-      "zh": "必须～；如果不～就"
+      "zh": "必须～，不～不行（口语）",
+      "label": "ないと"
     },
     {
       "num": 67,
       "jp": "なかなか",
       "romaji": "nakanaka",
       "en": "very; quite; pretty; rather; just not ~",
-      "zh": "相当；很；怎么也不～"
+      "zh": "相当～；怎么也不～（接否定）",
+      "label": "なかなか"
     },
     {
       "num": 68,
       "jp": "なんか / なんて / など",
       "romaji": "nanka / nante / nado",
       "en": "give examples; show modesty; make light of ~",
-      "zh": "举例；表自谦或轻视～"
+      "zh": "～之类（表举例、自谦或轻视）",
+      "label": "なんか / なんて / など"
     },
     {
       "num": 69,
       "jp": "直す（なおす）",
       "romaji": "naosu",
       "en": "to do something again; to do over",
-      "zh": "重新做；再做一遍"
+      "zh": "重新～，再做一次～",
+      "label": "直す"
     },
     {
       "num": 70,
       "jp": "なるべく",
       "romaji": "naru beku",
       "en": "as much as possible",
-      "zh": "尽量；尽可能"
+      "zh": "尽量，尽可能",
+      "label": "なるべく"
     },
     {
       "num": 71,
       "jp": "なぜなら",
       "romaji": "nazenara",
       "en": "because; the reason is; if you want to know why",
-      "zh": "因为；原因在于"
+      "zh": "因为，原因是（说明理由）",
+      "label": "なぜなら"
     },
     {
       "num": 72,
       "jp": "んだって",
       "romaji": "ndatte",
       "en": "I hear that; heard that ~",
-      "zh": "听说～（口语传闻）"
+      "zh": "听说～，据说～（口语传闻）",
+      "label": "んだって"
     },
     {
       "num": 73,
       "jp": "に違いない（にちがいない）",
       "romaji": "ni chigai nai",
       "en": "I’m sure/ certain; no doubt that ~",
-      "zh": "一定～；毫无疑问～"
+      "zh": "一定～，肯定～，毫无疑问",
+      "label": "に違いない"
     },
     {
       "num": 74,
       "jp": "に反して（にはんして）",
       "romaji": "ni hanshite",
       "en": "against; contrary to; in contrast to ~",
-      "zh": "与～相反；违背～"
+      "zh": "与～相反，违背～",
+      "label": "に反して"
     },
     {
       "num": 75,
       "jp": "にかけて",
       "romaji": "ni kakete",
       "en": "over (a period); through; concerning; regarding ~",
-      "zh": "跨越（时期）；关于～"
+      "zh": "到～为止；在～方面",
+      "label": "にかけて"
     },
     {
       "num": 76,
       "jp": "に関する / に関して（にかんする / にかんして）",
       "romaji": "ni kan suru / ni kan shite",
       "en": "about; regarding; related to ~",
-      "zh": "关于～；与～有关的"
+      "zh": "关于～，有关～（偏书面）",
+      "label": "に関する / に関して"
     },
     {
       "num": 77,
       "jp": "にかわって / にかわり",
       "romaji": "ni kawatte / ni kawari",
       "en": "instead of; replacing; on behalf of ~",
-      "zh": "代替～；代表～"
+      "zh": "代替～，代表～",
+      "label": "にかわって / にかわり"
     },
     {
       "num": 78,
       "jp": "に比べて（にくらべて）",
       "romaji": "ni kurabete",
       "en": "compared to; in comparison to ~",
-      "zh": "与～相比；比较起来"
+      "zh": "与～相比，较之～",
+      "label": "に比べて"
     },
     {
       "num": 79,
       "jp": "に慣れる（になれる）",
       "romaji": "ni nareru",
       "en": "to be used to something",
-      "zh": "习惯于某事物"
+      "zh": "习惯于～",
+      "label": "に慣れる"
     },
     {
       "num": 80,
       "jp": "において / における",
       "romaji": "ni oite / ni okeru",
       "en": "in; at (place); regarding; as for; in relation to ~",
-      "zh": "在（某地/领域）；关于～"
+      "zh": "在～（时间、地点或领域，书面）",
+      "label": "において / における"
     },
     {
       "num": 81,
       "jp": "にしたがって",
       "romaji": "ni shitagatte",
       "en": "as; therefore; in accordance with; according to; consequently ~",
-      "zh": "随着～；遵照；因此～"
+      "zh": "随着～；遵照～，按照～",
+      "label": "にしたがって"
     },
     {
       "num": 82,
       "jp": "にしても",
       "romaji": "ni shite mo",
       "en": "even if; even though; regardless of ~",
-      "zh": "即使～；无论～都"
+      "zh": "即使～也～；无论～都～",
+      "label": "にしても"
     },
     {
       "num": 83,
       "jp": "にしては",
       "romaji": "ni shite wa",
       "en": "for; considering it’s (something or someone)",
-      "zh": "作为～来说（出乎意料）"
+      "zh": "就～而言（结果出乎意料）",
+      "label": "にしては"
     },
     {
       "num": 84,
       "jp": "に対して（にたいして）",
       "romaji": "ni taishite",
       "en": "towards; against; regarding; in contrast with​ ~",
-      "zh": "对～；针对；与～相对"
+      "zh": "对～；与～相对（表对象或对比）",
+      "label": "に対して"
     },
     {
       "num": 85,
       "jp": "にとって",
       "romaji": "ni totte",
       "en": "to; for; concerning; as far as ... is concerned; regarding ~",
-      "zh": "对～来说；就～而言"
+      "zh": "对～来说（表示立场或视角）",
+      "label": "にとって"
     },
     {
       "num": 86,
       "jp": "について",
       "romaji": "ni tsuite",
       "en": "concerning; regarding; about; on ~",
-      "zh": "关于～；就～方面"
+      "zh": "关于～、就～",
+      "label": "について"
     },
     {
       "num": 87,
       "jp": "につれて",
       "romaji": "ni tsurete",
       "en": "as; in proportion to; with; as… then ~",
-      "zh": "随着～而（成比例变化）"
+      "zh": "随着～（逐渐变化）",
+      "label": "につれて"
     },
     {
       "num": 88,
       "jp": "には",
       "romaji": "ni wa",
       "en": "for the purpose of; in order to ~",
-      "zh": "为了～；用于～目的"
+      "zh": "为了～；对～而言",
+      "label": "には"
     },
     {
       "num": 89,
       "jp": "によると /によれば",
       "romaji": "ni yoru to/ni yoreba",
       "en": "according to ~",
-      "zh": "根据～；据～所说"
+      "zh": "根据～、据～（表示消息来源）",
+      "label": "によると / によれば"
     },
     {
       "num": 90,
       "jp": "によって / による",
       "romaji": "ni yotte / ni yoru",
       "en": "by means of; due to; owing to; because of ~",
-      "zh": "通过～；由于；根据～"
+      "zh": "由于～；通过～；因～而异",
+      "label": "によって / による"
     },
     {
       "num": 91,
       "jp": "のでしょうか",
       "romaji": "no deshou ka",
       "en": "ask a question in a polite way",
-      "zh": "礼貌地提问或确认"
+      "zh": "礼貌地询问或委婉推测（疑问）",
+      "label": "のでしょうか"
     },
     {
       "num": 92,
       "jp": "を中心に（をちゅうしんに）",
       "romaji": "o chuushin ni",
       "en": "focused on; centered on",
-      "zh": "以～为中心；围绕着"
+      "zh": "以～为中心",
+      "label": "を中心に"
     },
     {
       "num": 93,
       "jp": "をはじめ",
       "romaji": "o hajime",
       "en": "for example; starting with ~",
-      "zh": "以～为首；例如～等"
+      "zh": "以～为首、～等（举例）",
+      "label": "をはじめ"
     },
     {
       "num": 94,
       "jp": "を込めて（をこめて）",
       "romaji": "o komete",
       "en": "filled with; full of",
-      "zh": "充满（感情等）；倾注"
+      "zh": "怀着～、充满～（情感）",
+      "label": "を込めて"
     },
     {
       "num": 95,
       "jp": "を通じて / を通して（をつうじて / をとおして）",
       "romaji": "o tsuujite / o tooshite",
       "en": "through; via; throughout; by ~",
-      "zh": "通过～；在整个～期间"
+      "zh": "通过～；贯穿～（整个期间）",
+      "label": "を通じて / を通して"
     },
     {
       "num": 96,
       "jp": "おかげで",
       "romaji": "okage de",
       "en": "thanks to; owing to; because of ~",
-      "zh": "多亏了～；托～的福"
+      "zh": "多亏了～（积极结果）",
+      "label": "おかげで"
     },
     {
       "num": 97,
       "jp": "っぱなし",
       "romaji": "ppanashi",
       "en": "leaving (something) on; leaving (something) still in use​",
-      "zh": "一直放任不管；开着不关"
+      "zh": "一直～着不管（放置状态）",
+      "label": "っぱなし"
     },
     {
       "num": 98,
       "jp": "っぽい",
       "romaji": "ppoi",
       "en": "seems like; somewhat; -ish; easily does; often does ~",
-      "zh": "像～似的；容易～；老是～"
+      "zh": "像～似的；容易～；带点～",
+      "label": "っぽい"
     },
     {
       "num": 99,
       "jp": "さえ",
       "romaji": "sae",
       "en": "even; so much as; not even",
-      "zh": "甚至；连～都（不）"
+      "zh": "连～都～（举极端例子）",
+      "label": "さえ"
     },
     {
       "num": 100,
       "jp": "さえ～ば",
       "romaji": "sae~ba",
       "en": "if only; as long as ~",
-      "zh": "只要～就（足够了）"
+      "zh": "只要～就～（唯一条件）",
+      "label": "さえ～ば"
     },
     {
       "num": 101,
       "jp": "際に（さいに）",
       "romaji": "sai ni",
       "en": "when; at the time of; in the case of ~",
-      "zh": "在～之际；在～时候"
+      "zh": "在～时候、值此～之际（书面）",
+      "label": "際に"
     },
     {
       "num": 102,
       "jp": "最中に（さいちゅうに）",
       "romaji": "saichuu ni",
       "en": "while; during; in the middle of ~",
-      "zh": "正在～的时候；正当～"
+      "zh": "正在～的时候（突发状况）",
+      "label": "最中に"
     },
     {
       "num": 103,
       "jp": "さらに",
       "romaji": "sara ni",
       "en": "furthermore; again; more and more ~",
-      "zh": "而且；更加；进一步～"
+      "zh": "更加；而且、进一步",
+      "label": "さらに"
     },
     {
       "num": 104,
       "jp": "さて",
       "romaji": "sate",
       "en": "conjunction: well; now; then ~",
-      "zh": "（接续词）那么；话说～"
+      "zh": "那么、话说（转换话题）",
+      "label": "さて"
     },
     {
       "num": 105,
       "jp": "せいで",
       "romaji": "sei de",
       "en": "because of; due to; as a result of ~",
-      "zh": "因为～；由于～（常表坏结果）"
+      "zh": "都怪～、因为～（消极结果）",
+      "label": "せいで"
     },
     {
       "num": 106,
       "jp": "せいぜい",
       "romaji": "seizei",
       "en": "at the most; at best; to the utmost",
-      "zh": "最多；至多；充其量"
+      "zh": "顶多、至多（数量或程度少）",
+      "label": "せいぜい"
     },
     {
       "num": 107,
       "jp": "しばらく",
       "romaji": "shibaraku",
       "en": "for a moment; for a while; for the time being",
-      "zh": "暂时；一会儿；暂且"
+      "zh": "一会儿、暂时；好久",
+      "label": "しばらく"
     },
     {
       "num": 108,
       "jp": "しかない",
       "romaji": "shikanai",
       "en": "have no choice but ~",
-      "zh": "只好～；不得不～"
+      "zh": "只好～、不得不～",
+      "label": "しかない"
     },
     {
       "num": 109,
       "jp": "そのために",
       "romaji": "sono tame ni",
       "en": "hence; for that reason; because of ~",
-      "zh": "因此；为此；由于～"
+      "zh": "因此、为此",
+      "label": "そのために"
     },
     {
       "num": 110,
       "jp": "それとも",
       "romaji": "soretomo",
       "en": "or; or else ~",
-      "zh": "还是～；或者～"
+      "zh": "还是～（用于选择疑问）",
+      "label": "それとも"
     },
     {
       "num": 111,
       "jp": "そうもない /そうにない",
       "romaji": "sou mo nai /sou ni nai",
       "en": "very unlikely to; showing no signs of ~",
-      "zh": "看起来不像会～；毫无～迹象"
+      "zh": "看起来不太可能～、毫无～迹象",
+      "label": "そうもない / そうにない"
     },
     {
       "num": 112,
       "jp": "すでに",
       "romaji": "sude ni",
       "en": "something has already been done/taken place; is already the case",
-      "zh": "已经完成；早已如此"
+      "zh": "已经～（书面）",
+      "label": "すでに"
     },
     {
       "num": 113,
       "jp": "すなわち",
       "romaji": "sunawachi",
       "en": "in other words; namely ~",
-      "zh": "换句话说；也就是说；即～"
+      "zh": "也就是说、即（书面）",
+      "label": "すなわち"
     },
     {
       "num": 114,
       "jp": "数量 + は（すうりょう + は）",
       "romaji": "suuryou + wa",
       "en": "at least ~",
-      "zh": "至少有～；起码～"
+      "zh": "至少～（表示最低数量）",
+      "label": "数量＋は"
     },
     {
       "num": 115,
       "jp": "たものだ",
       "romaji": "ta mono da",
       "en": "used to do; would often do",
-      "zh": "过去常常～；以前常～"
+      "zh": "过去常常～（回忆）",
+      "label": "たものだ"
     },
     {
       "num": 116,
       "jp": "たとたん",
       "romaji": "ta totan",
       "en": "as soon as; just as ~",
-      "zh": "刚一～就～；一～就～"
+      "zh": "刚一～就～（瞬间变化）",
+      "label": "たとたん"
     },
     {
       "num": 117,
       "jp": "たびに",
       "romaji": "tabi ni",
       "en": "whenever; every time ~",
-      "zh": "每当～；每次～都～"
+      "zh": "每当～就～",
+      "label": "たびに"
     },
     {
       "num": 118,
       "jp": "ために",
       "romaji": "tame ni",
       "en": "for; in order to; for the benefit of; because of; as a result of ~",
-      "zh": "为了～；因为～；由于～"
+      "zh": "为了～；因为～（原因）",
+      "label": "ために"
     },
     {
       "num": 119,
       "jp": "確かに（たしかに）",
       "romaji": "tashika ni",
       "en": "surely, certainly ~",
-      "zh": "确实～；的确～"
+      "zh": "确实、的确",
+      "label": "確かに"
     },
     {
       "num": 120,
       "jp": "たて",
       "romaji": "tate",
       "en": "just done; freshly done; newly done",
-      "zh": "刚做好的～；新鲜～"
+      "zh": "刚～好的（新鲜出炉状态）",
+      "label": "たて"
     },
     {
       "num": 121,
       "jp": "たとえ～ても",
       "romaji": "tatoe~temo",
       "en": "even if… is the case",
-      "zh": "即使～也～；纵然～"
+      "zh": "即使～也～（假设让步）",
+      "label": "たとえ～ても"
     },
     {
       "num": 122,
       "jp": "例えば（たとえば）",
       "romaji": "tatoeba",
       "en": "for example; for instance ~",
-      "zh": "例如～；比如～"
+      "zh": "例如、比如说",
+      "label": "例えば"
     },
     {
       "num": 123,
       "jp": "たって",
       "romaji": "tatte",
       "en": "even if; even though; no matter how ~",
-      "zh": "即使～也；无论多么～（口语）"
+      "zh": "即使～也～（口语）",
+      "label": "たって"
     },
     {
       "num": 124,
       "jp": "てばかりいる",
       "romaji": "te bakari iru",
       "en": "only; nothing but ~",
-      "zh": "总是～；光～；净～"
+      "zh": "光～、净～（含不满语气）",
+      "label": "てばかりいる"
     },
     {
       "num": 125,
       "jp": "てごらん",
       "romaji": "te goran",
       "en": "(please) try to; (please) look",
-      "zh": "（请）试着做～；（请）看"
+      "zh": "请试着～（对晚辈或亲近者）",
+      "label": "てごらん"
     },
     {
       "num": 126,
       "jp": "てはじめて",
       "romaji": "te hajimete",
       "en": "not until; only after [x] did I",
-      "zh": "直到～才～；～之后才初次～"
+      "zh": "～之后才（首次体会或实现）",
+      "label": "てはじめて"
     },
     {
       "num": 127,
       "jp": "てからでないと",
       "romaji": "te kara de nai to",
       "en": "must first do; cannot do without first doing ~",
-      "zh": "不先～就不～；必须先～"
+      "zh": "不先～的话就（不能）～",
+      "label": "てからでないと"
     },
     {
       "num": 128,
       "jp": "てしょうがない・てしかたがない",
       "romaji": "te shou ga nai/te shikata ga nai",
       "en": "can't help but; very; extremely ~",
-      "zh": "～得不得了；情不自禁～"
+      "zh": "～得不得了、忍不住～",
+      "label": "てしょうがない・てしかたがない"
     },
     {
       "num": 129,
       "jp": "て済む（てすむ）",
       "romaji": "te sumu",
       "en": "sufficient by; no problem to; resolve by ~",
-      "zh": "只需～就能解决；～就可以了"
+      "zh": "只要～就能解决、只～就够了",
+      "label": "て済む"
     },
     {
       "num": 130,
       "jp": "てはいけないから",
       "romaji": "te wa ikenai kara",
       "en": "in order to not~; to prevent a negative situation",
-      "zh": "为了不至于～；以免～"
+      "zh": "免得～、为了不至于～",
+      "label": "てはいけないから"
     },
     {
       "num": 131,
       "jp": "ている場合じゃない（ているばあいじゃない）",
       "romaji": "teiru baai janai",
       "en": "this is no time to be doing ~",
-      "zh": "现在不是做～的时候"
+      "zh": "现在不是～的时候",
+      "label": "ている場合じゃない"
     },
     {
       "num": 132,
       "jp": "的（てき）",
       "romaji": "teki",
       "en": "change noun into na-adjective or adverb",
-      "zh": "～的（构成形容动词或副词）"
+      "zh": "～的、～式的（接名词构成修饰词）",
+      "label": "的"
     },
     {
       "num": 133,
       "jp": "ても始まらない（てもはじまらない）",
       "romaji": "temo hajimaranai",
       "en": "even if you... it’s no use; there is no point to ~",
-      "zh": "即使～也没用；～也无济于事"
+      "zh": "即使～也没用、无济于事",
+      "label": "ても始まらない"
     },
     {
       "num": 134,
       "jp": "ても構わない（てもかまわない）",
       "romaji": "temo kamawanai",
       "en": "it doesn't matter if ~",
-      "zh": "即使～也无所谓；～也没关系"
+      "zh": "～也没关系、～也无所谓",
+      "label": "ても構わない"
     },
     {
       "num": 135,
       "jp": "てもしょうがない / てもしかたがない",
       "romaji": "temo shou ga nai / temo shikata ga nai",
       "en": "there's no point to~; it's no use to~; it cannot be helped",
-      "zh": "即使～也没用；～也无济于事"
+      "zh": "即使～也没用、～也无可奈何",
+      "label": "てもしょうがない / てもしかたがない"
     },
     {
       "num": 136,
       "jp": "と言えば（といえば）",
       "romaji": "to ieba",
       "en": "speaking of; when you talk of; when you say; if it were the case that ~",
-      "zh": "说起～；一提到～；要是～的话"
+      "zh": "说起～、提到～",
+      "label": "と言えば"
     },
     {
       "num": 137,
       "jp": "といい / たらいい",
       "romaji": "to ii / tara ii",
       "en": "it would be nice if; should; I hope ~",
-      "zh": "要是～就好了；最好～"
+      "zh": "要是～就好了；应该～（建议）",
+      "label": "といい / たらいい"
     },
     {
       "num": 138,
       "jp": "といっても",
       "romaji": "to ittemo",
       "en": "although I say; although one might say ~",
-      "zh": "虽说～；话虽这么说～"
+      "zh": "虽说～（但实际程度不高）",
+      "label": "といっても"
     },
     {
       "num": 139,
       "jp": "ということだ",
       "romaji": "to iu koto da",
       "en": "I heard; it means that; in other words ~",
-      "zh": "听说～；也就是说～；意思是～"
+      "zh": "听说～；也就是说～",
+      "label": "ということだ"
     },
     {
       "num": 140,
       "jp": "というのは",
       "romaji": "to iu nowa",
       "en": "this means; the meaning of … is; because; that is to say ~",
-      "zh": "意思是～；之所以～是因为～"
+      "zh": "所谓～是指～；原因是～",
+      "label": "というのは"
     },
     {
       "num": 141,
       "jp": "と言うと（というと）",
       "romaji": "to iu to",
       "en": "speaking of; when you talk of; when you say ~",
-      "zh": "说起～；一提到～；说到～"
+      "zh": "一说到～、提起～（联想）",
+      "label": "と言うと"
     },
     {
       "num": 142,
       "jp": "というより",
       "romaji": "to iu yori",
       "en": "rather than ~",
-      "zh": "与其说～不如说～"
+      "zh": "与其说是～不如说是～",
+      "label": "というより"
     },
     {
       "num": 143,
       "jp": "とみえる / とみえて",
       "romaji": "to mieru / to miete",
       "en": "it seems that ~",
-      "zh": "看起来像是～；似乎～"
+      "zh": "看起来好像～（根据迹象推测）",
+      "label": "とみえる / とみえて"
     },
     {
       "num": 144,
       "jp": "とすれば・としたら・とすると",
       "romaji": "to sureba / to shitara / to suru to",
       "en": "in the case of~; assuming~; if A then B",
-      "zh": "假如～；如果～的话；假设～"
+      "zh": "假设～、如果～的话",
+      "label": "とすれば・としたら・とすると"
     },
     {
       "num": 145,
       "jp": "と共に（とともに）",
       "romaji": "to tomo ni",
       "en": "together with; at the same time as; as well as ~",
-      "zh": "与～一起；随着～；同时～"
+      "zh": "与～一起；随着～；同时（书面语）",
+      "label": "と共に"
     },
     {
       "num": 146,
       "jp": "途中で/途中に（とちゅうで/とちゅうに）",
       "romaji": "tochuu de / tochuu ni",
       "en": "on the way; in the middle of ~",
-      "zh": "在～途中；正在～中间"
+      "zh": "在～途中；正在～的时候",
+      "label": "途中で・途中に"
     },
     {
       "num": 147,
       "jp": "ところで",
       "romaji": "tokoro de",
       "en": "by the way ~",
-      "zh": "顺便一提～；话说回来～"
+      "zh": "顺便一提；话说回来（转换话题）",
+      "label": "ところで"
     },
     {
       "num": 148,
       "jp": "ところが",
       "romaji": "tokoro ga",
       "en": "even so; however; even though ~",
-      "zh": "然而；可是；不料～"
+      "zh": "然而；可是（结果出乎意料）",
+      "label": "ところが"
     },
     {
       "num": 149,
       "jp": "とおりに",
       "romaji": "toori ni",
       "en": "in the same way as; in the way; as ~",
-      "zh": "按照～；像～那样"
+      "zh": "按照～；正如～那样",
+      "label": "とおりに"
     },
     {
       "num": 150,
       "jp": "通す（とおす）",
       "romaji": "toosu",
       "en": "to do until the end; to continually do; through ~",
-      "zh": "坚持～到底；一直～；贯穿～"
+      "zh": "一直～到底；坚持～到最后",
+      "label": "通す"
     },
     {
       "num": 151,
       "jp": "として",
       "romaji": "toshite",
       "en": "as; in the role of ~",
-      "zh": "作为～；以～的身份"
+      "zh": "作为～；以～的身份、立场",
+      "label": "として"
     },
     {
       "num": 152,
       "jp": "とても～ない",
       "romaji": "totemo~nai",
       "en": "cannot possibly be; hardly ~",
-      "zh": "怎么也～不～；根本不可能～"
+      "zh": "怎么也无法～；无论如何都不～",
+      "label": "とても～ない"
     },
     {
       "num": 153,
       "jp": "とは限らない（とはかぎらない）",
       "romaji": "towa kagiranai",
       "en": "not necessarily so; is not always true",
-      "zh": "未必～；不一定～"
+      "zh": "未必～；不一定总是～",
+      "label": "とは限らない"
     },
     {
       "num": 154,
       "jp": "つい",
       "romaji": "tsui",
       "en": "accidentally; unintentionally; by mistake",
-      "zh": "不由得；一不小心；无意中"
+      "zh": "不由得；无意中；一不小心就～",
+      "label": "つい"
     },
     {
       "num": 155,
       "jp": "ついに",
       "romaji": "tsui ni",
       "en": "finally; at last; in the end ~",
-      "zh": "终于～；最终～；到底～"
+      "zh": "终于；最终（多指盼望或长期结果）",
+      "label": "ついに"
     },
     {
       "num": 156,
       "jp": "ついでに",
       "romaji": "tsuide ni",
       "en": "while, incidentally, at the same time, on the way ~",
-      "zh": "顺便～；趁着～之便"
+      "zh": "顺便～；趁着～的时候",
+      "label": "ついでに"
     },
     {
       "num": 157,
       "jp": "つまり",
       "romaji": "tsumari",
       "en": "in other words; in summary; in short ~",
-      "zh": "也就是说；简而言之；总之～"
+      "zh": "也就是说；总之；归根结底",
+      "label": "つまり"
     },
     {
       "num": 158,
       "jp": "つもりだった",
       "romaji": "tsumori datta",
       "en": "I thought I~; I believe I~; was planning to~; was intending to ~",
-      "zh": "原以为～；原本打算～"
+      "zh": "原打算～；本以为～（结果不同）",
+      "label": "つもりだった"
     },
     {
       "num": 159,
       "jp": "つもりで",
       "romaji": "tsumori de",
       "en": "with the intention of doing ~",
-      "zh": "抱着～的打算；权当做～"
+      "zh": "抱着～的打算；当作～那样",
+      "label": "つもりで"
     },
     {
       "num": 160,
       "jp": "うちに",
       "romaji": "uchi ni",
       "en": "while; before ~",
-      "zh": "趁着～；在～期间"
+      "zh": "趁着～的时候；在～期间",
+      "label": "うちに"
     },
     {
       "num": 161,
       "jp": "上で（うえで）",
       "romaji": "ue de",
       "en": "upon; after; when; for; in order to",
-      "zh": "在～之后；在～基础上；为了"
+      "zh": "在～之后；在～基础上；在～方面",
+      "label": "上で"
     },
     {
       "num": 162,
       "jp": "上に（うえに）",
       "romaji": "ue ni",
       "en": "as well; besides; in addition to; not only… but also ~",
-      "zh": "不仅～而且～；再加上～"
+      "zh": "而且～；不仅～而且～（累加）",
+      "label": "上に"
     },
     {
       "num": 163,
       "jp": "は別として（はべつとして）",
       "romaji": "wa betsu toshite",
       "en": "aside from; apart from; except for; whether or not ~",
-      "zh": "暂且不论～；除了～之外"
+      "zh": "姑且不论～；先不管～",
+      "label": "は別として"
     },
     {
       "num": 164,
       "jp": "はもちろん",
       "romaji": "wa mochiron",
       "en": "not to mention; not only ... but also ~",
-      "zh": "～自不必说；不仅～而且～"
+      "zh": "～自不必说；不仅～而且～",
+      "label": "はもちろん"
     },
     {
       "num": 165,
       "jp": "は～で有名（は～でゆうめい）",
       "romaji": "wa~de yuumei",
       "en": "famous for ~",
-      "zh": "以～而闻名；因～出名"
+      "zh": "～以～而闻名、著称",
+      "label": "は～で有名"
     },
     {
       "num": 166,
       "jp": "わけだ",
       "romaji": "wake da",
       "en": "for that reason; no wonder; as you’d expect; the fact is; so you mean ~",
-      "zh": "难怪～；自然～；也就是说～"
+      "zh": "难怪～；也就是说～（理所当然）",
+      "label": "わけだ"
     },
     {
       "num": 167,
       "jp": "わけではない",
       "romaji": "wake dewa nai",
       "en": "it doesn’t mean that; it is not the case that; I don’t mean that; it is not true that ~",
-      "zh": "并不是～；并非如此"
+      "zh": "并不是～；并非如此（部分否定）",
+      "label": "わけではない"
     },
     {
       "num": 168,
       "jp": "わけがない",
       "romaji": "wake ga nai",
       "en": "there is no way that; it is impossible to ~",
-      "zh": "不可能～；哪有～的道理"
+      "zh": "绝不可能～；哪有～的道理",
+      "label": "わけがない"
     },
     {
       "num": 169,
       "jp": "わけにはいかない",
       "romaji": "wake niwa ikanai",
       "en": "must not; cannot afford to; must, have no choice but to ~",
-      "zh": "不能～；必须～（于情理不容）"
+      "zh": "不能～；绝不能～（受情理约束）",
+      "label": "わけにはいかない"
     },
     {
       "num": 170,
       "jp": "割に（わりに）",
       "romaji": "wari ni",
       "en": "considering ~; for ~; despite ~",
-      "zh": "虽然～却～；与～相比算～"
+      "zh": "虽然～但意外地～；就～而言算～",
+      "label": "割に"
     },
     {
       "num": 171,
       "jp": "わざと",
       "romaji": "wazato",
       "en": "on purpose; intentionally ~",
-      "zh": "故意～；特意～"
+      "zh": "故意地；存心地（多含贬义）",
+      "label": "わざと"
     },
     {
       "num": 172,
       "jp": "わざわざ",
       "romaji": "wazawaza",
       "en": "to go to the trouble of; to go out of one's way to ~",
-      "zh": "特地～；特意劳神～"
+      "zh": "特地；特意（不辞劳苦做某事）",
+      "label": "わざわざ"
     },
     {
       "num": 173,
       "jp": "よりも",
       "romaji": "yorimo",
       "en": "in comparison to; rather than; more than ~",
-      "zh": "比～更～；与其～不如～"
+      "zh": "比～更～；与其～不如～",
+      "label": "よりも"
     },
     {
       "num": 174,
       "jp": "ようがない",
       "romaji": "you ga nai",
       "en": "there is no way to; it’s impossible to ~",
-      "zh": "无法～；没有办法～"
+      "zh": "没办法～；无从～",
+      "label": "ようがない"
     },
     {
       "num": 175,
       "jp": "ような気がする（ようなきがする）",
       "romaji": "you na ki ga suru",
       "en": "have a feeling that; feels like; seems like; think that ~",
-      "zh": "总觉得～；感觉好像～"
+      "zh": "总觉得好像～；隐约感觉～",
+      "label": "ような気がする"
     },
     {
       "num": 176,
       "jp": "ように",
       "romaji": "you ni",
       "en": "in order to, so that ~",
-      "zh": "为了～；以便～"
+      "zh": "为了能～；像～那样；希望～",
+      "label": "ように"
     },
     {
       "num": 177,
       "jp": "ように見える（ようにみえる）",
       "romaji": "you ni mieru",
       "en": "to look; to seem; to appear ~",
-      "zh": "看起来像是～；似乎～"
+      "zh": "看起来好像～；看上去似乎～",
+      "label": "ように見える"
     },
     {
       "num": 178,
       "jp": "ようとしない",
       "romaji": "you to shinai",
       "en": "not try to; not make an effort to ~",
-      "zh": "不打算～；不愿努力～"
+      "zh": "根本不想～；不打算去～",
+      "label": "ようとしない"
     },
     {
       "num": 179,
       "jp": "ようとする",
       "romaji": "you to suru",
       "en": "try to; attempt to; be about to ~",
-      "zh": "试图～；刚想～；正要～"
+      "zh": "想要～；正打算～；刚要～",
+      "label": "ようとする"
     },
     {
       "num": 180,
       "jp": "ずに",
       "romaji": "zuni",
       "en": "without doing ~",
-      "zh": "不～就～；没有～就～"
+      "zh": "不～就…；没有～而…（书面偏多）",
+      "label": "ずに"
     },
     {
       "num": 181,
       "jp": "ずにはいられない",
       "romaji": "zuni wa irarenai",
       "en": "can’t help but feel; can’t help but do; must do ~",
-      "zh": "禁不住～；不得不～"
+      "zh": "禁不住～；不得不～（难以抑制）",
+      "label": "ずにはいられない"
     },
     {
       "num": 182,
       "jp": "ずつ",
       "romaji": "zutsu",
       "en": "apiece; each; at a time",
-      "zh": "各～；每回～；逐一～"
+      "zh": "每～；各～（表平均分配或逐步）",
+      "label": "ずつ"
     }
   ],
   "n2": [
@@ -2797,1379 +3195,1576 @@
       "jp": "あげく",
       "romaji": "ageku",
       "en": "to end up; in the end; finally; after all ~",
-      "zh": "～的结果；到头来～（多消极）"
+      "zh": "～的结果最终却…（多为消极结果）",
+      "label": "あげく"
     },
     {
       "num": 2,
       "jp": "あるいは",
       "romaji": "aruiwa",
       "en": "or; either; maybe; perhaps; possibly ~",
-      "zh": "或者～；也许～；说不定～"
+      "zh": "或者～；说不定～（书面语）",
+      "label": "あるいは"
     },
     {
       "num": 3,
       "jp": "ばかり",
       "romaji": "bakari",
       "en": "about, approximately ~",
-      "zh": "大约～；左右"
+      "zh": "大约～；光、净是～；刚～",
+      "label": "ばかり"
     },
     {
       "num": 4,
       "jp": "ばかりだ",
       "romaji": "bakari da",
       "en": "continue to (go in negative direction)",
-      "zh": "越来越～（多指消极倾向）"
+      "zh": "越来越～；一味～（多指坏方向）",
+      "label": "ばかりだ"
     },
     {
       "num": 5,
       "jp": "ばかりか",
       "romaji": "bakari ka",
       "en": "not only... but also; as well as ~",
-      "zh": "不仅～而且～；连～也"
+      "zh": "不仅～而且～；岂止～甚至～",
+      "label": "ばかりか"
     },
     {
       "num": 6,
       "jp": "ばかりに",
       "romaji": "bakari ni",
       "en": "simply because; on account of~ (negative result)",
-      "zh": "正因为～（导致消极结果）"
+      "zh": "就因为～才…（遗憾、懊悔原因）",
+      "label": "ばかりに"
     },
     {
       "num": 7,
       "jp": "ちなみに",
       "romaji": "chinamini",
       "en": "by the way; in this connection; incidentally; (conjunction)",
-      "zh": "顺便一提（接续词）"
+      "zh": "顺便补充；顺带一提（补充说明）",
+      "label": "ちなみに"
     },
     {
       "num": 8,
       "jp": "ちっとも～ない",
       "romaji": "chitto mo~nai",
       "en": "(not) at all; (not) in the least ~",
-      "zh": "一点也不～；丝毫不～"
+      "zh": "一点也不～；丝毫没有～（口语）",
+      "label": "ちっとも～ない"
     },
     {
       "num": 9,
       "jp": "だけあって",
       "romaji": "dake atte",
       "en": "being the case; precisely because; as expected from ~",
-      "zh": "不愧是～；正因为～"
+      "zh": "不愧是～；正因为～所以果然…",
+      "label": "だけあって"
     },
     {
       "num": 10,
       "jp": "だけましだ",
       "romaji": "dake mashi da",
       "en": "it’s better than; one should feel grateful for ~",
-      "zh": "算好的了；值得庆幸的是～"
+      "zh": "至少比～好些；算是不幸中的万幸",
+      "label": "だけましだ"
     },
     {
       "num": 11,
       "jp": "だけに",
       "romaji": "dake ni",
       "en": "being the case; precisely because; as one would expect",
-      "zh": "正因为～；不愧是～"
+      "zh": "正因为～所以更…（含当然或反差）",
+      "label": "だけに"
     },
     {
       "num": 12,
       "jp": "だけのことはある",
       "romaji": "dake no koto wa aru",
       "en": "no wonder; as expected of; not ... for nothing; not ... with nothing to show for it",
-      "zh": "难怪；不愧是；没白费"
+      "zh": "不愧是～；果真名不虚传、没白费",
+      "label": "だけのことはある"
     },
     {
       "num": 13,
       "jp": "だけは",
       "romaji": "dake wa",
       "en": "to do all that one can",
-      "zh": "竭尽所能；尽量做到"
+      "zh": "至少～；唯独～；竭尽所能去～",
+      "label": "だけは"
     },
     {
       "num": 14,
       "jp": "だって",
       "romaji": "datte",
       "en": "because; but; after all; even; too",
-      "zh": "因为；可是；毕竟；连～也"
+      "zh": "可是～；因为～；就连～也（口语）",
+      "label": "だって"
     },
     {
       "num": 15,
       "jp": "でしかない",
       "romaji": "de shika nai",
       "en": "merely; nothing but; no more than; there is only ~",
-      "zh": "只不过是～；仅仅是～"
+      "zh": "只不过是～而已（轻视或客观评价）",
+      "label": "でしかない"
     },
     {
       "num": 16,
       "jp": "どころではない",
       "romaji": "dokoro dewa nai",
       "en": "not the time for; not the place for; far from; anything but ~",
-      "zh": "哪有工夫～；根本谈不上～"
+      "zh": "哪顾得上～；根本不是～的时候",
+      "label": "どころではない"
     },
     {
       "num": 17,
       "jp": "どころか",
       "romaji": "dokoro ka",
       "en": "far from; anything but; let alone; not to mention; much less ~",
-      "zh": "别说～就连～；非但没～反而"
+      "zh": "别说～就连…；非但没～反而…",
+      "label": "どころか"
     },
     {
       "num": 18,
       "jp": "どうやら",
       "romaji": "dou yara",
       "en": "possibly; apparently; seems like; somehow; barely ~",
-      "zh": "似乎～；好像～；总算勉强～"
+      "zh": "似乎～；好不容易才～",
+      "label": "どうやら"
     },
     {
       "num": 19,
       "jp": "どうせ",
       "romaji": "douse",
       "en": "anyhow; in any case; at any rate; after all; no matter what",
-      "zh": "反正；不管怎样；横竖"
+      "zh": "反正～；横竖～（常含消极语气）",
+      "label": "どうせ"
     },
     {
       "num": 20,
       "jp": "得ない（えない）",
       "romaji": "enai",
       "en": "unable to; cannot; it is not possible to ~",
-      "zh": "不可能～；无法～"
+      "zh": "不可能～；无法～（书面语）",
+      "label": "得ない"
     },
     {
       "num": 21,
       "jp": "得る（える / うる）",
       "romaji": "eru / uru",
       "en": "can; to be able to; is possible to ~",
-      "zh": "能够～；有可能～"
+      "zh": "有可能～；能够～（书面语）",
+      "label": "得る"
     },
     {
       "num": 22,
       "jp": "再び（ふたたび）",
       "romaji": "futatabi",
       "en": "again; once more",
-      "zh": "再次；重新；又一次"
+      "zh": "再次；重新（多用于书面语）",
+      "label": "再び"
     },
     {
       "num": 23,
       "jp": "ふうに",
       "romaji": "fuu ni",
       "en": "this way; that way; in such a way; how",
-      "zh": "像这样/那样；以这种方式"
+      "zh": "像～那样；以～方式",
+      "label": "ふうに"
     },
     {
       "num": 24,
       "jp": "がきっかけで / をきっかけに",
       "romaji": "ga kikkake de / o kikkake ni",
       "en": "with… as a start; as a result of; taking advantage of ~",
-      "zh": "以～为契机；由于～而开始"
+      "zh": "以～为契机；由于～",
+      "label": "がきっかけで / をきっかけに"
     },
     {
       "num": 25,
       "jp": "げ",
       "romaji": "ge",
       "en": "looks like; seems like; appears to ~",
-      "zh": "看起来似乎～；显得～"
+      "zh": "看起来～；显得～（接词干）",
+      "label": "げ"
     },
     {
       "num": 26,
       "jp": "逆に（ぎゃくに）",
       "romaji": "gyaku ni",
       "en": "conversely; on the contrary ~",
-      "zh": "相反地；反过来～"
+      "zh": "相反地；反而",
+      "label": "逆に"
     },
     {
       "num": 27,
       "jp": "反面（はんめん）",
       "romaji": "hanmen",
       "en": "while, although; on the other hand~",
-      "zh": "另一方面～；虽然～但是"
+      "zh": "另一方面；同时又～",
+      "label": "反面"
     },
     {
       "num": 28,
       "jp": "果たして（はたして）",
       "romaji": "hatashite",
       "en": "as was expected; sure enough; really; actually ~",
-      "zh": "果真～；果然；究竟～"
+      "zh": "果然；究竟，到底",
+      "label": "果たして"
     },
     {
       "num": 29,
       "jp": "一応（いちおう）",
       "romaji": "ichiou",
       "en": "more or less; pretty much; roughly; tentatively ~",
-      "zh": "姑且；大致上；暂且～"
+      "zh": "姑且；大致上，先",
+      "label": "一応"
     },
     {
       "num": 30,
       "jp": "以外（いがい）",
       "romaji": "igai",
       "en": "with the exception of; excepting ~",
-      "zh": "除了～以外"
+      "zh": "除了～之外；～以外",
+      "label": "以外"
     },
     {
       "num": 31,
       "jp": "以上に（いじょうに）",
       "romaji": "ijou ni",
       "en": "more than; not less than; beyond ~",
-      "zh": "比～更；超出～；～以上"
+      "zh": "比～更；超乎～地",
+      "label": "以上に"
     },
     {
       "num": 32,
       "jp": "以上は（いじょうは）",
       "romaji": "ijou wa",
       "en": "because; since; seeing that ~",
-      "zh": "既然～（就）；因为～"
+      "zh": "既然～就～（表决心/义务）",
+      "label": "以上は"
     },
     {
       "num": 33,
       "jp": "いきなり",
       "romaji": "ikinari",
       "en": "abruptly; suddenly; all of a sudden; without warning",
-      "zh": "突然；冷不防；毫无预兆地"
+      "zh": "突然；一下子，猛然",
+      "label": "いきなり"
     },
     {
       "num": 34,
       "jp": "一気に（いっきに）",
       "romaji": "ikki ni",
       "en": "in one go; without stopping; all at once; immediately; instantly; right away ~",
-      "zh": "一口气；一举；立刻～"
+      "zh": "一口气；一举",
+      "label": "一気に"
     },
     {
       "num": 35,
       "jp": "一方で（いっぽうで）",
       "romaji": "ippou de",
       "en": "on one hand, on the other hand; although ~",
-      "zh": "一方面～另一方面～"
+      "zh": "一方面～；另一方面～",
+      "label": "一方で"
     },
     {
       "num": 36,
       "jp": "いわゆる",
       "romaji": "iwayuru",
       "en": "what is called; as it is called; the so-called; so to speak​",
-      "zh": "所谓的；通常所说的"
+      "zh": "所谓的；通常所说的～",
+      "label": "いわゆる"
     },
     {
       "num": 37,
       "jp": "いよいよ",
       "romaji": "iyoiyo",
       "en": "at last; finally; beyond doubt",
-      "zh": "终于；到底；愈发"
+      "zh": "终于；越发，越来越",
+      "label": "いよいよ"
     },
     {
       "num": 38,
       "jp": "上（じょう）",
       "romaji": "jou",
       "en": "for the sake of; from the standpoint of; as a matter of; in terms of ~",
-      "zh": "在～上；从～角度来看"
+      "zh": "在～上；从～角度来看",
+      "label": "上"
     },
     {
       "num": 39,
       "jp": "かのように",
       "romaji": "ka no you ni",
       "en": "as if; just like ~",
-      "zh": "仿佛～似的；就像～一样"
+      "zh": "仿佛～；就像～一样",
+      "label": "かのように"
     },
     {
       "num": 40,
       "jp": "かと思ったら（かとおもったら）",
       "romaji": "ka to omottara",
       "en": "just when; no sooner than ~",
-      "zh": "刚以为～就；刚一～就～"
+      "zh": "刚以为～就～；刚～就～",
+      "label": "かと思ったら"
     },
     {
       "num": 41,
       "jp": "か～ないかのうちに",
       "romaji": "ka~nai ka no uchi ni",
       "en": "just as; right after; as soon as ~",
-      "zh": "刚一～就～；还没～就～"
+      "zh": "刚一～就～；几乎同时",
+      "label": "か～ないかのうちに"
     },
     {
       "num": 42,
       "jp": "かえって",
       "romaji": "kaette",
       "en": "on the contrary; rather; all the more; surprisingly ~",
-      "zh": "反而；倒不如～"
+      "zh": "反而；倒不如说",
+      "label": "かえって"
     },
     {
       "num": 43,
       "jp": "限り（かぎり）",
       "romaji": "kagiri",
       "en": "as long as; while… is the case; as far as; while ~",
-      "zh": "只要～就；在～范围内"
+      "zh": "只要～就～；在～范围内",
+      "label": "限り"
     },
     {
       "num": 44,
       "jp": "甲斐がある（かいがある）",
       "romaji": "kai ga aru",
       "en": "it’s worth one’s efforts to do something",
-      "zh": "值得去做；没白费功夫"
+      "zh": "值得～；没有白费～",
+      "label": "甲斐がある"
     },
     {
       "num": 45,
       "jp": "かねない",
       "romaji": "kanenai",
       "en": "(someone) might do something; something might happen",
-      "zh": "说不定会～；有可能发生（坏事）"
+      "zh": "有可能～（多指坏事）",
+      "label": "かねない"
     },
     {
       "num": 46,
       "jp": "かねる",
       "romaji": "kaneru",
       "en": "unable to do something; can’t do something",
-      "zh": "难以做到；无法～（委婉）"
+      "zh": "难以～；不便～（委婉拒绝）",
+      "label": "かねる"
     },
     {
       "num": 47,
       "jp": "から言うと（からいうと）",
       "romaji": "kara iu to",
       "en": "in terms of; from the point of view of ~",
-      "zh": "从～来看；就～而言"
+      "zh": "从～来说；就～而言",
+      "label": "から言うと"
     },
     {
       "num": 48,
       "jp": "からこそ",
       "romaji": "kara koso",
       "en": "precisely because ~",
-      "zh": "正因为～（才）"
+      "zh": "正因为～才～",
+      "label": "からこそ"
     },
     {
       "num": 49,
       "jp": "から見ると（からみると）",
       "romaji": "kara miru to",
       "en": "from the point of view of; by the look of; judging from ~",
-      "zh": "从～来看；根据～判断"
+      "zh": "从～来看；从～角度看",
+      "label": "から見ると"
     },
     {
       "num": 50,
       "jp": "からには",
       "romaji": "kara niwa",
       "en": "now that; since; so long as; because ~",
-      "zh": "既然～（就必须）"
+      "zh": "既然～就～（表决心/必然）",
+      "label": "からには"
     },
     {
       "num": 51,
       "jp": "からして",
       "romaji": "kara shite",
       "en": "judging from; based on; since; from; even ~",
-      "zh": "从～来看；连～都～"
+      "zh": "从～来看就～；连～都～",
+      "label": "からして"
     },
     {
       "num": 52,
       "jp": "からすると / からすれば",
       "romaji": "kara suru to / kara sureba",
       "en": "judging from; considering; by the look of ~",
-      "zh": "从～来看；根据～判断"
+      "zh": "从～来看；按～推断",
+      "label": "からすると / からすれば"
     },
     {
       "num": 53,
       "jp": "からと言って（からといって）",
       "romaji": "kara to itte",
       "en": "just because; even if; even though ~",
-      "zh": "虽说～；不能因为～就～"
+      "zh": "虽说～但并不～；不能因～就～",
+      "label": "からと言って"
     },
     {
       "num": 54,
       "jp": "っこない",
       "romaji": "kkonai",
       "en": "no chance of; … is definitely not possible",
-      "zh": "绝不可能～；根本不会～"
+      "zh": "绝不可能～；根本不会～（口语）",
+      "label": "っこない"
     },
     {
       "num": 55,
       "jp": "ことだ",
       "romaji": "koto da",
       "en": "should do~ (used for suggestions or giving advice)",
-      "zh": "应该～（用于建议、忠告）"
+      "zh": "应该～；最好～（表忠告建议）",
+      "label": "ことだ"
     },
     {
       "num": 56,
       "jp": "ことだから",
       "romaji": "koto dakara",
       "en": "because; since ~",
-      "zh": "正因为～；因为（某人性格）"
+      "zh": "正因为是～（了解其性格/习性）",
+      "label": "ことだから"
     },
     {
       "num": 57,
       "jp": "ことか",
       "romaji": "koto ka",
       "en": "how…!; what…!",
-      "zh": "多么～啊！（表示感叹）"
+      "zh": "多么～啊！（表感叹）",
+      "label": "ことか"
     },
     {
       "num": 58,
       "jp": "ことなく",
       "romaji": "koto naku",
       "en": "without doing something even once",
-      "zh": "一次也没有～；一直不～"
+      "zh": "没有～；不～地（书面语）",
+      "label": "ことなく"
     },
     {
       "num": 59,
       "jp": "ことに",
       "romaji": "koto ni",
       "en": "emphasize speaker's feelings; to my (surprise/etc)",
-      "zh": "令人（惊讶/高兴等）的是"
+      "zh": "令人～的是（表说话人情感）",
+      "label": "ことに"
     },
     {
       "num": 60,
       "jp": "ことにはならない",
       "romaji": "koto niwa naranai",
       "en": "just because… doesn’t mean ~",
-      "zh": "不能因为～就意味着～"
+      "zh": "并不意味着～；不能算作～",
+      "label": "ことにはならない"
     },
     {
       "num": 61,
       "jp": "くせして",
       "romaji": "kuse shite",
       "en": "although; despite the fact that; even though ~",
-      "zh": "明明～却～（含不满语气）"
+      "zh": "明明～却～（含不满，口语）",
+      "label": "くせして"
     },
     {
       "num": 62,
       "jp": "まだしも",
       "romaji": "madashimo",
       "en": "rather; better​ ~",
-      "zh": "倒还算好；宁可～还强些"
+      "zh": "～还好；～倒还算了",
+      "label": "まだしも"
     },
     {
       "num": 63,
       "jp": "まい",
       "romaji": "mai",
       "en": "will not; will probably not; intend not to; must not ~",
-      "zh": "大概不会～；决不打算～"
+      "zh": "大概不～；绝不～（书面否定）",
+      "label": "まい"
     },
     {
       "num": 64,
       "jp": "ままに",
       "romaji": "mama ni",
       "en": "as, to do as ~",
-      "zh": "任凭～；照着～去做"
+      "zh": "任凭～；按照～",
+      "label": "ままに"
     },
     {
       "num": 65,
       "jp": "全く～ない（まったく～ない）",
       "romaji": "mattaku~nai",
       "en": "not at all ~",
-      "zh": "完全不～；一点也不～"
+      "zh": "完全不～；一点也不～",
+      "label": "全く～ない"
     },
     {
       "num": 66,
       "jp": "もかまわず",
       "romaji": "mo kamawazu",
       "en": "without caring; without worrying about ~",
-      "zh": "不顾～；不在乎～"
+      "zh": "不顾～；不管～",
+      "label": "もかまわず"
     },
     {
       "num": 67,
       "jp": "も当然だ（もとうぜんだ）",
       "romaji": "mo touzen da",
       "en": "it’s only natural; no wonder; might as well ~",
-      "zh": "也是理所当然的；难怪～"
+      "zh": "～也是理所当然的；难怪～",
+      "label": "も当然だ"
     },
     {
       "num": 68,
       "jp": "もの / もん",
       "romaji": "mono / mon",
       "en": "because; indicates reason/ excuse/ dissatisfaction",
-      "zh": "因为嘛（表原因、辩解或不满）"
+      "zh": "因为～嘛（表辩解/撒娇，口语）",
+      "label": "もの / もん"
     },
     {
       "num": 69,
       "jp": "ものだ",
       "romaji": "mono da",
       "en": "describe feeling; express memories; state fact",
-      "zh": "本该～；常～（感叹/回忆/常识）"
+      "zh": "应该～；曾经～；真～啊",
+      "label": "ものだ"
     },
     {
       "num": 70,
       "jp": "ものだから",
       "romaji": "mono dakara",
       "en": "so; therefore; the reason for something",
-      "zh": "因为～所以（常用于辩解）"
+      "zh": "因为～所以～（强调理由/辩解）",
+      "label": "ものだから"
     },
     {
       "num": 71,
       "jp": "ものではない",
       "romaji": "mono dewa nai",
       "en": "shouldn’t do something; it’s impossible to ~",
-      "zh": "不应该～；不可能～"
+      "zh": "不应该～；不能～（表忠告道理）",
+      "label": "ものではない"
     },
     {
       "num": 72,
       "jp": "ものがある",
       "romaji": "mono ga aru",
       "en": "there is such a thing; to be the case that​; feels like ~",
-      "zh": "确实有～；令人感到～"
+      "zh": "总觉得有～；确实令人感到～",
+      "label": "ものがある"
     },
     {
       "num": 73,
       "jp": "ものか / もんか",
       "romaji": "mono ka / mon ka",
       "en": "as if (something untrue were actually true); there's no way ~",
-      "zh": "怎么可能～；绝不会～（反问）"
+      "zh": "怎么会～呢；才不～（强烈否定）",
+      "label": "ものか / もんか"
     },
     {
       "num": 74,
       "jp": "ものなら",
       "romaji": "mono nara",
       "en": "if I/we could; if [A] is possible, then [B]; if one can do something, then ~",
-      "zh": "如果能～的话；要是真敢～"
+      "zh": "要是能～的话；如果真～",
+      "label": "ものなら"
     },
     {
       "num": 75,
       "jp": "ものの",
       "romaji": "monono",
       "en": "but; although; even though ~",
-      "zh": "虽然～但是～"
+      "zh": "虽然～但是～（书面语）",
+      "label": "ものの"
     },
     {
       "num": 76,
       "jp": "もっとも",
       "romaji": "motto mo",
       "en": "but then; although; though ~",
-      "zh": "不过；话虽如此～"
+      "zh": "不过；话虽如此",
+      "label": "もっとも"
     },
     {
       "num": 77,
       "jp": "もう少しで（もうすこしで）",
       "romaji": "mou sukoshi de",
       "en": "almost; nearly, close to ~",
-      "zh": "差一点就～；险些～"
+      "zh": "差一点就～；险些～",
+      "label": "もう少しで"
     },
     {
       "num": 78,
       "jp": "ないではいられない",
       "romaji": "nai dewa irarenai",
       "en": "can’t help but feel; can’t help but do ~",
-      "zh": "禁不住～；不得不～"
+      "zh": "忍不住～；不得不～",
+      "label": "ないではいられない"
     },
     {
       "num": 79,
       "jp": "ないことには～ない",
       "romaji": "nai koto niwa~nai",
       "en": "unless you ~",
-      "zh": "如果不～的话，就不～"
+      "zh": "如果不～的话，就不～",
+      "label": "ないことには～ない"
     },
     {
       "num": 80,
       "jp": "中を / 中では（なかを / なかでは）",
       "romaji": "naka o / naka dewa",
       "en": "in; on; in the midst of; when; while ~",
-      "zh": "在～之中；冒着～；在～时候"
+      "zh": "在～之中；冒着～",
+      "label": "中を / 中では"
     },
     {
       "num": 81,
       "jp": "なくはない / なくもない",
       "romaji": "naku wa nai / naku mo nai",
       "en": "it’s not that; I may (double negative)",
-      "zh": "并非不～；也不是没有～"
+      "zh": "也不是不～；多少有点～",
+      "label": "なくはない / なくもない"
     },
     {
       "num": 82,
       "jp": "なくて済む（なくてすむ）",
       "romaji": "nakute sumu",
       "en": "get by without doing ~",
-      "zh": "不用～也能解决；省得～"
+      "zh": "不用～就行；免于～",
+      "label": "なくて済む"
     },
     {
       "num": 83,
       "jp": "何も～ない（なにも～ない）",
       "romaji": "nani mo~nai",
       "en": "nothing; (not) ~ at all; there’s no need to ~",
-      "zh": "根本不～；没有必要～"
+      "zh": "完全不～；没必要～（全面否定）",
+      "label": "何も～ない"
     },
     {
       "num": 84,
       "jp": "なお",
       "romaji": "nao",
       "en": "still; yet​; furthermore; in addition ~",
-      "zh": "仍然；此外，而且～（书面）"
+      "zh": "另外；顺便一提；仍然（书面语）",
+      "label": "なお"
     },
     {
       "num": 85,
       "jp": "ねばならない",
       "romaji": "neba naranai",
       "en": "have to do; must; should ~",
-      "zh": "必须～；不得不～（偏书面）"
+      "zh": "必须～；非～不可（偏书面、生硬）",
+      "label": "ねばならない"
     },
     {
       "num": 86,
       "jp": "にあたって",
       "romaji": "ni atatte",
       "en": "at the time; on the occasion of ~",
-      "zh": "值此～之际；在～的时候"
+      "zh": "在～之际；当～的时候（正式）",
+      "label": "にあたって"
     },
     {
       "num": 87,
       "jp": "にほかならない",
       "romaji": "ni hoka naranai",
       "en": "nothing but; none other than ~",
-      "zh": "无非是～；正是～；不外乎～"
+      "zh": "无非是～；正是～（强调唯一原因）",
+      "label": "にほかならない"
     },
     {
       "num": 88,
       "jp": "に限らず（にかぎらず）",
       "romaji": "ni kagirazu",
       "en": "not just; not only... but also ~",
-      "zh": "不仅～；不限于～（也…）"
+      "zh": "不仅限于～，而且～",
+      "label": "に限らず"
     },
     {
       "num": 89,
       "jp": "に限る（にかぎる）",
       "romaji": "ni kagiru",
       "en": "is best; nothing is better than ~",
-      "zh": "最好是～；再没有比～更好的"
+      "zh": "还是～最好；唯有～最佳",
+      "label": "に限る"
     },
     {
       "num": 90,
       "jp": "に限って（にかぎって）",
       "romaji": "ni kagitte",
       "en": "only; in particular ~",
-      "zh": "唯独～；偏偏～；只有～"
+      "zh": "偏偏在～时候；唯独～",
+      "label": "に限って"
     },
     {
       "num": 91,
       "jp": "に関わらず（にかかわらず）",
       "romaji": "ni kakawarazu",
       "en": "in spite of; regardless of ~",
-      "zh": "不管～；无论～；不顾～"
+      "zh": "不管～；无论～都",
+      "label": "に関わらず"
     },
     {
       "num": 92,
       "jp": "に関わる（にかかわる）",
       "romaji": "ni kakawaru",
       "en": "to relate to; to have to do with; relating to ~",
-      "zh": "涉及～；关系到～；与～有关"
+      "zh": "关系到～；涉及～（重大事项）",
+      "label": "に関わる"
     },
     {
       "num": 93,
       "jp": "に決まっている（にきまっている）",
       "romaji": "ni kimatte iru",
       "en": "certainly; I’m sure/certain that; it must be the case that ~",
-      "zh": "必定～；肯定～；一定是～"
+      "zh": "一定～；肯定～（强烈主观断定）",
+      "label": "に決まっている"
     },
     {
       "num": 94,
       "jp": "に越したことはない（にこしたことはない）",
       "romaji": "ni koshita koto wa nai",
       "en": "it’s best that, there’s nothing better than ~",
-      "zh": "最好～；莫过于～"
+      "zh": "最好是～；再好不过了",
+      "label": "に越したことはない"
     },
     {
       "num": 95,
       "jp": "に応えて（にこたえて）",
       "romaji": "ni kotaete",
       "en": "in response to ~",
-      "zh": "响应～；报答～；顺应～"
+      "zh": "响应～；满足～（期待、要求等）",
+      "label": "に応えて"
     },
     {
       "num": 96,
       "jp": "に加えて（にくわえて）",
       "romaji": "ni kuwaete",
       "en": "in addition ~",
-      "zh": "加上～；除～之外还有"
+      "zh": "再加上～；不仅～而且～",
+      "label": "に加えて"
     },
     {
       "num": 97,
       "jp": "に基づいて（にもとづいて）",
       "romaji": "ni motozuite",
       "en": "based on; on the basis of ~",
-      "zh": "基于～；根据～；以～为依据"
+      "zh": "根据～；基于～（标准、事实）",
+      "label": "に基づいて"
     },
     {
       "num": 98,
       "jp": "に向かって（にむかって）",
       "romaji": "ni mukatte",
       "en": "to face; to go towards; to head to ~",
-      "zh": "面向～；朝向～；向着～"
+      "zh": "面向～；朝着～（方向或目标）",
+      "label": "に向かって"
     },
     {
       "num": 99,
       "jp": "に応じて（におうじて）",
       "romaji": "ni oujite",
       "en": "depending on; in accordance with ~",
-      "zh": "根据～；按照～；顺应～"
+      "zh": "根据～；按照～（作出相应调整）",
+      "label": "に応じて"
     },
     {
       "num": 100,
       "jp": "に際して（にさいして）",
       "romaji": "ni saishite",
       "en": "on the occasion of; at the time of ~",
-      "zh": "值此～之际；在～之时（书面）"
+      "zh": "值此～之际；在～之时（郑重）",
+      "label": "に際して"
     },
     {
       "num": 101,
       "jp": "に先立ち（にさきだち）",
       "romaji": "ni sakidachi",
       "en": "before; prior to ~",
-      "zh": "在～之前；先于～（书面）"
+      "zh": "在～之前；先于～（书面语）",
+      "label": "に先立ち"
     },
     {
       "num": 102,
       "jp": "にせよ/ にしろ",
       "romaji": "ni seyo/ ni shiro",
       "en": "even if; regardless; whether... or ~",
-      "zh": "即使～；无论～（或…）"
+      "zh": "即使～；无论～（口语或书面）",
+      "label": "にせよ / にしろ"
     },
     {
       "num": 103,
       "jp": "にしろ～にしろ",
       "romaji": "ni shiro~ni shiro",
       "en": "whether… or ~",
-      "zh": "无论～还是～；不管是～还是～"
+      "zh": "无论是～还是～，都～",
+      "label": "にしろ～にしろ"
     },
     {
       "num": 104,
       "jp": "にしたら / にすれば",
       "romaji": "ni shitara / ni sureba",
       "en": "from one’s perspective; from the point of view of ~",
-      "zh": "从～来看；在～看来；站在～角度"
+      "zh": "从～的角度来看；对～来说",
+      "label": "にしたら / にすれば"
     },
     {
       "num": 105,
       "jp": "にしても～にしても",
       "romaji": "ni shitemo~ni shitemo",
       "en": "regardless of whether ~",
-      "zh": "无论～还是～；不管是～还是～"
+      "zh": "不管是～还是～，都～",
+      "label": "にしても～にしても"
     },
     {
       "num": 106,
       "jp": "に沿って（にそって）",
       "romaji": "ni sotte",
       "en": "along with; in accordance with ~",
-      "zh": "沿着～；顺着～；按照～"
+      "zh": "沿着～；遵循～（方针、计划等）",
+      "label": "に沿って"
     },
     {
       "num": 107,
       "jp": "に相違ない（にそういない）",
       "romaji": "ni soui nai",
       "en": "without a doubt; certain; sure",
-      "zh": "毫无疑问；必定是（书面）"
+      "zh": "毫无疑问～；必定～（书面语）",
+      "label": "に相違ない"
     },
     {
       "num": 108,
       "jp": "に過ぎない（にすぎない）",
       "romaji": "ni suginai",
       "en": "no more than; just; merely; only ~",
-      "zh": "只不过是～；仅仅是～而已"
+      "zh": "只不过是～；仅仅是～",
+      "label": "に過ぎない"
     },
     {
       "num": 109,
       "jp": "に伴って（にともなって）",
       "romaji": "ni tomonatte",
       "en": "as; due to; with; along with; following; accordingly ~",
-      "zh": "随着～；伴随～而发生"
+      "zh": "随着～（变化）；伴随～",
+      "label": "に伴って"
     },
     {
       "num": 110,
       "jp": "につけ",
       "romaji": "ni tsuke",
       "en": "every time; whenever; as; whether; in (either case)​",
-      "zh": "每当；一…就；无论（哪方面）"
+      "zh": "每当～就～；无论是～还是～",
+      "label": "につけ"
     },
     {
       "num": 111,
       "jp": "につき",
       "romaji": "ni tsuki",
       "en": "due to; because of; per; each",
-      "zh": "因为；由于；每（书面）"
+      "zh": "因为～（通知用语）；每～",
+      "label": "につき"
     },
     {
       "num": 112,
       "jp": "にわたって",
       "romaji": "ni watatte",
       "en": "throughout; over a period of ~",
-      "zh": "历经～；遍及～；长达～之久"
+      "zh": "历经～；涉及～（大范围、长时间）",
+      "label": "にわたって"
     },
     {
       "num": 113,
       "jp": "にも関わらず（にもかかわらず）",
       "romaji": "nimo kakawarazu",
       "en": "despite; in spite of; nevertheless; although ~",
-      "zh": "尽管～却；虽然～但是"
+      "zh": "尽管～却～；虽然～但是～",
+      "label": "にも関わらず"
     },
     {
       "num": 114,
       "jp": "にて",
       "romaji": "nite",
       "en": "in, at, with, by (formal particle)",
-      "zh": "在、以、用（书面助词）"
+      "zh": "在～；用～（书面语，表地点或手段）",
+      "label": "にて"
     },
     {
       "num": 115,
       "jp": "のももっともだ",
       "romaji": "no mo motto mo da",
       "en": "no wonder; …is only natural",
-      "zh": "难怪；…也是理所当然的"
+      "zh": "～也是理所当然的；难怪～",
+      "label": "のももっともだ"
     },
     {
       "num": 116,
       "jp": "の下で（のもとで）",
       "romaji": "no moto de",
       "en": "under; with ~",
-      "zh": "在～之下；在～的指导下"
+      "zh": "在～之下；在～的指导或影响下",
+      "label": "の下で"
     },
     {
       "num": 117,
       "jp": "の上では（のうえでは）",
       "romaji": "no ue de wa",
       "en": "according to; from the viewpoint of ~",
-      "zh": "根据～；从～的角度来看"
+      "zh": "从～上来看；在～方面",
+      "label": "の上では"
     },
     {
       "num": 118,
       "jp": "のみ",
       "romaji": "nomi",
       "en": "only; nothing but​",
-      "zh": "仅；只；唯独（书面）"
+      "zh": "仅仅～；只有～（书面语）",
+      "label": "のみ"
     },
     {
       "num": 119,
       "jp": "のみならず",
       "romaji": "nominarazu",
       "en": "not only; besides; as well as ~",
-      "zh": "不仅～；不但～而且（书面）"
+      "zh": "不仅～，而且～（书面语）",
+      "label": "のみならず"
     },
     {
       "num": 120,
       "jp": "ぬ",
       "romaji": "nu",
       "en": "negative verb conjugation; traditional version of ない",
-      "zh": "不（古语/书面否定，同ない）"
+      "zh": "不～（「ない」的书面语或古语否定）",
+      "label": "ぬ"
     },
     {
       "num": 121,
       "jp": "抜きにして / 抜きで（ぬきにして/ ぬきで）",
       "romaji": "nuki ni shite / nuki de",
       "en": "without; leaving out; cutting out ~",
-      "zh": "省去～；不带～；撇开～"
+      "zh": "省去～；去掉～；不谈～",
+      "label": "抜きにして / 抜きで"
     },
     {
       "num": 122,
       "jp": "抜く（ぬく）",
       "romaji": "nuku",
       "en": "to do something from beginning to end; completely, extremely ~",
-      "zh": "彻底～；坚持～到底"
+      "zh": "坚持～到底；极度～（接动词）",
+      "label": "抜く"
     },
     {
       "num": 123,
       "jp": "を契機に（をけいきに）",
       "romaji": "o keiki ni",
       "en": "as a good opportunity/chance to; as a result of; make the best of ~",
-      "zh": "以～为契机；借着～的机会"
+      "zh": "以～为契机（产生重大变化）",
+      "label": "を契機に"
     },
     {
       "num": 124,
       "jp": "をめぐって",
       "romaji": "o megutte",
       "en": "concerning; in regard to ~",
-      "zh": "围绕～；关于～（多指争论）"
+      "zh": "围绕着～（展开争论、探讨等）",
+      "label": "をめぐって"
     },
     {
       "num": 125,
       "jp": "をもとに",
       "romaji": "o moto ni",
       "en": "based on; derived from; building on; beginning with ~",
-      "zh": "以～为基础；根据～（创作等）"
+      "zh": "以～为基础；根据～（创作、判断）",
+      "label": "をもとに"
     },
     {
       "num": 126,
       "jp": "を除いて（をのぞいて）",
       "romaji": "o nozoite",
       "en": "except; with the exception of; excluding ~",
-      "zh": "除了～之外；不包括～"
+      "zh": "除了～之外；把～除外",
+      "label": "を除いて"
     },
     {
       "num": 127,
       "jp": "を問わず（をとわず）",
       "romaji": "o towazu",
       "en": "regardless of; irrespective of; no matter",
-      "zh": "不论；不管；不问（书面）"
+      "zh": "不论～；不管～（条件等）",
+      "label": "を問わず"
     },
     {
       "num": 128,
       "jp": "お～願う（お～ねがう）",
       "romaji": "o~negau",
       "en": "please do; could you please…; I ask of you to ~",
-      "zh": "请您～；恳请您～（敬语）"
+      "zh": "请～（敬语，恳请对方做某事）",
+      "label": "お～願う"
     },
     {
       "num": 129,
       "jp": "おまけに",
       "romaji": "omake ni",
       "en": "to make matters worse; besides; what's more; in addition; on top of that​",
-      "zh": "而且；再加上；雪上加霜的是"
+      "zh": "而且还～；雪上加霜的是～",
+      "label": "おまけに"
     },
     {
       "num": 130,
       "jp": "恐らく（おそらく）",
       "romaji": "osoraku",
       "en": "perhaps; likely; probably; I dare say ~",
-      "zh": "恐怕～；大概～；很可能～"
+      "zh": "恐怕～；大概～（推测）",
+      "label": "恐らく"
     },
     {
       "num": 131,
       "jp": "恐れがある（おそれがある）",
       "romaji": "osore ga aru",
       "en": "it is feared that; to be in danger of; to be liable to ~",
-      "zh": "恐怕会～；有～的危险"
+      "zh": "恐怕会～；有～的危险（负面预测）",
+      "label": "恐れがある"
     },
     {
       "num": 132,
       "jp": "及び（および）",
       "romaji": "oyobi",
       "en": "and; as well as ~",
-      "zh": "以及～；和～（书面）"
+      "zh": "以及～；和～（书面列举）",
+      "label": "及び"
     },
     {
       "num": 133,
       "jp": "ろくに～ない",
       "romaji": "roku ni~nai",
       "en": "not well; not enough; improperly; insufficiently; unsatisfactorily​ ~",
-      "zh": "不好好地～；没怎么～"
+      "zh": "没好好～；几乎没怎么～（含不满）",
+      "label": "ろくに～ない"
     },
     {
       "num": 134,
       "jp": "幸いなことに（さいわいなことに）",
       "romaji": "saiwai na koto ni",
       "en": "fortunately; luckily; thankfully ~",
-      "zh": "幸运的是～；幸好～"
+      "zh": "幸运的是～；幸好～",
+      "label": "幸いなことに"
     },
     {
       "num": 135,
       "jp": "せいか",
       "romaji": "sei ka",
       "en": "perhaps because ~",
-      "zh": "也许是因为～的缘故吧"
+      "zh": "也许是因为～（不确定原因）",
+      "label": "せいか"
     },
     {
       "num": 136,
       "jp": "せっかく",
       "romaji": "sekkaku",
       "en": "especially; (thank you for) troubling to, going to great pains for ~",
-      "zh": "好不容易～；特意～"
+      "zh": "难得～；好不容易～；特意～",
+      "label": "せっかく"
     },
     {
       "num": 137,
       "jp": "せめて",
       "romaji": "semete",
       "en": "at least; at most ~",
-      "zh": "至少～；起码～"
+      "zh": "至少～；哪怕～也好（表最低愿望）",
+      "label": "せめて"
     },
     {
       "num": 138,
       "jp": "次第（しだい）",
       "romaji": "shidai",
       "en": "as soon as, dependent upon",
-      "zh": "一…就；取决于（情况）"
+      "zh": "一～就立刻～；全凭～决定",
+      "label": "次第"
     },
     {
       "num": 139,
       "jp": "次第で（しだいで）",
       "romaji": "shidai de",
       "en": "depending on; so ~",
-      "zh": "视～而定；取决于～"
+      "zh": "视～而定；全看～怎样",
+      "label": "次第で"
     },
     {
       "num": 140,
       "jp": "次第に（しだいに）",
       "romaji": "shidai ni",
       "en": "gradually (progress into a state); in sequence; in order",
-      "zh": "渐渐地；逐渐地；按顺序"
+      "zh": "渐渐地～；逐渐地～（状态变化）",
+      "label": "次第に"
     },
     {
       "num": 141,
       "jp": "しかも",
       "romaji": "shikamo",
       "en": "moreover; furthermore; and yet; what’s more ~",
-      "zh": "而且～；并且～；然而却～"
+      "zh": "而且～；不仅如此，还～",
+      "label": "しかも"
     },
     {
       "num": 142,
       "jp": "その上（そのうえ）",
       "romaji": "sono ue",
       "en": "besides; in addition; furthermore ~",
-      "zh": "而且～；再加上～；此外～"
+      "zh": "不仅如此，而且～；再加上～",
+      "label": "その上"
     },
     {
       "num": 143,
       "jp": "それなのに",
       "romaji": "sore na noni",
       "en": "and yet; despite this; but even so ~",
-      "zh": "尽管如此却～；可是～"
+      "zh": "尽管如此却～；然而（含不满、意外）",
+      "label": "それなのに"
     },
     {
       "num": 144,
       "jp": "それなら",
       "romaji": "sore nara",
       "en": "if that’s the case; if so ~",
-      "zh": "既然那样的话～；如果那样～"
+      "zh": "既然那样的话；如果是那样就～",
+      "label": "それなら"
     },
     {
       "num": 145,
       "jp": "それにしても",
       "romaji": "sore ni shitemo",
       "en": "nevertheless; at any rate; even so; be that as it may ~",
-      "zh": "即便如此～；话虽如此～"
+      "zh": "话虽如此；即便如此也～",
+      "label": "それにしても"
     },
     {
       "num": 146,
       "jp": "そう言えば（そういえば）",
       "romaji": "sou ieba",
       "en": "come to think of it; now that you mention it ~",
-      "zh": "说起来～；这么说来～"
+      "zh": "说起来；这么一说（想起相关事）",
+      "label": "そう言えば"
     },
     {
       "num": 147,
       "jp": "そうすると",
       "romaji": "sou suru to",
       "en": "having done that; if that is done; if it is done in that way",
-      "zh": "那样一来；于是；如果那样的话"
+      "zh": "那样的话；于是、接着就～",
+      "label": "そうすると"
     },
     {
       "num": 148,
       "jp": "末に（すえに）",
       "romaji": "sue ni",
       "en": "finally; after; following; at the end/ conclusion of ~",
-      "zh": "在～之后终于；～的结果"
+      "zh": "经过～之后终于；～的最后结果",
+      "label": "末に"
     },
     {
       "num": 149,
       "jp": "少しも～ない（すこしも～ない）",
       "romaji": "sukoshi mo~nai",
       "en": "not one bit; not even a little ~",
-      "zh": "一点也不～；丝毫不～"
+      "zh": "一点也不～；丝毫不～",
+      "label": "少しも～ない"
     },
     {
       "num": 150,
       "jp": "少なくとも（すくなくとも）",
       "romaji": "sukunaku tomo",
       "en": "at least ~",
-      "zh": "至少～；起码～"
+      "zh": "至少～；起码～",
+      "label": "少なくとも"
     },
     {
       "num": 151,
       "jp": "直ちに（ただちに）",
       "romaji": "tadachi ni",
       "en": "at once; immediately; directly; in person; automatically ~",
-      "zh": "立刻～；马上～（书面）"
+      "zh": "立即；马上就～（书面语）",
+      "label": "直ちに"
     },
     {
       "num": 152,
       "jp": "たまえ",
       "romaji": "tamae",
       "en": "do~; order somebody to do something",
-      "zh": "请～；～吧（上对下命令）"
+      "zh": "请～；～吧（上对下的命令）",
+      "label": "たまえ"
     },
     {
       "num": 153,
       "jp": "てばかりはいられない",
       "romaji": "te bakari wa irarenai",
       "en": "can’t keep doing ~",
-      "zh": "不能光顾着～；不能一直～"
+      "zh": "不能一直只顾着～",
+      "label": "てばかりはいられない"
     },
     {
       "num": 154,
       "jp": "てでも",
       "romaji": "te demo",
       "en": "even if I have to; by all means ~",
-      "zh": "即使～也要；不惜～也要"
+      "zh": "即使～也要；哪怕～也～",
+      "label": "てでも"
     },
     {
       "num": 155,
       "jp": "て以来（ていらい）",
       "romaji": "te irai",
       "en": "since; henceforth ~",
-      "zh": "自～以来（一直延续至今）"
+      "zh": "自从～以来（持续至今）",
+      "label": "て以来"
     },
     {
       "num": 156,
       "jp": "ていては",
       "romaji": "te ite wa",
       "en": "if one keeps doing ~",
-      "zh": "如果一直～的话（就会…）"
+      "zh": "如果一直～的话（多接消极结果）",
+      "label": "ていては"
     },
     {
       "num": 157,
       "jp": "てこそ",
       "romaji": "te koso",
       "en": "now that; since (something happened)",
-      "zh": "正是因为；只有…才"
+      "zh": "正因为～才；只有～才～",
+      "label": "てこそ"
     },
     {
       "num": 158,
       "jp": "てまで",
       "romaji": "te made",
       "en": "even; will go far so as to ~",
-      "zh": "甚至不惜～也要；竟做到～"
+      "zh": "甚至不惜～也要；做到～的地步",
+      "label": "てまで"
     },
     {
       "num": 159,
       "jp": "てならない",
       "romaji": "te naranai",
       "en": "can't help but; dying to; extremely ~",
-      "zh": "禁不住～；～得不得了"
+      "zh": "～得不得了；禁不住～（自然情感）",
+      "label": "てならない"
     },
     {
       "num": 160,
       "jp": "てたまらない",
       "romaji": "te tamaranai",
       "en": "can't help but; dying to; extremely ~",
-      "zh": "～得不得了；实在受不了～"
+      "zh": "～得受不了；非常～（强烈感受）",
+      "label": "てたまらない"
     },
     {
       "num": 161,
       "jp": "て当然だ（てとうぜんだ）",
       "romaji": "te touzen da",
       "en": "natural; as a matter of course",
-      "zh": "…是理所当然的；理应如此"
+      "zh": "～是理所当然的",
+      "label": "て当然だ"
     },
     {
       "num": 162,
       "jp": "ては / では",
       "romaji": "tewa / dewa",
       "en": "whenever; if; when~; repetitive action",
-      "zh": "一～就；如果～；反复做～"
+      "zh": "如果～就；每当～就（反复或消极假设）",
+      "label": "ては / では"
     },
     {
       "num": 163,
       "jp": "てはいられない",
       "romaji": "tewa irarenai",
       "en": "can’t afford to; unable to ~",
-      "zh": "不能再～；没法继续～"
+      "zh": "不能再～下去了；没工夫～",
+      "label": "てはいられない"
     },
     {
       "num": 164,
       "jp": "てはならない",
       "romaji": "tewa naranai",
       "en": "must not; cannot; should not ~",
-      "zh": "不能～；禁止～（郑重）"
+      "zh": "绝对不能～；禁止～（规则、道理）",
+      "label": "てはならない"
     },
     {
       "num": 165,
       "jp": "ては～ては",
       "romaji": "tewa~tewa",
       "en": "repetitive situations/actions",
-      "zh": "时而～时而～；反复～"
+      "zh": "时而～时而～；反复～又～",
+      "label": "ては～ては"
     },
     {
       "num": 166,
       "jp": "と同時に（とどうじに）",
       "romaji": "to douji ni",
       "en": "at the same time as; while; simultaneously ~",
-      "zh": "在～的同时；与～同时"
+      "zh": "与～同时；不仅～而且～",
+      "label": "と同時に"
     },
     {
       "num": 167,
       "jp": "といった",
       "romaji": "to itta",
       "en": "like; such as ~",
-      "zh": "诸如～；像～之类的"
+      "zh": "诸如此类的；像～这样的",
+      "label": "といった"
     },
     {
       "num": 168,
       "jp": "というふうに",
       "romaji": "to iu fuu ni",
       "en": "in such a way that ~",
-      "zh": "以～的方式；像那样地～"
+      "zh": "以～的方式；像～那样",
+      "label": "というふうに"
     },
     {
       "num": 169,
       "jp": "ということは",
       "romaji": "to iu koto wa",
       "en": "that is to say; so that means; in other words ~",
-      "zh": "也就是说～；意味着～"
+      "zh": "也就是说；这意味着～",
+      "label": "ということは"
     },
     {
       "num": 170,
       "jp": "というものだ",
       "romaji": "to iu mono da",
       "en": "something like; something called ~",
-      "zh": "所谓～；真可谓～"
+      "zh": "真是～；才算得上是～（感慨、总结）",
+      "label": "というものだ"
     },
     {
       "num": 171,
       "jp": "というものではない",
       "romaji": "to iu mono dewa nai",
       "en": "there is no guarantee that…; not necessarily ~",
-      "zh": "并非一定～；未必～"
+      "zh": "并不是说～；未必就～",
+      "label": "というものではない"
     },
     {
       "num": 172,
       "jp": "と考えられる（とかんがえられる）",
       "romaji": "to kangaerareru",
       "en": "one can think that; it is conceivable that; considered ~",
-      "zh": "可以认为～；被认为～"
+      "zh": "可以认为～；一般认为～（客观推测）",
+      "label": "と考えられる"
     },
     {
       "num": 173,
       "jp": "とか（で）",
       "romaji": "toka (de)",
       "en": "I heard that ~",
-      "zh": "听说～（传闻）"
+      "zh": "听说～；据说～（传闻）",
+      "label": "とか（で）"
     },
     {
       "num": 174,
       "jp": "とっくに",
       "romaji": "tokku ni",
       "en": "long ago; already; a long time ago",
-      "zh": "早已；老早就"
+      "zh": "早就；早已～（口语）",
+      "label": "とっくに"
     },
     {
       "num": 175,
       "jp": "ところだった",
       "romaji": "tokoro datta",
       "en": "was just about to do something; something almost happened",
-      "zh": "差一点就～；险些～"
+      "zh": "差点就～；险些～",
+      "label": "ところだった"
     },
     {
       "num": 176,
       "jp": "ところに",
       "romaji": "tokoro ni",
       "en": "at the time; just as I was ~",
-      "zh": "正当～的时候"
+      "zh": "正当～的时候（恰好发生某事）",
+      "label": "ところに"
     },
     {
       "num": 177,
       "jp": "ところを見ると（ところをみると）",
       "romaji": "tokoro o miru to",
       "en": "judging from; seeing that ~",
-      "zh": "从～来看；看～的样子"
+      "zh": "从～来看；看样子是～",
+      "label": "ところを見ると"
     },
     {
       "num": 178,
       "jp": "とも",
       "romaji": "tomo",
       "en": "even if; no matter (who, what, when, where, why, how); though ~",
-      "zh": "无论～也；即使～也"
+      "zh": "无论～都；即使～也～（书面语）",
+      "label": "とも"
     },
     {
       "num": 179,
       "jp": "として～ない",
       "romaji": "toshite~nai",
       "en": "not at all; there is not even one",
-      "zh": "一个也不～；完全没有～"
+      "zh": "没有一个～；丝毫也不～",
+      "label": "として～ない"
     },
     {
       "num": 180,
       "jp": "としても",
       "romaji": "toshitemo",
       "en": "assuming; even if ~",
-      "zh": "即使～也；假定～"
+      "zh": "即使退一步说～也；假定～也～",
+      "label": "としても"
     },
     {
       "num": 181,
       "jp": "つつ",
       "romaji": "tsutsu",
       "en": "while; even though; despite ~",
-      "zh": "一边～一边；虽然～却"
+      "zh": "一边～一边～；虽然～但是～（书面语）",
+      "label": "つつ"
     },
     {
       "num": 182,
       "jp": "つつある",
       "romaji": "tsutsu aru",
       "en": "to be doing; to be in the process of doing ~",
-      "zh": "正在～；逐步～"
+      "zh": "正在逐步～；处于～过程中（书面语）",
+      "label": "つつある"
     },
     {
       "num": 183,
       "jp": "上は（うえは）",
       "romaji": "ue wa",
       "en": "now that; since; as long as ~",
-      "zh": "既然～就；只要～"
+      "zh": "既然～就（表明决心或必然）",
+      "label": "上は"
     },
     {
       "num": 184,
       "jp": "はもとより",
       "romaji": "wa moto yori",
       "en": "also; let alone; from the beginning",
-      "zh": "自不必说；且不说～"
+      "zh": "～自不必说；不仅～连～也",
+      "label": "はもとより"
     },
     {
       "num": 185,
       "jp": "はともかく",
       "romaji": "wa tomokaku",
       "en": "anyhow; anyway; regardless; in any case; whether or not ~",
-      "zh": "姑且不论～；先不管～"
+      "zh": "姑且不论～；先不管～",
+      "label": "はともかく"
     },
     {
       "num": 186,
       "jp": "わずかに",
       "romaji": "wazuka ni",
       "en": "slightly; only; barely; narrowly ~",
-      "zh": "仅仅～；勉强～；略微"
+      "zh": "仅仅；稍微；勉强～（数量极少）",
+      "label": "わずかに"
     },
     {
       "num": 187,
       "jp": "やがて",
       "romaji": "yagate",
       "en": "before long; soon; almost; eventually ~",
-      "zh": "不久～；终于～"
+      "zh": "不久；过了一会儿；终于～",
+      "label": "やがて"
     },
     {
       "num": 188,
       "jp": "やら～やら",
       "romaji": "yara~yara",
       "en": "such things as A and B; A and B and so on ~",
-      "zh": "～啦～啦；又是～又是～"
+      "zh": "又是～又是～；～啊～啊的（列举）",
+      "label": "やら～やら"
     },
     {
       "num": 189,
       "jp": "よほど / よっぽど",
       "romaji": "yohodo / yoppodo",
       "en": "very; greatly; much; to a large extent",
-      "zh": "相当；非常；很"
+      "zh": "相当；非常；很～（程度高）",
+      "label": "よほど / よっぽど"
     },
     {
       "num": 190,
       "jp": "より [2]",
       "romaji": "yori",
       "en": "from~ (a time, place, or person)",
-      "zh": "自～；从～（书面语）"
+      "zh": "从～；自～（表示时间或起点，书面语）",
+      "label": "より [2]"
     },
     {
       "num": 191,
       "jp": "よりほかない",
       "romaji": "yori hoka nai",
       "en": "to have no choice but ~",
-      "zh": "只好～；别无选择只能～"
+      "zh": "只好～；除了～别无他法",
+      "label": "よりほかない"
     },
     {
       "num": 192,
       "jp": "ようでは",
       "romaji": "you dewa",
       "en": "if ~ (bad result)",
-      "zh": "如果像那样～（多接消极结果）"
+      "zh": "要是像～这样的话（后接消极结果）",
+      "label": "ようでは"
     },
     {
       "num": 193,
       "jp": "ようではないか",
       "romaji": "you dewa nai ka",
       "en": "let’s do (something); why don’t we ~",
-      "zh": "让我们～吧；何不～"
+      "zh": "让我们～吧；何不～呢（号召，书面语）",
+      "label": "ようではないか"
     },
     {
       "num": 194,
       "jp": "ようか～まいか",
       "romaji": "you ka~mai ka",
       "en": "whether or not; considering options",
-      "zh": "是～好呢还是不～好呢"
+      "zh": "是～好呢还是不～好呢（犹豫）",
+      "label": "ようか～まいか"
     },
     {
       "num": 195,
       "jp": "要するに（ようするに）",
       "romaji": "you suru ni",
       "en": "in short; in a word; to sum up; to put it simply ~",
-      "zh": "总之；简而言之～"
+      "zh": "总而言之；简而言之～",
+      "label": "要するに"
     },
     {
       "num": 196,
       "jp": "ざるを得ない（ざるをえない）",
       "romaji": "zaru o enai",
       "en": "cannot help (doing); have no choice but to ~",
-      "zh": "不得不～；只得～"
+      "zh": "不得不～；只好～（书面语）",
+      "label": "ざるを得ない"
     },
     {
       "num": 197,
       "jp": "ずに済む （ずにすむ）",
       "romaji": "zu ni sumu",
       "en": "get by without doing ~",
-      "zh": "不必～就行；没～就过去了"
+      "zh": "不必～就解决了；省得～",
+      "label": "ずに済む"
     }
   ],
   "n1": [
@@ -4178,1771 +4773,2024 @@
       "jp": "敢えて（あえて）",
       "romaji": "aete",
       "en": "dare to; daringly; deliberately; purposely ~",
-      "zh": "敢于～；特意～；勉强～"
+      "zh": "敢于；偏偏；特地～",
+      "label": "敢えて"
     },
     {
       "num": 2,
       "jp": "あくまでも",
       "romaji": "akumade mo",
       "en": "to the end; persistently; absolutely; is still very ~",
-      "zh": "彻底～；坚持到底～"
+      "zh": "坚持到底；始终～；彻头彻尾",
+      "label": "あくまでも"
     },
     {
       "num": 3,
       "jp": "案の定（あんのじょう）",
       "romaji": "an no jou",
       "en": "just as one thought; as usual; sure enough",
-      "zh": "果然；不出所料"
+      "zh": "果然不出所料；果真～",
+      "label": "案の定"
     },
     {
       "num": 4,
       "jp": "あらかじめ",
       "romaji": "arakajime",
       "en": "beforehand; in advance; previously",
-      "zh": "预先；事先"
+      "zh": "事先；预先～",
+      "label": "あらかじめ"
     },
     {
       "num": 5,
       "jp": "あっての",
       "romaji": "atte no",
       "en": "which can exist solely due to the presence of; which owes everything to",
-      "zh": "正因为有～才存在；全靠～"
+      "zh": "正因为有了～才有的～",
+      "label": "あっての"
     },
     {
       "num": 6,
       "jp": "ばこそ",
       "romaji": "ba koso",
       "en": "only because ~",
-      "zh": "正因为～才"
+      "zh": "正因为～才～（强调原因）",
+      "label": "ばこそ"
     },
     {
       "num": 7,
       "jp": "ばそれまでだ / たらそれまでだ",
       "romaji": "ba sore made da / tara sore made da",
       "en": "if… then it’s over",
-      "zh": "如果～的话就完了"
+      "zh": "要是～就全完了",
+      "label": "ばそれまでだ / たらそれまでだ"
     },
     {
       "num": 8,
       "jp": "べからず / べからざる",
       "romaji": "bekarazu / bekarazaru",
       "en": "must not; should not; do not ~",
-      "zh": "不可～；禁止～（书面）"
+      "zh": "不可～；严禁～（书面）",
+      "label": "べからず / べからざる"
     },
     {
       "num": 9,
       "jp": "べく",
       "romaji": "beku",
       "en": "in order to; for the purpose of ~",
-      "zh": "为了～（书面）"
+      "zh": "为了～（书面）",
+      "label": "べく"
     },
     {
       "num": 10,
       "jp": "べくもない",
       "romaji": "beku mo nai",
       "en": "cannot possibly be ~",
-      "zh": "不可能～；无法～"
+      "zh": "不可能～；无法～（书面）",
+      "label": "べくもない"
     },
     {
       "num": 11,
       "jp": "べくして",
       "romaji": "beku shite",
       "en": "as it is bound to (happen); following the natural course",
-      "zh": "理应如此地；必然地"
+      "zh": "理应～；必然～",
+      "label": "べくして"
     },
     {
       "num": 12,
       "jp": "びる / びて / びた",
       "romaji": "biru / bite / bita",
       "en": "to seem to be; to appear; to behave as ~",
-      "zh": "显得～；带有～气息"
+      "zh": "带有～的样子；显得像～",
+      "label": "びる / びて / びた"
     },
     {
       "num": 13,
       "jp": "ぶり / っぷり",
       "romaji": "buri / ppuri",
       "en": "style; manner; way",
-      "zh": "样子；姿态；作风"
+      "zh": "～的样子；～的做派",
+      "label": "ぶり / っぷり"
     },
     {
       "num": 14,
       "jp": "ぶる / ぶって / ぶった",
       "romaji": "buru / butte / butta",
       "en": "assuming the air of; behaving like; to pretend / act like ~",
-      "zh": "装作～；摆出～的架子"
+      "zh": "装作～；摆出～的架子",
+      "label": "ぶる / ぶって / ぶった"
     },
     {
       "num": 15,
       "jp": "だに / だにしない",
       "romaji": "dani / dani shinai",
       "en": "even; not even ~",
-      "zh": "甚至～；连～都不"
+      "zh": "甚至～；连～都不（书面）",
+      "label": "だに / だにしない"
     },
     {
       "num": 16,
       "jp": "だの～だの",
       "romaji": "dano~dano",
       "en": "and; and the like; and so forth ~",
-      "zh": "～啦～啦之类"
+      "zh": "～啦～啦（列举、常带不满）",
+      "label": "だの～だの"
     },
     {
       "num": 17,
       "jp": "だろうに",
       "romaji": "darou ni",
       "en": "(1) surely..., but ~; although... is likely, ~ (2) should have (regret); might / must have been ~",
-      "zh": "明明～却；本应～却（遗憾）"
+      "zh": "明明会～却；本应～却（遗憾）",
+      "label": "だろうに"
     },
     {
       "num": 18,
       "jp": "であれ / であろうと",
       "romaji": "de are / de arou to",
       "en": "whoever; whatever; however; even ~",
-      "zh": "无论是谁/什么～都；即使～"
+      "zh": "无论是～；即使～也",
+      "label": "であれ / であろうと"
     },
     {
       "num": 19,
       "jp": "であれ～であれ",
       "romaji": "de are~de are",
       "en": "whether [A] or [B]",
-      "zh": "无论是A还是B"
+      "zh": "无论是～还是～",
+      "label": "であれ～であれ"
     },
     {
       "num": 20,
       "jp": "でもあり～でもある",
       "romaji": "demo ari~demo aru",
       "en": "to also be; both… and ~",
-      "zh": "既是～又是～"
+      "zh": "既是～又是～",
+      "label": "でもあり～でもある"
     },
     {
       "num": 21,
       "jp": "でも何でもない / くも何ともない（でもなんでもない / くもなんともない）",
       "romaji": "demo nan demo nai / kumo nan tomo nai",
       "en": "not in the least; nothing like that",
-      "zh": "根本不是；一点也不"
+      "zh": "根本不是～；一点也不～",
+      "label": "でも何でもない / くも何ともない"
     },
     {
       "num": 22,
       "jp": "でなくてなんだろう",
       "romaji": "denakute nan darou",
       "en": "must be; is definitely ~",
-      "zh": "不是～又是什么；一定是～"
+      "zh": "不是～还能是什么（强烈肯定）",
+      "label": "でなくてなんだろう"
     },
     {
       "num": 23,
       "jp": "ではあるまいか",
       "romaji": "dewa arumai ka",
       "en": "isn't it; I wonder if it’s not ~",
-      "zh": "莫非不是～吗；岂不是～吗"
+      "zh": "莫非是～；岂不是～（推测）",
+      "label": "ではあるまいか"
     },
     {
       "num": 24,
       "jp": "ではあるまいし",
       "romaji": "dewa arumai shi",
       "en": "it’s not like; it isn’t as if ~",
-      "zh": "又不是～；并非～"
+      "zh": "又不是～（表示理由）",
+      "label": "ではあるまいし"
     },
     {
       "num": 25,
       "jp": "では済まない（ではすまない）",
       "romaji": "dewa sumanai",
       "en": "it doesn’t end with just ~; it will take more than ~",
-      "zh": "绝不是～就能了事的"
+      "zh": "光～可不行；不能只～就了事",
+      "label": "では済まない"
     },
     {
       "num": 26,
       "jp": "どうにも～ない",
       "romaji": "dou nimo~nai",
       "en": "not … by any means; no matter how hard one tries, cannot ~",
-      "zh": "无论如何也无法～"
+      "zh": "无论如何也无法～",
+      "label": "どうにも～ない"
     },
     {
       "num": 27,
       "jp": "が早いか（がはやいか）",
       "romaji": "ga hayai ka",
       "en": "no sooner than; as soon as ~",
-      "zh": "刚一～就立刻"
+      "zh": "刚一～就立刻～",
+      "label": "が早いか"
     },
     {
       "num": 28,
       "jp": "が/も～なら、～も～だ",
       "romaji": "ga/mo~nara, ~mo~da",
       "en": "negative connection/comparison (like father like son)",
-      "zh": "既然A也～，B也～（多含批评）"
+      "zh": "～既然那样，～也一样（多含贬义）",
+      "label": "が/も～なら、～も～だ"
     },
     {
       "num": 29,
       "jp": "がましい",
       "romaji": "gamashii",
       "en": "look like; sound like; approximate; similar to; somewhat like ~",
-      "zh": "像～似的；带有～意味"
+      "zh": "像～似的；带有～之嫌（贬义）",
+      "label": "がましい"
     },
     {
       "num": 30,
       "jp": "がてら",
       "romaji": "gatera",
       "en": "while; on the same occasion; at the same time; coincidentally ~",
-      "zh": "顺便～；趁着～之便"
+      "zh": "顺便～；～的同时",
+      "label": "がてら"
     },
     {
       "num": 31,
       "jp": "ごとき / ごとく / ごとし",
       "romaji": "gotoki / gotoku / gotoshi",
       "en": "like; as if; the same as ~",
-      "zh": "宛如～；像～一样（文语）"
+      "zh": "如同～；像～一样（书面）",
+      "label": "ごとき / ごとく / ごとし"
     },
     {
       "num": 32,
       "jp": "ぐるみ",
       "romaji": "gurumi",
       "en": "together (with); -wide",
-      "zh": "连同～一起；整个～"
+      "zh": "连同～一起；整个～都",
+      "label": "ぐるみ"
     },
     {
       "num": 33,
       "jp": "羽目になる（はめになる）",
       "romaji": "hame ni naru",
       "en": "to get stuck with; to end up with (something unpleasant)",
-      "zh": "落得～的下场；陷入～境地"
+      "zh": "陷入～的窘境；落到～的地步",
+      "label": "羽目になる"
     },
     {
       "num": 34,
       "jp": "ほどのことではない",
       "romaji": "hodo no koto dewa nai",
       "en": "it's not worth; no need to ~",
-      "zh": "不至于～；不值得～"
+      "zh": "不至于～；用不着～",
+      "label": "ほどのことではない"
     },
     {
       "num": 35,
       "jp": "ほうがましだ",
       "romaji": "hou ga mashi da",
       "en": "better than; would rather ~",
-      "zh": "宁可～；总比～强"
+      "zh": "与其～不如～；～还算好些",
+      "label": "ほうがましだ"
     },
     {
       "num": 36,
       "jp": "放題（ほうだい）",
       "romaji": "houdai",
       "en": "doing as one pleases; to one's heart's content; leaving uncontrolled",
-      "zh": "尽情～；任意～；放任不管"
+      "zh": "任凭～；尽情～；随心所欲地～",
+      "label": "放題"
     },
     {
       "num": 37,
       "jp": "いかんだ / いかんでは / いかんによっては",
       "romaji": "ikan da / ikan dewa / ikan ni yotte wa",
       "en": "in accordance with; depending on; whether or not ~",
-      "zh": "全凭～；视～而定"
+      "zh": "取决于～；视～而定（书面）",
+      "label": "いかんだ / いかんでは / いかんによっては"
     },
     {
       "num": 38,
       "jp": "いかんにかかわらず / いかんによらず / いかんをとわず",
       "romaji": "ikan ni kakawarazu / ikan ni yorazu / ikan o towazu",
       "en": "regardless of; whether or not; doesn't matter whether ~",
-      "zh": "不管～如何；无论是否～"
+      "zh": "不管～如何；不论～（书面）",
+      "label": "いかんにかかわらず / いかんによらず / いかんをとわず"
     },
     {
       "num": 39,
       "jp": "いかなる",
       "romaji": "ikanaru",
       "en": "any kind of; every; whatsoever; whatever",
-      "zh": "任何；无论怎样的"
+      "zh": "任何～；无论怎样的～（书面）",
+      "label": "いかなる"
     },
     {
       "num": 40,
       "jp": "いかに",
       "romaji": "ikani",
       "en": "how; in what way; how much; to what extent",
-      "zh": "如何；多么；到何种程度"
+      "zh": "多么～；如何～（书面）",
+      "label": "いかに"
     },
     {
       "num": 41,
       "jp": "いかにも",
       "romaji": "ikani mo",
       "en": "indeed; really; truly; just (like); very; extremely ~",
-      "zh": "确实～；简直像～；极其"
+      "zh": "实在～；果然～；简直就像～",
+      "label": "いかにも"
     },
     {
       "num": 42,
       "jp": "いずれにしても / いずれにしろ / いずれにせよ",
       "romaji": "izure ni shitemo / izure ni shiro / izure ni seyo",
       "en": "anyhow; anyway; either way; in any case ~",
-      "zh": "无论如何～；不管怎样"
+      "zh": "不管怎样；无论如何",
+      "label": "いずれにしても / いずれにしろ / いずれにせよ"
     },
     {
       "num": 43,
       "jp": "じみた",
       "romaji": "jimita",
       "en": "to become; to appear like; to look like; tainted with ~",
-      "zh": "带有～色彩；像～似的"
+      "zh": "带有～气息；显得像～",
+      "label": "じみた"
     },
     {
       "num": 44,
       "jp": "か否か（かいなか）",
       "romaji": "ka ina ka",
       "en": "whether or not ~",
-      "zh": "是否～；～与否"
+      "zh": "是否～（书面）",
+      "label": "か否か"
     },
     {
       "num": 45,
       "jp": "かと思いきや（かとおもいきや）",
       "romaji": "ka to omoikiya",
       "en": "contrary to expectations; or so we thought, but ~",
-      "zh": "原以为～不料却"
+      "zh": "本以为～却不料～",
+      "label": "かと思いきや"
     },
     {
       "num": 46,
       "jp": "限りだ（かぎりだ）",
       "romaji": "kagiri da",
       "en": "to feel strongly",
-      "zh": "感到非常～；无比～"
+      "zh": "极其～；非常～（强烈感情）",
+      "label": "限りだ"
     },
     {
       "num": 47,
       "jp": "甲斐もなく（かいもなく）",
       "romaji": "kai mo naku",
       "en": "despite; even though ~",
-      "zh": "白费功夫；尽管～却无果"
+      "zh": "白费力气；尽管～却没有成效",
+      "label": "甲斐もなく"
     },
     {
       "num": 48,
       "jp": "可能性がある（かのうせいがある）",
       "romaji": "kanousei ga aru",
       "en": "may/might; there’s a possibility that ~",
-      "zh": "有可能～；说不定会～"
+      "zh": "有可能～；也许会～",
+      "label": "可能性がある"
     },
     {
       "num": 49,
       "jp": "からある / からする / からの",
       "romaji": "kara aru / kara suru / kara no",
       "en": "at least; as much as; as many as ~",
-      "zh": "多达～；至少有～"
+      "zh": "多达～；足有～（强调数量大）",
+      "label": "からある / からする / からの"
     },
     {
       "num": 50,
       "jp": "かれ～かれ",
       "romaji": "kare~kare",
       "en": "sooner or later; more or less",
-      "zh": "早晚；或多或少"
+      "zh": "或～或～；无论～还是～",
+      "label": "かれ～かれ"
     },
     {
       "num": 51,
       "jp": "かたがた",
       "romaji": "katagata",
       "en": "while; at the same time; incidentally; for the purpose of ~",
-      "zh": "顺便～；兼作～（书面语）"
+      "zh": "顺便～；兼作～（正式）",
+      "label": "かたがた"
     },
     {
       "num": 52,
       "jp": "かたわら",
       "romaji": "katawara",
       "en": "while; besides; at the same time; in addition",
-      "zh": "一边～一边～；在～的同时"
+      "zh": "一边～一边～；在～之余",
+      "label": "かたわら"
     },
     {
       "num": 53,
       "jp": "かつて",
       "romaji": "katsute",
       "en": "once; before; formerly; ever; former; ex-",
-      "zh": "曾经；从前；前任的"
+      "zh": "曾经；从前（书面）",
+      "label": "かつて"
     },
     {
       "num": 54,
       "jp": "嫌いがある（きらいがある）",
       "romaji": "kirai ga aru",
       "en": "bad habit; to have a tendency to ~",
-      "zh": "有～的倾向（多指坏习惯）"
+      "zh": "有～的倾向（多用于坏习惯）",
+      "label": "嫌いがある"
     },
     {
       "num": 55,
       "jp": "切りがない（きりがない）",
       "romaji": "kiri ga nai",
       "en": "endless; boundless; going on forever; there’s no end to ~",
-      "zh": "没完没了；无穷无尽"
+      "zh": "没完没了；无穷无尽",
+      "label": "切りがない"
     },
     {
       "num": 56,
       "jp": "きっての",
       "romaji": "kitte no",
       "en": "the most / greatest … of all",
-      "zh": "首屈一指的～；数一数二的～"
+      "zh": "首屈一指的～；数一数二的～",
+      "label": "きっての"
     },
     {
       "num": 57,
       "jp": "極まる / 極まりない（きわまる / きわまりない）",
       "romaji": "kiwamaru / kiwamarinai",
       "en": "extremely; very ~",
-      "zh": "极其～；～至极"
+      "zh": "极其～；～之至（书面）",
+      "label": "極まる / 極まりない"
     },
     {
       "num": 58,
       "jp": "こそあれ",
       "romaji": "koso are",
       "en": "although; even though ~",
-      "zh": "虽然～；尽管～（书面语）"
+      "zh": "虽然～但～（多接正面让步）",
+      "label": "こそあれ"
     },
     {
       "num": 59,
       "jp": "こそすれ",
       "romaji": "koso sure",
       "en": "and; although; but ~",
-      "zh": "虽然～却～；只～而不～"
+      "zh": "虽然会～却绝不～",
+      "label": "こそすれ"
     },
     {
       "num": 60,
       "jp": "こそ「～が・けれど」",
       "romaji": "koso~ga/keredo",
       "en": "but; although (emphasis)",
-      "zh": "虽然～但是～（强调）"
+      "zh": "虽然确实～但是～（强调）",
+      "label": "こそ「～が・けれど」"
     },
     {
       "num": 61,
       "jp": "ことごとく",
       "romaji": "koto gotoku",
       "en": "altogether; entirely; completely ~",
-      "zh": "全都；统统；悉数～"
+      "zh": "全部；无一例外地（书面）",
+      "label": "ことごとく"
     },
     {
       "num": 62,
       "jp": "ことこの上ない / この上ない / この上なく（ことこのうえない / このうえない / このうえなく）",
       "romaji": "koto kono ue nai / kono ue nai / kono ue naku",
       "en": "the most of all; the best; nothing is more ... than ~",
-      "zh": "无比～；没有比～更…的了"
+      "zh": "无比～；再没有比这更～的了",
+      "label": "ことこの上ない / この上ない / この上なく"
     },
     {
       "num": 63,
       "jp": "こともあって",
       "romaji": "koto mo atte",
       "en": "partly because; also because of; plus the reason for ~",
-      "zh": "也有～的原因；加之～"
+      "zh": "也有～的原因；再加上～",
+      "label": "こともあって"
     },
     {
       "num": 64,
       "jp": "ことなしに",
       "romaji": "koto nashi ni",
       "en": "without doing something",
-      "zh": "不～就…；没有～的情况下"
+      "zh": "不～就～；没有～而～（书面）",
+      "label": "ことなしに"
     },
     {
       "num": 65,
       "jp": "ことのないように",
       "romaji": "koto no nai you ni",
       "en": "so as not to; to not ~",
-      "zh": "以免～；为了不～"
+      "zh": "以免～；注意不要～",
+      "label": "ことのないように"
     },
     {
       "num": 66,
       "jp": "こととて",
       "romaji": "koto tote",
       "en": "because; since ~",
-      "zh": "因为～；由于～（书面语）"
+      "zh": "因为～、由于～（书面，常表致歉）",
+      "label": "こととて"
     },
     {
       "num": 67,
       "jp": "くらいなら",
       "romaji": "kurai nara",
       "en": "rather than (do ...)",
-      "zh": "与其～不如…"
+      "zh": "与其～还不如～（宁愿选后者）",
+      "label": "くらいなら"
     },
     {
       "num": 68,
       "jp": "くらいのものだ",
       "romaji": "kurai no mono da",
       "en": "only (emphasis)",
-      "zh": "仅仅～而已（表强调）"
+      "zh": "顶多只是～、只不过～罢了",
+      "label": "くらいのものだ"
     },
     {
       "num": 69,
       "jp": "までだ / までのことだ",
       "romaji": "made da / made no koto da",
       "en": "only; just; nothing else",
-      "zh": "不过是～罢了；只好～"
+      "zh": "只是～而已、只好～罢了",
+      "label": "までだ / までのことだ"
     },
     {
       "num": 70,
       "jp": "までもない / までもなく",
       "romaji": "made mo nai / made mo naku",
       "en": "there's no need to; it’s not necessary to ~",
-      "zh": "没必要～；不用说～"
+      "zh": "没必要～、用不着～",
+      "label": "までもない / までもなく"
     },
     {
       "num": 71,
       "jp": "まじき",
       "romaji": "majiki",
       "en": "should not; must not ~",
-      "zh": "不应有的～；绝不可～"
+      "zh": "不该～、绝不应有的～（书面语）",
+      "label": "まじき"
     },
     {
       "num": 72,
       "jp": "まくる",
       "romaji": "makuru",
       "en": "to do over and over again; to do relentlessly",
-      "zh": "不停地～；一个劲地～"
+      "zh": "不停地～、一个劲儿地～",
+      "label": "まくる"
     },
     {
       "num": 73,
       "jp": "まみれ",
       "romaji": "mamire",
       "en": "covered with; stained; smeared with ~",
-      "zh": "满是～；沾满～"
+      "zh": "沾满～、满身是～（多用于污物）",
+      "label": "まみれ"
     },
     {
       "num": 74,
       "jp": "まるっきり",
       "romaji": "marukkiri",
       "en": "completely; absolutely; totally; (not) at all ~",
-      "zh": "完全～；（接否定）一点也不～"
+      "zh": "完全～、简直（接否定表根本不）",
+      "label": "まるっきり"
     },
     {
       "num": 75,
       "jp": "めく",
       "romaji": "meku",
       "en": "seems; show signs of; to have the appearance of ~",
-      "zh": "带有～气息；看似～"
+      "zh": "带有～气息、显得像～（书面）",
+      "label": "めく"
     },
     {
       "num": 76,
       "jp": "も同然だ（もどうぜんだ）",
       "romaji": "mo douzen da",
       "en": "just like; same as ~",
-      "zh": "简直和～一样；等同于～"
+      "zh": "几乎等同于～、简直和～一样",
+      "label": "も同然だ"
     },
     {
       "num": 77,
       "jp": "もさることながら",
       "romaji": "mo saru koto nagara",
       "en": "one may well say so, but~; not only... but also ~",
-      "zh": "～固然如此，且更～"
+      "zh": "～固然如此，但～更～",
+      "label": "もさることながら"
     },
     {
       "num": 78,
       "jp": "もしないで",
       "romaji": "mo shinai de",
       "en": "without even doing ~",
-      "zh": "连～都不做就…"
+      "zh": "连～也不做就～（含责备意）",
+      "label": "もしないで"
     },
     {
       "num": 79,
       "jp": "もはや",
       "romaji": "mohaya",
       "en": "already; now; no longer; not anymore",
-      "zh": "已经（不）；如今不再～"
+      "zh": "已经～、不再～（书面语）",
+      "label": "もはや"
     },
     {
       "num": 80,
       "jp": "もので",
       "romaji": "mono de",
       "en": "because; for that reason",
-      "zh": "因为～；由于～（表原因）"
+      "zh": "因为～所以～（口语，常用于辩解）",
+      "label": "もので"
     },
     {
       "num": 81,
       "jp": "ものを",
       "romaji": "mono o",
       "en": "if only; I wish; I'm sorry it's not actually (regret)",
-      "zh": "要是～就好了（表遗憾）"
+      "zh": "要是～就好了、明明～却（表遗憾）",
+      "label": "ものを"
     },
     {
       "num": 82,
       "jp": "ものと思われる / ものと見られる（ものとおもわれる / ものとみられる）",
       "romaji": "mono to omowareru / mono to mirareru",
       "en": "to think; to suppose; it is believed/expected that ~",
-      "zh": "被认为～；据推测～"
+      "zh": "一般认为～、估计会～（报道/书面）",
+      "label": "ものと思われる / ものと見られる"
     },
     {
       "num": 83,
       "jp": "ものとする",
       "romaji": "mono to suru",
       "en": "shall; to assume; understood as ~",
-      "zh": "规定～；假定～（正式文书）"
+      "zh": "规定为～、假定为～（法规/书面）",
+      "label": "ものとする"
     },
     {
       "num": 84,
       "jp": "ものとして",
       "romaji": "mono toshite",
       "en": "to assume; to suppose; on the presumption that ~",
-      "zh": "假定～；以～为前提"
+      "zh": "假定～、把～作为前提",
+      "label": "ものとして"
     },
     {
       "num": 85,
       "jp": "もしくは",
       "romaji": "moshikuwa",
       "en": "or; otherwise",
-      "zh": "或者；要不然（书面语）"
+      "zh": "或者～（书面语，用于选择）",
+      "label": "もしくは"
     },
     {
       "num": 86,
       "jp": "んばかりに",
       "romaji": "n bakari ni",
       "en": "as if; as though ~",
-      "zh": "简直像要～似的；几乎要～"
+      "zh": "简直像是要～、几乎要～（比喻）",
+      "label": "んばかりに"
     },
     {
       "num": 87,
       "jp": "んがために",
       "romaji": "n ga tame ni",
       "en": "in order to ~",
-      "zh": "为了～（书面语）"
+      "zh": "为了～（书面语，强调强烈目的）",
+      "label": "んがために"
     },
     {
       "num": 88,
       "jp": "ながらに / ながらの",
       "romaji": "nagara ni / nagara no",
       "en": "while; during; without change; performed in this condition",
-      "zh": "保持～状态；生来就～"
+      "zh": "保持～状态、生来就～（书面语）",
+      "label": "ながらに / ながらの"
     },
     {
       "num": 89,
       "jp": "ないまでも",
       "romaji": "nai made mo",
       "en": "not to say; although it does not reach the level of ~",
-      "zh": "虽不至于～；就算不到～"
+      "zh": "虽说不至于～，但至少～",
+      "label": "ないまでも"
     },
     {
       "num": 90,
       "jp": "ないものでもない",
       "romaji": "nai mono demo nai",
       "en": "is not entirely impossible",
-      "zh": "并非完全不能～；也不是不～"
+      "zh": "也并非不能～、也不是没有可能～",
+      "label": "ないものでもない"
     },
     {
       "num": 91,
       "jp": "ないものか / ないものだろうか",
       "romaji": "nai mono ka / nai mono darou ka",
       "en": "isn't there; can’t we…?; can’t I…?",
-      "zh": "难道不能～吗？（表愿望）"
+      "zh": "难道不能～吗（表强烈愿望或感叹）",
+      "label": "ないものか / ないものだろうか"
     },
     {
       "num": 92,
       "jp": "ないとも限らない（ないともかぎらない）",
       "romaji": "nai tomo kagiranai",
       "en": "not necessarily; I can't say that; maybe; might ~",
-      "zh": "未必不～；说不定会～"
+      "zh": "未必不～、说不定也会～",
+      "label": "ないとも限らない"
     },
     {
       "num": 93,
       "jp": "なくしては",
       "romaji": "nakushite wa",
       "en": "cannot do without ~",
-      "zh": "如果没有～就无法…"
+      "zh": "如果没有～就无法～（书面语）",
+      "label": "なくしては"
     },
     {
       "num": 94,
       "jp": "並み（なみ）",
       "romaji": "nami",
       "en": "average; ordinary; same level as; equal to; on par with ~",
-      "zh": "与～同等水平；普通的～"
+      "zh": "与～同等、处于～一般水平",
+      "label": "並み"
     },
     {
       "num": 95,
       "jp": "なんという / なんと / なんて",
       "romaji": "nan to iu / nanto / nante",
       "en": "how (beautiful, etc.); what a ~",
-      "zh": "多么～啊；真是～（感叹）"
+      "zh": "多么～啊、真是个～（表感叹）",
+      "label": "なんという / なんと / なんて"
     },
     {
       "num": 96,
       "jp": "何しろ（なにしろ）",
       "romaji": "nani shiro",
       "en": "at any rate; after all; anyhow; anyway; in any case; because; as you know ~",
-      "zh": "总之；毕竟；要知道～"
+      "zh": "毕竟～、不管怎样因为～",
+      "label": "何しろ"
     },
     {
       "num": 97,
       "jp": "ならでは",
       "romaji": "nara dewa",
       "en": "distinctive of; uniquely applying to; special to ~",
-      "zh": "只有～才有的；～所独有的"
+      "zh": "只有～才有的、～独具的",
+      "label": "ならでは"
     },
     {
       "num": 98,
       "jp": "ならいざしらず / はいざしらず",
       "romaji": "nara iza shirazu / wa iza shirazu",
       "en": "I don't know about ... but; it may be possible for ... but ~",
-      "zh": "～另当别论，至于…"
+      "zh": "～姑且不论，但（后项却不同）",
+      "label": "ならいざしらず / はいざしらず"
     },
     {
       "num": 99,
       "jp": "なり",
       "romaji": "nari",
       "en": "as soon as; right after ~",
-      "zh": "刚一～就…；一～马上…"
+      "zh": "一～就立刻～（紧接着发生）",
+      "label": "なり"
     },
     {
       "num": 100,
       "jp": "なりに / なりの",
       "romaji": "nari ni / nari no",
       "en": "suitable; in one's own way/style",
-      "zh": "与～相称地；按～的方式"
+      "zh": "符合～自身特点的、以～的方式",
+      "label": "なりに / なりの"
     },
     {
       "num": 101,
       "jp": "なりとも",
       "romaji": "nari tomo",
       "en": "at least; even just a little (adverbial particle)",
-      "zh": "哪怕一点点～；至少～"
+      "zh": "哪怕一点点～、至少～（书面语）",
+      "label": "なりとも"
     },
     {
       "num": 102,
       "jp": "なり～なり",
       "romaji": "nari~nari",
       "en": "[A] or [B] or something; for instance ~",
-      "zh": "～也好…也好；比如～"
+      "zh": "或～或～（列举一两个例子）",
+      "label": "なり～なり"
     },
     {
       "num": 103,
       "jp": "なしに / なしで",
       "romaji": "nashi ni / nashi de",
       "en": "without; without doing ~",
-      "zh": "没有～；不～就…"
+      "zh": "没有～、不经过～就～",
+      "label": "なしに / なしで"
     },
     {
       "num": 104,
       "jp": "に",
       "romaji": "ni",
       "en": "and; in addition to; the combination of ~",
-      "zh": "加上～；和～（列举累加）"
+      "zh": "～加上～（列举并列事物）",
+      "label": "に"
     },
     {
       "num": 105,
       "jp": "に値する（にあたいする）",
       "romaji": "ni atai suru",
       "en": "to be worth; to be worthy of; to deserve; to merit ~",
-      "zh": "值得～；配得上～"
+      "zh": "值得～、配得上～（书面语）",
+      "label": "に値する"
     },
     {
       "num": 106,
       "jp": "にあって",
       "romaji": "ni atte",
       "en": "at; on; during; in the condition of ~",
-      "zh": "处于～之中；在～情况下"
+      "zh": "在～时期/状况下（书面语）",
+      "label": "にあって"
     },
     {
       "num": 107,
       "jp": "に引き換え（にひきかえ）",
       "romaji": "ni hikikae",
       "en": "compared to; in contrast to; unlike; while; whereas ~",
-      "zh": "与～相反；相比之下"
+      "zh": "与～相反、与～形成鲜明对比",
+      "label": "に引き換え"
     },
     {
       "num": 108,
       "jp": "に至る / に至った（にいたる / にいたった）",
       "romaji": "ni itaru / ni itatta",
       "en": "leads to; come to a conclusion",
-      "zh": "导致～；终于～（结果）"
+      "zh": "达到～地步、最终导致～（书面语）",
+      "label": "に至る / に至った"
     },
     {
       "num": 109,
       "jp": "に至るまで（にいたるまで）",
       "romaji": "ni itaru made",
       "en": "as far as; up until; everything from ... to ~",
-      "zh": "直到～；甚至连～都…"
+      "zh": "甚至连～都、上至～下至～",
+      "label": "に至るまで"
     },
     {
       "num": 110,
       "jp": "に至っても（にいたっても）",
       "romaji": "ni itattemo",
       "en": "even if; even though; although something reached the point ~",
-      "zh": "即使到了～地步仍…"
+      "zh": "即使到了～地步仍旧～（书面语）",
+      "label": "に至っても"
     },
     {
       "num": 111,
       "jp": "に至っては（にいたっては）",
       "romaji": "ni ittate wa",
       "en": "when it comes to; as for ~",
-      "zh": "至于～；说到～（多指极端）"
+      "zh": "至于～（举出极端例子，多表消极）",
+      "label": "に至っては"
     },
     {
       "num": 112,
       "jp": "に言わせれば（にいわせれば）",
       "romaji": "ni iwasereba",
       "en": "if you ask; if one may say ~",
-      "zh": "要是让～来说；在～看来"
+      "zh": "要是在～看来、让～来说的话",
+      "label": "に言わせれば"
     },
     {
       "num": 113,
       "jp": "に限ったことではない（にかぎったことではない）",
       "romaji": "ni kagitta koto dewa nai",
       "en": "not limited to only ~",
-      "zh": "不仅限于～；不只是～"
+      "zh": "不仅限于～（其他情况也如此）",
+      "label": "に限ったことではない"
     },
     {
       "num": 114,
       "jp": "にかかっては / にかかったら / にかかると / かかれば",
       "romaji": "ni kakatte wa / ni kakattara / ni kakaru to / kakareba",
       "en": "when handled by (N), becomes a completely different result",
-      "zh": "一经～之手就大不相同"
+      "zh": "一旦经～之手就会～（能力惊人）",
+      "label": "にかかっては / にかかったら / にかかると / かかれば"
     },
     {
       "num": 115,
       "jp": "にかかっている",
       "romaji": "ni kakatteiru",
       "en": "depending on; to depend on; whether or not",
-      "zh": "取决于～；全看～"
+      "zh": "取决于～、全看～如何",
+      "label": "にかかっている"
     },
     {
       "num": 116,
       "jp": "にかこつけて",
       "romaji": "ni kako tsukete",
       "en": "to use as a pretext; to use as an excuse",
-      "zh": "借口～；托辞～"
+      "zh": "借口～、以～为幌子做别的事",
+      "label": "にかこつけて"
     },
     {
       "num": 117,
       "jp": "にかまけて",
       "romaji": "ni kamakete",
       "en": "to be too busy; to focus / concentrate only on ~",
-      "zh": "光顾着～；一味忙于～"
+      "zh": "只顾着～而忽略了其他",
+      "label": "にかまけて"
     },
     {
       "num": 118,
       "jp": "に難くない（にかたくない）",
       "romaji": "ni katakunai",
       "en": "easy to do; it’s not hard to (imagine, understand, guess)",
-      "zh": "不难～（想象、理解等）"
+      "zh": "不难～（常接想象、理解等词）",
+      "label": "に難くない"
     },
     {
       "num": 119,
       "jp": "にまつわる",
       "romaji": "ni matsuwaru",
       "en": "to be related to; to concern; associated with ~",
-      "zh": "与～有关的；围绕～的"
+      "zh": "与～相关的、围绕～的",
+      "label": "にまつわる"
     },
     {
       "num": 120,
       "jp": "に則って（にのっとって）",
       "romaji": "ni nottotte",
       "en": "based on; according to; in accordance with ~",
-      "zh": "按照～；遵循～（规定等）"
+      "zh": "遵循～、按照～（规则/传统等）",
+      "label": "に則って"
     },
     {
       "num": 121,
       "jp": "に先駆けて（にさきがけて）",
       "romaji": "ni sakigakete",
       "en": "prior to; to be the first (pioneer); being ahead of ~",
-      "zh": "先于～；率先～"
+      "zh": "先于～、抢在～之前（率先）",
+      "label": "に先駆けて"
     },
     {
       "num": 122,
       "jp": "に忍びない（にしのびない）",
       "romaji": "ni shinobinai",
       "en": "cannot bring oneself (to do); unable to bear ~",
-      "zh": "不忍心～；实在不忍～"
+      "zh": "不忍心～（书面语，表怜悯）",
+      "label": "に忍びない"
     },
     {
       "num": 123,
       "jp": "にしたところで / としたところで",
       "romaji": "ni shita tokoro de / to shita tokoro de",
       "en": "even if; even supposing that ~",
-      "zh": "即使～也…；就算～"
+      "zh": "就算站在～角度、即使～也一样",
+      "label": "にしたところで / としたところで"
     },
     {
       "num": 124,
       "jp": "にして",
       "romaji": "ni shite",
       "en": "at / on / under certain conditions (time, position, age, number of times)",
-      "zh": "就在～（时间、立场、年龄）"
+      "zh": "在～时/阶段、就连～也（书面语）",
+      "label": "にして"
     },
     {
       "num": 125,
       "jp": "に即して（にそくして）",
       "romaji": "ni sokushite",
       "en": "according to; in keeping with; to be based on ~",
-      "zh": "符合～；根据～（实情）"
+      "zh": "符合～、根据～实际情况（书面）",
+      "label": "に即して"
     },
     {
       "num": 126,
       "jp": "に耐える / に耐えない（にたえる / にたえない）",
       "romaji": "ni taeru / ni taenai",
       "en": "worth doing; can do; cannot bear doing ~",
-      "zh": "值得～；能～；不堪忍受～"
+      "zh": "值得～；经得起～／不堪～",
+      "label": "に耐える / に耐えない"
     },
     {
       "num": 127,
       "jp": "に足らない / に足りない（にたらない / にたりない）",
       "romaji": "ni taranai / ni tarinai",
       "en": "cannot; not worthy; not worth doing ~",
-      "zh": "不能～；不值得～；微不足道"
+      "zh": "不值得～；不足以～",
+      "label": "に足らない / に足りない"
     },
     {
       "num": 128,
       "jp": "に足る / に足りる（にたる / にたりる）",
       "romaji": "ni taru / ni tariru",
       "en": "can do; worthy; worth doing",
-      "zh": "能～；值得～；足以～"
+      "zh": "值得～；足以～（书面）",
+      "label": "に足る / に足りる"
     },
     {
       "num": 129,
       "jp": "に照らして（にてらして）",
       "romaji": "ni terashite",
       "en": "according to; in view of; in light of ~",
-      "zh": "根据～；对照～；鉴于～"
+      "zh": "对照～；根据～来看（书面）",
+      "label": "に照らして"
     },
     {
       "num": 130,
       "jp": "にとどまらず",
       "romaji": "ni todomarazu",
       "en": "not limited to; not only… but also ~",
-      "zh": "不仅限于～；不仅…而且～"
+      "zh": "不仅限于～；不止于～",
+      "label": "にとどまらず"
     },
     {
       "num": 131,
       "jp": "には無理がある（にはむりがある）",
       "romaji": "ni wa muri ga aru",
       "en": "difficult to do; is unreasonable / unrealistic / impossible",
-      "zh": "难以做到；不合理；不现实"
+      "zh": "～有些勉强；～行不通",
+      "label": "には無理がある"
     },
     {
       "num": 132,
       "jp": "によらず",
       "romaji": "ni yorazu",
       "en": "regardless of ~",
-      "zh": "不论～；与～无关"
+      "zh": "不论～；不管～（书面）",
+      "label": "によらず"
     },
     {
       "num": 133,
       "jp": "に～を重ねて（に～をかさねて）",
       "romaji": "ni~o kasanete",
       "en": "success after continuous (effort, work, adjustments, etc.)",
-      "zh": "经过持续的～（取得成果）"
+      "zh": "在～的基础上不断～",
+      "label": "に～を重ねて"
     },
     {
       "num": 134,
       "jp": "にもほどがある",
       "romaji": "nimo hodo ga aru",
       "en": "there is a limit to what is acceptable; to go too far",
-      "zh": "做事要有分寸；太过分"
+      "zh": "～也得有个限度；太过分了",
+      "label": "にもほどがある"
     },
     {
       "num": 135,
       "jp": "にも増して（にもまして）",
       "romaji": "nimo mashite",
       "en": "more than…; above ~",
-      "zh": "比…更～；胜过～"
+      "zh": "比～更加；胜过～",
+      "label": "にも増して"
     },
     {
       "num": 136,
       "jp": "には当たらない（にはあたらない）",
       "romaji": "niwa ataranai",
       "en": "it’s not worth; there’s no need to; does not correspond to ~",
-      "zh": "不值得～；没必要～；不符合～"
+      "zh": "不值得～；用不着～",
+      "label": "には当たらない"
     },
     {
       "num": 137,
       "jp": "には及ばない（にはおよばない）",
       "romaji": "niwa oyobanai",
       "en": "there is no need to; unnecessary; no match for ~",
-      "zh": "没必要～；不必～；比不上～"
+      "zh": "没必要～；比不上～",
+      "label": "には及ばない"
     },
     {
       "num": 138,
       "jp": "の至り（のいたり）",
       "romaji": "no itari",
       "en": "utmost; extremely ~",
-      "zh": "～至极；极其～"
+      "zh": "极其～；～之至（书面）",
+      "label": "の至り"
     },
     {
       "num": 139,
       "jp": "の極み（のきわみ）",
       "romaji": "no kiwami",
       "en": "utmost; extremely ~",
-      "zh": "～之极；极其～"
+      "zh": "极其～；～至极（书面）",
+      "label": "の極み"
     },
     {
       "num": 140,
       "jp": "のなんのって",
       "romaji": "no nan notte",
       "en": "extremely ~ (cannot be expressed in words)",
-      "zh": "极其～（难以言表）"
+      "zh": "别提多～了；极其～（口语）",
+      "label": "のなんのって"
     },
     {
       "num": 141,
       "jp": "のやら / ものやら / ことやら",
       "romaji": "no yara / mono yara / koto yara",
       "en": "I wonder...; unsure; I don’t know ~",
-      "zh": "不知…；说不清；真不知～"
+      "zh": "不知～才好；真不知～",
+      "label": "のやら / ものやら / ことやら"
     },
     {
       "num": 142,
       "jp": "のやら～のやら",
       "romaji": "no yara~no yara",
       "en": "or ~ (I don't know)",
-      "zh": "不知是～还是～"
+      "zh": "不知是～还是～",
+      "label": "のやら～のやら"
     },
     {
       "num": 143,
       "jp": "を踏まえて（をふまえて）",
       "romaji": "o fumaete",
       "en": "to be based on; to take into account ~",
-      "zh": "基于～；考虑到～"
+      "zh": "基于～；考虑到～（书面）",
+      "label": "を踏まえて"
     },
     {
       "num": 144,
       "jp": "を経て（をへて）",
       "romaji": "o hete",
       "en": "through; by way of; after; via ~",
-      "zh": "经过～；通过～；经由～"
+      "zh": "经过～；通过～",
+      "label": "を経て"
     },
     {
       "num": 145,
       "jp": "を控えて（をひかえて）",
       "romaji": "o hikaete",
       "en": "to be soon; the time has come to; nearby; ahead of ~",
-      "zh": "临近～；即将迎来～"
+      "zh": "临近～；面临～",
+      "label": "を控えて"
     },
     {
       "num": 146,
       "jp": "をいいことに",
       "romaji": "o ii koto ni",
       "en": "to take advantage of ~",
-      "zh": "趁机；利用～"
+      "zh": "趁着～；利用～（多指坏事）",
+      "label": "をいいことに"
     },
     {
       "num": 147,
       "jp": "を顧みず / も顧みず（をかえりみず / もかえりみず）",
       "romaji": "o kaerimizu / mo kaerimizu",
       "en": "despite; without considering; not worrying about; regardless of ~",
-      "zh": "不顾～；不考虑～；无视～"
+      "zh": "不顾～；置～于不顾",
+      "label": "を顧みず / も顧みず"
     },
     {
       "num": 148,
       "jp": "を限りに（をかぎりに）",
       "romaji": "o kagiri ni",
       "en": "starting from; the last time (ending a continued action)",
-      "zh": "自～起；最后一次（结束）"
+      "zh": "以～为最后期限；到～为止",
+      "label": "を限りに"
     },
     {
       "num": 149,
       "jp": "を兼ねて（をかねて）",
       "romaji": "o kanete",
       "en": "also for the purpose of ~",
-      "zh": "兼作～；同时为了～"
+      "zh": "兼作～；顺便～",
+      "label": "を兼ねて"
     },
     {
       "num": 150,
       "jp": "を皮切りに（をかわきりに）",
       "romaji": "o kawakiri ni",
       "en": "one after another; starting with ~",
-      "zh": "以～为开端；接连～"
+      "zh": "以～为开端；从～起接连",
+      "label": "を皮切りに"
     },
     {
       "num": 151,
       "jp": "を機に（をきに）",
       "romaji": "o ki ni",
       "en": "as an opportunity/chance to ~",
-      "zh": "以～为契机；趁～之机"
+      "zh": "趁着～之机；以～为契机",
+      "label": "を機に"
     },
     {
       "num": 152,
       "jp": "を禁じ得ない（をきんじえない）",
       "romaji": "o kinji enai",
       "en": "can’t help but; can’t refrain from ~",
-      "zh": "禁不住～；不由得～"
+      "zh": "禁不住～；不由得～（书面）",
+      "label": "を禁じ得ない"
     },
     {
       "num": 153,
       "jp": "をものともせずに",
       "romaji": "o mono tomo sezuni",
       "en": "in defiance of; not losing to / afraid / worrying about ~",
-      "zh": "不顾～；不畏惧～"
+      "zh": "不把～放在眼里；不畏惧～",
+      "label": "をものともせずに"
     },
     {
       "num": 154,
       "jp": "をもって / をもちまして",
       "romaji": "o motte / o mochimashite",
       "en": "by means of; with; on / at / as of (time)",
-      "zh": "以～；用～；在～（时间）"
+      "zh": "以～；于～时（书面/敬语）",
+      "label": "をもって / をもちまして"
     },
     {
       "num": 155,
       "jp": "をおいて～ない",
       "romaji": "o oite~nai",
       "en": "only; can only be; there is no alternative, only ~",
-      "zh": "只有～；除～外别无他选"
+      "zh": "除了～之外没有；非～莫属",
+      "label": "をおいて～ない"
     },
     {
       "num": 156,
       "jp": "を押して / を押し切って（をおして / をおしきって）",
       "romaji": "o oshite / o oshikitte",
       "en": "to overcome (opposition); to push past ~",
-      "zh": "克服反对；强行推进～"
+      "zh": "不顾～；顶着～强行",
+      "label": "を押して / を押し切って"
     },
     {
       "num": 157,
       "jp": "を境に（をさかいに）",
       "romaji": "o sakai ni",
       "en": "since ~ (indicates a large change before & after)",
-      "zh": "以～为界；自～以来（剧变）"
+      "zh": "以～为界；自～起发生巨变",
+      "label": "を境に"
     },
     {
       "num": 158,
       "jp": "を余儀なくされる（をよぎなくされる）",
       "romaji": "o yogi naku sareru",
       "en": "to be forced to do something because one has no other choice",
-      "zh": "别无选择而被迫做某事"
+      "zh": "被迫～；不得不～（书面）",
+      "label": "を余儀なくされる"
     },
     {
       "num": 159,
       "jp": "をよそに",
       "romaji": "o yoso ni",
       "en": "despite; without regards to ~",
-      "zh": "不顾～；把～置之度外"
+      "zh": "不顾～；对～置之不理",
+      "label": "をよそに"
     },
     {
       "num": 160,
       "jp": "を前提として（をぜんていとして）",
       "romaji": "o zentei toshite",
       "en": "with the intention to; on the condition / assumption ~",
-      "zh": "以～为前提；意图～"
+      "zh": "以～为前提",
+      "label": "を前提として"
     },
     {
       "num": 161,
       "jp": "思いをする（おもいをする）",
       "romaji": "omoi o suru",
       "en": "to think; to feel ~",
-      "zh": "想～；感到～"
+      "zh": "有～的感受；经历～的心情",
+      "label": "思いをする"
     },
     {
       "num": 162,
       "jp": "折に（おりに）",
       "romaji": "ori ni",
       "en": "when; at the time; on the occasion ~",
-      "zh": "在～的时候；值～之际"
+      "zh": "在～的时候；趁～之际（书面）",
+      "label": "折に"
     },
     {
       "num": 163,
       "jp": "およそ",
       "romaji": "oyoso",
       "en": "about; roughly; generally; approximately; completely ~",
-      "zh": "大约；大致；完全～"
+      "zh": "大约～；完全（不）～",
+      "label": "およそ"
     },
     {
       "num": 164,
       "jp": "さ",
       "romaji": "sa",
       "en": "ending particle; indicates assertion",
-      "zh": "（句末助词）表示断定"
+      "zh": "嘛，当然啦（口语，表断定）",
+      "label": "さ"
     },
     {
       "num": 165,
       "jp": "さも",
       "romaji": "samo",
       "en": "really (seem, appear, etc.); truly; as if ~",
-      "zh": "真是（显得）；简直像～"
+      "zh": "简直像～；确实很～",
+      "label": "さも"
     },
     {
       "num": 166,
       "jp": "さもないと",
       "romaji": "samonaito",
       "en": "otherwise; or else; if not ~",
-      "zh": "否则；不然的话～"
+      "zh": "否则；要不然的话",
+      "label": "さもないと"
     },
     {
       "num": 167,
       "jp": "さぞ",
       "romaji": "sazo",
       "en": "surely; certainly; no doubt; indeed ~",
-      "zh": "想必；一定；无疑～"
+      "zh": "一定很～吧；想必～",
+      "label": "さぞ"
     },
     {
       "num": 168,
       "jp": "始末だ（しまつだ）",
       "romaji": "shimatsu da",
       "en": "end up; in the end; as a result (negative)",
-      "zh": "落得～（消极结果）"
+      "zh": "结果竟闹到～的地步（消极）",
+      "label": "始末だ"
     },
     {
       "num": 169,
       "jp": "そばから",
       "romaji": "soba kara",
       "en": "as soon as; right after ~",
-      "zh": "刚一～就～；随～随～"
+      "zh": "刚～就～；随～随～",
+      "label": "そばから"
     },
     {
       "num": 170,
       "jp": "そびれる",
       "romaji": "sobireru",
       "en": "to miss a chance; to fail to do ~",
-      "zh": "错过机会；没能做成～"
+      "zh": "错过机会没能～",
+      "label": "そびれる"
     },
     {
       "num": 171,
       "jp": "損なう / 損ねる / 損じる（そこなう / そこねる / そんじる）",
       "romaji": "sokonau / sokoneru / sonjiru",
       "en": "to do something wrong; by mistake; to miss a chance; to fail to ~",
-      "zh": "做错；误做；错过机会做～"
+      "zh": "差点～；没能～；～坏了",
+      "label": "損なう / 損ねる / 損じる"
     },
     {
       "num": 172,
       "jp": "術がない（すべがない）",
       "romaji": "sube ga nai",
       "en": "there is no way / means; cannot do ~",
-      "zh": "毫无办法；无法～"
+      "zh": "没有办法～；无计可施（书面）",
+      "label": "術がない"
     },
     {
       "num": 173,
       "jp": "すら / ですら",
       "romaji": "sura / de sura",
       "en": "even ~ (with emphasis)",
-      "zh": "甚至～（表示强调）"
+      "zh": "连～都～；甚至～（强调）",
+      "label": "すら / ですら"
     },
     {
       "num": 174,
       "jp": "た弾みに / た拍子に（たはずみに / たひょうしに）",
       "romaji": "ta hazumi ni / ta hyoushi ni",
       "en": "the moment [A], unintentionally / inadvertently caused something to happen",
-      "zh": "就在某瞬间，无意中引发某事"
+      "zh": "就在～的一瞬间（无意触发）",
+      "label": "た弾みに / た拍子に"
     },
     {
       "num": 175,
       "jp": "たことにする / たことになる",
       "romaji": "ta koto ni suru / ta koto ni naru",
       "en": "pretend to; see things as untrue; contrary to the truth ~",
-      "zh": "假装～；权当～（与事实不符）"
+      "zh": "假装～；算作～",
+      "label": "たことにする / たことになる"
     },
     {
       "num": 176,
       "jp": "たところで",
       "romaji": "ta tokoro de",
       "en": "even if; no matter (who, what, when, where, why, how)",
-      "zh": "即使～也无济于事"
+      "zh": "即使～也无济于事",
+      "label": "たところで"
     },
     {
       "num": 177,
       "jp": "たつもりはない",
       "romaji": "ta tsumori wa nai",
       "en": "have no intention to / didn't mean to ~",
-      "zh": "无意～；并不是故意～"
+      "zh": "并没打算～；无意～",
+      "label": "たつもりはない"
     },
     {
       "num": 178,
       "jp": "ただ～のみだ",
       "romaji": "tada~nomi da",
       "en": "all we can do is; can do nothing but; only ~",
-      "zh": "只能～；唯有～而已"
+      "zh": "只能～；唯有～（书面）",
+      "label": "ただ～のみだ"
     },
     {
       "num": 179,
       "jp": "ためしがない",
       "romaji": "tameshi ga nai",
       "en": "is never the case; has never happened; I have never seen or heard of ~",
-      "zh": "从未有过～；闻所未闻～"
+      "zh": "从未～过；没有～的先例",
+      "label": "ためしがない"
     },
     {
       "num": 180,
       "jp": "たら最後 / たが最後（たらさいご / たがさいご）",
       "romaji": "tara saigo / taga saigo",
       "en": "if you do... negative result",
-      "zh": "一旦～就会有坏结果"
+      "zh": "一旦～就完了（消极后果）",
+      "label": "たら最後 / たが最後"
     },
     {
       "num": 181,
       "jp": "たら～たで",
       "romaji": "tara~tade",
       "en": "if / in the case... of course / should ~",
-      "zh": "如果～的话，也自会～"
+      "zh": "如果～的话，那也就～",
+      "label": "たら～たで"
     },
     {
       "num": 182,
       "jp": "たら～ところだ",
       "romaji": "tara~tokoro da",
       "en": "if... (counterfactual condition), then would be ~",
-      "zh": "要是～的话，本会～（反事实）"
+      "zh": "如果～的话，就会～（虚拟）",
+      "label": "たら～ところだ"
     },
     {
       "num": 183,
       "jp": "たりとも",
       "romaji": "tari tomo",
       "en": "not even; not any ~",
-      "zh": "哪怕是～也（不）"
+      "zh": "哪怕～也（不）～（强调极少）",
+      "label": "たりとも"
     },
     {
       "num": 184,
       "jp": "たるもの / たる",
       "romaji": "taru mono / taru",
       "en": "(those) who are; (that) which is; in the capacity of ... should ~",
-      "zh": "身为～（理应～）"
+      "zh": "身为～（理应～）（书面）",
+      "label": "たるもの / たる"
     },
     {
       "num": 185,
       "jp": "て敵わない（てかなわない）",
       "romaji": "te kanawanai",
       "en": "can't bear to; unable to; troublesome to; can’t stand to ~",
-      "zh": "受不了～；无法忍受～"
+      "zh": "～得受不了；～得吃不消",
+      "label": "て敵わない"
     },
     {
       "num": 186,
       "jp": "てからというもの",
       "romaji": "te kara to iu mono",
       "en": "ever since ~",
-      "zh": "自从～之后（一直）"
+      "zh": "自从～以来（情况持续变化）",
+      "label": "てからというもの"
     },
     {
       "num": 187,
       "jp": "てみせる",
       "romaji": "te miseru",
       "en": "I’ll do my best; I'll definitely do; I'll show you ~",
-      "zh": "我会尽力；一定做到给你看"
+      "zh": "一定要做到～；做给～看（表决心）",
+      "label": "てみせる"
     },
     {
       "num": 188,
       "jp": "てしかるべきだ",
       "romaji": "te shikaru beki da",
       "en": "should; appropriate; it is natural to do ~",
-      "zh": "理应～；应当～"
+      "zh": "理应～；～是理所当然的（书面语）",
+      "label": "てしかるべきだ"
     },
     {
       "num": 189,
       "jp": "て済むことではない（てすむことではない）",
       "romaji": "te sumu koto dewa nai",
       "en": "~ is not enough to solve the problem; cannot be resolved by ~",
-      "zh": "光靠～解决不了问题"
+      "zh": "不是～就能解决的；不能靠～了事",
+      "label": "て済むことではない"
     },
     {
       "num": 190,
       "jp": "てやまない",
       "romaji": "te yamanai",
       "en": "always; never stop; can’t help but ~",
-      "zh": "始终～；止不住～"
+      "zh": "衷心～；止不住地～（书面语）",
+      "label": "てやまない"
     },
     {
       "num": 191,
       "jp": "手前（てまえ）",
       "romaji": "temae",
       "en": "considering; before; in front of; one’s standpoint",
-      "zh": "顾及～；在～面前；出于立场"
+      "zh": "考虑到～的立场；在～面前不得不",
+      "label": "手前"
     },
     {
       "num": 192,
       "jp": "てもどうにもならない",
       "romaji": "temo dou ni mo naranai",
       "en": "it's no use; can't do anything",
-      "zh": "即使这样也无济于事"
+      "zh": "即使～也无济于事；～也没用",
+      "label": "てもどうにもならない"
     },
     {
       "num": 193,
       "jp": "ても差し支えない（てもさしつかえない）",
       "romaji": "temo sashitsukaenai",
       "en": "can ~; it’s okay if ~ (indicates permission or compromise)",
-      "zh": "可以～；即使～也无妨（允许）"
+      "zh": "即使～也无妨；～也可以（偏正式）",
+      "label": "ても差し支えない"
     },
     {
       "num": 194,
       "jp": "ても知らない（てもしらない）",
       "romaji": "temo shiranai",
       "en": "if (you) continue... you'll end up / I don't care about it",
-      "zh": "要是继续下去…我可不管"
+      "zh": "要是～的话后果自负；～我可不管",
+      "label": "ても知らない"
     },
     {
       "num": 195,
       "jp": "と相まって（とあいまって）",
       "romaji": "to aimatte",
       "en": "together with..., more; because of the influence of..., more ~",
-      "zh": "与～相辅相成；受～影响更加"
+      "zh": "与～相互作用；加之～（书面语）",
+      "label": "と相まって"
     },
     {
       "num": 196,
       "jp": "とあれば",
       "romaji": "to areba",
       "en": "if it is the case that; if ~",
-      "zh": "如果是～的话；既然～"
+      "zh": "如果是为了～；倘若是～的话",
+      "label": "とあれば"
     },
     {
       "num": 197,
       "jp": "とあって",
       "romaji": "to atte",
       "en": "due to the fact that; because of ~",
-      "zh": "因为～；由于～（特定原因）"
+      "zh": "正因为是～（才会有特别举措）",
+      "label": "とあって"
     },
     {
       "num": 198,
       "jp": "とばかりに",
       "romaji": "to bakari ni",
       "en": "as if to say; as though~",
-      "zh": "仿佛在说～；好像要～似的"
+      "zh": "宛如在说～似的；简直像要～",
+      "label": "とばかりに"
     },
     {
       "num": 199,
       "jp": "といえども",
       "romaji": "to ie domo",
       "en": "even if; even though; despite ~",
-      "zh": "虽说是～；即使～也～"
+      "zh": "虽说～；即使是～也（书面语）",
+      "label": "といえども"
     },
     {
       "num": 200,
       "jp": "と言えなくもない（といえなくもない）",
       "romaji": "to ienaku mo nai",
       "en": "one can even say that; it can also be said that ~",
-      "zh": "也可以说～；不能说不～"
+      "zh": "也不能说不是～；也可以说～",
+      "label": "と言えなくもない"
     },
     {
       "num": 201,
       "jp": "といい～といい",
       "romaji": "to ii~to ii",
       "en": "both ... and; not only ... also; whether it be ... or ~",
-      "zh": "无论是…还是…；既…又…"
+      "zh": "无论是～还是～（都如此）",
+      "label": "といい～といい"
     },
     {
       "num": 202,
       "jp": "といったらない",
       "romaji": "to ittara nai",
       "en": "extremely; very; nothing more ... than this; as ... as it could possibly be",
-      "zh": "极其～；再没有比这更～的了"
+      "zh": "～得不得了；无比～（表程度之极）",
+      "label": "といったらない"
     },
     {
       "num": 203,
       "jp": "という",
       "romaji": "to iu",
       "en": "all; every single ~ (no exceptions)",
-      "zh": "所有的～；每一个～（无例外）"
+      "zh": "所有的～；每一个～都（表全部）",
+      "label": "という"
     },
     {
       "num": 204,
       "jp": "というか～というか",
       "romaji": "to iu ka~to iu ka",
       "en": "or rather; or perhaps I should say; I mean ~",
-      "zh": "或者说；倒不如说；我的意思是"
+      "zh": "与其说是～不如说是～；或者说～",
+      "label": "というか～というか"
     },
     {
       "num": 205,
       "jp": "というもの",
       "romaji": "to iu mono",
       "en": "during; for; since; over a period of time",
-      "zh": "在～期间；整整～（一段时间）"
+      "zh": "长达～之久；这～以来（强调时段）",
+      "label": "というもの"
     },
     {
       "num": 206,
       "jp": "というところだ / といったところだ",
       "romaji": "to iu tokoro da / to itta tokoro da",
       "en": "at the most; no more than; at best; roughly; about ~",
-      "zh": "最多不过～；大概～"
+      "zh": "顶多也就～；大概在～左右",
+      "label": "というところだ / といったところだ"
     },
     {
       "num": 207,
       "jp": "というわけだ",
       "romaji": "to iu wake da",
       "en": "that's why; no wonder; this means; it is the case that ~",
-      "zh": "怪不得～；也就是说～"
+      "zh": "也就是说～；怪不得～；难怪～",
+      "label": "というわけだ"
     },
     {
       "num": 208,
       "jp": "というわけではない",
       "romaji": "to iu wake dewa nai",
       "en": "it’s not that; it doesn’t mean that ~",
-      "zh": "并不是～；并非如此"
+      "zh": "并不是说～；并非～（部分否定）",
+      "label": "というわけではない"
     },
     {
       "num": 209,
       "jp": "といわず～といわず",
       "romaji": "to iwazu~to iwazu",
       "en": "both; not only A or B, but (overall) ~",
-      "zh": "不论～还是～（全部都）"
+      "zh": "不论～还是～（整体无一例外）",
+      "label": "といわず～といわず"
     },
     {
       "num": 210,
       "jp": "ときている",
       "romaji": "to kiteiru",
       "en": "because of ~",
-      "zh": "正因为～；由于～"
+      "zh": "正因为～（往往导致某种不满结果）",
+      "label": "ときている"
     },
     {
       "num": 211,
       "jp": "とみると",
       "romaji": "to miru to",
       "en": "as soon as one realizes ..., then ~",
-      "zh": "一看～就…；一旦发现～"
+      "zh": "一看～就；一旦发现～便",
+      "label": "とみると"
     },
     {
       "num": 212,
       "jp": "と見るや（とみるや）",
       "romaji": "to miru ya",
       "en": "at the sight of; upon seeing; after confirming ~",
-      "zh": "刚一看到～就…；一见到～"
+      "zh": "一看到～就立刻（书面语）",
+      "label": "と見るや"
     },
     {
       "num": 213,
       "jp": "となると / となれば",
       "romaji": "to naru to / to nareba",
       "en": "when it comes to; in such a case; if that happens",
-      "zh": "一到～；若是那样的话"
+      "zh": "一谈到～；一旦变成～的话",
+      "label": "となると / となれば"
     },
     {
       "num": 214,
       "jp": "とされる",
       "romaji": "to sareru",
       "en": "is considered to; it is said that ~",
-      "zh": "被认为～；据说～"
+      "zh": "被认为是～；据说～（客观陈述）",
+      "label": "とされる"
     },
     {
       "num": 215,
       "jp": "ときたら",
       "romaji": "tokitara",
       "en": "when it comes to; concerning ~",
-      "zh": "一说到～；至于～"
+      "zh": "要说起～的话（常带不满语气）",
+      "label": "ときたら"
     },
     {
       "num": 216,
       "jp": "ところを",
       "romaji": "tokoro o",
       "en": "although (it is a certain time/condition); even though normally",
-      "zh": "正值～的时候却；明明～却"
+      "zh": "正值～的时候却（表逆接或抱歉）",
+      "label": "ところを"
     },
     {
       "num": 217,
       "jp": "ともあろうものが",
       "romaji": "tomo arou mono ga",
       "en": "of all people (expression showing surprise at a high standing person's misbehavior)",
-      "zh": "堂堂的～竟然（表惊讶不满）"
+      "zh": "堂堂的～竟然（表惊讶或责难）",
+      "label": "ともあろうものが"
     },
     {
       "num": 218,
       "jp": "ともなく / ともなしに",
       "romaji": "tomo naku / tomo nashi ni",
       "en": "somehow; without knowing; without thinking; unconsciously ~",
-      "zh": "不知不觉地～；无意中～"
+      "zh": "无意中～；不知不觉地～",
+      "label": "ともなく / ともなしに"
     },
     {
       "num": 219,
       "jp": "ともすれば",
       "romaji": "tomo sureba",
       "en": "apt to (do); tend to; liable to; prone to ~",
-      "zh": "动不动就～；往往容易～"
+      "zh": "动辄就～；往往容易～",
+      "label": "ともすれば"
     },
     {
       "num": 220,
       "jp": "とも～とも",
       "romaji": "tomo~tomo",
       "en": "unable to draw a conclusion; unable to judge",
-      "zh": "说不清是～还是～；难以断定"
+      "zh": "说不上是～还是～（难以判断）",
+      "label": "とも～とも"
     },
     {
       "num": 221,
       "jp": "とりわけ",
       "romaji": "toriwake",
       "en": "especially; above all ~",
-      "zh": "尤其～；特别～"
+      "zh": "尤其是～；特别是～",
+      "label": "とりわけ"
     },
     {
       "num": 222,
       "jp": "としたことが",
       "romaji": "toshita koto ga",
       "en": "of all people, who would have thought?",
-      "zh": "堂堂～居然；谁能想到会"
+      "zh": "像～那样的人竟然（表意外懊悔）",
+      "label": "としたことが"
     },
     {
       "num": 223,
       "jp": "とっさに",
       "romaji": "tossa ni",
       "en": "at once; right away; promptly",
-      "zh": "立刻；马上；脱口而出"
+      "zh": "一下子；一瞬间立刻～",
+      "label": "とっさに"
     },
     {
       "num": 224,
       "jp": "とて",
       "romaji": "tote",
       "en": "even; even if/though ~",
-      "zh": "即使～也；就算～"
+      "zh": "即使是～也（书面语）",
+      "label": "とて"
     },
     {
       "num": 225,
       "jp": "とは",
       "romaji": "towa",
       "en": "I didn't know; I was surprised that; the fact that ~",
-      "zh": "没想到～；竟～（表惊讶）"
+      "zh": "没想到竟～；～真是令人吃惊",
+      "label": "とは"
     },
     {
       "num": 226,
       "jp": "とはいえ",
       "romaji": "towa ie",
       "en": "though; although; be that as it may; nonetheless",
-      "zh": "虽说如此；尽管如此"
+      "zh": "虽说如此；话虽～但",
+      "label": "とはいえ"
     },
     {
       "num": 227,
       "jp": "とは比べものにならない（とはくらべものにならない）",
       "romaji": "towa kurabemono ni naranai",
       "en": "can't compare with ~",
-      "zh": "无法与～相比；远远不及～"
+      "zh": "完全无法与～相比；和～没法比",
+      "label": "とは比べものにならない"
     },
     {
       "num": 228,
       "jp": "とは打って変わって / とは打って変わり（とはうってかわって / とはうってかわり）",
       "romaji": "towa utte kawatte / to wa utte kawari",
       "en": "unlike; totally different; very different from ~",
-      "zh": "与～截然不同；一改常态"
+      "zh": "与～截然不同；一反常态地～",
+      "label": "とは打って変わって / とは打って変わり"
     },
     {
       "num": 229,
       "jp": "つ～つ",
       "romaji": "tsu~tsu",
       "en": "and ~ (indicates two contrasting actions)",
-      "zh": "一会儿～一会儿～（交替）"
+      "zh": "时而～时而～（对立动作交替）",
+      "label": "つ～つ"
     },
     {
       "num": 230,
       "jp": "尽くす（つくす）",
       "romaji": "tsukusu",
       "en": "to use up (completely without anything remaining); to exhaust; to run out of ~",
-      "zh": "用尽～；完全耗尽"
+      "zh": "彻底～光；用尽～；穷尽～",
+      "label": "尽くす"
     },
     {
       "num": 231,
       "jp": "ってば / ったら",
       "romaji": "tteba / ttara",
       "en": "speaking of; I told you already; come on (annoyance / dissatisfaction)",
-      "zh": "都说了～（表不满或催促）"
+      "zh": "真是的；都说了～了（焦急不满）",
+      "label": "ってば / ったら"
     },
     {
       "num": 232,
       "jp": "うちに入らない（うちにはいらない）",
       "romaji": "uchi ni hairanai",
       "en": "not really; can't be regarded as ~",
-      "zh": "算不上～；不能称之为～"
+      "zh": "算不上～；不能归入～之列",
+      "label": "うちに入らない"
     },
     {
       "num": 233,
       "jp": "わ",
       "romaji": "wa",
       "en": "feminine sentence ending particle",
-      "zh": "（女性用终助词，表感叹）"
+      "zh": "～呀（女性常用句尾语气词）",
+      "label": "わ"
     },
     {
       "num": 234,
       "jp": "はどうであれ",
       "romaji": "wa dou de are",
       "en": "however; whatever ~",
-      "zh": "无论～如何；不管～怎样"
+      "zh": "不管～如何；无论～怎样",
+      "label": "はどうであれ"
     },
     {
       "num": 235,
       "jp": "はおろか",
       "romaji": "wa oroka",
       "en": "let alone; not to mention; needless to say ~",
-      "zh": "～就更不用说了；何况～"
+      "zh": "别说～了，就连～也",
+      "label": "はおろか"
     },
     {
       "num": 236,
       "jp": "はさておき",
       "romaji": "wa sateoki",
       "en": "setting aside ~",
-      "zh": "暂且不论～；姑且撇开～"
+      "zh": "暂且不论～；先把～放一边",
+      "label": "はさておき"
     },
     {
       "num": 237,
       "jp": "はそっちのけで / をそっちのけで",
       "romaji": "wa socchinoke de / o socchinoke de",
       "en": "ignoring (one thing) for (another); instead of ~",
-      "zh": "把～抛在脑后；不顾～而做…"
+      "zh": "把～抛在一边而专心做～",
+      "label": "はそっちのけで / をそっちのけで"
     },
     {
       "num": 238,
       "jp": "わ〜わで",
       "romaji": "wa~wade",
       "en": "and (listing negative things happening at the same time)",
-      "zh": "又是～又是～（负面并列）"
+      "zh": "又～又～（接连发生不好的事）",
+      "label": "わ〜わで"
     },
     {
       "num": 239,
       "jp": "や否や（やいなや）",
       "romaji": "ya ina ya",
       "en": "as soon as; the moment ~",
-      "zh": "刚一～就…；一～马上…"
+      "zh": "刚一～就立刻（书面语）",
+      "label": "や否や"
     },
     {
       "num": 240,
       "jp": "やしない",
       "romaji": "ya shinai",
       "en": "should do, but don't; absolutely not; there's no way ~",
-      "zh": "根本不会～；绝不可能～"
+      "zh": "根本不会～；绝不可能～（口语）",
+      "label": "やしない"
     },
     {
       "num": 241,
       "jp": "やれ～やれ",
       "romaji": "yare~yare",
       "en": "pattern to give two representative examples (usually negative)",
-      "zh": "一会儿～一会儿～（多指抱怨）"
+      "zh": "一会儿～一会儿～（抱怨列举）",
+      "label": "やれ～やれ"
     },
     {
       "num": 242,
       "jp": "ようが / ようと",
       "romaji": "you ga / you to",
       "en": "even if; no matter how/what ~",
-      "zh": "无论怎么～都；即使～也"
+      "zh": "不管～；无论怎么～都",
+      "label": "ようが / ようと"
     },
     {
       "num": 243,
       "jp": "ようが～ようが / ようと～ようと",
       "romaji": "you ga~you ga / you to~you to",
       "en": "no matter; whether; even if [A] or [B]",
-      "zh": "不管A还是B；无论怎样都"
+      "zh": "无论～还是～；不管～都",
+      "label": "ようが～ようが / ようと～ようと"
     },
     {
       "num": 244,
       "jp": "ようによっては / ようでは",
       "romaji": "you ni yotte wa / you dewa",
       "en": "depending on the way; depending on how; according to how ~",
-      "zh": "取决于～的做法；视～方式而定"
+      "zh": "根据～的方式不同；取决于怎么～",
+      "label": "ようによっては / ようでは"
     },
     {
       "num": 245,
       "jp": "ようにも～ない",
       "romaji": "you nimo~nai",
       "en": "even if I wanted to… I couldn’t ~",
-      "zh": "想～也～不了；想做也做不到"
+      "zh": "想～也～不了；即使想～也没法",
+      "label": "ようにも～ない"
     },
     {
       "num": 246,
       "jp": "ようと～まいと / ようが～まいが",
       "romaji": "you to~mai to / you ga~mai ga",
       "en": "whether or not; regardless",
-      "zh": "不管是否～；无论～与否"
+      "zh": "无论～还是不～都一样",
+      "label": "ようと～まいと / ようが～まいが"
     },
     {
       "num": 247,
       "jp": "ゆえに",
       "romaji": "yue ni",
       "en": "therefore; consequently; because of; due to ~",
-      "zh": "因此；由于～（书面语）"
+      "zh": "因此；因为～（书面语）",
+      "label": "ゆえに"
     },
     {
       "num": 248,
       "jp": "ぞ・ぜ",
       "romaji": "zo / ze",
       "en": "ending particle; adds force or indicates command",
-      "zh": "（终助词，表强调或命令语气）"
+      "zh": "加强语气或提醒（偏男性口语）",
+      "label": "ぞ・ぜ"
     },
     {
       "num": 249,
       "jp": "ずじまい",
       "romaji": "zu jimai",
       "en": "ended up not doing ~",
-      "zh": "终究没能～；结果还是没～"
+      "zh": "结果最终没做～（含遗憾）",
+      "label": "ずじまい"
     },
     {
       "num": 250,
       "jp": "ずにはおかない / ないではおかない",
       "romaji": "zu niwa okanai / nai dewa okanai",
       "en": "will definitely/certainly do something; cannot not ~",
-      "zh": "必然会～；绝不会不～"
+      "zh": "非～不可；必定会～（强烈语气）",
+      "label": "ずにはおかない / ないではおかない"
     },
     {
       "num": 251,
       "jp": "ずには済まない / ないでは済まない（ずにはすまない / ないではすまない）",
       "romaji": "zu niwa sumanai / nai dewa sumanai",
       "en": "must; will definitely; can’t help but to ~",
-      "zh": "不得不～；非～不可"
+      "zh": "不～不行；不得不～（情理所迫）",
+      "label": "ずには済まない / ないでは済まない"
     },
     {
       "num": 252,
       "jp": "ずとも",
       "romaji": "zu tomo",
       "en": "even without doing; even without being ~",
-      "zh": "即使不～也；就算不～也"
+      "zh": "即使不～也（书面语）",
+      "label": "ずとも"
     },
     {
       "num": 253,
       "jp": "ずくめ",
       "romaji": "zukume",
       "en": "completely; entirely; nothing but ~",
-      "zh": "全是～；清一色的～"
+      "zh": "清一色～；全都是～",
+      "label": "ずくめ"
     }
   ]
 }

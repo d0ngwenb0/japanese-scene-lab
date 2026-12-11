@@ -1,7 +1,7 @@
 export interface GrammarPoint {
   level: string;
   num: number;
-  jp: string;
+  label: string;
   zh: string;
 }
 
