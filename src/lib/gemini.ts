@@ -1444,8 +1444,105 @@ function base64ToBlob(base64: string, mimeType: string): Blob {
   return new Blob([bytes], { type: mimeType });
 }
 
+function base64ToBytes(base64: string): Uint8Array<ArrayBuffer> {
+  const binary = window.atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+function pcmBytesToWavBlob(pcm: Uint8Array<ArrayBuffer>, sampleRate: number): Blob {
+  const channels = 1;
+  const bitsPerSample = 16;
+  const byteRate = (sampleRate * channels * bitsPerSample) / 8;
+  const blockAlign = (channels * bitsPerSample) / 8;
+  const header = new ArrayBuffer(44);
+  const view = new DataView(header);
+  const writeStr = (offset: number, str: string) => {
+    for (let i = 0; i < str.length; i += 1) view.setUint8(offset + i, str.charCodeAt(i));
+  };
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + pcm.length, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, channels, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, byteRate, true);
+  view.setUint16(32, blockAlign, true);
+  view.setUint16(34, bitsPerSample, true);
+  writeStr(36, 'data');
+  view.setUint32(40, pcm.length, true);
+  return new Blob([header, pcm], { type: 'audio/wav' });
+}
+
+type NormalizedAiConnection = ReturnType<typeof normalizeConnection>;
+
 /**
- * 通过 Cloud Run Vertex 代理调用 Cloud TTS（Gemini TTS 音色），首选 gemini-2.5-pro-tts 并自动兜底 flash-tts。
+ * 通过 Cloud Run 代理调用 Vertex Gemini TTS（gemini-3.8-flash-tts，与批量音频同一最优模型）。
+ */
+async function synthesizeViaVertexGeminiTts(options: {
+  conn: NormalizedAiConnection;
+  text: string;
+  voiceName?: string;
+  prompt?: string;
+  signal?: AbortSignal;
+}): Promise<{ audioBlob: Blob; modelUsed: string }> {
+  const { conn, text, voiceName = 'Kore', prompt, signal } = options;
+  const model = 'gemini-3.8-flash-tts';
+  const timeoutGuard = createTimeoutSignal(signal, 25000);
+  try {
+    const parts = prompt ? [{ text, speech_metadata: { style: prompt } }] : [{ text }];
+    const response = await fetch(`${conn.proxyUrl}/v1/models/${model}:generateContent`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-proxy-passcode': conn.proxyPasscode,
+      },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts }],
+        generationConfig: {
+          responseModalities: ['AUDIO'],
+          speechConfig: {
+            voiceConfig: { prebuiltVoiceConfig: { voiceName: voiceName || 'Kore' } },
+          },
+        },
+      }),
+      signal: timeoutGuard.signal,
+    });
+
+    if (!response.ok) {
+      const detail = await response.text().catch(() => '');
+      const error: InteractionError = new Error(errorMessage(response.status, detail, 'vertex-proxy'));
+      error.status = response.status;
+      error.detail = detail;
+      throw error;
+    }
+
+    const data = (await response.json()) as {
+      candidates?: Array<{
+        content?: { parts?: Array<{ inlineData?: { data?: string; mimeType?: string } }> };
+      }>;
+    };
+    const inline = data.candidates?.[0]?.content?.parts?.find((part) => part.inlineData)?.inlineData;
+    if (!inline?.data) throw new Error('Vertex Gemini TTS 未返回音频数据。');
+
+    const mime = inline.mimeType || 'audio/L16;rate=24000';
+    const bytes = base64ToBytes(inline.data);
+    if (/wav|mpeg|mp3|ogg|webm|aac/i.test(mime)) {
+      return { audioBlob: new Blob([bytes], { type: mime }), modelUsed: model };
+    }
+    const sampleRate = Number(/rate=(\d+)/.exec(mime)?.[1] ?? 24000);
+    return { audioBlob: pcmBytesToWavBlob(bytes, sampleRate), modelUsed: model };
+  } finally {
+    timeoutGuard.cleanup();
+  }
+}
+
+/**
+ * 通过 Cloud Run Vertex 代理合成语音：优先 Vertex Gemini TTS（gemini-3.8-flash-tts），
+ * 失败时兜底 Cloud TTS（gemini-2.5-pro-tts / flash-tts）。
  */
 export async function synthesizeSpeechViaProxy(options: {
   connection?: AiConnectionInput;
@@ -1460,9 +1557,19 @@ export async function synthesizeSpeechViaProxy(options: {
     throw new Error('AI 语音合成需要启用 Vertex AI（GCP 赠金）代理并填写访问口令。');
   }
 
+  let lastError: unknown;
+
+  // 1) 最优：Vertex Gemini TTS（gemini-3.8-flash-tts），与批量音频同一模型。
+  try {
+    return await synthesizeViaVertexGeminiTts({ conn, text, voiceName, prompt, signal });
+  } catch (err) {
+    lastError = err;
+    if ((err as { name?: string })?.name === 'AbortError') throw err;
+  }
+
+  // 2) 兜底：Cloud TTS（gemini-2.5-pro-tts / flash-tts）。
   const endpoint = `${conn.proxyUrl}/v1/tts:synthesize`;
   const models = ['gemini-2.5-pro-tts', 'gemini-2.5-flash-tts'];
-  let lastError: unknown;
 
   for (const ttsModel of models) {
     const timeoutGuard = createTimeoutSignal(signal, 25000);
