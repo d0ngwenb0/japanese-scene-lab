@@ -7,6 +7,19 @@ const base = process.env.VITE_BASE || '/';
 
 export default defineConfig({
   base,
+  build: {
+    rollupOptions: {
+      output: {
+        // React 单独成 vendor chunk，更新业务代码时浏览器可复用缓存。
+        manualChunks(id: string) {
+          if (id.includes('node_modules/react') || id.includes('node_modules/scheduler')) {
+            return 'react-vendor';
+          }
+          return undefined;
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     VitePWA({
