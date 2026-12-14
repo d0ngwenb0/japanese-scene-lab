@@ -1600,6 +1600,16 @@ export const CURATED_MEDIA_SPECS = {
   },
 };
 
+const EXTRA_SPECS_PATH = join(ROOT, 'scripts/data/blind-media-specs.json');
+if (existsSync(EXTRA_SPECS_PATH)) {
+  const extraSpecs = JSON.parse(readFileSync(EXTRA_SPECS_PATH, 'utf8'));
+  for (const [sceneId, spec] of Object.entries(extraSpecs)) {
+    if (!Object.hasOwn(CURATED_MEDIA_SPECS, sceneId)) {
+      CURATED_MEDIA_SPECS[sceneId] = spec;
+    }
+  }
+}
+
 function parseArgs(argv) {
   const opts = { only: null, skipFrames: false, skipVideo: false, force: false, concurrency: 3 };
   for (const arg of argv) {
@@ -1670,15 +1680,15 @@ async function generateFrameWebp(scene, frame, outWebp, styleRefPath = null) {
     parts.push({ inlineData: { mimeType: 'image/png', data: refPng.toString('base64') } });
     parts.push({
       text: [
-        `Match the exact Japanese watercolor & gouache art style, warm paper grain, brush texture, and muted palette of the reference image above so this frame looks painted by the exact same illustrator for the scene "${scene.titleZh}".`,
-        `New composition for this beat: ${frame.prompt}`,
+        `Match ONLY the Japanese watercolor & gouache paper grain, gentle brush texture, and warm muted color palette of the reference image above so this frame feels painted by the same magazine illustrator for "${scene.titleZh}".`,
+        `Create a COMPLETELY NEW camera angle and full-bleed edge-to-edge composition for this beat where the painted environment, surfaces, or foliage extend continuously off all four canvas edges: ${frame.prompt}`,
         STYLE_BASE,
         NEGATIVE_PROMPT,
       ].join(' '),
     });
   } else {
     parts.push({
-      text: `${STYLE_BASE} Scene: "${scene.titleZh}". Composition: ${frame.prompt} ${NEGATIVE_PROMPT}`,
+      text: `${STYLE_BASE} Scene: "${scene.titleZh}". Full-bleed edge-to-edge composition extending to all four canvas edges: ${frame.prompt} ${NEGATIVE_PROMPT}`,
     });
   }
 
