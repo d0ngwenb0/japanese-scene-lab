@@ -1601,11 +1601,13 @@ export const CURATED_MEDIA_SPECS = {
 };
 
 const EXTRA_SPECS_PATH = join(ROOT, 'scripts/data/blind-media-specs.json');
+const EXTRA_SPEC_IDS = new Set();
 if (existsSync(EXTRA_SPECS_PATH)) {
   const extraSpecs = JSON.parse(readFileSync(EXTRA_SPECS_PATH, 'utf8'));
   for (const [sceneId, spec] of Object.entries(extraSpecs)) {
     if (!Object.hasOwn(CURATED_MEDIA_SPECS, sceneId)) {
       CURATED_MEDIA_SPECS[sceneId] = spec;
+      EXTRA_SPEC_IDS.add(sceneId);
     }
   }
 }
@@ -1975,7 +1977,12 @@ async function main() {
           console.log(`  ⏭ 跳过已存在分镜 ${frame.id}.webp`);
           continue;
         }
-        await generateFrameWebp(scene, frame, outWebp, i === 0 ? null : styleRefPath);
+        await generateFrameWebp(
+          scene,
+          frame,
+          outWebp,
+          i === 0 || EXTRA_SPEC_IDS.has(sceneId) ? null : styleRefPath,
+        );
         console.log(`  ✓ ${sceneId}/${frame.id}.webp (${(statSync(outWebp).size / 1024).toFixed(0)} KB)`);
       }
     }
