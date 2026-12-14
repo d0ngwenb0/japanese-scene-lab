@@ -2246,7 +2246,7 @@
         "fromLine": 1,
         "caption": "灵活协作",
         "alt": "中景描绘阳光洒满的日式现代办公休息区，两位职员围坐原木桌旁平静交流。",
-        "prompt": "Medium shot, Japanese magazine watercolor, bright wooden office lounge, two calm coworkers seated near lush plants and slatted blinds in warm light, full-bleed extending off all four borders.",
+        "prompt": "Edge-to-edge cozy bright oak corporate lounge extending wall to wall across all four borders: wooden wainscoting, leafy potted indoor plants, warm sunlit floor-to-ceiling venetian blinds, and two smiling colleagues in casual business wear seated comfortably conversing over tea.",
         "motionPrompt": "Gentle seamless ambient animation, dappled sunlight rippling softly through wooden blinds, indoor plant leaves trembling lightly, subtle dust motes floating in warm air, completely locked static camera, no sudden cuts, no text."
       },
       {
@@ -2454,7 +2454,7 @@
         "fromLine": 0,
         "caption": "浪潮初动",
         "alt": "清晨阳光下，东京现代玻璃办公楼倒映着流动云影，古老石阶与新绿行道树相映。",
-        "prompt": "Japanese watercolor illustration, wide shot of a modern glass office tower beside stone steps and fresh ginkgo trees, morning sun, blue and amber palette, full-bleed extending off all four borders.",
+        "prompt": "Horizontal 16:9 widescreen architectural panorama of Tokyo business district buildings flanking a wide stone boulevard with golden ginkgo trees and sunlit office steps stretching completely across the left, center, and right of the frame, morning sunlight and soft sky filling all corners edge to edge.",
         "motionPrompt": "Gentle seamless ambient animation, soft clouds drifting across the glass facade, ginkgo leaves swaying lightly in the morning breeze, completely locked static camera, no sudden cuts, no text."
       },
       {
@@ -2478,7 +2478,7 @@
         "fromLine": 4,
         "caption": "协力共生",
         "alt": "柔和暮色中，几位同事围坐于木质圆桌旁轻松交流，桌上茶香袅袅，窗外晚霞温暖。",
-        "prompt": "Japanese watercolor, high-angle shot of colleagues around a round wood table with steaming teacups and green plants, warm sunset light through clean windows, coral and sage wash, full-bleed off all four edges.",
+        "prompt": "Close-wide interior scene across a warm oak conference room filling wall to wall off all four edges: Japanese colleagues gathered thoughtfully around a large timber table with steaming porcelain teacups and blank notebooks beside warm sunlit sheer curtains and lush indoor ficus trees.",
         "motionPrompt": "Gentle seamless ambient animation, soft steam curling from teacups, warm sunset light glowing gently across the wooden table, indoor leaves trembling softly, completely locked static camera, no sudden cuts, no text."
       }
     ]
@@ -2498,7 +2498,7 @@
         "fromLine": 1,
         "caption": "潜心解析",
         "alt": "实验室操作台近景，透明玻璃烧瓶与显微镜在柔和台灯下映出静谧光影。",
-        "prompt": "Modern Japanese watercolor illustration, close-up of a wooden lab desk with clear glass flasks, microscope, and soft warm lamp light casting gentle shadows, full-bleed extending off all four borders.",
+        "prompt": "Cozy warm twilight interior inside a university pharmacology laboratory: broad dark-mahogany workbench across the foreground holding luminous glass flasks, brass optical microscope, and glowing orange desk lamp, rich wood cabinetry, bookshelves, and twilight indigo window light filling the entire room.",
         "motionPrompt": "Soft warm lamp glow shimmering gently on clear glass flasks, tiny dust motes floating slowly in the calm air, completely locked static camera, no sudden cuts, no text."
       },
       {
@@ -2514,7 +2514,7 @@
         "fromLine": 4,
         "caption": "希望之光",
         "alt": "清晨医院走廊低角度仰拍，阳光穿过高窗洒向葱郁绿叶与温暖的地面。",
-        "prompt": "Japanese watercolor illustration, low-angle view of a sunlit hospital hallway looking through tall windows at fresh green tree branches and morning sky, warm golden light, full-bleed extending off all four borders.",
+        "prompt": "Bright sunlit hospital conservatory walkway stretching diagonally across pale warm stone floor from foreground corner to airy morning-lit glass ceiling, warm oak wooden benches and indoor potted bamboo bathed in golden dawn rays.",
         "motionPrompt": "Fresh green leaves swaying gently outside the sunlit window, warm golden light beams shifting softly across the floor, completely locked static camera, no sudden cuts, no text."
       }
     ]
