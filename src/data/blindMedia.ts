@@ -2960,6 +2960,102 @@ export const BLIND_SCENE_MEDIA: Record<string, BlindSceneMedia> = {
       },
     ],
   },
+  'busy-week-recovery-dinner': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '夜晚柔和灯光下的日式木质小店里，两位好友并肩入座，神情虽带疲惫却满眼宽慰地相互慰劳。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '特写视角下，砂锅内金黄高汤翻滚，鲜嫩豆腐与时蔬冒着袅袅热气，木勺正缓缓盛起暖心美味。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 4,
+        alt: '中景里，好友捧着陶瓷小碗开怀大笑，对面的同伴神情舒展，两人笑谈着熬过忙碌后的轻松。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 6,
+        alt: '柔和灯光照亮木质桌面与绿植角落，热茶与精致甜点摆在眼前，窗外夜色静谧安详。',
+      },
+    ],
+  },
+  'sibling-car-purchase-chat': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '阳光洒满日式客厅木地板，妹妹指着哥哥手里的黑色新耳机，两人坐在沙发旁轻松拌嘴。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '木质餐桌旁，妹妹抱着拆开的素色快递纸箱认真辩解，哥哥端着茶杯微笑倾听。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 4,
+        alt: '桌面俯拍特写，素雅蓝色存折旁放着简约汽车手绘草图与银色钢笔，暖光柔和。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 6,
+        alt: '兄妹俩并肩站在明亮落地窗前兴奋畅谈，窗外绿树成荫，蓝天白云充满朝气。',
+      },
+    ],
+  },
+  'neighborhood-cafe-decision-chat': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '午后木质咖啡馆窗边，友人看着青年手边的素面厚书微笑交谈，青年神情略显犹豫。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '中景视角下，友人身体前倾真诚鼓励，青年抬眼望向窗外樱色微光，目光变得坚定。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 4,
+        alt: '俯拍桌面近景，素白摊开的笔记本与黄铜钢笔置于温润木桌，旁有拉花咖啡和手绘草图。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 6,
+        alt: '低角度仰拍明亮的木质店铺门口，两位好友面带笑容并肩交谈，门前绿植随微风轻摆。',
+      },
+    ],
+  },
   'annual-business-policy-brief': {
     frames: [
       {
@@ -2989,6 +3085,134 @@ export const BLIND_SCENE_MEDIA: Record<string, BlindSceneMedia> = {
         poster: 'f4.webp',
         fromLine: 4,
         alt: '低角度中远景呈现窗边办公角，职员在柔和午后光影中轻敲键盘，窗外绿意盎然。',
+      },
+    ],
+  },
+  'all-you-can-eat-travel-chat': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '阳光明媚的度假酒店自助餐厅内，木桌摆满丰盛餐点，窗外蔚蓝海景与绿植映衬晨光。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '中景描绘木桌旁的两位旅伴，一人端着刚烤好的金黄面包，另一人开怀大笑。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 4,
+        alt: '近景特写淡色木质餐台，一只洁净的素雅瓷盘与银勺静置在柔和光影与绿植旁。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 6,
+        alt: '温馨收尾中景，两位旅伴拎着行囊站在素雅木质玻璃甜品柜前，挑选精致小巧的果挞。',
+      },
+    ],
+  },
+  'project-retrospective-honest-chat': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '午后阳光洒进明亮的日式办公室休息角，两名年轻同事坐在窗边木桌旁开始复盘对话。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '中景视角下，两人隔着木桌面对面交流，一人诚恳说明情况，另一人点头倾听，神情缓和。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 4,
+        alt: '俯拍特写镜头聚焦木桌上的双手、素雅陶瓷茶杯与亚麻布面笔记本，光影柔和温暖。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 6,
+        alt: '透过明亮窗景的舒展构图，两人微笑点头达成共识，窗外蓝天绿树映衬出明朗新起点。',
+      },
+    ],
+  },
+  'optical-shop-eye-exam': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '阳光洒进明亮的木质眼镜店，店员微笑迎客，顾客站在陈列架前交流需求。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '暖色柜台旁，顾客将手中的旧眼镜递给店员，两人温和地讨论镜片细节。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 4,
+        alt: '素雅木桌上并排摆着透明与浅色镜片样品，手绘水彩质感细腻柔和。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 6,
+        alt: '店员伸手微笑指引方向，带顾客穿过素净的木门走廊前往验光室。',
+      },
+    ],
+  },
+  'pr-re-review-request': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '宽敞明亮的现代日式办公室内，一名青年站在木桌旁微微欠身，向工位上的同事请求复审。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 1,
+        alt: '中景视角下，戴眼镜的同事从容微笑点头，手边放着素色笔记本，窗外枝叶映出柔和光影。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 3,
+        alt: '桌面近景特写，阳光洒在木桌上，素雅陶杯里的热茶正冒着轻烟，一旁静放着木笔和合上的笔记本。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 4,
+        alt: '过肩视角望向柔和窗景，青年回到工位安心微笑，窗外晴空微云流动，室内绿意盎然。',
       },
     ],
   },
@@ -3088,6 +3312,38 @@ export const BLIND_SCENE_MEDIA: Record<string, BlindSceneMedia> = {
       },
     ],
   },
+  'executive-strategy-board-debate': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '宽景视角下，日光穿过百叶窗照亮东京现代木质会议室，两名职场人士隔着长桌认真探讨。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '中景过肩视角，主角神情坚定地举手阐述原则，对面的资深高管微倾身体倾听。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 4,
+        alt: '桌面特写，深色木桌上摆放着白瓷茶杯、钢笔与叠放整齐的素白方案纸张，光影柔和。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 6,
+        alt: '侧面中景中，窗外绿植摇曳生机盎然，两人神态舒缓并微微点头，达成新方案共识。',
+      },
+    ],
+  },
   'cybersecurity-incident-press-brief': {
     frames: [
       {
@@ -3117,6 +3373,102 @@ export const BLIND_SCENE_MEDIA: Record<string, BlindSceneMedia> = {
         poster: 'f4.webp',
         fromLine: 4,
         alt: '清晨阳光洒满现代玻璃木质中庭，室内绿树掩映，天空湛蓝澄澈。',
+      },
+    ],
+  },
+  'startup-cto-architecture-talk': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '深夜东京办公室远景，暖黄台灯照亮木桌，两人隔桌面对面凝重交谈，窗外夜色深沉，水彩质感。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '中景过肩视角，年轻架构师比划手势专注阐述，年长技术总监双手抱胸沉思聆听，暖光柔和。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 4,
+        alt: '俯拍近景特写，木桌上摊开素白笔记本，手握钢笔勾勒简单方块构想，旁置温热素色咖啡杯。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 6,
+        alt: '窗边侧景，两人收起笔记本并肩起身微笑告别，绿植舒展，室内暖光与窗外深蓝夜色交融。',
+      },
+    ],
+  },
+  'home-renovation-unexpected-trouble': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '老宅木墙板被掀开露出喷水管道，一人惊慌后退，同伴快步从走廊关阀赶来，地面溅满水花。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '近景特写展示敞开的木墙内部，一双沾着灰尘的手正用金属扳手吃力地卡住生锈的老旧水管接头。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 4,
+        alt: '中景画面中，两人站在散落工具的榻榻米房间内相视而笑，一人比划称赞同伴的果断应对。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 6,
+        alt: '斜俯视中远景展现两人分工协作，一人拿来防水胶带与抹布，共同检查其余木墙面准备继续翻修。',
+      },
+    ],
+  },
+  'editorial-office-frank-critique': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '宽敞温暖的日式编辑室内，两名编辑坐在原木长桌旁讨论桌面稿样，窗外绿意柔和。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '桌面俯拍近景，红笔指向色彩鲜艳却略显空洞的版面草图，一旁的陶瓷咖啡杯热气微升。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 4,
+        alt: '中景侧面视角，百叶窗斜阳洒入室内，同事拿起帆布包起身，神情坚定准备重回现场。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 6,
+        alt: '柔和的斜俯角全景，午后金色阳光铺满办公桌，两人俯身对着空白笔记本重新梳理大纲。',
       },
     ],
   },
