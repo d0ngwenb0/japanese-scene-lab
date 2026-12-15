@@ -1360,6 +1360,38 @@ export const BLIND_SCENE_MEDIA: Record<string, BlindSceneMedia> = {
       },
     ],
   },
+  'jlpt-n2-client-meeting-prep': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '远景展现阳光透过的日式办公室，男女职员站在木质隔断旁轻声交谈，窗外绿意柔和。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '中景描绘女职员微笑着向男职员交代资料打印任务，背景是透亮的木框玻璃会议室。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 3,
+        alt: '近景特写木质托盘上的素雅陶瓷茶杯与叠放整齐的米白纸张，百叶窗漏下柔和光影。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 5,
+        alt: '中近景中，男职员精神饱满地站在窗边素色复印机旁，沐浴在温暖阳光中准备打印资料。',
+      },
+    ],
+  },
   'clinic-symptom-consultation': {
     frames: [
       {
@@ -1581,6 +1613,134 @@ export const BLIND_SCENE_MEDIA: Record<string, BlindSceneMedia> = {
         poster: 'f4.webp',
         fromLine: 4,
         alt: '侧景温暖中景，药剂师叮嘱饭后服药注意事项并递出纸袋，顾客微笑致谢，窗边绿意盎然。',
+      },
+    ],
+  },
+  'jlpt-n2-library-return-rule': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '明亮的大学图书馆大厅内，身穿休闲装的男学生抱书走向原木服务台。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '柜台两侧，温和的女馆员低头核对借阅信息，男学生带着期待的神情等待。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 4,
+        alt: '特写镜头下，馆员双手轻按蓝皮精装书微鞠躬致歉，木桌上光影柔和安静。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 5,
+        alt: '窗边暖阳洒满长廊，男学生微笑点头收好书本，转身朝明亮的阅览区走去。',
+      },
+    ],
+  },
+  'jlpt-n2-cafe-part-time-shift': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '阳光洒满温馨日式咖啡店，围着亚麻围裙的女店员走向木质吧台向店长说明周六调班。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '中景视角下，店长在木质吧台后思索周六忙碌的排班安排，面前放着温热咖啡杯。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 3,
+        alt: '近景聚焦木桌上的素面陶瓷咖啡杯与双手手势，两人就替班与联络顺序温和交谈。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 5,
+        alt: '女店员来到窗边绿色植物旁，面带安心神情拿起手机给同事佐藤打电话确认替班。',
+      },
+    ],
+  },
+  'jlpt-n3-weekend-hiking-plan': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '阳光洒落的日式木质咖啡馆远景，一对年轻男女靠窗对坐微笑交谈，桌上放着热茶与户外背包。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '中景镜头下，女生神情轻松地微笑着点头，与桌对面的男生聊起脚伤恢复与周末安排。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 3,
+        alt: '近景俯拍木桌一角，摊开的山径地图与素色茶杯旁，窗外渐浓的阴云投下微凉灰影。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 5,
+        alt: '温暖的低角度中景，两人并肩走出树影摇曳的宁静街道，满怀期待地前往美术馆。',
+      },
+    ],
+  },
+  'jlpt-n2-museum-audio-guide': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '挑高的现代美术馆大厅，柔和天光洒在浅木地板与清水混凝土墙面，观众安静漫步。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 1,
+        alt: '傍晚暖光照进美术馆入口木质服务台，女观众微笑着将深蓝色语音导览器递还给工作人员。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 2,
+        alt: '常设展厅柔和灯光下，观众双手举起手机，专注拍摄纯白展台上素雅的淡青色陶瓷雕塑。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 3,
+        alt: '安静展厅走廊内，几位观众保持礼貌距离站在纯色画作前静心欣赏，氛围柔和宁静。',
       },
     ],
   },
@@ -1933,6 +2093,38 @@ export const BLIND_SCENE_MEDIA: Record<string, BlindSceneMedia> = {
         poster: 'f4.webp',
         fromLine: 3,
         alt: '窗边温润的木桌上，敞开的皮革钱包里放着几张纸币，一旁静置着卡片与温热抹茶杯。',
+      },
+    ],
+  },
+  'jlpt-n2-ryokan-dinner-change': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '暮色电车车厢内，男乘客靠窗站立手持手机通话，窗外晚霞与远山延伸铺满画面。',
+      },
+      {
+        id: 'f2',
+        video: 'f2.mp4',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '温润木质旅馆前台旁，女店员手持听筒温和回应，暖色纸灯与素净木墙环绕四周。',
+      },
+      {
+        id: 'f3',
+        video: 'f3.mp4',
+        poster: 'f3.webp',
+        fromLine: 3,
+        alt: '特写镜头中，旅人手腕上的指针表与帆布行囊沐浴在金橘夕阳下，窗外暮景流动。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 5,
+        alt: '越肩视角里，男客在暮光车厢用手机点选地图叫车，窗外山影与暖光舒展延绵。',
       },
     ],
   },
