@@ -97,44 +97,42 @@ export function BlindListeningStage({
         <div className={media ? 'blind-center has-media' : 'blind-center'}>
           {media ? (
             <div className="blind-visual-stage">
-              {reducedMotion
-                ? media.frames.map((frame, i) => {
-                    const isActive = i === activeFrameIndex;
-                    return (
-                      <img
-                        key={`${scenario.id}-${frame.id}`}
-                        className={isActive ? 'blind-visual-layer is-active' : 'blind-visual-layer'}
-                        src={blindMediaUrl(scenario.id, frame.poster)}
-                        alt={frame.alt}
-                        width={960}
-                        height={540}
-                        fetchPriority={isActive ? 'high' : 'low'}
-                        loading={isActive ? undefined : 'lazy'}
-                        aria-hidden={!isActive}
-                      />
-                    );
-                  })
-                : media.frames.map((frame, i) => {
-                    const isActive = i === activeFrameIndex;
-                    return (
-                      <video
-                        key={`${scenario.id}-${frame.id}`}
-                        ref={(el) => {
-                          videoRefs.current[i] = el;
-                        }}
-                        className={isActive ? 'blind-visual-layer is-active' : 'blind-visual-layer'}
-                        src={blindMediaUrl(scenario.id, frame.video)}
-                        poster={blindMediaUrl(scenario.id, frame.poster)}
-                        autoPlay={isActive}
-                        loop
-                        muted
-                        playsInline
-                        preload={i === activeFrameIndex || i === activeFrameIndex + 1 ? 'auto' : 'metadata'}
-                        aria-label={frame.alt}
-                        aria-hidden={!isActive}
-                      />
-                    );
-                  })}
+              {media.frames.map((frame, i) => {
+                const isActive = i === activeFrameIndex;
+                if (reducedMotion || !frame.video) {
+                  return (
+                    <img
+                      key={`${scenario.id}-${frame.id}`}
+                      className={isActive ? 'blind-visual-layer is-active' : 'blind-visual-layer'}
+                      src={blindMediaUrl(scenario.id, frame.poster)}
+                      alt={frame.alt}
+                      width={960}
+                      height={540}
+                      fetchPriority={isActive ? 'high' : 'low'}
+                      loading={isActive ? undefined : 'lazy'}
+                      aria-hidden={!isActive}
+                    />
+                  );
+                }
+                return (
+                  <video
+                    key={`${scenario.id}-${frame.id}`}
+                    ref={(el) => {
+                      videoRefs.current[i] = el;
+                    }}
+                    className={isActive ? 'blind-visual-layer is-active' : 'blind-visual-layer'}
+                    src={blindMediaUrl(scenario.id, frame.video)}
+                    poster={blindMediaUrl(scenario.id, frame.poster)}
+                    autoPlay={isActive}
+                    loop
+                    muted
+                    playsInline
+                    preload={i === activeFrameIndex || i === activeFrameIndex + 1 ? 'auto' : 'metadata'}
+                    aria-label={frame.alt}
+                    aria-hidden={!isActive}
+                  />
+                );
+              })}
             </div>
           ) : null}
 

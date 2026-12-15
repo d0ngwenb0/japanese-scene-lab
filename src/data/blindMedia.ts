@@ -1,6 +1,6 @@
 export interface StoryboardFrame {
   id: string;
-  video: string;
+  video?: string;
   poster: string;
   fromLine: number;
   alt: string;
@@ -3789,6 +3789,148 @@ export const BLIND_SCENE_MEDIA: Record<string, BlindSceneMedia> = {
         poster: 'f4.webp',
         fromLine: 6,
         alt: '傍晚金色余晖洒进敞开的长廊木窗，老人温和微笑鼓励，青年点头致谢，院外绿意盎然。',
+      },
+    ],
+  },
+  'jlpt-n5-kadaireikai-station-exit': {
+    frames: [
+      {
+        id: 'f1',
+        video: 'f1.mp4',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '阳光洒落的日本车站月台，年轻女子手扶行李箱并举着手机通话，远方是晴空与绿树。',
+      },
+      {
+        id: 'f2',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '车站走廊的柔和光影下，女子站在素雅浅绿储物柜前边打电话边思考如何安置重行李。',
+      },
+      {
+        id: 'f3',
+        poster: 'f3.webp',
+        fromLine: 3,
+        alt: '近景特写中，女子打开米色小钱包翻看，发现零钱袋空空如也，脸上流露出些许为难。',
+      },
+      {
+        id: 'f4',
+        poster: 'f4.webp',
+        fromLine: 5,
+        alt: '午后暖阳透过玻璃走廊洒在地面，女子露出安心微笑，拉着行李箱轻快走向南口绿荫。',
+      },
+    ],
+  },
+  'jlpt-n5-point-library-hours': {
+    frames: [
+      {
+        id: 'f1',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '明亮的大学图书馆大厅内，背着双肩包的男新生走近原木咨询台，准备向工作人员询问。',
+      },
+      {
+        id: 'f2',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '柜台前的中景画面，女工作人员微笑着与认真倾听的男学生交谈，介绍平日开馆安排。',
+      },
+      {
+        id: 'f3',
+        poster: 'f3.webp',
+        fromLine: 4,
+        alt: '桌面斜俯拍特写，桌面上放着素色笔记本与铅笔，工作人员的手轻比数字四，提示周六闭馆时间。',
+      },
+      {
+        id: 'f4',
+        video: 'f4.mp4',
+        poster: 'f4.webp',
+        fromLine: 6,
+        alt: '侧视角中景镜头，男学生怀抱五本彩色布面精装书微笑致谢，窗外是郁郁葱葱的校园绿树。',
+      },
+    ],
+  },
+  'jlpt-n5-gaiyo-homestay-weekend': {
+    frames: [
+      {
+        id: 'f1',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '宽敞明亮的日式寄宿家庭客厅里，房东妈妈和男留学生围坐在木桌旁饮茶交谈，窗外绿意盎然。',
+      },
+      {
+        id: 'f2',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '近景特写镜头下，京都传统茶室木廊上摆放着翠绿精致的抹茶和菓子与热茶，阳光斑驳温柔。',
+      },
+      {
+        id: 'f3',
+        poster: 'f3.webp',
+        fromLine: 3,
+        alt: '中景侧面视角，留学生坐在客厅桌旁轻声回应，面前放着素色笔记本与铅笔，神情专注诚恳。',
+      },
+      {
+        id: 'f4',
+        poster: 'f4.webp',
+        fromLine: 5,
+        alt: '中近景画面里，温柔的房东妈妈微笑点头给予鼓励，身旁木墙与绿植沐浴在午后暖阳中。',
+      },
+    ],
+  },
+  'jlpt-n5-sokuji-borrowed-umbrella': {
+    frames: [
+      {
+        id: 'f1',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '明亮的日本校园走廊，男女两名学生站在素雅木墙旁轻松交谈，窗外绿意盎然。',
+      },
+      {
+        id: 'f2',
+        poster: 'f2.webp',
+        fromLine: 1,
+        alt: '中景视角下，女生转身望向走廊外的细密春雨，屋檐下水滴轻落，天色转为清凉灰蓝。',
+      },
+      {
+        id: 'f3',
+        poster: 'f3.webp',
+        fromLine: 3,
+        alt: '近景描绘女生低头查看随身帆布包，发现忘带雨伞而略显困扰，背景是柔和雨雾走廊。',
+      },
+      {
+        id: 'f4',
+        poster: 'f4.webp',
+        fromLine: 4,
+        alt: '特写画面中，男生递出深蓝色备用折叠伞，女生伸手相迎，温暖光影驱散雨天微凉。',
+      },
+    ],
+  },
+  'jlpt-n5-togo-bento-menu': {
+    frames: [
+      {
+        id: 'f1',
+        poster: 'f1.webp',
+        fromLine: 0,
+        alt: '阳光洒进温馨的日式木质面包店，店员正微笑迎接进店的一男一女两位顾客。',
+      },
+      {
+        id: 'f2',
+        poster: 'f2.webp',
+        fromLine: 2,
+        alt: '柜台前中景，穿围裙的店员双手轻比划，向两位顾客介绍面包与冷热饮品。',
+      },
+      {
+        id: 'f3',
+        poster: 'f3.webp',
+        fromLine: 3,
+        alt: '窗边近景，女顾客轻搓双手抵御寒意，男顾客微笑点头，两人商量着餐点。',
+      },
+      {
+        id: 'f4',
+        poster: 'f4.webp',
+        fromLine: 5,
+        alt: '俯拍特写，原木托盘上放着两份金黄鸡蛋面包与两杯热气袅袅的醇香咖啡。',
       },
     ],
   },

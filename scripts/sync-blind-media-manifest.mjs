@@ -75,15 +75,16 @@ function formatSceneBlock(sceneId, frames) {
   const frameBlocks = frames
     .map((f) => {
       const alt = escapeTsString(f.alt);
-      return [
+      const lines = [
         '      {',
         `        id: '${f.id}',`,
-        `        video: '${f.id}.mp4',`,
+        ...(f.hasVideo ? [`        video: '${f.id}.mp4',`] : []),
         `        poster: '${f.id}.webp',`,
         `        fromLine: ${f.fromLine},`,
         `        alt: '${alt}',`,
         '      },',
-      ].join('\n');
+      ];
+      return lines.join('\n');
     })
     .join('\n');
 
@@ -113,6 +114,8 @@ function main() {
 
   const readyBlocks = [];
   let autoRegisteredCount = 0;
+  let fullVideoCount = 0;
+  let posterFallbackCount = 0;
   let ffprobeChecked = 0;
 
   for (const sc of scenarios) {
@@ -121,21 +124,26 @@ function main() {
     if (!spec || !Array.isArray(spec.frames) || spec.frames.length !== 4) continue;
 
     const dir = join(MEDIA_ROOT, sc.id);
-    const allComplete = spec.frames.every((f) => {
-      const webpOk = isValidFile(join(dir, `${f.id}.webp`), 3072);
-      const mp4Ok = isValidFile(join(dir, `${f.id}.mp4`), 50_000);
-      return webpOk && mp4Ok;
-    });
-    if (!allComplete) continue;
+    const allWebpOk = spec.frames.every((f) => isValidFile(join(dir, `${f.id}.webp`), 3072));
+    if (!allWebpOk) continue;
 
-    if (VERIFY_FFPROBE) {
-      for (const f of spec.frames) {
-        verifyMp4(join(dir, `${f.id}.mp4`));
+    const framesWithAvailability = spec.frames.map((f) => {
+      const mp4Path = join(dir, `${f.id}.mp4`);
+      const hasVideo = isValidFile(mp4Path, 50_000);
+      if (hasVideo && VERIFY_FFPROBE) {
+        verifyMp4(mp4Path);
         ffprobeChecked++;
       }
+      return { ...f, hasVideo };
+    });
+
+    if (framesWithAvailability.every((f) => f.hasVideo)) {
+      fullVideoCount++;
+    } else {
+      posterFallbackCount++;
     }
 
-    readyBlocks.push(formatSceneBlock(sc.id, spec.frames));
+    readyBlocks.push(formatSceneBlock(sc.id, framesWithAvailability));
     autoRegisteredCount++;
   }
 
@@ -145,7 +153,7 @@ function main() {
 
   const totalCount = manualIds.size + autoRegisteredCount;
   console.log(
-    `已同步 src/data/blindMedia.ts：内置精选 ${manualIds.size} + 自动注册 ${autoRegisteredCount} = 共 ${totalCount} / ${scenarios.length} 个场景` +
+    `已同步 src/data/blindMedia.ts：内置精选 ${manualIds.size} + 自动注册 ${autoRegisteredCount}（全视频 ${fullVideoCount}，静态/混合兜底 ${posterFallbackCount}）= 共 ${totalCount} / ${scenarios.length} 个场景` +
       (VERIFY_FFPROBE ? `（ffprobe 校验 ${ffprobeChecked} 段视频全部通过）` : ''),
   );
 }
