@@ -7435,9 +7435,263 @@ dialog::backdrop {
 
 .blind-emblem:focus-visible,
 .blind-step:focus-visible,
-.blind-reveal-btn:focus-visible {
+.blind-reveal-btn:focus-visible,
+.blind-dictation-toggle:focus-visible,
+.blind-dictation-btn:focus-visible,
+.blind-dictation-seg-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.blind-step {
+  position: relative;
+}
+
+.blind-step.has-dictation::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--teal);
+  pointer-events: none;
+}
+
+.blind-center.has-media.has-dictation .blind-visual-stage {
+  width: min(540px, 100%);
+}
+
+.blind-dictation {
+  width: min(640px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface-2) 62%, var(--surface));
+  text-align: left;
+}
+
+.blind-dictation-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.blind-dictation-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.blind-dictation-target {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.blind-dictation-tools {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.blind-dictation-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.blind-dictation-stat.is-hit {
+  color: #15803d;
+}
+
+.blind-dictation-stat.is-miss {
+  color: #b91c1c;
+}
+
+:root[data-theme='dark'] .blind-dictation-stat.is-hit {
+  color: #4ade80;
+}
+
+:root[data-theme='dark'] .blind-dictation-stat.is-miss {
+  color: #f87171;
+}
+
+.blind-dictation-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.blind-dictation-seg-btn {
+  min-block-size: 24px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    color 0.14s ease;
+}
+
+.blind-dictation-seg-btn.is-active {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.blind-dictation-btn {
+  min-block-size: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.blind-dictation-btn:hover:not(:disabled) {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.blind-dictation-btn.is-active {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+  color: var(--accent-text);
+}
+
+.blind-dictation-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.blind-dictation-input {
+  field-sizing: content;
+  width: 100%;
+  height: auto;
+  min-block-size: 2.6lh;
+  max-block-size: 6lh;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--jp);
+  font-size: max(1rem, 1em);
+  line-height: 1.55;
+  resize: vertical;
+  box-sizing: border-box;
+  transition:
+    border-color 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+.blind-dictation-input::placeholder {
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.blind-dictation-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.blind-dictation-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.blind-dictation-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-family: var(--jp);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  border: 1px solid transparent;
+}
+
+.blind-dictation-chip-mark {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.blind-dictation-chip.is-hit {
+  color: #166534;
+  background: #dcfce7;
+  border-color: #86efac;
+}
+
+.blind-dictation-chip.is-miss {
+  color: #991b1b;
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+:root[data-theme='dark'] .blind-dictation-chip.is-hit {
+  color: #86efac;
+  background: rgba(22, 163, 74, 0.2);
+  border-color: rgba(74, 222, 128, 0.36);
+}
+
+:root[data-theme='dark'] .blind-dictation-chip.is-miss {
+  color: #fca5a5;
+  background: rgba(220, 38, 38, 0.2);
+  border-color: rgba(248, 113, 113, 0.36);
+}
+
+.blind-dictation-hint {
+  margin: 0;
+  font-size: 10.5px;
+  color: var(--faint);
 }
 
 .blind-bottom {
@@ -7455,11 +7709,19 @@ dialog::backdrop {
   border-top: 1px solid var(--border);
 }
 
+.blind-footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 .blind-hint {
   color: var(--faint);
   font-size: 10.5px;
 }
 
+.blind-dictation-toggle,
 .blind-reveal-btn {
   min-block-size: 34px;
   padding: 0 14px;
@@ -7476,9 +7738,17 @@ dialog::backdrop {
   cursor: pointer;
   transition:
     background 0.14s ease,
-    border-color 0.14s ease;
+    border-color 0.14s ease,
+    color 0.14s ease;
 }
 
+.blind-dictation-toggle.is-active {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--border));
+  color: var(--accent-text);
+}
+
+.blind-dictation-toggle:hover,
 .blind-reveal-btn:hover {
   background: color-mix(in srgb, var(--accent) 8%, var(--surface-2));
   border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
@@ -7503,15 +7773,21 @@ dialog::backdrop {
     gap: 10px;
   }
 
-  .blind-visual-stage {
+  .blind-visual-stage,
+  .blind-center.has-media.has-dictation .blind-visual-stage {
     width: calc(100% + 12px);
     margin-inline: -6px;
+  }
+
+  .blind-dictation {
+    padding: 10px 11px;
   }
 
   .blind-footer {
     justify-content: center;
   }
 
+  .blind-dictation-toggle,
   .blind-reveal-btn {
     min-block-size: 32px;
     padding: 0 12px;
@@ -7524,6 +7800,11 @@ dialog::backdrop {
     min-inline-size: 36px;
     min-block-size: 36px;
   }
+
+  .blind-dictation-btn,
+  .blind-dictation-seg-btn {
+    min-block-size: 34px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -7534,6 +7815,10 @@ dialog::backdrop {
 
   .blind-emblem,
   .blind-step,
+  .blind-dictation-toggle,
+  .blind-dictation-btn,
+  .blind-dictation-seg-btn,
+  .blind-dictation-input,
   .blind-reveal-btn {
     transition: none;
   }

@@ -594,9 +594,14 @@ export function PlayerView({
               index={index}
               playing={playing}
               isPassage={isPassage}
+              lineLoop={settings.loop === 'line'}
               speakerColors={speakerColors}
               transcriptRegionId={transcriptRegionId}
               onTogglePlay={toggle}
+              onReplay={replay}
+              onToggleLineLoop={() =>
+                onSettingsChange({ loop: settings.loop === 'line' ? 'off' : 'line' })
+              }
               onSelect={select}
               onRevealTranscript={() => setShowTranscript(true)}
             />
