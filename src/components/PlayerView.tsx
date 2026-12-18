@@ -18,6 +18,7 @@ import { ThemeToggle } from './ThemeToggle';
 import { PlaybackTimer } from './PlaybackTimer';
 import { PaletteToggle } from './PaletteToggle';
 import { WeatherChip } from './WeatherChip';
+import { ClockWeatherPill } from './ClockWeatherBar';
 import { ForceRefreshButton } from './ForceRefreshButton';
 import { FullscreenToggle } from './FullscreenToggle';
 import { JlptStage } from './JlptStage';
@@ -447,6 +448,7 @@ export function PlayerView({
             onSelect={onSceneChange}
           />
           <div className="pbar-desktop-tools">
+            <ClockWeatherPill weatherState={weatherState} />
             <PlaybackTimer
               endAt={timerEndAt}
               activeMinutes={timerPreset}

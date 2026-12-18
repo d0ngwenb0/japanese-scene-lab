@@ -16,7 +16,7 @@ const STROKE = {
   strokeLinejoin: 'round',
 } as const;
 
-function WeatherIcon({ kind, isDay, size }: { kind: WeatherKind; isDay: boolean; size: number }) {
+export function WeatherIcon({ kind, isDay, size }: { kind: WeatherKind; isDay: boolean; size: number }) {
   const cloud = <path d="M18.2 11.2h-1.26A8 8 0 1 0 9.3 20h8.9a5 5 0 0 0 0-8.8z" />;
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" {...STROKE}>

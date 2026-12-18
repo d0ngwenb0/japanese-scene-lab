@@ -6,6 +6,7 @@ import { PaletteToggle } from './PaletteToggle';
 import { FullscreenToggle } from './FullscreenToggle';
 import { ForceRefreshButton } from './ForceRefreshButton';
 import { WeatherChip } from './WeatherChip';
+import { ClockWeatherBar } from './ClockWeatherBar';
 import { GridIcon, ListIcon, ShareIcon, ShuffleIcon, StarIcon } from './Icons';
 import { Furigana } from '../lib/furigana';
 import { stripFurigana } from '../lib/copy';
@@ -207,6 +208,7 @@ export function ScenarioList({
       </header>
 
       <main className="home">
+        <ClockWeatherBar weatherState={weatherState} />
         <div className="home-head">
           <h1>场景</h1>
           <div className="home-tools">
