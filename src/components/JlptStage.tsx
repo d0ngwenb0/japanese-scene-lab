@@ -1,8 +1,10 @@
-import { useEffect, useState, type CSSProperties } from 'react';
-import type { Scenario } from '../types';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import type { Line, Scenario } from '../types';
 import { Furigana } from '../lib/furigana';
+import { stripFurigana } from '../lib/copy';
 import { getSpeakerColors } from '../lib/speakerColors';
-import { EyeIcon, EyeOffIcon } from './Icons';
+import { resolveTurnSides } from '../lib/turnSides';
+import { CopyIcon, EyeIcon, EyeOffIcon } from './Icons';
 
 interface Props {
   scenario: Scenario;
@@ -13,6 +15,7 @@ interface Props {
   itemRefs: React.MutableRefObject<Array<HTMLElement | null>>;
   onSelect: (index: number) => void;
   onToggleTranscript: () => void;
+  onCopySentence: (item: Line) => void;
 }
 
 export function JlptStage({
@@ -24,12 +27,14 @@ export function JlptStage({
   itemRefs,
   onSelect,
   onToggleTranscript,
+  onCopySentence,
 }: Props) {
   const jlpt = scenario.jlpt;
   const [selected, setSelected] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
 
-  const speakerColors = getSpeakerColors(scenario.speakers);
+  const speakerColors = useMemo(() => getSpeakerColors(scenario.speakers), [scenario.speakers]);
+  const { sideBySpeaker } = useMemo(() => resolveTurnSides(scenario), [scenario]);
 
   useEffect(() => {
     setSelected(null);
@@ -154,48 +159,94 @@ export function JlptStage({
             const active = i === index;
             const speakerInfo = scenario.speakers.find((s) => s.id === item.speaker);
             const spk = speakerInfo?.label ?? item.speaker;
+            const spkPlain = stripFurigana(spk);
+            const role = sideBySpeaker.get(item.speaker) ?? 'left';
+            const turnSide = role === 'narrator' ? 'center' : role;
             return (
               <div
                 key={item.id}
-                role="button"
-                tabIndex={0}
-                ref={(node) => {
-                  itemRefs.current[i] = node;
-                }}
-                className={active ? 'jlpt-line is-active' : 'jlpt-line'}
+                className={active ? `turn ${turnSide} is-active` : `turn ${turnSide}`}
                 style={
                   {
                     '--speaker-color': speakerColors.get(item.speaker) ?? 'var(--accent)',
                   } as CSSProperties
                 }
-                onClick={(event) => {
-                  const selection = window.getSelection();
-                  if (
-                    selection &&
-                    !selection.isCollapsed &&
-                    selection.toString().trim() &&
-                    ((selection.anchorNode && event.currentTarget.contains(selection.anchorNode)) ||
-                      (selection.focusNode && event.currentTarget.contains(selection.focusNode)))
-                  ) {
-                    return;
-                  }
-                  onSelect(i);
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    onSelect(i);
-                  }
-                }}
               >
-                <span className="jlpt-line-spk">{spk}</span>
-                <div className="jlpt-line-body">
-                  <p className="ja" lang="ja">
+                <div
+                  role="button"
+                  tabIndex={0}
+                  ref={(node) => {
+                    itemRefs.current[i] = node;
+                  }}
+                  className={
+                    active
+                      ? playing
+                        ? 'bubble is-active is-playing'
+                        : 'bubble is-active'
+                      : 'bubble'
+                  }
+                  onClick={(event) => {
+                    const selection = window.getSelection();
+                    if (
+                      selection &&
+                      !selection.isCollapsed &&
+                      selection.toString().trim() &&
+                      ((selection.anchorNode && event.currentTarget.contains(selection.anchorNode)) ||
+                        (selection.focusNode && event.currentTarget.contains(selection.focusNode)))
+                    ) {
+                      return;
+                    }
+                    onSelect(i);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') {
+                      event.preventDefault();
+                      onSelect(i);
+                    } else if (event.key === ' ') {
+                      event.preventDefault();
+                    }
+                  }}
+                  onKeyUp={(event) => {
+                    if (event.key === ' ') {
+                      event.preventDefault();
+                      onSelect(i);
+                    }
+                  }}
+                  aria-current={active ? 'true' : undefined}
+                >
+                  <span className="bubble-meta">
+                    {role !== 'narrator' ? (
+                      <span className="bubble-avatar" aria-hidden="true">
+                        {spkPlain.slice(0, 1)}
+                      </span>
+                    ) : null}
+                    <span className="bubble-speaker" lang="ja">
+                      <Furigana text={spk} />
+                    </span>
+                    <span className="bubble-index">{String(i + 1).padStart(2, '0')}</span>
+                    {active && playing ? (
+                      <span className="playing-mark" aria-hidden="true">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="bubble-ja" lang="ja">
                     <Furigana text={item.ja} glossary />
-                  </p>
-                  <p className="zh" lang="zh-CN">
-                    {item.zh}
-                  </p>
+                  </span>
+                  <span className="bubble-zh">{item.zh}</span>
+                </div>
+                <div className="bubble-actions">
+                  <button
+                    type="button"
+                    className="bubble-copy"
+                    onClick={() => onCopySentence(item)}
+                    aria-label={`复制第 ${i + 1} 句`}
+                    title="复制本句"
+                  >
+                    <CopyIcon width={16} height={16} strokeWidth={2} />
+                  </button>
                 </div>
               </div>
             );

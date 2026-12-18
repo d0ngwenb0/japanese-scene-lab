@@ -589,6 +589,7 @@ export function PlayerView({
               itemRefs={itemRefs}
               onSelect={select}
               onToggleTranscript={toggleTranscript}
+              onCopySentence={copySentence}
             />
           ) : !showTranscript ? (
             <BlindListeningStage

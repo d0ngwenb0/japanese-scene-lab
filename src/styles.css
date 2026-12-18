@@ -5596,55 +5596,37 @@ dialog::backdrop {
 .jlpt-transcript {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
+  padding-top: 4px;
 }
 
-.jlpt-line {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 12px 14px;
+.turn.center {
+  justify-content: center;
+}
+
+.turn.center .bubble {
+  max-width: min(88%, 680px);
   border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  border: 1px dashed var(--border-strong);
+  background: color-mix(in srgb, var(--surface-2) 65%, var(--surface));
 }
 
-.jlpt-line.is-active {
+.turn.center .bubble.is-active {
+  border-style: solid;
   border-color: var(--accent);
   background: var(--accent-soft);
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 3px 14px color-mix(in srgb, var(--accent) 13%, transparent);
 }
 
-.jlpt-line-spk {
-  flex-shrink: 0;
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 3px 8px;
+.turn.center .bubble-speaker {
+  padding: 1px 7px;
   border-radius: 999px;
-  background: var(--surface-2);
-  color: var(--speaker-color, var(--accent-text));
-  margin-top: 2px;
-}
-
-.jlpt-line-body {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.jlpt-line-body .ja {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.7;
-  color: var(--ink);
-}
-
-.jlpt-line-body .zh {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.55;
+  background: var(--surface);
+  border: 1px solid var(--border);
   color: var(--muted);
+  font-size: 11px;
 }
 
 @media (max-width: 560px) {
@@ -5654,6 +5636,14 @@ dialog::backdrop {
     margin: 0 12px;
     padding: 8px 0 18px;
     gap: 12px;
+  }
+
+  .jlpt-transcript .bubble {
+    max-width: 88%;
+  }
+
+  .jlpt-transcript .turn.center .bubble {
+    max-width: 94%;
   }
 
   .jlpt-card {

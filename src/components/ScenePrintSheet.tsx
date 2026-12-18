@@ -5,6 +5,7 @@ import { sceneLevel } from '../lib/jlptLevels';
 import { categoryLabel, sceneCategory } from '../lib/sceneCategories';
 import { buildShareUrl } from '../lib/share';
 import { buildQrSvgPath } from '../lib/qr';
+import { resolveTurnSides } from '../lib/turnSides';
 
 export interface PrintOptions {
   furigana: boolean;
@@ -139,47 +140,6 @@ function sceneKindLabel(scenario: Scenario): string {
   if (scenario.kind === 'passage') return '精读短文';
   if (scenario.kind === 'jlpt') return 'JLPT 听力';
   return '情景对话';
-}
-
-type TurnRole = 'left' | 'right' | 'narrator';
-
-function resolveTurnSides(scenario: Scenario): {
-  sideBySpeaker: Map<string, TurnRole>;
-  isMonologue: boolean;
-} {
-  const sideBySpeaker = new Map<string, TurnRole>();
-  const hasExplicitSelf = scenario.speakers.some((s) => s.self);
-  if (hasExplicitSelf) {
-    for (const s of scenario.speakers) {
-      sideBySpeaker.set(s.id, s.self ? 'right' : 'left');
-    }
-    return { sideBySpeaker, isMonologue: false };
-  }
-
-  const narratorIds = new Set<string>();
-  for (const s of scenario.speakers) {
-    if (s.id === 'narrator' || stripFurigana(s.label).includes('ナレーター')) {
-      narratorIds.add(s.id);
-      sideBySpeaker.set(s.id, 'narrator');
-    }
-  }
-
-  const nonNarratorOrder: string[] = [];
-  for (const line of scenario.lines) {
-    if (narratorIds.has(line.speaker)) continue;
-    if (!nonNarratorOrder.includes(line.speaker)) {
-      nonNarratorOrder.push(line.speaker);
-    }
-  }
-
-  nonNarratorOrder.forEach((speakerId, idx) => {
-    sideBySpeaker.set(speakerId, idx % 2 === 1 ? 'right' : 'left');
-  });
-
-  return {
-    sideBySpeaker,
-    isMonologue: nonNarratorOrder.length <= 1,
-  };
 }
 
 interface Props {
