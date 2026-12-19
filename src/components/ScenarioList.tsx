@@ -221,7 +221,14 @@ export function ScenarioList({
         ) : null}
 
         <div className="home-head">
-          <h1>场景</h1>
+          <div className="home-title-group">
+            <h1>场景</h1>
+            <span className="home-count" aria-live="polite">
+              {activeFilters
+                ? `找到 ${filtered.length} 个 · ${filteredLines} ${filteredUnit}`
+                : `${scenarios.length} 个 · ${totalLines} 句/段`}
+            </span>
+          </div>
           <div className="home-tools">
             <button
               type="button"
@@ -255,17 +262,13 @@ export function ScenarioList({
                 <GridIcon width={15} height={15} />
               </button>
             </div>
-            <span className="home-count" aria-live="polite">
-              {activeFilters
-                ? `找到 ${filtered.length} 个 · ${filteredLines} ${filteredUnit}`
-                : `${scenarios.length} 个 · ${totalLines} 句/段`}
-            </span>
           </div>
         </div>
 
-        <SceneCategoryFilter value={category} onChange={setCategory} counts={categoryCounts} />
+        <section className="home-filters" aria-label="场景筛选">
+          <SceneCategoryFilter value={category} onChange={setCategory} counts={categoryCounts} />
 
-        <div className="filter-row home-filter-row">
+          <div className="filter-row home-filter-row">
           <div className="filter-group" role="group" aria-labelledby={kindLabelId}>
             <span id={kindLabelId} className="filter-label">类型</span>
             {KIND_OPTIONS.map((option) => (
@@ -320,7 +323,8 @@ export function ScenarioList({
               重置
             </button>
           ) : null}
-        </div>
+          </div>
+        </section>
 
         {filtered.length === 0 ? (
           scenarios.length === 0 ? (
