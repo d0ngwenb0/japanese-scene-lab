@@ -27,12 +27,12 @@ const FALLBACK_MANIFEST: SitesManifest = {
       accent: '#d94f36',
     },
     {
-      id: 'chinese-philosophy',
-      name: '道家典籍注疏',
-      subtitle: '老庄列淮古籍精读',
-      url: 'https://d0ngwenb0.github.io/chinese-philosophy/',
-      seal: '道',
-      accent: '#2c6e63',
+      id: 'diet-fitness',
+      name: '饮食与运动',
+      subtitle: '极简生活避坑指南 · 吃动日常',
+      url: 'https://d0ngwenb0.github.io/diet-fitness/',
+      seal: '食',
+      accent: '#2f7a57',
     },
   ],
 };
