@@ -7,7 +7,6 @@ import { FullscreenToggle } from './FullscreenToggle';
 import { ForceRefreshButton } from './ForceRefreshButton';
 import { WeatherChip } from './WeatherChip';
 import { ClockWeatherBar } from './ClockWeatherBar';
-import { SiteSwitcher } from './SiteSwitcher';
 import { GridIcon, ListIcon, ShareIcon, ShuffleIcon, StarIcon } from './Icons';
 import { Furigana } from '../lib/furigana';
 import { stripFurigana } from '../lib/copy';
@@ -186,8 +185,8 @@ export function ScenarioList({
           <span className="brand-mark" aria-hidden="true">
             あ
           </span>
-          <span className="brand-name">场景日语</span>
-          <span className="brand-sub">Japanese Scene</span>
+          <span className="brand-name">Scene Lab</span>
+          <span className="brand-sub">场景日语</span>
         </div>
         <div className="topbar-actions">
           <ThemeToggle
@@ -205,7 +204,6 @@ export function ScenarioList({
           />
           <ForceRefreshButton />
           <FullscreenToggle />
-          <SiteSwitcher currentId="japanese-scene" />
         </div>
       </header>
 

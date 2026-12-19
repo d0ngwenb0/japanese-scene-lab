@@ -230,7 +230,7 @@ export async function renderShareCardBlob(
   // 底部页脚
   ctx.fillStyle = '#78716c';
   ctx.font = '600 24px "PingFang SC", system-ui, sans-serif';
-  ctx.fillText('场景日语 · Japanese Scene', 84, H - 96);
+  ctx.fillText('Scene Lab · 场景日语', 84, H - 96);
 
   ctx.textAlign = 'right';
   ctx.font = '400 21px ui-monospace, SFMono-Regular, Menlo, monospace';

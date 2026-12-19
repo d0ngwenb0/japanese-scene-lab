@@ -19,7 +19,6 @@ import { PlaybackTimer } from './PlaybackTimer';
 import { PaletteToggle } from './PaletteToggle';
 import { WeatherChip } from './WeatherChip';
 import { ClockWeatherPill } from './ClockWeatherBar';
-import { SiteSwitcher } from './SiteSwitcher';
 import { ForceRefreshButton } from './ForceRefreshButton';
 import { FullscreenToggle } from './FullscreenToggle';
 import { JlptStage } from './JlptStage';
@@ -467,7 +466,6 @@ export function PlayerView({
             />
             <ForceRefreshButton />
             <FullscreenToggle />
-            <SiteSwitcher currentId="japanese-scene" />
           </div>
           <MobileMoreMenu
             theme={theme}

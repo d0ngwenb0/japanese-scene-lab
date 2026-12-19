@@ -26,8 +26,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png'],
       manifest: {
-        name: '场景日语',
-        short_name: '场景日语',
+        name: 'Scene Lab · 场景日语',
+        short_name: 'Scene Lab',
         description: '在真实场景里练日语：字幕高亮、假名注音、单句循环与整段循环。',
         lang: 'zh-CN',
         theme_color: '#fffdf9',

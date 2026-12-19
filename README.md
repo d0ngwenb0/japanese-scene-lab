@@ -1,8 +1,8 @@
-# 场景日语 · Japanese Scene
+# Scene Lab · 场景日语
 
 在真实生活场景里练日语的 PWA：字幕高亮、假名注音、单句/整段循环、打印讲义、AI 口语对练。
 
-- 线上：<https://d0ngwenb0.github.io/japanese-scene/>
+- 线上：<https://d0ngwenb0.github.io/japanese-scene-lab/>
 - 技术栈：React 19 + TypeScript + Vite 7 + vite-plugin-pwa
 
 ## 开发

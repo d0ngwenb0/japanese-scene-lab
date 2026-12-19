@@ -334,7 +334,7 @@ export function ScenePrintSheet({
       </div>
 
       <footer className="print-foot" ref={footRef}>
-        <span>场景日语 · 精听讲义</span>
+        <span>Scene Lab · 场景日语精听讲义</span>
         <span>{pageLabel}</span>
       </footer>
     </article>

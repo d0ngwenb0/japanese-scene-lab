@@ -103,7 +103,7 @@ export default function App() {
   const [aiOpen, setAiOpen] = useState(false);
 
   useEffect(() => {
-    document.title = active ? `${stripFurigana(active.title)} · 场景日语` : '场景日语';
+    document.title = active ? `${stripFurigana(active.title)} · Scene Lab` : 'Scene Lab · 场景日语';
     if (!focusMode && !document.fullscreenElement) {
       window.scrollTo(0, 0);
     }
