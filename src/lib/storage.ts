@@ -82,3 +82,43 @@ export function saveState(state: PersistedState): void {
     // 隐私模式下 localStorage 可能不可写，忽略即可。
   }
 }
+
+const LAST_VISITED_KEY = 'scene-lab:last-visited:v1';
+
+export interface LastVisited {
+  sceneId: string;
+  lineIndex: number;
+  lineId?: string;
+  updatedAt: number;
+}
+
+export function loadLastVisited(): LastVisited | null {
+  try {
+    const raw = localStorage.getItem(LAST_VISITED_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<LastVisited>;
+    if (typeof parsed.sceneId !== 'string' || !parsed.sceneId) return null;
+    const lineIndex =
+      typeof parsed.lineIndex === 'number' && Number.isFinite(parsed.lineIndex) && parsed.lineIndex >= 0
+        ? Math.floor(parsed.lineIndex)
+        : 0;
+    const updatedAt =
+      typeof parsed.updatedAt === 'number' && Number.isFinite(parsed.updatedAt) ? parsed.updatedAt : 0;
+    return {
+      sceneId: parsed.sceneId,
+      lineIndex,
+      lineId: typeof parsed.lineId === 'string' && parsed.lineId ? parsed.lineId : undefined,
+      updatedAt,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function saveLastVisited(entry: LastVisited): void {
+  try {
+    localStorage.setItem(LAST_VISITED_KEY, JSON.stringify(entry));
+  } catch {
+    // 隐私模式下忽略。
+  }
+}

@@ -3,10 +3,10 @@ import type { JlptLevel, Scenario, Settings } from '../types';
 import { ThemeToggle } from './ThemeToggle';
 import { FullscreenToggle } from './FullscreenToggle';
 import { ForceRefreshButton } from './ForceRefreshButton';
-import { GridIcon, ListIcon, ShareIcon, ShuffleIcon, StarIcon } from './Icons';
+import { ChevronRightIcon, CloseIcon, GridIcon, ListIcon, SearchIcon, ShuffleIcon, StarIcon } from './Icons';
 import { Furigana } from '../lib/furigana';
 import { stripFurigana } from '../lib/copy';
-import { ShareDialog } from './ShareDialog';
+import { loadLastVisited } from '../lib/storage';
 import {
   CATEGORY_OPTIONS,
   categoryLabel,
@@ -27,7 +27,7 @@ interface Props {
   scenarios: Scenario[];
   settings: Settings;
   onSettingsChange: (patch: Partial<Settings>) => void;
-  onOpen: (id: string) => void;
+  onOpen: (id: string, lineId?: string) => void;
   isFavorite: (id: string) => boolean;
   onToggleFavorite: (id: string) => void;
   favoriteCount: number;
@@ -85,9 +85,18 @@ export function ScenarioList({
   const [category, setCategory] = useState<CategoryFilter>(storedFilters.category);
   const [level, setLevel] = useState<LevelFilter>(storedFilters.level);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
-  const [shareScene, setShareScene] = useState<Scenario | null>(null);
+  const [query, setQuery] = useState('');
+  const [lastVisited] = useState(() => loadLastVisited());
   const kindLabelId = useId();
   const levelLabelId = useId();
+
+  const lastScene = useMemo(() => {
+    if (!lastVisited) return null;
+    const scene = scenarios.find((s) => s.id === lastVisited.sceneId);
+    if (!scene) return null;
+    const clampedIndex = Math.min(lastVisited.lineIndex, Math.max(0, scene.lines.length - 1));
+    return { scene, lineIndex: clampedIndex, lineId: lastVisited.lineId };
+  }, [lastVisited, scenarios]);
 
   const totalLines = scenarios.reduce((sum, scene) => sum + scene.lines.length, 0);
 
@@ -113,7 +122,10 @@ export function ScenarioList({
     return result;
   }, [scenarios]);
 
-  const activeFilters = Boolean(kind !== 'all' || category !== 'all' || level !== 'all' || onlyFavorites);
+  const trimmedQuery = query.trim().toLowerCase();
+  const activeFilters = Boolean(
+    kind !== 'all' || category !== 'all' || level !== 'all' || onlyFavorites || trimmedQuery,
+  );
 
   const filtered = useMemo(
     () =>
@@ -122,9 +134,16 @@ export function ScenarioList({
         if (category !== 'all' && sceneCategory(scene) !== category) return false;
         if (kind !== 'all' && (scene.kind ?? 'dialogue') !== kind) return false;
         if (level !== 'all' && sceneLevel(scene) !== level) return false;
+        if (trimmedQuery) {
+          const lv = sceneLevel(scene) ?? '';
+          const cat = categoryLabel(sceneCategory(scene));
+          const titlePlain = stripFurigana(scene.title).toLowerCase();
+          const haystack = `${titlePlain} ${scene.title.toLowerCase()} ${scene.titleZh.toLowerCase()} ${cat.toLowerCase()} ${lv.toLowerCase()}`;
+          if (!haystack.includes(trimmedQuery)) return false;
+        }
         return true;
       }),
-    [scenarios, category, kind, level, onlyFavorites, isFavorite],
+    [scenarios, category, kind, level, onlyFavorites, trimmedQuery, isFavorite],
   );
 
   const filteredLines = filtered.reduce((sum, scene) => sum + scene.lines.length, 0);
@@ -158,6 +177,7 @@ export function ScenarioList({
     setCategory('all');
     setLevel('all');
     setOnlyFavorites(false);
+    setQuery('');
   };
 
   const randomStudy = () => {
@@ -193,9 +213,48 @@ export function ScenarioList({
       </header>
 
       <main className="home">
+        {lastScene ? (
+          <button
+            type="button"
+            className="continue-bar"
+            onClick={() => onOpen(lastScene.scene.id, lastScene.lineId)}
+          >
+            <span className="continue-badge">继续上次</span>
+            <span className="continue-emoji" aria-hidden="true">{lastScene.scene.emoji}</span>
+            <span className="continue-titles">
+              <strong lang="ja">{stripFurigana(lastScene.scene.title)}</strong>
+              <small>{lastScene.scene.titleZh}</small>
+            </span>
+            <span className="continue-progress">
+              第 {lastScene.lineIndex + 1}/{lastScene.scene.lines.length} {lastScene.scene.kind === 'passage' ? '段' : '句'}
+            </span>
+            <ChevronRightIcon width={15} height={15} className="continue-arrow" />
+          </button>
+        ) : null}
+
         <div className="home-head">
           <h1>场景</h1>
           <div className="home-tools">
+            <div className="home-search">
+              <SearchIcon width={14} height={14} className="home-search-icon" />
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="搜场景、主题或 N1–N5…"
+                aria-label="搜索场景"
+              />
+              {query ? (
+                <button
+                  type="button"
+                  className="home-search-clear"
+                  onClick={() => setQuery('')}
+                  aria-label="清空搜索"
+                >
+                  <CloseIcon width={12} height={12} />
+                </button>
+              ) : null}
+            </div>
             <button
               type="button"
               className="random-btn"
@@ -369,18 +428,6 @@ export function ScenarioList({
                 <div className="scene-card-actions">
                   <button
                     type="button"
-                    className="fav-btn card-share-btn"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setShareScene(scene);
-                    }}
-                    aria-label={`分享 ${stripFurigana(scene.title)}`}
-                    title="分享场景"
-                  >
-                    <ShareIcon width={14} height={14} />
-                  </button>
-                  <button
-                    type="button"
                     className={isFavorite(scene.id) ? 'fav-btn is-on' : 'fav-btn'}
                     onClick={(e) => {
                       e.stopPropagation();
@@ -451,18 +498,6 @@ export function ScenarioList({
                 <div className="scene-row-actions">
                   <button
                     type="button"
-                    className="fav-btn fav-btn-row card-share-btn"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setShareScene(scene);
-                    }}
-                    aria-label={`分享 ${stripFurigana(scene.title)}`}
-                    title="分享场景"
-                  >
-                    <ShareIcon width={14} height={14} />
-                  </button>
-                  <button
-                    type="button"
                     className={isFavorite(scene.id) ? 'fav-btn fav-btn-row is-on' : 'fav-btn fav-btn-row'}
                     onClick={(e) => {
                       e.stopPropagation();
@@ -481,7 +516,6 @@ export function ScenarioList({
           </ul>
         )}
       </main>
-      <ShareDialog scenario={shareScene} onClose={() => setShareScene(null)} />
     </div>
   );
 }

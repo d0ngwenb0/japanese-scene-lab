@@ -114,10 +114,10 @@ export default function App() {
   const [pendingAiAsk, setPendingAiAsk] = useState<{ id: number; text: string } | null>(null);
   const askIdRef = useRef(0);
 
-  const open = useCallback((id: string) => {
+  const open = useCallback((id: string, lineId?: string) => {
     setAutoPlayNext(false);
     setPendingAiAsk(null);
-    window.location.hash = `#/s/${id}`;
+    window.location.hash = `#/s/${id}${lineId ? `?l=${encodeURIComponent(lineId)}` : ''}`;
   }, []);
 
   const back = useCallback(() => {

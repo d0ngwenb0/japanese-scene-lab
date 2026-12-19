@@ -11,7 +11,7 @@ import {
 import type { Line, LoopMode, Scenario, Settings, ThemeMode } from '../types';
 import { Furigana } from '../lib/furigana';
 import { usePlayer } from '../lib/usePlayer';
-import { BackIcon, CopyIcon, EyeIcon, EyeOffIcon, LoopAllIcon, LoopOneIcon, LyricsIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, PrintIcon, ReplayIcon, ShareIcon, ShuffleIcon, SparklesIcon, StarIcon } from './Icons';
+import { BackIcon, CopyIcon, EyeIcon, HeadphonesIcon, LoopAllIcon, LoopOneIcon, LyricsIcon, MoreHorizontalIcon, NextIcon, PauseIcon, PlayIcon, PrevIcon, PrintIcon, ReplayIcon, ShareIcon, ShuffleIcon, SparklesIcon, StarIcon } from './Icons';
 import { copyText, formatLine, formatScene, stripFurigana } from '../lib/copy';
 import { ThemeToggle } from './ThemeToggle';
 import { PlaybackTimer } from './PlaybackTimer';
@@ -30,7 +30,7 @@ import { SceneTimePill } from './SceneTimePill';
 import { VolumeControl } from './VolumeControl';
 import { getSpeakerColors } from '../lib/speakerColors';
 import { sceneLevel } from '../lib/jlptLevels';
-import { categoryLabel, sceneCategory } from '../lib/sceneCategories';
+import { saveLastVisited } from '../lib/storage';
 
 const SPEEDS = [0.75, 1, 1.25];
 
@@ -99,12 +99,38 @@ export function PlayerView({
   const [shareOpen, setShareOpen] = useState(false);
   const [printOpen, setPrintOpen] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
+  const [moreActionsOpen, setMoreActionsOpen] = useState(false);
+  const moreActionsRef = useRef<HTMLDivElement>(null);
+  const moreActionsTriggerRef = useRef<HTMLButtonElement>(null);
   const transcriptRegionId = useId();
 
   useEffect(() => {
     setShowTranscript(false);
     setPrintOpen(false);
+    setMoreActionsOpen(false);
   }, [scenario.id]);
+
+  useEffect(() => {
+    if (!moreActionsOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (!moreActionsRef.current?.contains(event.target as Node)) {
+        setMoreActionsOpen(false);
+      }
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        setMoreActionsOpen(false);
+        moreActionsTriggerRef.current?.focus();
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [moreActionsOpen]);
 
   const initialIndex = useMemo(() => {
     if (!initialLineId) return 0;
@@ -208,6 +234,15 @@ export function PlayerView({
   const isJlpt = scenario.kind === 'jlpt';
   const level = sceneLevel(scenario);
   const line = scenario.lines[index];
+
+  useEffect(() => {
+    saveLastVisited({
+      sceneId: scenario.id,
+      lineIndex: index,
+      lineId: line?.id,
+      updatedAt: Date.now(),
+    });
+  }, [scenario.id, index, line?.id]);
   const total = scenario.lines.length;
   const overall = ((index + lineProgress) / total) * 100;
   const speakerColors = useMemo(() => getSpeakerColors(scenario.speakers), [scenario.speakers]);
@@ -405,6 +440,30 @@ export function PlayerView({
     [onSettingsChange, settings.loop],
   );
 
+  const LOOP_ORDER: LoopMode[] = ['off', 'line', 'all', 'scenes'];
+  const LOOP_LABEL: Record<LoopMode, string> = {
+    off: '顺序',
+    line: isPassage ? '单段' : '单句',
+    all: isPassage ? '整篇' : '整段',
+    scenes: '随机',
+  };
+  const LOOP_TITLE: Record<LoopMode, string> = {
+    off: '当前：顺序播放（点击切换为单句循环）',
+    line: isPassage ? '当前：单段循环（点击切换为整篇循环）' : '当前：单句循环（点击切换为整段循环）',
+    all: isPassage ? '当前：整篇循环（点击切换为随机场景）' : '当前：整段循环（点击切换为随机场景）',
+    scenes: '当前：随机场景循环（点击切换为顺序播放）',
+  };
+  const cycleLoop = () => {
+    const idx = LOOP_ORDER.indexOf(settings.loop);
+    onSettingsChange({ loop: LOOP_ORDER[(idx + 1) % LOOP_ORDER.length] });
+  };
+
+  const SPEED_ORDER = [1, 1.25, 0.75];
+  const cycleSpeed = () => {
+    const idx = SPEED_ORDER.indexOf(settings.rate);
+    onSettingsChange({ rate: SPEED_ORDER[(idx + 1) % SPEED_ORDER.length] });
+  };
+
   return (
     <div
       className={aiOpen ? 'page player-page is-ai-open' : 'page player-page'}
@@ -429,10 +488,11 @@ export function PlayerView({
             <span className="kind-badge level-badge" data-level={level}>
               {level}
             </span>
+          ) : isJlpt ? (
+            <span className="kind-badge kind-jlpt">JLPT</span>
+          ) : isPassage ? (
+            <span className="kind-badge">短文</span>
           ) : null}
-          {isJlpt ? <span className="kind-badge kind-jlpt">JLPT</span> : null}
-          {isPassage ? <span className="kind-badge">短文</span> : null}
-          <span className="kind-badge cat-badge">{categoryLabel(sceneCategory(scenario))}</span>
           <span className="ptitle-zh">{scenario.titleZh}</span>
         </div>
         <div className="pbar-right">
@@ -474,22 +534,30 @@ export function PlayerView({
             </div>
           </div>
           <div className="list-tools-right">
-            <button
-              type="button"
-              className={
-                showTranscript
-                  ? 'tool-btn transcript-tool-btn is-active'
-                  : 'tool-btn transcript-tool-btn'
-              }
-              onClick={toggleTranscript}
-              aria-label="显示原文"
-              aria-pressed={showTranscript}
-              aria-controls={transcriptRegionId}
-              aria-keyshortcuts="T"
-              title={showTranscript ? '收起原文，返回盲听（T）' : '开启原文（T）'}
-            >
-              {showTranscript ? <EyeIcon width={16} height={16} /> : <EyeOffIcon width={16} height={16} />}
-            </button>
+            <div className="mode-segment" role="group" aria-label="学习模式">
+              <button
+                type="button"
+                className={!showTranscript ? 'mode-seg-btn is-active' : 'mode-seg-btn'}
+                onClick={() => setShowTranscript(false)}
+                aria-pressed={!showTranscript}
+                title={isJlpt ? '做题模式（隐藏原文）' : '盲听模式（隐藏原文）'}
+              >
+                <HeadphonesIcon width={14} height={14} />
+                <span>{isJlpt ? '做题' : '盲听'}</span>
+              </button>
+              <button
+                type="button"
+                className={showTranscript ? 'mode-seg-btn is-active' : 'mode-seg-btn'}
+                onClick={() => setShowTranscript(true)}
+                aria-pressed={showTranscript}
+                aria-controls={transcriptRegionId}
+                aria-keyshortcuts="T"
+                title="显示原文（T）"
+              >
+                <EyeIcon width={14} height={14} />
+                <span>原文</span>
+              </button>
+            </div>
             <button
               type="button"
               className={isFavorite ? 'tool-btn fav-tool-btn is-active' : 'tool-btn fav-tool-btn'}
@@ -506,51 +574,81 @@ export function PlayerView({
             </button>
             <button
               type="button"
-              className={focusMode ? 'tool-btn is-active' : 'tool-btn'}
-              onClick={() => onFocusModeChange(true)}
-              aria-label="字幕沉浸模式"
-              aria-pressed={focusMode}
-              title="字幕沉浸模式"
-            >
-              <LyricsIcon width={16} height={16} />
-            </button>
-            <button
-              type="button"
-              className={aiOpen ? 'tool-btn ai-trigger is-active' : 'tool-btn ai-trigger'}
+              className={aiOpen ? 'tool-btn ai-trigger tool-btn-labeled is-active' : 'tool-btn ai-trigger tool-btn-labeled'}
               onClick={toggleAi}
               aria-label={aiOpen ? '收起 AI' : '问 AI'}
               aria-expanded={aiOpen}
               title={aiOpen ? '收起 AI' : '问 AI'}
             >
-              <SparklesIcon width={16} height={16} />
+              <SparklesIcon width={15} height={15} />
+              <span className="tool-btn-label">问 AI</span>
             </button>
-            <button
-              type="button"
-              className="tool-btn"
-              onClick={handleCopyAll}
-              aria-label={isPassage ? '复制整篇短文' : '复制整段对话'}
-              title={isPassage ? '复制整篇短文' : '复制整段对话'}
-            >
-              <CopyIcon width={16} height={16} strokeWidth={2} />
-            </button>
-            <button
-              type="button"
-              className="tool-btn"
-              onClick={() => setPrintOpen(true)}
-              aria-label="打印场景讲义（A4 单页）"
-              title="打印为 1 页 A4"
-            >
-              <PrintIcon width={16} height={16} />
-            </button>
-            <button
-              type="button"
-              className="tool-btn"
-              onClick={() => setShareOpen(true)}
-              aria-label="分享场景"
-              title="分享场景"
-            >
-              <ShareIcon width={16} height={16} />
-            </button>
+            <div className="menu-wrap" ref={moreActionsRef}>
+              <button
+                ref={moreActionsTriggerRef}
+                type="button"
+                className={moreActionsOpen ? 'tool-btn is-active' : 'tool-btn'}
+                onClick={() => setMoreActionsOpen((prev) => !prev)}
+                aria-haspopup="menu"
+                aria-expanded={moreActionsOpen}
+                aria-label="更多场景操作"
+                title="更多操作"
+              >
+                <MoreHorizontalIcon width={16} height={16} />
+              </button>
+              {moreActionsOpen ? (
+                <div className="menu-popover scene-actions-menu" role="menu" aria-label="场景操作">
+                  <button
+                    type="button"
+                    className="scene-action-item"
+                    role="menuitem"
+                    onClick={() => {
+                      setMoreActionsOpen(false);
+                      setPrintOpen(true);
+                    }}
+                  >
+                    <PrintIcon width={15} height={15} />
+                    <span>打印 A4 讲义</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="scene-action-item"
+                    role="menuitem"
+                    onClick={() => {
+                      setMoreActionsOpen(false);
+                      handleCopyAll();
+                    }}
+                  >
+                    <CopyIcon width={15} height={15} />
+                    <span>{isPassage ? '复制整篇短文' : '复制整段对话'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="scene-action-item"
+                    role="menuitem"
+                    onClick={() => {
+                      setMoreActionsOpen(false);
+                      onFocusModeChange(true);
+                    }}
+                  >
+                    <LyricsIcon width={15} height={15} />
+                    <span>字幕沉浸模式</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="scene-action-item"
+                    role="menuitem"
+                    onClick={() => {
+                      setMoreActionsOpen(false);
+                      setShareOpen(true);
+                    }}
+                  >
+                    <ShareIcon width={15} height={15} />
+                    <span>分享场景</span>
+                  </button>
+                </div>
+              ) : null}
+            </div>
           </div>
         </div>
         {missing && (
@@ -683,28 +781,6 @@ export function PlayerView({
             </div>
           )}
         </div>
-        {(showTranscript || isJlpt) && (
-          <div className="pos-legend" aria-label="词性背景图例">
-            <span className="pos-legend-item" data-pos="名">
-              名词
-            </span>
-            <span className="pos-legend-item" data-pos="動">
-              动词
-            </span>
-            <span className="pos-legend-item" data-pos="形">
-              形容词
-            </span>
-            <span className="pos-legend-item" data-pos="副">
-              副词
-            </span>
-            <span className="pos-legend-item" data-pos="助">
-              助词
-            </span>
-            <span className="pos-legend-item" data-pos="敬語">
-              敬语・表达
-            </span>
-          </div>
-        )}
       </div>
 
       <div className="playbar" role="group" aria-label="播放控制">
@@ -764,49 +840,29 @@ export function PlayerView({
           <div className="modes">
             <button
               type="button"
-              className={settings.loop === 'line' ? 'pill pill-icon is-on' : 'pill pill-icon'}
-              onClick={() => toggleLoop('line')}
-              aria-pressed={settings.loop === 'line'}
-              aria-label={isPassage ? '单段循环' : '单句循环'}
-              title={isPassage ? '单段循环（L）' : '单句循环（L）'}
-              aria-keyshortcuts="L"
+              className={settings.loop !== 'off' ? 'pill pill-cycle-loop is-on' : 'pill pill-cycle-loop'}
+              onClick={cycleLoop}
+              aria-label={LOOP_TITLE[settings.loop]}
+              title={LOOP_TITLE[settings.loop]}
             >
-              <LoopOneIcon width={18} height={18} />
+              {settings.loop === 'line' ? (
+                <LoopOneIcon width={16} height={16} />
+              ) : settings.loop === 'scenes' ? (
+                <ShuffleIcon width={15} height={15} />
+              ) : (
+                <LoopAllIcon width={16} height={16} />
+              )}
+              <span>{LOOP_LABEL[settings.loop]}</span>
             </button>
             <button
               type="button"
-              className={settings.loop === 'all' ? 'pill pill-icon is-on' : 'pill pill-icon'}
-              onClick={() => toggleLoop('all')}
-              aria-pressed={settings.loop === 'all'}
-              aria-label={isPassage ? '整篇循环' : '整段循环'}
-              title={isPassage ? '整篇循环' : '整段循环'}
+              className={settings.rate !== 1 ? 'pill pill-cycle-speed is-on' : 'pill pill-cycle-speed'}
+              onClick={cycleSpeed}
+              aria-label={`播放速度 ${settings.rate} 倍，点击切换`}
+              title={`播放速度 ${settings.rate}×（点击切换 1× / 1.25× / 0.75×）`}
             >
-              <LoopAllIcon width={18} height={18} />
+              {settings.rate}×
             </button>
-            <button
-              type="button"
-              className={settings.loop === 'scenes' ? 'pill pill-icon is-on' : 'pill pill-icon'}
-              onClick={() => toggleLoop('scenes')}
-              aria-pressed={settings.loop === 'scenes'}
-              aria-label="所有场景随机循环"
-              title="所有场景随机循环"
-            >
-              <ShuffleIcon width={17} height={17} />
-            </button>
-            <div className="speed-group" role="group" aria-label="播放速度">
-              {SPEEDS.map((speed) => (
-                <button
-                  key={speed}
-                  type="button"
-                  className={settings.rate === speed ? 'pill is-on' : 'pill'}
-                  onClick={() => onSettingsChange({ rate: speed })}
-                  aria-pressed={settings.rate === speed}
-                  aria-label={`速度 ${speed} 倍`}
-                >
-                  {speed}×
-                </button>
-              ))}
-            </div>
             <VolumeControl
               volume={settings.volume}
               onChange={(volume) => onSettingsChange({ volume })}
