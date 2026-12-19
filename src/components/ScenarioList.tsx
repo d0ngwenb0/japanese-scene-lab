@@ -3,7 +3,7 @@ import type { JlptLevel, Scenario, Settings } from '../types';
 import { ThemeToggle } from './ThemeToggle';
 import { FullscreenToggle } from './FullscreenToggle';
 import { ForceRefreshButton } from './ForceRefreshButton';
-import { ChevronRightIcon, CloseIcon, GridIcon, ListIcon, SearchIcon, ShuffleIcon, StarIcon } from './Icons';
+import { ChevronRightIcon, GridIcon, ListIcon, ShuffleIcon, StarIcon } from './Icons';
 import { Furigana } from '../lib/furigana';
 import { stripFurigana } from '../lib/copy';
 import { loadLastVisited } from '../lib/storage';
@@ -85,7 +85,6 @@ export function ScenarioList({
   const [category, setCategory] = useState<CategoryFilter>(storedFilters.category);
   const [level, setLevel] = useState<LevelFilter>(storedFilters.level);
   const [onlyFavorites, setOnlyFavorites] = useState(false);
-  const [query, setQuery] = useState('');
   const [lastVisited] = useState(() => loadLastVisited());
   const kindLabelId = useId();
   const levelLabelId = useId();
@@ -122,10 +121,7 @@ export function ScenarioList({
     return result;
   }, [scenarios]);
 
-  const trimmedQuery = query.trim().toLowerCase();
-  const activeFilters = Boolean(
-    kind !== 'all' || category !== 'all' || level !== 'all' || onlyFavorites || trimmedQuery,
-  );
+  const activeFilters = Boolean(kind !== 'all' || category !== 'all' || level !== 'all' || onlyFavorites);
 
   const filtered = useMemo(
     () =>
@@ -134,16 +130,9 @@ export function ScenarioList({
         if (category !== 'all' && sceneCategory(scene) !== category) return false;
         if (kind !== 'all' && (scene.kind ?? 'dialogue') !== kind) return false;
         if (level !== 'all' && sceneLevel(scene) !== level) return false;
-        if (trimmedQuery) {
-          const lv = sceneLevel(scene) ?? '';
-          const cat = categoryLabel(sceneCategory(scene));
-          const titlePlain = stripFurigana(scene.title).toLowerCase();
-          const haystack = `${titlePlain} ${scene.title.toLowerCase()} ${scene.titleZh.toLowerCase()} ${cat.toLowerCase()} ${lv.toLowerCase()}`;
-          if (!haystack.includes(trimmedQuery)) return false;
-        }
         return true;
       }),
-    [scenarios, category, kind, level, onlyFavorites, trimmedQuery, isFavorite],
+    [scenarios, category, kind, level, onlyFavorites, isFavorite],
   );
 
   const filteredLines = filtered.reduce((sum, scene) => sum + scene.lines.length, 0);
@@ -177,7 +166,6 @@ export function ScenarioList({
     setCategory('all');
     setLevel('all');
     setOnlyFavorites(false);
-    setQuery('');
   };
 
   const randomStudy = () => {
@@ -235,26 +223,6 @@ export function ScenarioList({
         <div className="home-head">
           <h1>场景</h1>
           <div className="home-tools">
-            <div className="home-search">
-              <SearchIcon width={14} height={14} className="home-search-icon" />
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="搜场景、主题或 N1–N5…"
-                aria-label="搜索场景"
-              />
-              {query ? (
-                <button
-                  type="button"
-                  className="home-search-clear"
-                  onClick={() => setQuery('')}
-                  aria-label="清空搜索"
-                >
-                  <CloseIcon width={12} height={12} />
-                </button>
-              ) : null}
-            </div>
             <button
               type="button"
               className="random-btn"
