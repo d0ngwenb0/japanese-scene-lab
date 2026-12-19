@@ -7,6 +7,7 @@ import { FullscreenToggle } from './FullscreenToggle';
 import { ForceRefreshButton } from './ForceRefreshButton';
 import { WeatherChip } from './WeatherChip';
 import { ClockWeatherBar } from './ClockWeatherBar';
+import { SiteSwitcher } from './SiteSwitcher';
 import { GridIcon, ListIcon, ShareIcon, ShuffleIcon, StarIcon } from './Icons';
 import { Furigana } from '../lib/furigana';
 import { stripFurigana } from '../lib/copy';
@@ -204,6 +205,7 @@ export function ScenarioList({
           />
           <ForceRefreshButton />
           <FullscreenToggle />
+          <SiteSwitcher currentId="japanese-scene" />
         </div>
       </header>
 
