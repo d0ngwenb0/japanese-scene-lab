@@ -3,13 +3,10 @@ import type { Scenario, Settings, ThemeMode } from './types';
 import { loadScenarios } from './lib/scenarios';
 import { loadState, saveState } from './lib/storage';
 import { useFavorites } from './lib/favorites';
-import { useWeather } from './lib/useWeather';
-import { WeatherDecor } from './components/WeatherDecor';
 import { stripFurigana } from './lib/copy';
 import { ScenarioList } from './components/ScenarioList';
 import { PlayerView } from './components/PlayerView';
 import { resetFocusChrome } from './components/FocusLyricsOverlay';
-import { PullToRefresh } from './components/PullToRefresh';
 import { GlossaryTooltip, type GlossaryAskPayload } from './components/GlossaryTooltip';
 import { ensureGlossaryLoaded } from './lib/glossary';
 
@@ -43,8 +40,6 @@ export default function App() {
     };
   }, []);
 
-  const weatherState = useWeather(settings.weather);
-
   useEffect(() => {
     const onHashChange = () => setRoute(readRoute());
     window.addEventListener('hashchange', onHashChange);
@@ -74,7 +69,6 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = resolvedTheme;
-    document.documentElement.dataset.palette = settings.palette;
     const style = getComputedStyle(document.documentElement);
     const surface = style.getPropertyValue('--surface').trim() || style.getPropertyValue('--bg').trim();
     document
@@ -90,7 +84,7 @@ export default function App() {
       edge.style.display = '';
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [resolvedTheme, settings.palette, active]);
+  }, [resolvedTheme, active]);
 
   useEffect(() => {
     // 只在真正打开场景时按需加载词库；列表页不再无条件预取 2.5MB。
@@ -219,7 +213,6 @@ export default function App() {
   return (
     <div className="app">
       <div ref={edgeRef} className="top-edge" aria-hidden="true" />
-      <WeatherDecor weather={weatherState.info} enabled={settings.weather && !focusMode} />
       {active ? (
         <PlayerView
           key={`${active.id}:${route.lineId ?? ''}:${replayTick}`}
@@ -246,7 +239,6 @@ export default function App() {
           onConsumePendingAiAsk={() => setPendingAiAsk(null)}
           isFavorite={isFavorite(active.id)}
           onToggleFavorite={() => toggleFavorite(active.id)}
-          weatherState={weatherState}
         />
       ) : (
         <ScenarioList
@@ -257,10 +249,8 @@ export default function App() {
           isFavorite={isFavorite}
           onToggleFavorite={toggleFavorite}
           favoriteCount={favoriteCount}
-          weatherState={weatherState}
         />
       )}
-      <PullToRefresh />
       <GlossaryTooltip onAskWord={active ? handleAskWord : undefined} />
     </div>
   );

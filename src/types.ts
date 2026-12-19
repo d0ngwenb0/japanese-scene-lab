@@ -92,8 +92,6 @@ export type LoopMode = 'off' | 'line' | 'all' | 'scenes';
 
 export type ThemeMode = 'auto' | 'light' | 'dark';
 
-export type PaletteMode = 'default' | 'sakura' | 'matcha' | 'ocean';
-
 export type ViewMode = 'list' | 'card';
 
 export interface Settings {
@@ -101,8 +99,5 @@ export interface Settings {
   volume: number;
   loop: LoopMode;
   theme: ThemeMode;
-  palette: PaletteMode;
   view: ViewMode;
-  /** 是否根据当日天气装饰页面背景（默认开启） */
-  weather: boolean;
 }

@@ -1,11 +1,8 @@
 import { useEffect, useId, useMemo, useState, type CSSProperties } from 'react';
 import type { JlptLevel, Scenario, Settings } from '../types';
-import type { WeatherState } from '../lib/useWeather';
 import { ThemeToggle } from './ThemeToggle';
-import { PaletteToggle } from './PaletteToggle';
 import { FullscreenToggle } from './FullscreenToggle';
 import { ForceRefreshButton } from './ForceRefreshButton';
-import { WeatherChip } from './WeatherChip';
 import { GridIcon, ListIcon, ShareIcon, ShuffleIcon, StarIcon } from './Icons';
 import { Furigana } from '../lib/furigana';
 import { stripFurigana } from '../lib/copy';
@@ -34,7 +31,6 @@ interface Props {
   isFavorite: (id: string) => boolean;
   onToggleFavorite: (id: string) => void;
   favoriteCount: number;
-  weatherState: WeatherState;
 }
 
 type KindFilter = 'all' | 'dialogue' | 'passage' | 'jlpt';
@@ -83,7 +79,6 @@ export function ScenarioList({
   isFavorite,
   onToggleFavorite,
   favoriteCount,
-  weatherState,
 }: Props) {
   const [storedFilters] = useState(readStoredFilters);
   const [kind, setKind] = useState<KindFilter>(storedFilters.kind);
@@ -191,15 +186,6 @@ export function ScenarioList({
           <ThemeToggle
             mode={settings.theme}
             onChange={(theme) => onSettingsChange({ theme })}
-          />
-          <PaletteToggle
-            palette={settings.palette}
-            onChange={(palette) => onSettingsChange({ palette })}
-          />
-          <WeatherChip
-            weatherState={weatherState}
-            enabled={settings.weather}
-            onToggle={() => onSettingsChange({ weather: !settings.weather })}
           />
           <ForceRefreshButton />
           <FullscreenToggle />

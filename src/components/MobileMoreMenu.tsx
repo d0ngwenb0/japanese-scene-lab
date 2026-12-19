@@ -1,14 +1,10 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import type { PaletteMode, ThemeMode } from '../types';
+import { useEffect, useRef, useState } from 'react';
+import type { ThemeMode } from '../types';
 import { MoreHorizontalIcon, RefreshIcon } from './Icons';
 
 interface Props {
   theme: ThemeMode;
   onThemeChange: (mode: ThemeMode) => void;
-  palette: PaletteMode;
-  onPaletteChange: (palette: PaletteMode) => void;
-  weatherEnabled: boolean;
-  onWeatherChange: (enabled: boolean) => void;
   timerEndAt: number | null;
   timerPreset: number | null;
   onTimerChange: (minutes: number | null) => void;
@@ -22,18 +18,6 @@ const THEMES: Array<{ value: ThemeMode; label: string }> = [
   { value: 'dark', label: '夜间' },
 ];
 
-const PALETTES: Array<{ value: PaletteMode; label: string; swatch: string }> = [
-  { value: 'default', label: '原色', swatch: '#d94f36' },
-  { value: 'sakura', label: '樱', swatch: '#c15b78' },
-  { value: 'matcha', label: '青竹', swatch: '#5b7c4b' },
-  { value: 'ocean', label: '海', swatch: '#3f6f9e' },
-];
-
-const WEATHER_OPTIONS: Array<{ value: boolean; label: string }> = [
-  { value: true, label: '开启' },
-  { value: false, label: '关闭' },
-];
-
 function formatRemaining(ms: number): string {
   const totalSec = Math.max(0, Math.ceil(ms / 1000));
   const mins = Math.floor(totalSec / 60);
@@ -44,10 +28,6 @@ function formatRemaining(ms: number): string {
 export function MobileMoreMenu({
   theme,
   onThemeChange,
-  palette,
-  onPaletteChange,
-  weatherEnabled,
-  onWeatherChange,
   timerEndAt,
   timerPreset,
   onTimerChange,
@@ -179,49 +159,6 @@ export function MobileMoreMenu({
                   aria-checked={theme === option.value}
                   className={theme === option.value ? 'mobile-more-chip is-on' : 'mobile-more-chip'}
                   onClick={() => onThemeChange(option.value)}
-                >
-                  {option.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mobile-more-section">
-            <span className="mobile-more-label">界面配色</span>
-            <div className="mobile-more-chips">
-              {PALETTES.map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  role="menuitemradio"
-                  aria-checked={palette === option.value}
-                  className={palette === option.value ? 'mobile-more-chip is-on' : 'mobile-more-chip'}
-                  onClick={() => onPaletteChange(option.value)}
-                >
-                  <span
-                    className="palette-swatch"
-                    style={{ '--swatch': option.swatch } as CSSProperties}
-                    aria-hidden="true"
-                  />
-                  <span>{option.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mobile-more-section">
-            <span className="mobile-more-label">天气装饰</span>
-            <div className="mobile-more-chips">
-              {WEATHER_OPTIONS.map((option) => (
-                <button
-                  key={String(option.value)}
-                  type="button"
-                  role="menuitemradio"
-                  aria-checked={weatherEnabled === option.value}
-                  className={
-                    weatherEnabled === option.value ? 'mobile-more-chip is-on' : 'mobile-more-chip'
-                  }
-                  onClick={() => onWeatherChange(option.value)}
                 >
                   {option.label}
                 </button>

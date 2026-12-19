@@ -14,9 +14,7 @@ export const defaultSettings: Settings = {
   volume: 1,
   loop: 'off',
   theme: 'auto',
-  palette: 'default',
   view: 'card',
-  weather: true,
 };
 
 const fallback: PersistedState = { version: VERSION, settings: defaultSettings };
@@ -49,6 +47,8 @@ export function loadState(): PersistedState {
     delete (settings as { sortMode?: unknown }).sortMode;
     delete (settings as { bgm?: unknown }).bgm;
     delete (settings as { posColor?: unknown }).posColor;
+    delete (settings as { palette?: unknown }).palette;
+    delete (settings as { weather?: unknown }).weather;
     // 旧版本只有浅色/夜间两档：把旧的默认浅色迁移成自动，手动选的夜间保留。
     if (parsed.version !== VERSION && settings.theme === 'light') {
       settings.theme = 'auto';
@@ -60,12 +60,6 @@ export function loadState(): PersistedState {
       settings.volume = 1;
     } else {
       settings.volume = Math.min(1, Math.max(0, Math.round(settings.volume * 100) / 100));
-    }
-    if (!['default', 'sakura', 'matcha', 'ocean'].includes(settings.palette)) {
-      settings.palette = 'default';
-    }
-    if (typeof settings.weather !== 'boolean') {
-      settings.weather = true;
     }
     if (cardDefaulting) {
       settings.view = 'card';
