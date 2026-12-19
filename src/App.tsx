@@ -43,7 +43,7 @@ export default function App() {
     };
   }, []);
 
-  const weatherState = useWeather(true);
+  const weatherState = useWeather(settings.weather);
 
   useEffect(() => {
     const onHashChange = () => setRoute(readRoute());

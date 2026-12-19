@@ -1,30 +1,22 @@
-import { useCallback, useEffect, useState } from 'react';
-import { clearWeatherCache, fetchWeather, type WeatherInfo } from './weather';
+import { useEffect, useState } from 'react';
+import { fetchWeather, type WeatherInfo } from './weather';
 
 export type WeatherStatus = 'idle' | 'loading' | 'ready' | 'error';
 
 export interface WeatherState {
   info: WeatherInfo | null;
   status: WeatherStatus;
-  refresh: () => void;
 }
 
-const AUTO_REFRESH_MS = 30 * 60 * 1000;
-
 /**
- * 在 App 顶层调用一次：获取当日实时天气与状态，供时间日期天气展示、右上角挂件与边角氛围装饰使用。
+ * 在 App 顶层调用一次：启用时获取当日天气与状态，供右上角和风屋檐挂件与边角氛围装饰使用；
+ * 关闭时取消请求并清空状态。
  */
 export function useWeather(enabled: boolean): WeatherState {
-  const [refreshTick, setRefreshTick] = useState(0);
-  const [state, setState] = useState<{ info: WeatherInfo | null; status: WeatherStatus }>(() => ({
+  const [state, setState] = useState<WeatherState>(() => ({
     info: null,
     status: enabled ? 'loading' : 'idle',
   }));
-
-  const refresh = useCallback(() => {
-    clearWeatherCache();
-    setRefreshTick((t) => t + 1);
-  }, []);
 
   useEffect(() => {
     if (!enabled) {
@@ -42,22 +34,13 @@ export function useWeather(enabled: boolean): WeatherState {
       })
       .catch(() => {
         if (controller.signal.aborted) return;
-        setState((prev) => ({ info: prev.info, status: 'error' }));
+        setState({ info: null, status: 'error' });
       });
 
     return () => {
       controller.abort();
     };
-  }, [enabled, refreshTick]);
-
-  useEffect(() => {
-    if (!enabled) return;
-    const timer = window.setInterval(() => {
-      clearWeatherCache();
-      setRefreshTick((t) => t + 1);
-    }, AUTO_REFRESH_MS);
-    return () => window.clearInterval(timer);
   }, [enabled]);
 
-  return { ...state, refresh };
+  return state;
 }
