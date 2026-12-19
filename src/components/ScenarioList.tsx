@@ -185,8 +185,8 @@ export function ScenarioList({
           <span className="brand-mark" aria-hidden="true">
             あ
           </span>
-          <span className="brand-name">Scene Lab</span>
-          <span className="brand-sub">场景日语</span>
+          <span className="brand-name">场景日语</span>
+          <span className="brand-sub">Japanese Scene</span>
         </div>
         <div className="topbar-actions">
           <ThemeToggle

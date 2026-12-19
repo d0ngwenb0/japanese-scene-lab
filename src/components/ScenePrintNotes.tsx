@@ -174,7 +174,7 @@ export function ScenePrintNotes({ scenario, autoFit = false, scale = 1, onScaleC
       </div>
 
       <footer className="print-foot" ref={footRef}>
-        <span>Scene Lab · 单词与语法讲义</span>
+        <span>场景日语 · 单词与语法讲义</span>
         <span>A4 · 2 / 2</span>
       </footer>
     </article>

@@ -140,7 +140,7 @@ export function ShareDialog({ scenario, currentLine, currentLineIndex = 0, onClo
     if (!scenario || !canNativeShare()) return;
     try {
       await navigator.share({
-        title: `${stripFurigana(scenario.title)} · Scene Lab`,
+        title: `${stripFurigana(scenario.title)} · 场景日语`,
         text: shareText,
         url: shareUrl,
       });
