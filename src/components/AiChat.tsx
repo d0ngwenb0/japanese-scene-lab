@@ -973,21 +973,23 @@ export function AiChat({
                     void send();
                   }}
                 >
-                  <textarea
-                    ref={textareaRef}
-                    value={draft}
-                    onChange={(event) => setDraft(event.target.value)}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter' && !event.shiftKey) {
-                        if (event.nativeEvent.isComposing || event.keyCode === 229) return;
-                        event.preventDefault();
-                        void send();
-                      }
-                    }}
-                    rows={1}
-                    placeholder="针对当前句或本场景提问…"
-                    aria-label="输入问题"
-                  />
+                  <div className="ai-textarea-wrap" data-replicated-value={draft}>
+                    <textarea
+                      ref={textareaRef}
+                      value={draft}
+                      onChange={(event) => setDraft(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' && !event.shiftKey) {
+                          if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+                          event.preventDefault();
+                          void send();
+                        }
+                      }}
+                      rows={2}
+                      placeholder="针对当前句或本场景提问…"
+                      aria-label="输入问题"
+                    />
+                  </div>
                   {busy ? (
                     <button
                       type="button"
@@ -1137,20 +1139,22 @@ export function AiChat({
                     void submitRoleplayTurn(roleplayDraft);
                   }}
                 >
-                  <textarea
-                    value={roleplayDraft}
-                    onChange={(event) => setRoleplayDraft(event.target.value)}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter' && !event.shiftKey) {
-                        if (event.nativeEvent.isComposing || event.keyCode === 229) return;
-                        event.preventDefault();
-                        void submitRoleplayTurn(roleplayDraft);
-                      }
-                    }}
-                    rows={1}
-                    placeholder={`作为【${userSpeakerLabel}】用日语回复或点击上方推荐句…`}
-                    aria-label="输入角色扮演日语回复"
-                  />
+                  <div className="ai-textarea-wrap" data-replicated-value={roleplayDraft}>
+                    <textarea
+                      value={roleplayDraft}
+                      onChange={(event) => setRoleplayDraft(event.target.value)}
+                      onKeyDown={(event) => {
+                        if (event.key === 'Enter' && !event.shiftKey) {
+                          if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+                          event.preventDefault();
+                          void submitRoleplayTurn(roleplayDraft);
+                        }
+                      }}
+                      rows={2}
+                      placeholder={`作为【${userSpeakerLabel}】用日语回复或点击上方推荐句…`}
+                      aria-label="输入角色扮演日语回复"
+                    />
+                  </div>
                   <button
                     type="submit"
                     className="ai-send"
