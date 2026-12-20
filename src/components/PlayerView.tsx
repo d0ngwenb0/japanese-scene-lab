@@ -574,6 +574,17 @@ export function PlayerView({
             </button>
             <button
               type="button"
+              className={focusMode ? 'tool-btn tool-btn-labeled is-active' : 'tool-btn tool-btn-labeled'}
+              onClick={() => onFocusModeChange(true)}
+              aria-label="字幕沉浸模式"
+              aria-pressed={focusMode}
+              title="字幕沉浸模式"
+            >
+              <LyricsIcon width={15} height={15} />
+              <span className="tool-btn-label">字幕沉浸</span>
+            </button>
+            <button
+              type="button"
               className={aiOpen ? 'tool-btn ai-trigger tool-btn-labeled is-active' : 'tool-btn ai-trigger tool-btn-labeled'}
               onClick={toggleAi}
               aria-label={aiOpen ? '收起 AI' : '问 AI'}
@@ -621,18 +632,6 @@ export function PlayerView({
                   >
                     <CopyIcon width={15} height={15} />
                     <span>{isPassage ? '复制整篇短文' : '复制整段对话'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    className="scene-action-item"
-                    role="menuitem"
-                    onClick={() => {
-                      setMoreActionsOpen(false);
-                      onFocusModeChange(true);
-                    }}
-                  >
-                    <LyricsIcon width={15} height={15} />
-                    <span>字幕沉浸模式</span>
                   </button>
                   <button
                     type="button"
