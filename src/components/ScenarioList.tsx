@@ -190,6 +190,14 @@ export function ScenarioList({
           <span className="brand-name">Scene Lab</span>
           <span className="brand-sub">场景日语</span>
         </div>
+        <nav className="top-nav" aria-label="主导航">
+          <a href="#/" className="top-nav-link is-active" aria-current="page">
+            场景
+          </a>
+          <a href="#/translate" className="top-nav-link">
+            中日互译
+          </a>
+        </nav>
         <div className="topbar-actions">
           <ThemeToggle
             mode={settings.theme}

@@ -6,15 +6,22 @@ import { useFavorites } from './lib/favorites';
 import { stripFurigana } from './lib/copy';
 import { ScenarioList } from './components/ScenarioList';
 import { PlayerView } from './components/PlayerView';
+import { TranslateView } from './components/TranslateView';
 import { resetFocusChrome } from './components/FocusLyricsOverlay';
 import { GlossaryTooltip, type GlossaryAskPayload } from './components/GlossaryTooltip';
 import { ensureGlossaryLoaded } from './lib/glossary';
 
-function readRoute(): { sceneId: string | null; lineId?: string } {
-  const match = window.location.hash.match(/^#\/s\/([a-z0-9-]+)(?:\?([^#]*))?/i);
-  if (!match) return { sceneId: null };
+type AppRoute = { view: 'home' | 'translate' | 'scene'; sceneId: string | null; lineId?: string };
+
+function readRoute(): AppRoute {
+  const hash = window.location.hash;
+  if (/^#\/translate(?:[/?#]|$)/i.test(hash)) {
+    return { view: 'translate', sceneId: null };
+  }
+  const match = hash.match(/^#\/s\/([a-z0-9-]+)(?:\?([^#]*))?/i);
+  if (!match) return { view: 'home', sceneId: null };
   const lineId = match[2] ? new URLSearchParams(match[2]).get('l') || undefined : undefined;
-  return { sceneId: match[1], lineId };
+  return { view: 'scene', sceneId: match[1], lineId };
 }
 
 export default function App() {
@@ -87,9 +94,9 @@ export default function App() {
   }, [resolvedTheme, active]);
 
   useEffect(() => {
-    // 只在真正打开场景时按需加载词库；列表页不再无条件预取 2.5MB。
-    if (active) void ensureGlossaryLoaded();
-  }, [active]);
+    // 只在真正打开场景或互译练习时按需加载词库；列表页不再无条件预取 2.5MB。
+    if (active || route.view === 'translate') void ensureGlossaryLoaded();
+  }, [active, route.view]);
 
   const [autoPlayNext, setAutoPlayNext] = useState(false);
   const [replayTick, setReplayTick] = useState(0);
@@ -97,12 +104,16 @@ export default function App() {
   const [aiOpen, setAiOpen] = useState(false);
 
   useEffect(() => {
-    document.title = active ? `${stripFurigana(active.title)} · Scene Lab` : 'Scene Lab · 场景日语';
+    document.title = active
+      ? `${stripFurigana(active.title)} · Scene Lab`
+      : route.view === 'translate'
+        ? '中日互译 · Scene Lab'
+        : 'Scene Lab · 场景日语';
     if (!focusMode && !document.fullscreenElement) {
       window.scrollTo(0, 0);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active]);
+  }, [active, route.view]);
   const { isFavorite, toggleFavorite, favoriteCount } = useFavorites();
 
   useEffect(() => {
@@ -239,6 +250,15 @@ export default function App() {
           onConsumePendingAiAsk={() => setPendingAiAsk(null)}
           isFavorite={isFavorite(active.id)}
           onToggleFavorite={() => toggleFavorite(active.id)}
+        />
+      ) : route.view === 'translate' ? (
+        <TranslateView
+          scenarios={scenarios}
+          settings={settings}
+          onSettingsChange={updateSettings}
+          onOpenScene={open}
+          isFavorite={isFavorite}
+          favoriteCount={favoriteCount}
         />
       ) : (
         <ScenarioList

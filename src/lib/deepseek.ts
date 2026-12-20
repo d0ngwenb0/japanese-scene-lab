@@ -274,6 +274,7 @@ export async function streamChat(options: {
   key: string;
   model: string;
   messages: ApiMessage[];
+  systemInstruction?: string;
   signal?: AbortSignal;
   firstTokenTimeoutMs?: number;
   maxThinkingWaitMs?: number;
@@ -284,6 +285,7 @@ export async function streamChat(options: {
     key,
     model,
     messages,
+    systemInstruction = SYSTEM_INSTRUCTION,
     signal,
     firstTokenTimeoutMs = 30000,
     maxThinkingWaitMs = 90000,
@@ -297,7 +299,7 @@ export async function streamChat(options: {
 
   const body: Record<string, unknown> = {
     model: targetModel,
-    messages: [{ role: 'system', content: SYSTEM_INSTRUCTION }, ...messages],
+    messages: [{ role: 'system', content: systemInstruction }, ...messages],
     stream: true,
     max_tokens: 4096,
   };
