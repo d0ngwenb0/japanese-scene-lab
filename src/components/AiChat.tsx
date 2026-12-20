@@ -1,18 +1,9 @@
-import {
-  useCallback,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type FormEvent,
-  type KeyboardEvent as ReactKeyboardEvent,
-} from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import type { Line, Scenario } from '../types';
 import {
   DEEPSEEK_MODELS,
   clearKey,
   fetchAvailableModels,
-  generateRoleplayTurn,
   loadCachedModels,
   loadKey,
   loadModel,
@@ -22,10 +13,9 @@ import {
   type ApiMessage,
   type ChatMessage,
   type ModelOption,
-  type RoleplayHistoryItem,
 } from '../lib/deepseek';
 import { copyText, stripFurigana } from '../lib/copy';
-import { CloseIcon, CopyIcon, KeyIcon, PlayIcon, SendIcon, StopIcon, TrashIcon, VolumeIcon } from './Icons';
+import { CloseIcon, CopyIcon, KeyIcon, PlayIcon, SendIcon, StopIcon, TrashIcon } from './Icons';
 import { renderMarkdown } from '../lib/markdown';
 
 const CHAT_PREFIX = 'scene-lab:ai-chat:v2:';
@@ -167,20 +157,6 @@ function buildMessages(
   return messages;
 }
 
-type AiTabId = 'qa' | 'roleplay';
-
-const AI_TABS: Array<{ id: AiTabId; label: string }> = [
-  { id: 'qa', label: '问答' },
-  { id: 'roleplay', label: '角色扮演' },
-];
-
-interface RoleplayTurn {
-  speaker: 'ai' | 'user';
-  ja: string;
-  zh?: string;
-  correction?: string;
-}
-
 interface Props {
   scenario: Scenario;
   line: Line;
@@ -217,7 +193,6 @@ export function AiChat({
   );
   const [refreshingModels, setRefreshingModels] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<AiTabId>('qa');
   const [messages, setMessages] = useState<ChatMessage[]>(() => initial.current!.messages);
   const [lastLineId, setLastLineId] = useState<string | undefined>(initial.current!.lineId);
   const [draft, setDraft] = useState('');
@@ -228,32 +203,14 @@ export function AiChat({
   const [error, setError] = useState('');
   const [copiedIndex, setCopiedIndex] = useState(-1);
 
-  const roleplaySpeakers = scenario.speakers.length
-    ? scenario.speakers
-    : [{ id: 'ai', label: '对话伙伴', voice: 'Kore' as const }];
-  const [roleplayAiIdx, setRoleplayAiIdx] = useState(0);
-  const [roleplayTurns, setRoleplayTurns] = useState<RoleplayTurn[]>([]);
-  const [roleplaySuggestions, setRoleplaySuggestions] = useState<Array<{ ja: string; zh: string }>>([]);
-  const [roleplayDraft, setRoleplayDraft] = useState('');
-  const [roleplayBusy, setRoleplayBusy] = useState(false);
-  const [roleplayError, setRoleplayError] = useState('');
-  const [speakingIdx, setSpeakingIdx] = useState<number | null>(null);
-
   const hasKey = Boolean(apiKey.trim());
-  const speechSupported = typeof window !== 'undefined' && 'speechSynthesis' in window;
 
   const logRef = useRef<HTMLDivElement>(null);
-  const roleplayLogRef = useRef<HTMLDivElement>(null);
   const stickRef = useRef(true);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const keyInputRef = useRef<HTMLInputElement>(null);
   const confirmDialogRef = useRef<HTMLDialogElement>(null);
-  const tabRefs = useRef<Record<AiTabId, HTMLButtonElement | null>>({
-    qa: null,
-    roleplay: null,
-  });
   const abortRef = useRef<AbortController | null>(null);
-  const roleplayAbortRef = useRef<AbortController | null>(null);
   const lastConsumedAskIdRef = useRef<number | null>(null);
   const pointerInsideAiRef = useRef(false);
   const copiedTimer = useRef<number | null>(null);
@@ -268,16 +225,8 @@ export function AiChat({
   const endedRef = useRef(true);
   const tickerRef = useRef<number | null>(null);
 
-  const tabBaseId = useId();
   const confirmTitleId = useId();
   const confirmDescId = useId();
-
-  const stopBrowserSpeech = useCallback(() => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-    setSpeakingIdx(null);
-  }, []);
 
   const stopTicker = useCallback(() => {
     if (tickerRef.current !== null) {
@@ -341,18 +290,6 @@ export function AiChat({
   }, [messages, thinking, error, open]);
 
   useEffect(() => {
-    if (open && roleplayLogRef.current) {
-      roleplayLogRef.current.scrollTop = roleplayLogRef.current.scrollHeight;
-    }
-  }, [roleplayTurns, roleplayBusy, open]);
-
-  useEffect(() => {
-    if (!open) {
-      stopBrowserSpeech();
-    }
-  }, [open, stopBrowserSpeech]);
-
-  useEffect(() => {
     saveChat(scenario.id, {
       messages,
       lineId: lastLineId,
@@ -363,12 +300,10 @@ export function AiChat({
   useEffect(() => {
     return () => {
       abortRef.current?.abort();
-      roleplayAbortRef.current?.abort();
       stopTicker();
-      stopBrowserSpeech();
       if (copiedTimer.current) window.clearTimeout(copiedTimer.current);
     };
-  }, [stopBrowserSpeech, stopTicker]);
+  }, [stopTicker]);
 
   useEffect(() => {
     if (!hasKey) {
@@ -491,7 +426,6 @@ export function AiChat({
     if (!open || !pendingAsk || pendingAsk.id === lastConsumedAskIdRef.current) return;
     lastConsumedAskIdRef.current = pendingAsk.id;
     onConsumePendingAsk?.();
-    setActiveTab('qa');
     if (hasKey && !busy) {
       void send(pendingAsk.text);
     } else {
@@ -572,146 +506,6 @@ export function AiChat({
     if (copiedTimer.current) window.clearTimeout(copiedTimer.current);
     copiedTimer.current = window.setTimeout(() => setCopiedIndex(-1), 1500);
   };
-
-  const aiSpeaker = roleplaySpeakers[roleplayAiIdx % roleplaySpeakers.length];
-  const userSpeakerLabel =
-    roleplaySpeakers.length > 1
-      ? roleplaySpeakers[(roleplayAiIdx + 1) % roleplaySpeakers.length].label
-      : '学习者';
-
-  const submitRoleplayTurn = useCallback(
-    async (textInput: string) => {
-      const cleanText = textInput.trim();
-      if (!cleanText || roleplayBusy) return;
-      if (!hasKey) {
-        setSettingsOpen(true);
-        return;
-      }
-
-      roleplayAbortRef.current?.abort();
-      const controller = new AbortController();
-      roleplayAbortRef.current = controller;
-
-      const historySnapshot: RoleplayHistoryItem[] = roleplayTurns.map((t) => ({
-        speaker: t.speaker,
-        ja: t.ja,
-        zh: t.zh,
-      }));
-
-      setRoleplayDraft('');
-      setRoleplayError('');
-      setRoleplayBusy(true);
-      setRoleplayTurns((prev) => [...prev, { speaker: 'user', ja: cleanText }]);
-
-      try {
-        const result = await generateRoleplayTurn({
-          key: apiKey,
-          model,
-          scenarioTitle: stripFurigana(scenario.title),
-          scenarioContext: scenario.lines
-            .map((item) => `${speakerLabel(scenario, item)}：${stripFurigana(item.ja)}`)
-            .join('\n'),
-          aiRole: aiSpeaker.label,
-          userRole: userSpeakerLabel,
-          history: historySnapshot,
-          userText: cleanText,
-          signal: controller.signal,
-        });
-
-        setRoleplayTurns((prev) => {
-          const next = prev.slice();
-          if (next.length > 0 && next[next.length - 1].speaker === 'user' && result.userCorrection) {
-            next[next.length - 1] = {
-              ...next[next.length - 1],
-              correction: result.userCorrection,
-            };
-          }
-          next.push({
-            speaker: 'ai',
-            ja: result.aiReplyJa,
-            zh: result.aiReplyZh,
-          });
-          return next;
-        });
-        setRoleplaySuggestions(result.suggestions);
-      } catch (err) {
-        if (!controller.signal.aborted) {
-          setRoleplayError(err instanceof Error ? err.message : '角色扮演请求失败，请稍后再试。');
-        }
-      } finally {
-        setRoleplayBusy(false);
-        if (roleplayAbortRef.current === controller) roleplayAbortRef.current = null;
-      }
-    },
-    [
-      aiSpeaker.label,
-      apiKey,
-      hasKey,
-      model,
-      roleplayBusy,
-      roleplayTurns,
-      scenario,
-      userSpeakerLabel,
-    ],
-  );
-
-  const playRoleplaySpeech = (idx: number, text: string) => {
-    if (!speechSupported) return;
-    if (speakingIdx === idx) {
-      stopBrowserSpeech();
-      return;
-    }
-    stopBrowserSpeech();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'ja-JP';
-    utterance.rate = 0.95;
-    utterance.onend = () => setSpeakingIdx(null);
-    utterance.onerror = () => setSpeakingIdx(null);
-    setSpeakingIdx(idx);
-    window.speechSynthesis.speak(utterance);
-  };
-
-  const resetRoleplay = () => {
-    roleplayAbortRef.current?.abort();
-    stopBrowserSpeech();
-    setRoleplayTurns([]);
-    setRoleplaySuggestions([]);
-    setRoleplayDraft('');
-    setRoleplayBusy(false);
-    setRoleplayError('');
-  };
-
-  const switchTab = useCallback(
-    (next: AiTabId) => {
-      if (next === activeTab) return;
-      stopBrowserSpeech();
-      setActiveTab(next);
-    },
-    [activeTab, stopBrowserSpeech],
-  );
-
-  const onTabListKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    const order: AiTabId[] = ['qa', 'roleplay'];
-    const idx = order.indexOf(activeTab);
-    let nextIdx = -1;
-    if (event.key === 'ArrowRight') nextIdx = (idx + 1) % order.length;
-    else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + order.length) % order.length;
-    else if (event.key === 'Home') nextIdx = 0;
-    else if (event.key === 'End') nextIdx = order.length - 1;
-    if (nextIdx < 0) return;
-    event.preventDefault();
-    const targetTab = order[nextIdx];
-    switchTab(targetTab);
-    window.requestAnimationFrame(() => tabRefs.current[targetTab]?.focus());
-  };
-
-  const starterSuggestions =
-    roleplayTurns.length === 0 && roleplaySuggestions.length === 0
-      ? scenario.lines.slice(0, 2).map((item) => ({
-          ja: stripFurigana(item.ja),
-          zh: item.zh,
-        }))
-      : roleplaySuggestions;
 
   return (
     <>
@@ -858,316 +652,128 @@ export function AiChat({
             </div>
           </form>
         ) : (
-          <>
+          <div className="ai-tabpanel">
             <div
-              className="ai-tabs"
-              role="tablist"
-              aria-label="AI 练习模式"
-              onKeyDown={onTabListKeyDown}
+              ref={logRef}
+              className="ai-log"
+              onScroll={() => {
+                const el = logRef.current;
+                if (!el) return;
+                stickRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60;
+              }}
             >
-              {AI_TABS.map((tab) => {
-                const selected = activeTab === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    ref={(el) => {
-                      tabRefs.current[tab.id] = el;
-                    }}
-                    type="button"
-                    role="tab"
-                    id={`${tabBaseId}-tab-${tab.id}`}
-                    aria-selected={selected}
-                    tabIndex={selected ? 0 : -1}
-                    className="ai-tab"
-                    onClick={() => switchTab(tab.id)}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div
-              role="tabpanel"
-              aria-labelledby={`${tabBaseId}-tab-qa`}
-              hidden={activeTab !== 'qa'}
-              className="ai-tabpanel"
-            >
-              <div
-                ref={logRef}
-                className="ai-log"
-                onScroll={() => {
-                  const el = logRef.current;
-                  if (!el) return;
-                  stickRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 60;
-                }}
-              >
-                {messages.map((message, index) => {
-                  if (message.role === 'user') {
-                    return (
-                      <div key={`u-${index}`} className="ai-msg is-user">
-                        <p>{message.text}</p>
-                      </div>
-                    );
-                  }
-                  const isLast = index === messages.length - 1;
-                  const isLive = busy && isLast;
-                  if (!message.text && isLive) return null;
+              {messages.map((message, index) => {
+                if (message.role === 'user') {
                   return (
-                    <div key={`a-${index}`} className={isLive ? 'ai-msg is-live' : 'ai-msg'}>
-                      {renderMarkdown(message.text)}
-                      {!isLive ? (
-                        <button
-                          type="button"
-                          className="ai-copy"
-                          onClick={() => void copyAnswer(message.text, index)}
-                        >
-                          <CopyIcon width={12} height={12} />
-                          {copiedIndex === index ? '已复制' : '复制'}
-                        </button>
-                      ) : null}
+                    <div key={`u-${index}`} className="ai-msg is-user">
+                      <p>{message.text}</p>
                     </div>
                   );
-                })}
-
-                {thinking ? (
-                  <div className="ai-thinking" role="status" aria-live="polite">
-                    <span className="ai-dots" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                    {thinkingStatus || '正在解析…'}
-                    {thinkingElapsed >= 3 ? `（${thinkingElapsed}s）` : ''}
+                }
+                const isLast = index === messages.length - 1;
+                const isLive = busy && isLast;
+                if (!message.text && isLive) return null;
+                return (
+                  <div key={`a-${index}`} className={isLive ? 'ai-msg is-live' : 'ai-msg'}>
+                    {renderMarkdown(message.text)}
+                    {!isLive ? (
+                      <button
+                        type="button"
+                        className="ai-copy"
+                        onClick={() => void copyAnswer(message.text, index)}
+                      >
+                        <CopyIcon width={12} height={12} />
+                        {copiedIndex === index ? '已复制' : '复制'}
+                      </button>
+                    ) : null}
                   </div>
-                ) : null}
+                );
+              })}
 
-                {error ? (
-                  <p className="ai-error" role="alert">
-                    {error}
-                  </p>
-                ) : null}
-              </div>
-
-              <div className="ai-composer">
-                {pausedByAi ? (
-                  <div className="ai-resume-row">
-                    <button
-                      type="button"
-                      className="ai-resume-btn"
-                      onClick={() => {
-                        onSessionEnd?.();
-                        onClose();
-                      }}
-                      title="收起问 AI 并继续播放"
-                    >
-                      <PlayIcon width={10} height={10} />
-                      继续播放
-                    </button>
-                  </div>
-                ) : null}
-                <form
-                  className="ai-form"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    void send();
-                  }}
-                >
-                  <div className="ai-textarea-wrap" data-replicated-value={draft}>
-                    <textarea
-                      ref={textareaRef}
-                      value={draft}
-                      onChange={(event) => setDraft(event.target.value)}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter' && !event.shiftKey) {
-                          if (event.nativeEvent.isComposing || event.keyCode === 229) return;
-                          event.preventDefault();
-                          void send();
-                        }
-                      }}
-                      rows={2}
-                      placeholder="针对当前句或本场景提问…"
-                      aria-label="输入问题"
-                    />
-                  </div>
-                  {busy ? (
-                    <button
-                      type="button"
-                      className="ai-send is-stop"
-                      onClick={stop}
-                      aria-label="停止生成"
-                      title="停止"
-                    >
-                      <StopIcon width={14} height={14} />
-                    </button>
-                  ) : (
-                    <button
-                      type="submit"
-                      className="ai-send"
-                      disabled={!draft.trim()}
-                      aria-label="发送"
-                      title="发送"
-                    >
-                      <SendIcon width={15} height={15} />
-                    </button>
-                  )}
-                </form>
-              </div>
-            </div>
-
-            <div
-              role="tabpanel"
-              aria-labelledby={`${tabBaseId}-tab-roleplay`}
-              hidden={activeTab !== 'roleplay'}
-              className="ai-tabpanel"
-            >
-              <div className="ai-roleplay-head">
-                <div className="ai-roleplay-roles">
-                  <span>
-                    AI：<strong>{aiSpeaker.label}</strong>
+              {thinking ? (
+                <div className="ai-thinking" role="status" aria-live="polite">
+                  <span className="ai-dots" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
                   </span>
-                  <span>·</span>
-                  <span>
-                    你：<strong>{userSpeakerLabel}</strong>
-                  </span>
-                </div>
-                <div className="ai-roleplay-head-actions">
-                  {roleplaySpeakers.length > 1 ? (
-                    <button
-                      type="button"
-                      className="ai-roleplay-mini"
-                      onClick={() => {
-                        setRoleplayAiIdx((idx) => (idx + 1) % roleplaySpeakers.length);
-                        resetRoleplay();
-                      }}
-                      disabled={roleplayBusy}
-                    >
-                      互换角色
-                    </button>
-                  ) : null}
-                  {roleplayTurns.length > 0 ? (
-                    <button
-                      type="button"
-                      className="ai-roleplay-mini"
-                      onClick={resetRoleplay}
-                      disabled={roleplayBusy}
-                    >
-                      重开
-                    </button>
-                  ) : null}
-                </div>
-              </div>
-
-              <div ref={roleplayLogRef} className="ai-log">
-                {roleplayTurns.length === 0 ? (
-                  <div className="ai-roleplay-empty">
-                    <p>
-                      输入日语回复或点击下方推荐句，AI 会以【{aiSpeaker.label}】身份和你对练，并顺手润色你的表达。
-                    </p>
-                  </div>
-                ) : (
-                  roleplayTurns.map((turn, idx) => (
-                    <div
-                      key={`rp-${idx}`}
-                      className={turn.speaker === 'user' ? 'ai-msg is-user' : 'ai-msg'}
-                    >
-                      <p className="ai-rp-ja" lang="ja">
-                        {turn.ja}
-                      </p>
-                      {turn.zh ? <p className="ai-rp-zh">{turn.zh}</p> : null}
-                      {turn.correction ? (
-                        <p className="ai-rp-correction">润色建议：{turn.correction}</p>
-                      ) : null}
-                      {turn.speaker === 'ai' && speechSupported ? (
-                        <div className="ai-rp-actions">
-                          <button
-                            type="button"
-                            className="ai-copy"
-                            onClick={() => playRoleplaySpeech(idx, turn.ja)}
-                            title="使用浏览器日语语音朗读本句"
-                          >
-                            <VolumeIcon level={speakingIdx === idx ? 'high' : 'low'} width={12} height={12} />
-                            {speakingIdx === idx ? '停止朗读' : '朗读'}
-                          </button>
-                        </div>
-                      ) : null}
-                    </div>
-                  ))
-                )}
-
-                {roleplayBusy ? (
-                  <div className="ai-thinking" role="status" aria-live="polite">
-                    <span className="ai-dots" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                    对方正在思考回复…
-                  </div>
-                ) : null}
-
-                {roleplayError ? (
-                  <p className="ai-error" role="alert">
-                    {roleplayError}
-                  </p>
-                ) : null}
-              </div>
-
-              {starterSuggestions.length > 0 ? (
-                <div className="ai-rp-suggestions" aria-label="推荐日语回复">
-                  {starterSuggestions.map((sug, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      className="ai-rp-chip"
-                      disabled={roleplayBusy}
-                      onClick={() => void submitRoleplayTurn(sug.ja)}
-                      title={sug.zh}
-                    >
-                      <span lang="ja">{sug.ja}</span>
-                      {sug.zh ? <small>{sug.zh}</small> : null}
-                    </button>
-                  ))}
+                  {thinkingStatus || '正在解析…'}
+                  {thinkingElapsed >= 3 ? `（${thinkingElapsed}s）` : ''}
                 </div>
               ) : null}
 
-              <div className="ai-composer">
-                <form
-                  className="ai-form"
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    void submitRoleplayTurn(roleplayDraft);
-                  }}
-                >
-                  <div className="ai-textarea-wrap" data-replicated-value={roleplayDraft}>
-                    <textarea
-                      value={roleplayDraft}
-                      onChange={(event) => setRoleplayDraft(event.target.value)}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter' && !event.shiftKey) {
-                          if (event.nativeEvent.isComposing || event.keyCode === 229) return;
-                          event.preventDefault();
-                          void submitRoleplayTurn(roleplayDraft);
-                        }
-                      }}
-                      rows={2}
-                      placeholder={`作为【${userSpeakerLabel}】用日语回复或点击上方推荐句…`}
-                      aria-label="输入角色扮演日语回复"
-                    />
-                  </div>
+              {error ? (
+                <p className="ai-error" role="alert">
+                  {error}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="ai-composer">
+              {pausedByAi ? (
+                <div className="ai-resume-row">
+                  <button
+                    type="button"
+                    className="ai-resume-btn"
+                    onClick={() => {
+                      onSessionEnd?.();
+                      onClose();
+                    }}
+                    title="收起问 AI 并继续播放"
+                  >
+                    <PlayIcon width={10} height={10} />
+                    继续播放
+                  </button>
+                </div>
+              ) : null}
+              <form
+                className="ai-form"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void send();
+                }}
+              >
+                <div className="ai-textarea-wrap" data-replicated-value={draft}>
+                  <textarea
+                    ref={textareaRef}
+                    value={draft}
+                    onChange={(event) => setDraft(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' && !event.shiftKey) {
+                        if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+                        event.preventDefault();
+                        void send();
+                      }
+                    }}
+                    rows={2}
+                    placeholder="针对当前句或本场景提问…"
+                    aria-label="输入问题"
+                  />
+                </div>
+                {busy ? (
+                  <button
+                    type="button"
+                    className="ai-send is-stop"
+                    onClick={stop}
+                    aria-label="停止生成"
+                    title="停止"
+                  >
+                    <StopIcon width={14} height={14} />
+                  </button>
+                ) : (
                   <button
                     type="submit"
                     className="ai-send"
-                    disabled={roleplayBusy || !roleplayDraft.trim()}
-                    aria-label="发送角色扮演回复"
+                    disabled={!draft.trim()}
+                    aria-label="发送"
                     title="发送"
                   >
                     <SendIcon width={15} height={15} />
                   </button>
-                </form>
-              </div>
+                )}
+              </form>
             </div>
-          </>
+          </div>
         )}
       </aside>
 
